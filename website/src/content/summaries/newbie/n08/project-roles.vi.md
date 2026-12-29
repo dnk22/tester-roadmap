@@ -8,21 +8,37 @@ locale: "vi"
 version: 1
 ---
 
-## Trách nhiệm và quyền quyết định
+## Vai trò và thẩm quyền
 
-Một người có thể kiêm nhiều vai; quyền theo phân công. **Product Manager** thường định hướng, tìm hiểu nhu cầu; **Project Manager** điều phối lịch, nguồn lực, phụ thuộc. Scrum có **Product Owner (PO)** chịu trách nhiệm về giá trị và Product Backlog (danh sách việc được sắp thứ tự), **Scrum Master** hỗ trợ áp dụng Scrum và gỡ vướng. Hai chức danh Manager không do Scrum quy định.
+Vai trò cho biết một người đóng góp gì. Quyền chốt một thay đổi đến từ cách nhóm phân công, không tự đi kèm chức danh. Một người có thể kiêm nhiều vai.
 
-## Ca Giao nhanh bản G12: hỏi ai, mang gì?
+- **Product Manager** (người quản lý sản phẩm) tìm hiểu nhu cầu và hướng cải thiện sản phẩm. Ví dụ, so phỏng vấn với dữ liệu bỏ giỏ để xem khách có thiếu thông tin về phí giao hàng.
+- **Product Owner** (PO, người chịu trách nhiệm về giá trị sản phẩm trong Scrum) quản lý hiệu quả **Product Backlog** (danh sách việc của sản phẩm được sắp thứ tự). Khi hai đề xuất cạnh tranh, PO cân nhắc hiện phí trước khi đổi giao diện theo mục tiêu sản phẩm.
+- **Project Manager** (người quản lý dự án), nếu có, điều phối phạm vi, lịch, nguồn lực và các việc phụ thuộc. Nếu đối tác giao hàng dời lịch, người điều phối xem việc nào bị ảnh hưởng. Chữ “PM” có thể chỉ một trong hai chức danh Manager.
 
-| Điều cần làm rõ                     | Đầu mối và bằng chứng                                                       |
-| ----------------------------------- | --------------------------------------------------------------------------- |
-| Chưa biết ngoài khu A có giao không | BA (phân tích nghiệp vụ) tra tài liệu; chủ chính sách chốt ngoại lệ.        |
-| Hai lựa chọn giao nhìn giống nhau   | Đưa ảnh cho Designer, đối chiếu mẫu.                                        |
-| G12 chưa có ở nơi thử               | Hỏi DevOps/đầu mối nơi thử bản nào đã sẵn.                                  |
-| Hai mục muốn làm trước              | PO xem giá trị, đầu mối dự án xem lịch.                                     |
-| Khu A, mong 35.000 ₫, thấy 25.000 ₫ | Tester ghi G12, thao tác, quy tắc và số tiền; Developer xác minh hiện thực. |
+Trong Scrum còn có **Scrum Master** (người giúp nhóm áp dụng Scrum và gỡ vướng) và **Developers** (những người trực tiếp tạo **Increment**, phần tăng thêm của sản phẩm dùng được). Developers không chỉ là người viết mã; hai chức danh Manager không do Scrum quy định. Ưu tiên công việc và điều phối lịch đều khác với quyền chốt biểu phí.
 
-**QA** (bảo đảm chất lượng) còn giúp cải thiện quy trình để phòng lỗi; chất lượng là việc chung. Phòng khám có thể mua cổng đặt lịch, lễ tân và bệnh nhân sử dụng; đều là bên liên quan. Góp ý “cần đổi ca” chưa phải duyệt đổi phạm vi.
+**Quality Assurance** (QA, bảo đảm chất lượng) còn cải thiện cách làm để ngăn sai sót. Người mang chức danh QA có thể kiêm kiểm thử, nhưng chất lượng vẫn là việc chung của nhóm.
+
+## Bốn tình huống Giao nhanh
+
+1. Tài liệu chưa nói có Giao nhanh ngoài khu A hay không và tính phí thế nào.
+2. Hai lựa chọn giao trông giống nhau. Có ảnh bản thử và mẫu đã thống nhất, nhưng chưa biết bản thử có lệch mẫu không.
+3. G12 chưa có ở nơi thử; chưa thể quan sát hành vi ở bản này.
+4. Trong G12, ở khu A, chọn Giao nhanh. Biểu phí ghi 35.000 ₫, màn hình hiện 25.000 ₫.
+
+### Người có thể giúp và giới hạn
+
+1. **Business Analyst** (BA, người phân tích nghiệp vụ) đọc tài liệu cùng bạn để tìm quy tắc vùng. Nếu chưa có quy tắc, người có quyền về chính sách chốt phí hoặc ngoại lệ.
+2. **UI/UX Designer** (người thiết kế cách sử dụng và giao diện) làm rõ dấu hiệu phân biệt bằng ảnh và mẫu. Nếu hai bản lệch nhau, gửi chỗ khác cho **Developer** (người phát triển phần mềm) kiểm tra.
+3. Báo đầu mối môi trường hoặc **DevOps Engineer** (người hỗ trợ đưa phần mềm vào môi trường chạy ổn định) bản cần thử, nơi thử và bản hiện có nếu biết. Scrum Master có thể hỗ trợ gỡ vướng phối hợp.
+4. **Tester** (người kiểm thử) gửi Developer bản G12, khu A, thao tác và hai số tiền: mong 35.000 ₫, thấy 25.000 ₫. Có bằng chứng phí không khớp, chưa biết nguyên nhân nằm ở giao diện hay phần xử lý.
+
+## Từ Giao nhanh sang đặt lịch
+
+Phòng khám có thể mua cổng đặt lịch, còn lễ tân và bệnh nhân trực tiếp dùng. Bộ phận xếp lịch cũng là **Stakeholder** (bên liên quan hoặc chịu ảnh hưởng); một người có thể thuộc nhiều nhóm. Đề nghị thêm nút đổi ca là phản hồi, chưa phải phê duyệt đổi phạm vi.
+
+Nếu bản thử không cho đổi lịch trong 24 giờ tới mà tài liệu chưa nêu giới hạn, hỏi BA để tìm căn cứ và người có quyền về chính sách đổi lịch. Khi quy tắc đã rõ nhưng biểu tượng dễ nhầm với nút hủy, hỏi Designer; khi chưa có bản chạy, hỏi đầu mối môi trường.
 
 ## Tài liệu tham khảo
 

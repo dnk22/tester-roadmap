@@ -39,6 +39,9 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -48,60 +51,350 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 </LearningBlock>
 
-## Câu “giỏ hàng phải tiện” chưa nói đủ điều để kiểm tra
+<span
+  id="câu-giỏ-hàng-phải-tiện-chưa-nói-đủ-điều-để-kiểm-tra"
+  aria-hidden="true"
+/>
 
-**Yêu cầu (requirement)** mô tả một khả năng, kết quả cần đạt hoặc điều kiện mà giải pháp phải đáp ứng. Mục tiêu “giúp khách mua nhiều sản phẩm trong một đơn” giải thích **vì sao** cần thay đổi. Chức năng “thêm nhiều mã hàng vào cùng một giỏ” nói **hệ thống phải làm gì**. Một yêu cầu chất lượng nói chức năng cần đáp ứng tốt đến mức nào trong điều kiện nào; ràng buộc giới hạn lựa chọn giải pháp, chẳng hạn phải dùng dịch vụ tồn kho do cửa hàng đã chọn. **Quy tắc nghiệp vụ** nêu chính sách cần tuân theo, chẳng hạn không chấp nhận lượng lớn hơn tồn đang được dùng cho lần kiểm tra.
+## Từ “giỏ hàng phải tiện” đến điều có thể kiểm tra
 
-| Mệnh đề giả lập                                                                                                                         | Cách đọc                                                                                                                            |
-| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| “Giúp khách gom hàng khi mua”                                                                                                           | Mục tiêu kinh doanh, chưa xác định hành vi cụ thể.                                                                                  |
-| “Khách thêm từng mã vào cùng một giỏ”                                                                                                   | Yêu cầu chức năng có thao tác và kết quả.                                                                                           |
-| “Trong môi trường thử với giỏ 20 dòng, mạng và tải theo cấu hình T1, phản hồi hiển thị tổng mới trong 2 giây từ thao tác tăng số lượng” | Ví dụ yêu cầu chất lượng có đối tượng, mốc và bối cảnh. Ngưỡng 2 giây minh họa, không dùng nếu chưa được thống nhất cho dự án thật. |
-| “Phải tích hợp với dịch vụ tồn kho cửa hàng đã chọn”                                                                                    | Ràng buộc về giải pháp, không tự cho biết kết quả khi đã hết tồn.                                                                   |
-| “Số lượng của một mã không được vượt tồn áp dụng”                                                                                       | Quy tắc nghiệp vụ ràng buộc việc thêm hàng, không tự chỉ ra thông báo nào phải hiện.                                                |
+Cửa hàng muốn khách mua nhiều sản phẩm trong một đơn. Đó là mục tiêu, chưa nói phần mềm cần làm gì. **Requirements** (các yêu cầu) ghi lại khả năng, kết quả hoặc điều kiện mà giải pháp cần đáp ứng.
 
-**User story** (câu chuyện người dùng) thường nói ai muốn gì và vì lợi ích nào. Cú pháp không bắt buộc: “Là người mua, tôi muốn thêm nhiều sản phẩm vào cùng một giỏ để mua chung một đơn” đủ để mở cuộc đối thoại, nhưng chưa nói lượng tồn, giá hay khi thêm trùng. Không phải yêu cầu nào cũng là user story; quy tắc, ràng buộc tích hợp hoặc chất lượng có thể cần chỗ ghi riêng và liên kết đến story. Trong ca này, từ mục tiêu mua chung một đơn, nhóm mô tả hành vi thêm nhiều mã và dùng GI-12 để trao đổi về nhu cầu đó. Quy tắc tồn giới hạn hành vi; tiêu chí chấp nhận biến giới hạn và hành vi thành các điều kiện có thể đối chiếu. Yêu cầu 2 giây và ràng buộc dịch vụ tồn kho là hai nhánh ghi nhận riêng, không phải mặc nhiên là AC của GI-12. Đây là cách nối thông tin của một ca, không phải thứ tự bắt buộc cho mọi dự án.
+**Vì sao cần làm?** Để khách mua nhiều sản phẩm trong một đơn.
 
-## Đọc một mảnh yêu cầu đủ điều kiện suy luận
+- **Hệ thống cần làm gì?** Cho khách thêm từng mã hàng vào cùng một giỏ. Đây là yêu cầu chức năng phục vụ mục tiêu trên.
+- **Hành vi đó có giới hạn nào?** **Business Rule** (quy tắc nghiệp vụ cần tuân theo) quy định số lượng mỗi mã không vượt tồn áp dụng. Quy tắc này giới hạn việc thêm hàng, chưa quy định câu chữ thông báo.
 
-**Story GI-12, phiên bản R1.** Bối cảnh thử: giỏ ban đầu rỗng; dữ liệu cố định cho ca này; A giá 40.000 ₫, tồn 3; B giá 25.000 ₫, tồn 5. Tổng ở đây là tiền hàng, **chưa** gồm voucher, phí hay thuế. Khi thêm lại một mã đã có, số lượng tăng trên cùng một dòng. Không suy rộng sang tồn thay đổi đồng thời hoặc cơ chế giữ hàng.
+<ConceptGrid>
+  <ConceptCard title="Chất lượng: đáp ứng tốt đến mức nào?" variant="compact">
 
-| AC (tiêu chí chấp nhận)     | Điều kiện và hành vi mong đợi của R1                                                                                                                        |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AC1: Thêm thành công        | Từ giỏ rỗng, thêm 1 A rồi 1 B; giỏ có đúng hai dòng, mỗi dòng 1, tổng 65.000 ₫.                                                                             |
-| AC2: Cập nhật lượng và tổng | Từ kết quả AC1, thêm 1 A; vẫn hai dòng: A = 2, B = 1, tổng 105.000 ₫.                                                                                       |
-| AC3: Không vượt tồn         | Nếu A đã là 3 và tồn áp dụng là 3, thử thêm 1 A; hệ thống từ chối, số lượng A và tổng trước thao tác giữ nguyên. Câu chữ thông báo chưa được quy định ở R1. |
+Trong môi trường thử đã chỉ định, với giỏ 20 dòng và cấu hình mạng và tải T1, tổng mới phải hiển thị trong 2 giây kể từ lúc tăng số lượng.
 
-### Bản thử nói gì và chưa nói gì?
+  </ConceptCard>
+  <ConceptCard title="Ràng buộc: phải dùng giải pháp nào?" variant="compact">
 
-Bản B14, từ hai dòng A = 1 và B = 1, thêm 1 A, màn hình cập nhật A = 2 nhưng tổng vẫn 65.000 ₫. Theo AC2, tổng mong đợi là 105.000 ₫; đây là sai lệch có căn cứ. Chưa đủ để nói lỗi nằm ở công thức máy chủ hay phần hiển thị. Nếu người dùng thử thêm voucher rồi hỏi “giảm giá có cộng chồng với ưu đãi khác không?”, R1 không định nghĩa trường hợp đó. Ghi câu hỏi cho BA để đối chiếu chính sách và cho người có quyền chốt phạm vi; chưa ghi lỗi chỉ vì mình đoán không được cộng.
+Phần mềm phải tích hợp với dịch vụ tồn kho do cửa hàng chọn. Điều này giới hạn cách xây, chưa nói khách sẽ thấy gì khi hết hàng.
 
-## Bốn thứ bên cạnh AC mà không phải AC
+  </ConceptCard>
+</ConceptGrid>
 
-- **Mẫu UI** cho thấy thiết kế, ví dụ dòng tổng nằm dưới danh sách. Nếu hợp đồng không ghi màu chữ bắt buộc, mẫu chưa tự thành quy tắc tính tổng.
-- **Nhiệm vụ triển khai** có thể ghi “dùng dịch vụ tồn kho hiện hữu”. Đó là cách đóng góp, không phải chứng minh người dùng thấy đúng.
-- **Test case** ghi điều kiện/dữ liệu, thao tác và kết quả cần đối chiếu cho một ca. AC nêu điều kiện chấp nhận; một AC có thể cần nhiều ca. Không cần viết bộ test case chính thức ở bài này.
-- **Definition of Done** (DoD, chuẩn hoàn tất trong Scrum) mô tả trạng thái của Increment khi đáp ứng các tiêu chuẩn chất lượng của sản phẩm. Ở đây AC2 nói thêm A thì tổng phải đổi; DoD có thể yêu cầu phần thay đổi đã được tích hợp và qua kiểm tra hồi quy theo chuẩn chung. **Quan sát** “bản B14 hiện 65.000 ₫” là điều đã thấy, khác cả AC lẫn DoD. Đạt ba AC không tự chứng minh đã đáp ứng DoD, bao phủ mọi ca hay được phát hành.
+Yêu cầu 2 giây chỉ có nghĩa khi giữ đúng các điều kiện đo; đó không phải ngưỡng mặc định cho mọi giỏ hàng. Hai nhánh chất lượng và tích hợp ở trên được ghi riêng, không mặc nhiên là tiêu chí chấp nhận của GI-12.
 
-## Từ câu mơ hồ đến câu hỏi có thể trả lời
+**User Story** (cách mô tả ai cần gì và vì sao) giúp nhóm bắt đầu trao đổi về một nhu cầu. Không phải yêu cầu nào cũng cần viết thành User Story. Nhóm có thể ghi riêng quy tắc, yêu cầu chất lượng hoặc giới hạn kỹ thuật rồi liên kết chúng với phần việc liên quan.
 
-Bên phải là cách diễn đạt **minh họa** để cùng làm rõ hoặc trích lại quy tắc đã có. Nếu chưa có quyết định, không dùng câu đề xuất làm kỳ vọng chính thức.
+<span id="đọc-một-mảnh-yêu-cầu-đủ-điều-kiện-suy-luận" aria-hidden="true" />
 
-| Cách ghi chưa đủ                                                        | Điều cần bổ sung hoặc hỏi                                                                                                                           |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| “Luôn cho thêm A.”                                                      | Thiếu điều kiện: nếu A đã bằng tồn áp dụng, AC3 nói phải từ chối và giữ trạng thái giỏ.                                                             |
-| “Tính đúng tổng.”                                                       | Thiếu dữ liệu: ghi giá từng mã, lượng ban đầu và khoản nào nằm ngoài tổng; ví dụ bộ giá A/B ở R1.                                                   |
-| “Thêm trùng xử lý hợp lý.”                                              | Thiếu kết quả: với A đang có 1 và còn được thêm, kết quả ở AC2 là A = 2 trên cùng một dòng, không tạo dòng mới.                                     |
-| “Được hủy trước giờ hẹn.”                                               | Thiếu mốc, đơn vị và cách xét đúng mốc. Hỏi còn ít nhất bao nhiêu giờ và liệu đúng mốc có được phép.                                                |
-| Một chỗ ghi “tăng trên cùng dòng”, chỗ khác “mỗi lần thêm là một dòng”. | Ghi hai nguồn và bản của chúng, kèm cùng thao tác; hỏi người có quyền chốt quy tắc, không tự chọn một câu.                                          |
-| “Cập nhật tổng nhanh.”                                                  | Thiếu mức và bối cảnh đo: ví dụ minh họa ở trên dùng 2 giây từ thao tác tăng lượng đến khi thấy tổng mới, với giỏ 20 dòng và điều kiện mạng/tải T1. |
+## Đọc một yêu cầu giỏ hàng hoàn chỉnh
 
-**Chuyển sang đặt lịch:** yêu cầu “được hủy trước giờ hẹn” chưa chỉ rõ mốc. Nếu chính sách nói “được hủy khi còn ít nhất 24 giờ trước giờ hẹn”, với hẹn 10:00 thứ Ba, hủy đúng 10:00 thứ Hai được phép trong cùng múi giờ; 10:01 thì không. Nếu chưa chốt bao gồm hay không, ghi câu hỏi về mốc thay vì tự chọn quy tắc.
+**GI-12 · R1 · Thêm nhiều sản phẩm vào giỏ hàng**
+
+> Là người mua, tôi muốn thêm nhiều sản phẩm vào cùng một giỏ để mua chung một đơn.
+
+- **Điều kiện của ví dụ:** giỏ ban đầu rỗng. A giá 40.000 ₫, tồn 3; B giá 25.000 ₫, tồn 5. Giá và tồn cố định trong ví dụ. R1 không cho biết cách xử lý khi tồn thay đổi đồng thời hoặc cách giữ hàng.
+- **Phạm vi của tổng:** chỉ tính tiền hàng, chưa gồm voucher, phí và thuế. Thêm mã đã có thì tăng số lượng trên cùng một dòng.
+
+**Acceptance Criteria** (AC, các điều kiện để chấp nhận yêu cầu) cho biết kết quả phải thấy khi thử hành vi trong điều kiện cụ thể.
+
+- **AC1 · Thêm hai mã khác nhau.** Từ giỏ rỗng, thêm 1 A rồi 1 B. Giỏ phải có hai dòng, mỗi dòng một sản phẩm, tổng 65.000 ₫ (40.000 ₫ + 25.000 ₫).
+- **AC2 · Thêm lại mã đã có.** Từ kết quả AC1, thêm 1 A. Giỏ vẫn có hai dòng, A = 2 và B = 1, tổng 105.000 ₫ (2 × 40.000 ₫ + 25.000 ₫).
+- **AC3 · Đã bằng tồn áp dụng.** Nếu giỏ có A = 3 và tồn áp dụng là 3, thử thêm 1 A. Hệ thống phải từ chối, giữ nguyên lượng A và tổng tiền hàng trước thao tác. R1 chưa quy định câu chữ thông báo.
+
+**Ví dụ đã làm:** giả sử một ảnh minh họa cho thấy kết quả sau khi thêm 1 A từ giỏ A = 1, B = 1. Ảnh cho thấy hai dòng, A = 2, B = 1 và tổng 105.000 ₫. Để đọc AC2, bạn kiểm tra cả việc tăng lượng trên dòng A lẫn tổng tiền hàng. Hai phần đều khớp trong ảnh minh họa; đây không phải kết quả đo ở một bản thử.
+
+<span id="bốn-thứ-bên-cạnh-ac-mà-không-phải-ac" aria-hidden="true" />
+
+### Những thông tin khác không thay cho AC
+
+- **Mẫu giao diện** cho thấy tổng nằm dưới danh sách. Vị trí trên màn hình khác với quy tắc tính số tiền.
+- **Nhiệm vụ triển khai** có thể ghi “dùng dịch vụ tồn kho đã chọn”. Dòng này chỉ cách thực hiện, chưa cho biết bản chạy có làm đúng không.
+- **Test Case** (ca kiểm thử) ghi điều kiện, dữ liệu, thao tác và **Expected Result** (kết quả mong đợi) cho một lần kiểm tra. Một AC có thể cần nhiều Test Case, chẳng hạn thử đạt đúng giới hạn tồn và thử vượt giới hạn.
+- **Definition of Done** (DoD, chuẩn chất lượng để phần tăng thêm của sản phẩm được coi là hoàn thành trong Scrum) có thể yêu cầu phần thay đổi được tích hợp và qua kiểm tra hồi quy theo chuẩn chung. Đạt các AC chưa chứng minh đã đạt DoD, thử đủ mọi ca hay phát hành.
+- **Actual Result** (kết quả thực tế) ghi điều thấy khi thực hiện thao tác, chẳng hạn số tiền màn hình hiện. Đó là thông tin đem so với AC, không phải quy tắc mới.
+
+<span id="bản-thử-nói-gì-và-chưa-nói-gì" aria-hidden="true" />
+
+## Điều gì có thể kết luận từ bản thử?
+
+### Bốn kết quả để tự đối chiếu
+
+Bạn có thể dùng GI-12/R1 để trả lời trên giấy, hoặc thử cùng bốn ca với phần tương tác bên dưới. Điều gì khớp, điều gì không khớp? Nếu chưa đủ căn cứ, bạn cần hỏi thêm gì?
+
+1. Từ giỏ rỗng, thêm 1 A rồi 1 B. Màn hình hiện hai dòng, A = 1, B = 1 và tổng tiền hàng 65.000 ₫.
+2. Ở bản thử giả lập B14, từ A = 1, B = 1, thêm 1 A. Màn hình hiện hai dòng, A = 2, B = 1 và tổng tiền hàng 65.000 ₫.
+3. Trong một ví dụ riêng, giỏ chỉ có A = 3, tồn áp dụng 3, tổng tiền hàng 120.000 ₫. Bạn thử thêm 1 A nhưng hệ thống từ chối; giỏ vẫn có A = 3 và tổng 120.000 ₫.
+4. Có người hỏi voucher có dùng chung với một ưu đãi khác được không. Bạn có phạm vi của tổng và ba AC trong R1 để xem lại.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n08-requirement-inspector",
+    engineKey: "artifact-inspector",
+    engineVersion: 1,
+    config: {
+      title: "So từng kết quả với GI-12/R1",
+      steps: [
+        {
+          id: "after-two-additions",
+          mode: "status",
+          prompt: "Kết quả sau khi thêm hai mã có khớp AC1 không?",
+          context: "Ca minh họa: từ giỏ rỗng, thêm 1 A rồi 1 B.",
+          nextLabel: "Xem bản thử B14",
+          columns: [
+            {
+              id: "agreed",
+              label: "Điều đã thống nhất",
+              clauses: [
+                {
+                  id: "ac1",
+                  label: "R1 · AC1",
+                  text: "Hai dòng, A = 1, B = 1. Tổng tiền hàng phải là 65.000 ₫ (40.000 ₫ + 25.000 ₫).",
+                },
+              ],
+            },
+            {
+              id: "observed",
+              label: "Điều ghi nhận",
+              clauses: [
+                {
+                  id: "two-lines",
+                  label: "Màn hình sau thao tác",
+                  text: "Hai dòng, A = 1, B = 1. Tổng tiền hàng hiện 65.000 ₫.",
+                },
+              ],
+            },
+          ],
+          choices: [
+            {
+              id: "matches",
+              label: "Khớp theo dữ kiện",
+              feedback:
+                "Hai mã có hai dòng riêng, mỗi dòng một sản phẩm. Tổng 40.000 ₫ + 25.000 ₫ cũng khớp. Bạn mới kiểm tra kết quả của ca này.",
+            },
+            {
+              id: "does-not-match",
+              label: "Không khớp",
+              feedback:
+                "Cùng một giỏ không có nghĩa là cùng một dòng. Màn hình cho thấy đúng hai dòng, đúng lượng từng mã và tổng 65.000 ₫ như AC1.",
+            },
+            {
+              id: "not-enough",
+              label: "Chưa đủ căn cứ",
+              feedback:
+                "Đã có đủ số dòng, số lượng và tổng để so với AC1 trong ca này. Kết quả đó không thay cho các ca khác.",
+            },
+          ],
+        },
+        {
+          id: "after-another-a",
+          mode: "status",
+          prompt:
+            "B14 có khớp AC2 không? Đánh dấu các mẩu giúp bạn giải thích rồi chọn nhận định.",
+          context: "Bản thử giả lập B14: từ A = 1, B = 1, thêm 1 A.",
+          nextLabel: "Xem ca ở giới hạn tồn",
+          columns: [
+            {
+              id: "agreed",
+              label: "Điều đã thống nhất",
+              clauses: [
+                {
+                  id: "ac2",
+                  label: "R1 · AC2",
+                  text: "Vẫn hai dòng, A = 2, B = 1. Tổng tiền hàng theo AC2: 105.000 ₫.",
+                  regions: [
+                    {
+                      id: "r1-ac2-total",
+                      label: "Tổng theo R1",
+                      excerpts: ["Tổng tiền hàng theo AC2: 105.000 ₫."],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "observed",
+              label: "Điều ghi nhận",
+              clauses: [
+                {
+                  id: "b14-screen",
+                  label: "Màn hình B14",
+                  text: "Hai dòng A = 2, B = 1. Tổng tiền hàng hiện: 65.000 ₫.",
+                  regions: [
+                    {
+                      id: "b14-quantity",
+                      label: "Số dòng và lượng ở B14",
+                      excerpts: ["Hai dòng A = 2, B = 1."],
+                    },
+                    {
+                      id: "b14-subtotal",
+                      label: "Tổng ở B14",
+                      excerpts: ["Tổng tiền hàng hiện: 65.000 ₫."],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          choices: [
+            {
+              id: "matches",
+              label: "Khớp theo dữ kiện",
+              feedback:
+                "Số dòng và lượng A/B đã khớp, nhưng cần so cả tổng tiền hàng. Hãy đánh dấu giá trị theo AC2 và giá trị ở B14.",
+              completeFeedback:
+                "Hai mẩu đã chọn cho thấy R1 đòi 105.000 ₫, B14 hiện 65.000 ₫. Vẫn hai dòng và lượng đúng không đủ: riêng tổng tiền hàng không khớp.",
+            },
+            {
+              id: "does-not-match",
+              label: "Không khớp",
+              feedback:
+                "Nhận định sai lệch tổng có căn cứ trong hai giá trị; đánh dấu cả hai mẩu để nêu rõ quy tắc và quan sát. Chưa thể quy nguyên nhân.",
+              completeFeedback:
+                "Hai mẩu 105.000 ₫ theo AC2 và 65.000 ₫ ở B14 chỉ rõ tổng khác nhau dù hai dòng A2/B1 đã đúng. Đủ để ghi chênh lệch này, chưa đủ xác định nguyên nhân.",
+            },
+            {
+              id: "not-enough",
+              label: "Chưa đủ căn cứ",
+              feedback:
+                "Bạn cần phân biệt chưa biết nguyên nhân với chưa có căn cứ nhận định. Hãy tìm tổng phải có và tổng thực tế.",
+              completeFeedback:
+                "Bạn đã chọn đủ hai mẩu: 105.000 ₫ theo R1 và 65.000 ₫ ở B14. Đủ căn cứ nhận định tổng không khớp; điều chưa biết là nguyên nhân.",
+            },
+          ],
+          completeEvidence: ["r1-ac2-total", "b14-subtotal"],
+        },
+        {
+          id: "stock-limit",
+          mode: "status",
+          prompt: "Điều ghi nhận sau khi thử thêm 1 A có khớp AC3 không?",
+          context:
+            "Ca minh họa riêng: giỏ chỉ có một dòng A = 3, tồn áp dụng 3, tổng 120.000 ₫ (3 × 40.000 ₫). Bạn thử thêm 1 A.",
+          nextLabel: "Xem câu hỏi về voucher",
+          columns: [
+            {
+              id: "agreed",
+              label: "Điều đã thống nhất",
+              clauses: [
+                {
+                  id: "ac3",
+                  label: "R1 · AC3",
+                  text: "Khi A đã bằng tồn áp dụng, hệ thống từ chối thêm. Giữ nguyên lượng A và tổng tiền hàng trước thao tác. R1 chưa quy định câu chữ thông báo.",
+                },
+              ],
+            },
+            {
+              id: "observed",
+              label: "Điều ghi nhận",
+              clauses: [
+                {
+                  id: "stock-screen",
+                  label: "Màn hình sau thao tác",
+                  text: "Hệ thống từ chối. Giỏ vẫn chỉ có A = 3 và tổng tiền hàng vẫn là 120.000 ₫.",
+                },
+              ],
+            },
+          ],
+          choices: [
+            {
+              id: "matches",
+              label: "Khớp theo dữ kiện",
+              feedback:
+                "AC3 yêu cầu từ chối khi A đã bằng tồn áp dụng. Hệ thống đã từ chối, vẫn A = 3 và tổng tiền hàng 120.000 ₫ như trước thao tác. Các điều kiện này khớp; R1 không quy định câu chữ thông báo.",
+            },
+            {
+              id: "does-not-match",
+              label: "Không khớp",
+              feedback:
+                "Thử thêm 1 A khác với thêm thành công. Quan sát cho thấy hệ thống từ chối, A = 3 và tổng 120.000 ₫ vẫn giữ nguyên so với trước. Đó là điều AC3 yêu cầu; dữ kiện này khớp. Câu chữ thông báo chưa được R1 quy định.",
+            },
+            {
+              id: "not-enough",
+              label: "Chưa đủ căn cứ",
+              feedback:
+                "R1 không nêu câu chữ thông báo nên chưa thể đánh giá chữ hiển thị. Nhưng ca này có đầy đủ quan sát cho AC3: từ chối, giữ A = 3 và tổng 120.000 ₫ trước/sau. Đủ căn cứ nhận định các điều kiện của AC3 đều khớp.",
+            },
+          ],
+        },
+        {
+          id: "voucher-question",
+          mode: "status",
+          prompt:
+            "Chỉ từ R1, có thể kết luận gì về việc dùng voucher cùng ưu đãi khác?",
+          context:
+            "Một người hỏi có được dùng voucher chung với một ưu đãi khác không.",
+          columns: [
+            {
+              id: "agreed",
+              label: "Điều đã thống nhất",
+              clauses: [
+                {
+                  id: "r1-scope",
+                  label: "R1 · Phạm vi của tổng",
+                  text: "Tổng tiền hàng chưa gồm voucher, phí và thuế.",
+                },
+                {
+                  id: "r1-criteria",
+                  label: "R1 · AC1–AC3",
+                  text: "AC1 nói về thêm hai mã; AC2 nói về tăng lượng và cập nhật tổng; AC3 nói về từ chối khi vượt tồn.",
+                },
+              ],
+            },
+            {
+              id: "observed",
+              label: "Điều ghi nhận",
+              clauses: [
+                {
+                  id: "new-question",
+                  label: "Điều cần biết",
+                  text: "Có được dùng voucher cùng một ưu đãi khác không?",
+                },
+              ],
+            },
+          ],
+          choices: [
+            {
+              id: "matches",
+              label: "Khớp theo dữ kiện",
+              feedback:
+                "Nhận định khớp cần có điều đã thống nhất để so. Cách tính tổng tiền hàng không trả lời việc dùng chung ưu đãi; nhờ BA tìm chính sách và người có quyền chốt làm rõ.",
+            },
+            {
+              id: "does-not-match",
+              label: "Không khớp",
+              feedback:
+                "R1 chưa nêu điều kiện cho phép hay cấm dùng chung voucher với ưu đãi khác. Không thể kết luận sai lệch từ việc loại voucher khỏi tổng; hãy hỏi BA và người có quyền chốt.",
+            },
+            {
+              id: "not-enough",
+              label: "Chưa đủ căn cứ",
+              feedback:
+                "Loại voucher khỏi tiền hàng không cho biết có được dùng chung ưu đãi ở bước khác không. Nhờ BA tìm căn cứ và người có thẩm quyền chốt quy tắc trước khi đặt kỳ vọng.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+<span id="từ-câu-mơ-hồ-đến-câu-hỏi-có-thể-trả-lời" aria-hidden="true" />
+
+## Hỏi gì khi yêu cầu chưa rõ?
+
+Đôi khi nhóm đã có câu trả lời nhưng chưa ghi cạnh ví dụ. Khi có hai tài liệu mâu thuẫn hoặc chưa ai chốt quy tắc, câu hỏi cần được giải quyết trước khi dùng một cách hiểu làm kỳ vọng.
+
+- **“Luôn cho thêm A.”** Còn được thêm khi A đã bằng tồn áp dụng không? Với GI-12, AC3 đã nêu lúc cần từ chối.
+- **“Tính đúng tổng.”** Cần giá từng mã, số lượng ban đầu và các khoản phải loại khỏi tổng.
+- **“Thêm trùng xử lý hợp lý.”** Tăng trên dòng cũ hay tạo dòng mới? AC2 đã ghi rõ cách xử lý cho GI-12.
+- **“Cập nhật tổng nhanh.”** Bao lâu, đo từ lúc nào đến lúc nào và trong điều kiện nào? Giỏ 20 dòng, mạng và tải T1 ở môi trường thử đã chỉ định là ví dụ về cách ghi đủ bối cảnh.
+- **“Tăng trên cùng một dòng” và “mỗi lần thêm tạo một dòng”.** Ghi cả hai nguồn và phiên bản, kèm thao tác mà hai câu cùng mô tả. Nhờ BA tìm căn cứ và hỏi người được quyền chốt.
+- **“Được hủy trước giờ hẹn.”** Còn ít nhất bao nhiêu giờ, và đúng mốc có được hủy không?
+
+**Ví dụ đổi bối cảnh:** giả sử phòng khám đã chốt “được hủy khi còn ít nhất 24 giờ”. Với lịch hẹn 10:00 thứ Ba, trong cùng múi giờ, hủy lúc 10:00 thứ Hai còn đúng 24 giờ nên được phép. Lúc 10:01 thứ Hai chỉ còn 23 giờ 59 phút nên không được hủy theo quy tắc giả định này. Nếu tài liệu chưa ghi có tính đúng mốc hay không, nhóm cần làm rõ trước khi dùng ví dụ này làm kỳ vọng.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Đi từ mục tiêu tới hành vi, quy tắc và điều kiện đo/quan sát được.
-- Ghi đúng dữ liệu, bản thử, kỳ vọng theo AC và thực tế; không gán nguyên nhân từ kết quả.
-- Điều chưa có trong hợp đồng là câu hỏi cần làm rõ, không tự biến thành lỗi.
+- Mục tiêu giải thích vì sao cần làm; quy tắc giới hạn hành vi; AC cho bạn kết quả cụ thể để đối chiếu.
+- So kết quả ở đúng bản và đúng điều kiện giúp chỉ ra phần không khớp, không tự xác định nguyên nhân.
+- Khi một chính sách chưa được chốt, câu hỏi cụ thể có ích hơn một kết luận dựa trên giả định.
 
 </LearningBlock>

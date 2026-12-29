@@ -39,6 +39,9 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -48,57 +51,221 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 </LearningBlock>
 
-## Vai trò là trách nhiệm, không phải một ô cố định trên sơ đồ
+<span
+  id="vai-trò-là-trách-nhiệm-không-phải-một-ô-cố-định-trên-sơ-đồ"
+  aria-hidden="true"
+/>
 
-Một nhóm nhỏ có thể có một người vừa phân tích yêu cầu, vừa làm đầu mối sản phẩm. Một nhóm lớn có thể chia việc đó cho nhiều người. Điều vẫn cần rõ là **ai chuẩn bị thông tin, ai thực hiện, ai có thẩm quyền chốt trong tình huống này**. Ví dụ tester báo phí giao hàng sai, người phát triển có thể điều tra cách số tiền được tính, nhưng không vì thế mà tự quyết mức phí mới. Chia trách nhiệm giúp câu hỏi đến nơi có bằng chứng và nơi có thẩm quyền, đồng thời tránh để việc chất lượng bị đẩy hết cho một cá nhân.
+## Vì sao nhóm chia trách nhiệm?
 
-### Phân biệt PO, Product Manager và Project Manager
+Cửa hàng sắp thêm lựa chọn Giao nhanh. Bạn thấy một con số không như mong đợi trên màn hình thanh toán. Người viết phần mềm có thể tìm hiểu số đó đến từ đâu, nhưng quyền đổi biểu phí thuộc về người được giao phụ trách chính sách. Bạn cần phân biệt người có thông tin, người thực hiện và người có quyền quyết định.
 
-| Vai trò                                              | Trọng tâm thường gặp                                                                 | Ví dụ quyết định hoặc đóng góp                                                                                      |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Product Manager (quản lý sản phẩm)                   | Hướng đi của sản phẩm, tìm hiểu nhu cầu, kết quả cần đạt.                            | So dữ liệu bỏ giỏ với phỏng vấn khách để ưu tiên cải thiện thông tin giao hàng trong quý.                           |
-| Product Owner (PO; trách nhiệm sản phẩm trong Scrum) | Tối đa hóa giá trị và chịu trách nhiệm quản lý Product Backlog hiệu quả.             | Sắp mục hiển thị phí trước mục đổi giao diện khi đó là cách tốt hơn để tiến tới mục tiêu sản phẩm.                  |
-| Project Manager (quản lý dự án)                      | Điều phối phạm vi, lịch, nguồn lực, phụ thuộc của dự án, nếu tổ chức có vai trò này. | Làm rõ mốc bàn giao sau khi dịch vụ giao hàng thay đổi lịch, phối hợp người phụ trách để đội không đợi nhau vô ích. |
+Một người có thể làm nhiều việc. Ở nhóm nhỏ, cùng một người có thể phân tích yêu cầu và phụ trách sản phẩm. Muốn biết người đó được quyết việc gì, bạn vẫn cần xem nhóm đã phân công ra sao.
 
-Một người có thể kiêm Product Manager và PO. Scrum Guide nêu ba trách nhiệm trong Scrum Team: Product Owner, Scrum Master và Developers (những người trực tiếp tạo Increment dùng được, không chỉ người viết mã). Product Manager và Project Manager là chức danh có thể gặp trong tổ chức, không phải trách nhiệm riêng do Scrum quy định. Nếu một nhóm dùng chữ “PM” cho cả hai, hãy đọc tên đầy đủ và quy tắc quyết định đã thống nhất. Trao đổi về thứ tự giá trị khác với đề nghị điều phối một phụ thuộc; việc nhận thông tin từ một người không chứng minh người đó có quyền đổi phạm vi.
+<span id="cùng-tính-năng-khác-loại-câu-hỏi" aria-hidden="true" />
 
-### Cùng tính năng, khác loại câu hỏi
+### Cùng làm một tính năng Giao nhanh
 
-Giả sử cửa hàng thêm lựa chọn **Giao nhanh**. Cả nhóm cùng muốn khách thấy đúng phí, nhưng mỗi người giúp giải quyết một phần khác nhau. Bản đồ này chỉ mô tả cách phân công minh họa; không dùng nó thay cho phân công của nhóm thật.
+**Mục tiêu chung: Khách hàng nhìn thấy đúng phí Giao nhanh.** Bốn nhóm đóng góp dưới đây cùng phục vụ mục tiêu đó, không phải bốn bước bàn giao theo thứ tự.
 
-| Nhóm trách nhiệm | Đóng góp trong ca Giao nhanh                                                                                                                                                                  |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sản phẩm         | Product Manager tìm hiểu vì sao khách bỏ giỏ; PO ưu tiên việc làm rõ phí trên Product Backlog (danh sách công việc được sắp thứ tự của sản phẩm). Ưu tiên không tự quyết mức phí.             |
-| Nghiệp vụ        | BA (Business Analyst, người phân tích nghiệp vụ) đối chiếu điều kiện vùng với tài liệu. Người được giao quyền về chính sách giao hàng mới chốt mức phí hoặc ngoại lệ.                         |
-| Điều phối        | Project Manager, nếu có, phối hợp mốc và phụ thuộc giữa các bên. Điều phối lịch làm việc khác với phê duyệt chính sách hay thay đổi thiết kế.                                                 |
-| Thiết kế         | UI/UX Designer tìm hiểu khó khăn khi sử dụng, làm rõ cách phân biệt các lựa chọn giao và hiển thị phí trong mẫu thiết kế.                                                                     |
-| Kỹ thuật         | Developer hiện thực và duy trì phần mềm: chẳng hạn frontend hiển thị lựa chọn, backend kiểm tra vùng và trả phí. Cả hai nơi đều cần bằng chứng trước khi quy nguyên nhân.                     |
-| Chất lượng       | Tester đối chiếu quy tắc đã chốt với hành vi ở bản thử và ghi kỳ vọng, thực tế, điều chưa chắc. QA (bảo đảm chất lượng) rộng hơn hoạt động kiểm thử, gồm cải thiện cách làm để phòng sai sót. |
-| Vận hành         | DevOps Engineer hoặc đầu mối môi trường phối hợp tạo bản, đưa bản vào nơi thử và hỗ trợ độ tin cậy theo phân công. Họ giúp xác nhận bản G12 đã sẵn sàng, không mặc nhiên sở hữu mọi vấn đề.   |
-| Scrum            | Scrum Master giúp nhóm hiểu và áp dụng Scrum, cải thiện cách làm và thúc đẩy gỡ vướng. Không mặc nhiên phân việc cho từng người hay chốt biểu phí.                                            |
+<ConceptGrid>
+  <ConceptCard title="Nhu cầu và ưu tiên" variant="compact">
 
-Một chức danh QA có thể thực hiện công việc Tester. Điều quan trọng là phân biệt **bằng chứng kiểm thử** với **cách cả nhóm tạo và bảo đảm chất lượng**: BA làm rõ quy tắc, Designer so lại mẫu, Developer kiểm tra hiện thực và Tester ghi điều quan sát. Không ai trở thành người duyệt chất lượng duy nhất chỉ vì tên vai trò.
+**Product Manager** (người quản lý sản phẩm) tìm hiểu vì sao khách bỏ giỏ. **Product Owner** (PO, người chịu trách nhiệm về giá trị sản phẩm trong Scrum) quản lý hiệu quả **Product Backlog** (danh sách việc của sản phẩm được sắp thứ tự). Dữ liệu bỏ giỏ giúp PO cân nhắc thứ tự các việc.
 
-### Chọn người theo điều cần biết
+  </ConceptCard>
+  <ConceptCard title="Quy tắc và mẫu màn hình" variant="compact">
 
-| Điều cần làm rõ                           | Hỏi trước và mang theo gì?                                                                                             | Chưa được suy ra                                              |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Ngoài khu A có Giao nhanh không, phí nào? | BA: mang điều kiện vùng và tài liệu đang có; nhờ tìm người có quyền chốt ngoại lệ nếu tài liệu chưa nói.               | BA tự phê duyệt biểu phí.                                     |
-| Hai nút giao nhìn quá giống nhau          | Designer: đưa ảnh và mẫu thiết kế đã thống nhất để so; nếu bản thử lệch mẫu, đưa chênh lệch cho Developer.             | Màu trên mẫu nháp là quy tắc nghiệp vụ.                       |
-| Không có G12 để thử                       | Đầu mối môi trường: nêu G12, nơi định thử và bản hiện đang có. Scrum Master có thể hỗ trợ nếu cần gỡ vướng phối hợp.   | Tính năng đã lỗi khi chưa chạy được bản cần thử.              |
-| Hai đề xuất cùng muốn làm trước           | PO: nêu giá trị từng mục và hạn chế đã biết; nếu vướng lịch hoặc người, trao đổi thêm với đầu mối điều phối.           | Người điều phối có quyền đổi ưu tiên sản phẩm.                |
-| Phí đã chốt nhưng kết quả khác            | Developer phụ trách, kèm chứng cứ Tester ghi: G12, khu A, Giao nhanh, mong 35.000 ₫ theo chính sách, thực tế 25.000 ₫. | Sai ở frontend hay backend chỉ vì thấy số tiền trên màn hình. |
+**Business Analyst** (BA, người phân tích nghiệp vụ) làm rõ khu vực giao dựa trên tài liệu; người có quyền về chính sách chốt phí và ngoại lệ. **UI/UX Designer** (người thiết kế cách sử dụng và giao diện) tìm hiểu khó khăn của khách, rồi làm mẫu phân biệt hai cách giao và cách hiện phí.
 
-## Ai bị ảnh hưởng, ai mua và ai thực sự dùng?
+  </ConceptCard>
+  <ConceptCard title="Bản chạy và kết quả" variant="compact">
 
-**Stakeholder** là bên liên quan hoặc chịu tác động. Trong cổng đặt lịch của một phòng khám giả lập, phòng khám có thể là **khách hàng** mua dịch vụ; lễ tân và bệnh nhân là **người dùng cuối** thực sự thao tác; bộ phận phụ trách lịch cũng là bên liên quan. Một người có thể đồng thời ở nhiều nhóm. Phản hồi của lễ tân “cần thêm nút đổi ca” rất có ích, nhưng chưa phải quyết định thay phạm vi hợp đồng.
+**Developer** (người phát triển phần mềm) xây và duy trì phần mềm. Với Giao nhanh, **Frontend** (phần giao diện) có thể hiện phí mà **Backend** (phần xử lý phía máy chủ) trả về. **Tester** (người kiểm thử) so bản chạy với quy tắc đã chốt, ghi kết quả và phần chưa xác minh.
 
-**Thử chuyển bối cảnh:** tại màn đặt lịch, mẫu thiết kế có đủ ngày/giờ nhưng bản thử báo không cho đổi trong 24 giờ tới; tài liệu chưa nói giới hạn. Hỏi BA và người có thẩm quyền về chính sách đổi lịch, không hỏi designer chọn 12 hay 24 giờ theo cảm giác. Nếu chính sách đã rõ mà biểu tượng lại giống nút hủy, đối chiếu với Designer; nếu không có bản chạy, hỏi đầu mối bản thử. Sự phân công khác nhau theo nhóm, nhưng câu hỏi đi từ loại bằng chứng đến người phù hợp, không từ chữ viết tắt tới quy kết.
+  </ConceptCard>
+  <ConceptCard title="Mốc và điều kiện thử" variant="compact">
+
+**Project Manager** (người quản lý dự án), nếu có, điều phối phạm vi, lịch, nguồn lực và các việc phụ thuộc. **DevOps Engineer** (người hỗ trợ kết hợp phát triển và vận hành) phối hợp tạo bản, đưa bản vào nơi thử và giữ môi trường thử sẵn sàng, ổn định theo phân công. Đầu mối môi trường xác nhận bản thử nào đã sẵn. **Scrum Master** giúp nhóm áp dụng Scrum và gỡ vướng, không mặc nhiên phân việc cho từng người.
+
+  </ConceptCard>
+</ConceptGrid>
+
+**Quality Assurance** (QA, bảo đảm chất lượng) còn giúp cả nhóm cải thiện cách làm để ngăn sai sót, chẳng hạn thống nhất cách ghi ngoại lệ trước khi sửa tính năng. Người có chức danh QA có thể kiêm kiểm thử. Dù ai ghi kết quả, chất lượng vẫn là trách nhiệm chung của nhóm.
+
+<span id="phân-biệt-po-product-manager-và-project-manager" aria-hidden="true" />
+
+### Ba câu hỏi dành cho ba vai trò dễ nhầm
+
+<ConceptGrid>
+  <ConceptCard title="Product Manager" variant="compact">
+
+**Sản phẩm nên cải thiện điều gì?** So dữ liệu bỏ giỏ với phỏng vấn khách để xem thông tin giao hàng có phải điều cần cải thiện.
+
+  </ConceptCard>
+  <ConceptCard title="Product Owner" variant="compact">
+
+**Việc nào tạo giá trị hơn nếu làm trước?** Cân nhắc đưa mục hiện phí lên trước mục đổi giao diện nếu việc đó phục vụ mục tiêu sản phẩm tốt hơn.
+
+  </ConceptCard>
+  <ConceptCard title="Project Manager" variant="compact">
+
+**Lịch và nguồn lực cần đổi ra sao?** Khi đối tác giao hàng đổi lịch, phối hợp người phụ trách và điều chỉnh các mốc bị ảnh hưởng.
+
+  </ConceptCard>
+</ConceptGrid>
+
+Chữ “PM” có thể chỉ Product Manager hoặc Project Manager; bạn cần hỏi tên đầy đủ. Một người có thể kiêm Product Manager và PO. Scrum quy định ba trách nhiệm: Product Owner, Scrum Master và **Developers** (những người trực tiếp tạo phần tăng thêm của sản phẩm dùng được, gọi là **Increment**). Developers không chỉ gồm người viết mã. Hai chức danh Manager không do Scrum quy định.
+
+**Ví dụ đã làm:** hai đề xuất cùng muốn làm trước là hiện phí ngay khi chọn cách giao và đổi giao diện giỏ. Dữ liệu cho thấy khách rời giỏ khi chưa biết phí, nên PO có căn cứ cân nhắc ưu tiên mục hiện phí. Cùng lúc, đối tác giao hàng dời ngày cung cấp dịch vụ, nên đầu mối điều phối xem các mốc và việc phụ thuộc cần dời. Đổi thứ tự công việc hay cập nhật lịch đều không tự trao quyền đổi biểu phí.
+
+<span id="chọn-người-theo-điều-cần-biết" aria-hidden="true" />
+
+## Giao nhanh: bạn hỏi ai trước?
+
+### Bốn câu hỏi cần trao đổi
+
+Bạn có thể trả lời bốn câu dưới đây trên giấy, hoặc dùng phần tương tác ngay sau đó để chọn người và xem lý do.
+
+1. **Ngoài khu A:** tài liệu chưa nêu điều kiện Giao nhanh. Bạn hỏi ai để biết quy tắc và quyền quyết định?
+2. Hai lựa chọn giao nhìn giống nhau. Bạn có ảnh hiện tại và mẫu đã chốt, nhưng chưa biết bản chạy có lệch mẫu không. Bạn hỏi ai về dấu hiệu để khách phân biệt hai lựa chọn?
+3. G12 chưa có ở nơi thử. Bạn hỏi ai để biết khi nào có đúng bản?
+4. Trong G12, ở khu A, bạn chọn Giao nhanh: quy tắc ghi 35.000 ₫, màn hình hiện 25.000 ₫. Bạn trao đổi với ai và gửi thông tin nào?
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n08-role-navigator",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Chọn người để trao đổi trước",
+      steps: [
+        {
+          id: "outside-area",
+          context: "Tài liệu hiện tại chưa nêu quy tắc Giao nhanh ngoài khu A.",
+          prompt:
+            "Bạn cần biết căn cứ đã được thống nhất về khu vực và phí. Bạn hỏi ai trước?",
+          options: [
+            {
+              id: "product",
+              label: "PO — trao đổi mức ưu tiên làm rõ việc giao ngoài khu A",
+              feedback:
+                "PO có thể ưu tiên mục cần làm rõ. Nhưng bạn đang cần căn cứ vùng giao và phí; BA giúp tìm quy tắc, rồi người có quyền về chính sách chốt ngoại lệ.",
+            },
+            {
+              id: "analysis",
+              label: "BA — cùng đọc tài liệu và điều kiện khu vực",
+              feedback:
+                "BA giúp xác định tài liệu và điều kiện vùng. Nếu chưa có quy tắc, tìm người có thẩm quyền chốt phí/ngoại lệ; BA không tự quyết.",
+            },
+            {
+              id: "implementation",
+              label:
+                "Developer — hỏi bản hiện tại xử lý địa chỉ ngoài khu A thế nào",
+              feedback:
+                "Developer có thể làm rõ hành vi hiện thực. Kết quả hiện tại không tự trở thành quy tắc đã thống nhất; hãy hỏi BA và người có quyền chốt.",
+            },
+          ],
+        },
+        {
+          id: "similar-buttons",
+          context:
+            "Hai lựa chọn giao nhìn giống nhau. Bạn có ảnh bản thử và mẫu đã thống nhất, nhưng chưa biết bản chạy có lệch mẫu không.",
+          prompt:
+            "Bạn muốn biết dấu hiệu thiết kế dự định giúp khách phân biệt hai lựa chọn. Bạn trao đổi với ai trước?",
+          options: [
+            {
+              id: "implementation",
+              label: "Developer — so cách giao diện hiện thực với mẫu",
+              feedback:
+                "Developer có thể kiểm tra khác biệt triển khai so với mẫu. Bạn chưa xác định có khác biệt; trước hết làm rõ thiết kế muốn người dùng nhận ra điều gì. Nếu bản thử lệch mẫu, đưa chênh lệch cụ thể cho Developer.",
+            },
+            {
+              id: "analysis",
+              label: "BA — đối chiếu điều kiện áp dụng của hai cách giao",
+              feedback:
+                "BA giúp làm rõ vùng, phí và điều kiện dịch vụ. Câu hỏi ở đây là dấu hiệu phân biệt hai lựa chọn trên giao diện; Designer giúp làm rõ ý định đó.",
+            },
+            {
+              id: "design",
+              label: "UI/UX Designer — cùng xem ảnh và mẫu đã thống nhất",
+              feedback:
+                "Designer giúp làm rõ dấu hiệu người dùng cần nhận ra. So ảnh đang thấy với mẫu đã thống nhất; nếu sau đó thấy bản chạy khác mẫu, gửi chỗ khác cho Developer kiểm tra. Chưa có căn cứ kết luận lỗi triển khai.",
+            },
+          ],
+        },
+        {
+          id: "build-unavailable",
+          context:
+            "G12 chưa có ở nơi thử, nên bạn chưa quan sát được hành vi ở bản này.",
+          prompt:
+            "Bạn cần biết bản nào đang sẵn ở nơi thử và khi nào có G12. Bạn liên hệ ai trước?",
+          options: [
+            {
+              id: "environment",
+              label: "Đầu mối môi trường — đối chiếu G12 với bản có ở nơi thử",
+              feedback:
+                "Nêu bản cần thử, nơi thử và bản hiện có nếu biết. Đầu mối môi trường giúp xác định khi có đúng G12; Scrum Master có thể giúp gỡ vướng phối hợp. Chưa thử G12 thì chưa kết luận lỗi.",
+            },
+            {
+              id: "implementation",
+              label: "Developer — hỏi phần thay đổi có nằm trong G12 hay chưa",
+              feedback:
+                "Hỏi Developer về phần thay đổi hữu ích để biết phạm vi bản, nhưng chưa cho biết G12 đã có ở nơi thử chưa. Xác nhận điều kiện thử với đầu mối môi trường.",
+            },
+            {
+              id: "facilitation",
+              label: "Scrum Master — trao đổi ảnh hưởng đến việc phối hợp nhóm",
+              feedback:
+                "Scrum Master có thể hỗ trợ gỡ vướng phối hợp. Bạn đang cần thông tin về bản chạy tại nơi thử cụ thể; trao đổi với đầu mối môi trường trước, rồi nhờ hỗ trợ phối hợp nếu cần.",
+            },
+          ],
+        },
+        {
+          id: "fee-discrepancy",
+          context:
+            "Ở G12, khu A, khi chọn Giao nhanh, phí theo quy tắc đã thống nhất là 35.000 ₫. Màn hình hiện 25.000 ₫.",
+          prompt:
+            "Bạn cần xác minh hành vi đang thấy theo quy tắc đã chốt. Bạn trao đổi với ai trước?",
+          options: [
+            {
+              id: "analysis",
+              label: "BA — đối chiếu lại căn cứ biểu phí và ngoại lệ",
+              feedback:
+                "BA hữu ích nếu quy tắc vùng hoặc ngoại lệ chưa rõ. Ca này đã có phí 35.000 ₫ và vùng/lựa chọn cần thử; chênh lệch số tiền hiện tại cần Developer cùng kiểm tra hiện thực.",
+            },
+            {
+              id: "implementation",
+              label: "Developer — đưa quy tắc và kết quả bạn đã ghi",
+              feedback:
+                "Gửi G12, khu A, lựa chọn, căn cứ 35.000 ₫ và số 25.000 ₫ bạn thấy. Kết quả khác quy tắc là bằng chứng sai lệch, chưa đủ xác định ở Frontend, Backend hay đâu khác.",
+            },
+            {
+              id: "design",
+              label: "UI/UX Designer — đối chiếu cách trình bày phí với mẫu",
+              feedback:
+                "Designer giúp làm rõ cách trình bày phí. Chỉ so vị trí và mẫu màn hình chưa giải thích vì sao số tiền khác quy tắc; gửi dữ kiện cho Developer kiểm tra, rồi trao đổi về trình bày nếu có căn cứ.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+<span id="ai-bị-ảnh-hưởng-ai-mua-và-ai-thực-sự-dùng" aria-hidden="true" />
+
+## Sang cổng đặt lịch: ai mua, ai dùng, ai bị ảnh hưởng?
+
+Trong ví dụ này, phòng khám mua dịch vụ, còn lễ tân và bệnh nhân trực tiếp dùng cổng đặt lịch. **Stakeholder** (bên liên quan hoặc chịu ảnh hưởng) cũng gồm bộ phận xếp lịch, dù họ không mua dịch vụ. Các nhóm này có thể giao nhau. Lễ tân đề xuất “cần thêm nút đổi ca” là phản hồi từ người dùng, chưa phải phê duyệt thay đổi phạm vi.
+
+Nếu bản thử không cho đổi lịch trong 24 giờ tới mà tài liệu chưa nêu giới hạn, BA có thể tìm quy tắc cùng người có quyền chốt chính sách đổi lịch. Khi chính sách đã rõ nhưng biểu tượng đổi lịch dễ bị nhầm với nút hủy, Designer có thể so lại mẫu với bạn. Còn nếu chưa có bản để kiểm tra, câu hỏi về thời điểm có bản phù hợp thuộc về đầu mối môi trường.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Chọn người theo loại câu hỏi: chính sách, thiết kế, hành vi phần mềm hoặc điều kiện bản thử.
-- Ba trách nhiệm sản phẩm, quản lý sản phẩm và điều phối dự án không mặc nhiên là một.
-- Tester sở hữu bằng chứng mình thu được; chất lượng là công việc chung, phản hồi không tự phê duyệt phạm vi.
+- Điều cần biết giúp bạn tìm đúng đầu mối; quyền quyết định đến từ cách nhóm phân công.
+- Tìm hiểu nhu cầu, sắp thứ tự việc theo giá trị và điều phối lịch là ba trách nhiệm khác nhau.
+- Kết quả kiểm thử giúp nhóm xác minh một hành vi; bảo đảm chất lượng còn là cách cả nhóm phòng sai sót.
 
 </LearningBlock>

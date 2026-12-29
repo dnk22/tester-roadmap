@@ -38,6 +38,8 @@ references:
     verifiedAt: "2026-12-19"
 ---
 
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
 <LearningBlock kind="objectives" locale="vi">
@@ -48,49 +50,123 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 </LearningBlock>
 
-## Một điều chưa nói có thể làm ba phần của tính năng lệch nhau
+<span id="một-điều-chưa-nói-có-thể-làm-ba-phần-của-tính-năng-lệch-nhau"></span>
 
-PO đặt mục tiêu “khách biết có dùng được mã SALE20 trước khi Đặt đơn” và chọn story DIS-31. BA ghi R1: SALE20 giảm 20.000 ₫, dùng nếu giá trị đơn tối thiểu 200.000 ₫. R1 chưa nói ngưỡng 200.000 ₫ được tính **trước hay sau** ưu đãi tự động của cửa hàng; chưa nói tới phí giao hàng. Designer làm mẫu chỗ nhập mã và thông báo; Developer làm bản B23; Tester cùng đọc R1 trong lúc mẫu đang được sửa, không cần chờ một giai đoạn cuối. Họ cùng giữ một mục tiêu, nhưng dùng những đầu ra khác nhau: chính sách và phiên bản yêu cầu để xác định kỳ vọng, mẫu để đối chiếu tương tác, bản thử và dữ liệu để ghi kết quả thực tế.
+## Vì sao nhóm cần thống nhất cách tính?
 
-Tại B23, giỏ mẫu có tiền hàng 220.000 ₫, ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí. Tester áp SALE20 và thấy “Chưa đủ 200.000 ₫”. Nếu tính trước ưu đãi, 220.000 ₫ đạt; nếu tính sau, 190.000 ₫ không đạt. Hai kết quả dự kiến khác nhau cho cùng dữ liệu vì hồ sơ còn hở một điều kiện. **Quan sát** là con số và thông báo hiện ra; **giả định** là lựa chọn một mốc tính khi chưa ai chốt; **quyết định** là câu trả lời có thẩm quyền được ghi và gắn phiên bản.
+Khách cần biết có dùng được mã SALE20 trước khi bấm “Đặt đơn”. **PO** (Product Owner, người phụ trách giá trị sản phẩm) ưu tiên công việc DIS-31 vì mục tiêu đó. Nhóm không phải chờ xong mẫu giao diện mới đọc yêu cầu: mỗi người có thể góp phần vào cùng mục tiêu bằng một thứ khác nhau.
 
-Phần chưa biết ở đây là một **câu hỏi** về quy tắc. Nó khác **blocker** (điều đang ngăn một phần công việc, như thiếu bản để thử) và khác **sai lệch có căn cứ** (quan sát khác kỳ vọng đã chốt trong đúng điều kiện). Một câu hỏi có thể cần được giải quyết trước khi kết luận đạt hay không, nhưng không ngăn ghi lại hiện tượng. Tránh nói “Backend tính sai, sửa đi”. Thay bằng câu đủ để người khác đọc lại:
+<ConceptGrid>
+  <ConceptCard title="BA · Yêu cầu DIS-31/R1" variant="compact">
 
-> DIS-31/R1, B23: tiền hàng 220.000 ₫, ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí. SALE20 báo chưa đủ 200.000 ₫. R1 chưa nói lấy 220.000 hay 190.000 để so. BA giúp đối chiếu chính sách, và PO xác nhận cách áp dụng trong phạm vi DIS-31 với người sở hữu chương trình được không?
+Người phân tích nghiệp vụ ghi: SALE20 giảm 20.000 ₫ nếu giá trị đơn tối thiểu 200.000 ₫. Chưa nói tính trước hay sau ưu đãi tự động, cũng chưa nói có tính phí giao hàng không.
 
-BA tìm chính sách; bên sở hữu chương trình xác nhận ngưỡng tính sau ưu đãi tự động và không gồm phí giao hàng; PO xác nhận áp dụng trong phạm vi story. Nhóm ghi vào phiếu **DIS-31/R2** ai đã chốt và cách tính, giữ dấu vết của R1. Tiêu chí chấp nhận (AC) được cập nhật: nếu giá trị sau ưu đãi tự động, trước phí, từ 200.000 ₫ trở lên thì SALE20 áp dụng; nếu không thì từ chối và không trừ thêm 20.000 ₫. Designer cập nhật lời nhắc cho mốc tính; Developer cập nhật cách áp dụng quy tắc trong B24; Tester điều chỉnh kỳ vọng và thu bằng chứng mới. Một người vừa có thể góp ý, vừa làm việc; quyền chốt vẫn theo phân công của chương trình, không theo ai nói trước.
+  </ConceptCard>
+  <ConceptCard title="Designer · Mẫu giao diện" variant="compact">
 
-## Khi đổi yêu cầu và khi điều kiện kiểm thử không còn
+Người thiết kế làm mẫu ô nhập mã và câu thông báo khách sẽ đọc.
 
-| Mốc                                   | Đầu ra bàn giao                                                                                                                       | Điều cần làm tiếp                                                                              |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| R1, B23                               | Quan sát 220.000 − 30.000 = 190.000 ₫ và thông báo từ chối.                                                                           | Ghi câu hỏi; không gọi là lỗi của ngưỡng khi chưa có quyết định.                               |
-| R2 đã thống nhất                      | Ngưỡng tính sau ưu đãi tự động, không gồm phí giao; từ đủ 200.000 ₫.                                                                  | Cập nhật mẫu, tham chiếu trong phiếu và kỳ vọng. Giữ bằng chứng R1 lịch sử.                    |
-| B24 có sẵn cùng dữ liệu               | Ca 190.000 ₫ phải bị từ chối; ca tiền hàng 230.000 ₫ trừ 30.000 ₫ còn đúng 200.000 ₫ phải được áp, còn 180.000 ₫ tiền hàng trước phí. | So ca dưới ngưỡng và ca đúng ngưỡng bao gồm; không kết luận sẵn sàng chung chỉ từ hai ca.      |
-| Tình huống khác: B24 chưa đến nơi thử | Chưa thể kiểm tra kết quả B24, dù mẫu và R2 đã rõ.                                                                                    | Gỡ vướng với đầu mối bản thử, ghi phần đang chặn; tiếp tục đọc mẫu/AC nếu không phụ thuộc B24. |
+  </ConceptCard>
+  <ConceptCard title="Developer · Bản B23" variant="compact">
 
-**Lần kiểm tra lại đã ghi nhận (dữ liệu giả lập):** khi B24 có ở nơi thử, Tester chạy lại hai giỏ. Giỏ còn 190.000 ₫ sau ưu đãi bị từ chối và không trừ tiền thêm; giỏ còn đúng 200.000 ₫ áp mã và hiện tiền hàng 180.000 ₫ trước phí. Tester ghi hai kết quả vào DIS-31/R2. Designer nhận phản hồi từ nhân viên hỗ trợ: thông báo vẫn không giải thích ngưỡng tính sau ưu đãi, dù hai kết quả kiểm tra số tiền khớp R2. Phản hồi này mở một câu hỏi về cách trình bày, không đổi hồi tố kết quả B24 hay quy tắc tiền. PO chọn làm rõ câu chữ ở lượt sau; BA cập nhật yêu cầu chữ chỉ khi câu chữ được chốt. Đội sẽ đọc lại thông báo và lặp hai phép đối chiếu số tiền trên bản kế tiếp. “Hai ca này đạt” và “cách giải thích đã đủ rõ” là hai kết luận khác nhau.
+Người phát triển làm bản B23 để nhóm có thể thử cách tính và thông báo trên phần mềm.
 
-Nếu ở một lượt khác đã có bản nhưng thiếu cấu hình giả lập, ghi rõ ca nào bị chặn và điều kiện cần bổ sung; hỏi đầu mối môi trường, không kết luận tính năng lỗi.
+  </ConceptCard>
+  <ConceptCard title="Tester · Dữ liệu và quan sát" variant="compact">
 
-Nếu chương trình chuyển mốc lên 250.000 ₫, ghi quyết định thành phiên bản mới, chỉ rõ bản áp dụng và xem lại quan sát nào cần làm lại. Không sửa kết quả cũ để nó khớp mức mới. “Phiếu Done”, “mẫu đã duyệt” và “một ca đạt” hỗ trợ những kết luận khác nhau; nhóm dựa trên tiêu chí thực tế của dự án để đánh giá sẵn sàng.
+Người kiểm thử đọc R1 ngay khi nhóm còn chỉnh mẫu, rồi ghi điều thấy trên B23 với dữ liệu giả lập.
 
-Một tin bàn giao ngắn nên ghi **phiếu và phiên bản yêu cầu, bản thử và mốc, dữ liệu, mong đợi nếu đã rõ, điều thấy được, phần còn thiếu và bước tiếp theo**. Người nhận dùng những mốc đó để tái hiện hoặc ra quyết định, thay vì phải đoán người gửi đã thử ở đâu. Giữ cách ghi này khi chuyển sang ca đặt lịch dưới đây.
+  </ConceptCard>
+</ConceptGrid>
+
+Dù mỗi người đóng góp khác nhau và có thể đảm nhiệm nhiều vai trò, cả nhóm cùng chịu trách nhiệm về chất lượng; quyền chốt quy tắc vẫn theo thẩm quyền được giao.
+
+Mẫu giúp nhóm bàn cách giải thích cho khách. Yêu cầu là căn cứ để xác định chương trình phải tính thế nào; bản thử và dữ liệu cho thấy điều thực sự xảy ra. Nếu yêu cầu chưa nói rõ cách tính, câu hỏi từ lần thử cần quay về BA và người có quyền chốt chính sách. Thứ tự ưu tiên của PO không thay cho quyết định về quy tắc của chương trình.
+
+### Cùng một giỏ, hai cách hiểu
+
+Trên **B23**, tiền hàng 220.000 ₫ trừ ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí giao hàng. Khi áp SALE20, Tester thấy thông báo “Chưa đủ 200.000 ₫”.
+
+<ConceptGrid>
+  <ConceptCard title="Nếu tính trước ưu đãi tự động" variant="compact">
+
+220.000 ₫ đã đủ 200.000 ₫. Theo cách hiểu này, giỏ đủ ngưỡng.
+
+  </ConceptCard>
+  <ConceptCard title="Nếu tính sau ưu đãi tự động" variant="compact">
+
+190.000 ₫ chưa đủ 200.000 ₫. Theo cách hiểu này, giỏ không đủ ngưỡng.
+
+  </ConceptCard>
+</ConceptGrid>
+
+Hai cách hiểu chỉ thay đổi mốc dùng để so tiền, không xác lập chính sách về phí giao hàng. Con số và thông báo trên B23 là **quan sát**. Chọn một mốc khi chưa được xác nhận là **giả định**. Một **quyết định** có thể dùng làm căn cứ khi người có thẩm quyền đã chốt và nhóm ghi vào đúng phiên bản yêu cầu.
+
+Nhóm vẫn có thể ghi điều thấy trên B23 trong khi chờ trả lời. Đó là câu hỏi về quy tắc, không phải vướng mắc khiến bạn không mở được bản thử. Muốn báo sai lệch, bạn cần một kỳ vọng đã chốt cho chính điều kiện đang thử. Tin nhắn “Backend tính sai” vừa bỏ qua kỳ vọng còn thiếu, vừa quy nguyên nhân khi chưa có căn cứ. Với dữ liệu đã có, bạn có thể bàn giao như sau:
+
+> DIS-31/R1, B23: tiền hàng 220.000 ₫, ưu đãi tự động 30.000 ₫, còn 190.000 ₫ trước phí. SALE20 báo “Chưa đủ 200.000 ₫”. R1 chưa nói lấy số tiền trước hay sau ưu đãi để so. BA có thể kiểm tra chính sách để người sở hữu chương trình chốt cách tính và PO xác nhận phạm vi áp dụng cho DIS-31 không?
+
+<span id="khi-đổi-yêu-cầu-và-khi-điều-kiện-kiểm-thử-không-còn"></span>
+
+## Từ quyết định mới đến kiểm tra lại
+
+1. **Giữ R1 và quan sát trên B23.** Nhóm giữ bản ghi từ lần đã thử, không dùng quy tắc chốt sau để đổi lại kết luận của lần đó.
+2. **Ghi quy tắc vào DIS-31/R2.** BA tìm lại chính sách; người sở hữu chương trình chốt tính **sau ưu đãi tự động, trước phí giao hàng, từ 200.000 ₫ trở lên**. PO xác nhận phạm vi áp dụng của công việc. Nhóm ghi người chốt và quy tắc vào R2. Designer sửa lời nhắc, Developer cập nhật cách xử lý trong B24, Tester dùng R2 làm căn cứ cho kết quả mong đợi.
+3. **Chạy lại trên B24 đã có ở nơi thử.** Khi có bản và dữ liệu, Tester chạy hai giỏ rồi ghi cả kết quả thực tế lẫn mong đợi vào DIS-31/R2.
+
+| Dữ liệu trước phí giao hàng                           | Mong đợi theo R2                         | Thực tế trên B24                     |
+| ----------------------------------------------------- | ---------------------------------------- | ------------------------------------ |
+| Còn 190.000 ₫ sau ưu đãi tự động                      | Từ chối SALE20, không trừ thêm 20.000 ₫. | Mã bị từ chối, không trừ thêm.       |
+| Tiền hàng 230.000 ₫, trừ 30.000 ₫, còn đúng 200.000 ₫ | Áp SALE20, còn 180.000 ₫ trước phí.      | Mã được áp, còn 180.000 ₫ trước phí. |
+
+<ConceptGrid>
+  <ConceptCard title="Nếu ở một lần khác: B24 chưa có" variant="compact">
+
+Chưa thể chạy các ca trên bản đó. Hỏi đầu mối bản thử khi nào B24 sẵn sàng. Việc đọc R2 hoặc mẫu giao diện vẫn có thể tiếp tục riêng.
+
+  </ConceptCard>
+  <ConceptCard title="Nếu ở một lần khác: có bản nhưng thiếu cấu hình" variant="compact">
+
+Nêu ca nào chưa thể chạy vì thiếu cấu hình giả lập nào. Hỏi đầu mối môi trường cách bổ sung; chưa có kết quả của ca đó.
+
+  </ConceptCard>
+</ConceptGrid>
+
+### Phản hồi sau B24
+
+Trong lần chạy đã ghi nhận, cả hai kết quả về số tiền khớp R2. Sau đó, nhân viên hỗ trợ góp ý với Designer: thông báo vẫn chưa nói rõ ngưỡng tính sau ưu đãi. Điều này không làm thay đổi dữ liệu đã ghi ở B24. Một kết luận nói ứng dụng tính đúng trong hai ca; kết luận còn lại cần xem khách có hiểu cách tính từ câu thông báo hay không.
+
+PO ưu tiên làm rõ câu chữ cho lần tiếp theo. BA ghi yêu cầu về câu chữ khi đã thống nhất. Trên bản áp dụng thay đổi, nhóm đọc lại thông báo và chạy lại cả ca 190.000 ₫ lẫn ca 200.000 ₫. Nếu sau này chương trình đổi ngưỡng lên 250.000 ₫, nhóm ghi quyết định thành phiên bản mới, chỉ rõ bản nào áp dụng và ca nào cần kiểm tra lại. Quan sát cũ vẫn gắn với bản đã thử.
+
+“Phiếu Done”, “mẫu đã duyệt” và “kết quả hai ca khớp R2” cho nhóm ba loại thông tin khác nhau. Đánh giá sẵn sàng còn cần căn cứ theo phạm vi và tiêu chí của dự án.
 
 ## Thực hành: viết tin bàn giao cho một ca mới
 
-Tình huống giả lập **BOOK-14/R1**: lời nhắc SMS được gửi cho lịch khám đã xác nhận. R1 không nói nếu người dùng đổi lịch sau khi hệ thống đã xếp hàng lời nhắc cũ, hệ thống phải hủy lời cũ hay gửi lại. Bản B31 đang chạy ở nơi thử; lịch giả H05 chuyển từ 09:00 sang 11:00. Ảnh nhật ký giả định đã cấp cho thấy lúc 08:00 bản thử vẫn ghi “nhắc H05 09:00”. Không cần gửi SMS hoặc dùng số điện thoại thật. Ngoài ra, bản B32 chưa có ở nơi thử.
+Một tin bàn giao hữu ích giúp người nhận tìm đúng yêu cầu, bản thử và biết cần làm gì tiếp. Ghi mã công việc, phiên bản yêu cầu, bản thử, mốc giờ, dữ liệu và điều đã quan sát; nếu quy tắc của phiên bản yêu cầu đó đã được thống nhất, ghi cả kết quả mong đợi theo quy tắc. Cuối cùng, nêu câu hỏi hoặc điều kiện còn thiếu và bước tiếp theo. Thử áp dụng cách viết đó sang một việc đặt lịch khác với ví dụ SALE20.
 
-Hãy viết ba câu: (1) kể quan sát có bản và mốc, (2) hỏi điều kiện chưa chốt và nêu người cần tham gia, (3) gọi đúng phần bị chặn và bước kiểm tra kế tiếp. Sau khi tự viết, đối chiếu với mẫu:
+**BOOK-14/R1** yêu cầu gửi lời nhắc SMS cho lịch khám đã xác nhận. R1 chưa nói xử lý lời nhắc cũ thế nào nếu người dùng đổi giờ khi lời nhắc đã được xếp hàng. Trên bản thử **B31**, lịch giả **H05** đổi từ **09:00** sang **11:00**. Nhật ký giả lúc **08:00** ghi “nhắc H05 09:00”. Bản **B32** chưa có ở nơi thử. Bài này dùng toàn dữ liệu giả, không cần số điện thoại hay dịch vụ SMS thật.
+
+Hãy viết ba câu trong ghi chú hoặc trên giấy:
+
+1. Ghi mã công việc, phiên bản yêu cầu, bản thử, mốc giờ và dữ liệu bạn quan sát được; phân biệt điều nhật ký B31 cho biết với điều có thể kết luận về việc SMS thực sự được gửi.
+2. Đặt câu hỏi cụ thể về cách xử lý lời nhắc cũ, nêu ai cần tham gia, ai có quyền chốt và quyết định đã thống nhất sẽ được ghi ở đâu.
+3. Nêu phần kiểm tra nào đang bị chặn và cần hỏi ai về thời điểm B32 dùng được; khi quy tắc đã được thống nhất và B32 dùng được, bạn sẽ mong đợi kết quả gì theo quy tắc đó và cần kiểm tra tiếp điều gì trong nhật ký?
+
+<details>
+<summary>So sánh với tin bàn giao mẫu</summary>
 
 > BOOK-14/R1, B31: H05 đã đổi 09:00 thành 11:00 nhưng nhật ký giả lúc 08:00 vẫn ghi lời nhắc 09:00. BA giúp đối chiếu quy tắc đổi lịch sau khi đã xếp hàng nhắc; PO hoặc người sở hữu quy trình xác nhận cần hủy, thay hay giữ lời nhắc trước, rồi ghi vào phiếu. Chưa thể kiểm tra B32 vì chưa có ở nơi thử; nhờ đầu mối báo khi dùng được để đối chiếu nhật ký nhắc trên B32 theo quy tắc vừa chốt, chưa kết luận lỗi gửi SMS.
 
 **Tự chấm:** câu đầu phải tách nhật ký quan sát từ việc hệ thống thực sự gửi SMS; câu hai hỏi quy tắc hủy/thay/giữ và xác định người có quyền chốt; câu ba ghi đúng blocker là thiếu B32, không biến nó thành defect. Nêu được kết quả mong đợi khi có quy tắc và sắp bước kiểm tra lại. Nếu cả hai bản đang hiển thị khác nhau, báo phiên bản đã quan sát thay vì gộp.
 
+Dòng nhật ký lúc 08:00 ghi lời nhắc cho 09:00, chưa xác nhận đã gửi SMS. PO chỉ chốt quy tắc khi có thẩm quyền được giao. Kết quả mong đợi về lời nhắc cũ phụ thuộc vào quy tắc sẽ được thống nhất; chỉ đối chiếu nhật ký trên B32 khi đã rõ quy tắc đó và B32 dùng được. Không tự chọn hủy, thay hay giữ khi chưa có quyết định.
+
+</details>
+
 <LearningBlock kind="takeaways" locale="vi">
 
-- Nói rõ mốc, yêu cầu, dữ liệu và điều thấy được trước khi nêu giả thuyết.
-- Đưa khoảng trống về người hiểu chính sách và người có quyền quyết định; ghi quyết định vào phiếu yêu cầu.
-- Phản hồi hoặc phụ thuộc có thể đổi bước làm việc; kiểm tra lại đúng bản và không quy kết khi chưa đủ bằng chứng.
+- Dữ liệu giúp cả nhóm tách điều đã thấy trên bản thử khỏi điều còn phải hỏi về quy tắc.
+- Người có thẩm quyền chốt quy tắc; phiên bản yêu cầu lưu quyết định, còn bản thử và dữ liệu cho biết nhóm đã kiểm tra lại việc gì.
+- Kết quả kiểm thử về cách tính, phản hồi về câu chữ và việc còn chờ môi trường dẫn đến những bước tiếp theo khác nhau.
 
 </LearningBlock>
