@@ -12,8 +12,9 @@ difficulty: "beginner"
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
 
-Nhóm báo đã sửa lỗi tiền giỏ và kiểm tra tự động đều xanh. Bạn mở TEST, chạy lại đúng thao tác và vẫn thấy tổng cũ. Hai câu có thể cùng đúng: bản sửa đã vào mã nguồn, nhưng môi trường bạn đang thử chưa nhận bản đó. Muốn phân biệt, cần nối **phiếu → mã nguồn → bản dựng → môi trường → quan sát**, thay vì suy từ một dấu xanh.
+Đội báo phần sửa tổng phụ đã được hợp nhất vào mã nguồn và các kiểm tra tự động báo đạt. Bạn mở TEST, lặp lại thao tác và giỏ vẫn hiện tổng cũ. Hai điều này có thể cùng đúng. Dấu xanh cho biết kết quả của những kiểm tra đã chạy; nó không cho biết TEST đang phục vụ bản dựng nào.
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -24,13 +25,20 @@ Nhóm báo đã sửa lỗi tiền giỏ và kiểm tra tự động đều xanh
 
 </LearningBlock>
 
-## Đọc theo dòng bằng chứng
+<span id="đọc-theo-dòng-bằng-chứng" aria-hidden="true" />
 
-1. **Môi trường phần mềm:** Dựa vào phần ứng dụng/API ở các chương trước, xác định nơi chạy, bản web, dữ liệu và quyền của lượt thử. Cùng URL hay cùng nhãn 1.4.0 chưa đủ để so hai lần quan sát.
-2. **Mã nguồn và quản lý phiên bản:** Sau khi đã biết nơi thử, quay về câu hỏi của N08: phiếu nào mô tả thay đổi? Dùng lịch sử commit và PR để biết đề xuất đã vào nhánh đích chưa, thay vì đoán từ tên nhánh.
-3. **Xây dựng, triển khai và phát hành:** Nối revision tới artifact rồi tới bản thực sự hoạt động. Bản đã triển khai có thể chưa mở tính năng cho vai trò bạn dùng.
-4. **Quan sát và xác định trạng thái hệ thống:** Ghép bối cảnh với About, bản ghi triển khai và log đã lọc. Mang theo vai trò và dữ liệu học ở các chương trước để nói mình thấy gì, còn thiếu gì trước khi bàn giao.
+## Từ mã nguồn đến bản phần mềm đang chạy
 
-CART-27 nối ba bài cuối bằng cùng chuỗi revision, build và lần quan sát. Ví dụ đặt lịch dùng bối cảnh riêng để bạn áp dụng cách đọc bằng chứng sang một sản phẩm khác. Sang phần Nền tảng kiểm thử, đây là thói quen giúp so hành vi ở đúng điều kiện, trước khi học các kỹ thuật thiết kế kiểm thử.
+<Figure caption="Các mốc giúp bạn nối thông tin về một thay đổi. Việc kiểm tra có thể diễn ra ở nhiều mốc.">
 
-Không cần thực hành lệnh Git, đăng nhập nền tảng, sửa cấu hình hay chạy triển khai. Tất cả đường dẫn đuôi `.example`, mã phiếu, mã tài khoản và nhật ký trong chương là dữ liệu giả lập để đọc, không phải hệ thống để truy cập.
+- **Phiếu công việc (Work Item):** Phiếu CART-27 mô tả chuyện gì? Phiếu giúp tìm thay đổi liên quan trong mã nguồn.
+- **Mốc mã nguồn (revision):** Thay đổi đã vào đâu? Mã của mốc giúp nhận ra nguồn dùng để tạo bản phần mềm.
+- **Bản dựng và đầu ra được lưu (artifact):** Bản nào được tạo từ nguồn đó? Mã bản giúp đối chiếu với thông tin triển khai.
+- **Môi trường và bản đang chạy:** TEST thực tế đang phục vụ bản nào? Kết quả kiểm thử cần gắn với bản mà bạn đã dùng.
+- **Quan sát và xác minh:** Bạn thấy gì khi thử trên bản đó, với dữ liệu và tài khoản nào? Nếu chưa rõ, quay lại hồ sơ để tìm thông tin còn thiếu.
+
+</Figure>
+
+N07 giúp bạn hiểu hoạt động kiểm tra có thể diễn ra suốt quá trình làm phần mềm; N08 giúp bạn đọc yêu cầu và phiếu công việc. Ở chương này, bạn bắt đầu từ việc nhận ra đúng nơi thử, rồi dùng lịch sử mã, hồ sơ tạo bản và quan sát để lần theo một thay đổi. CART-27 nối ba bài cuối. Ví dụ đặt lịch là tình huống riêng để bạn áp dụng cùng cách đọc khi đổi sản phẩm. Sang phần Nền tảng kiểm thử, thói quen ghi rõ bối cảnh sẽ giúp bạn so hành vi trước khi chọn kỹ thuật thiết kế kiểm thử.
+
+Bạn chỉ đọc dữ liệu giả lập: địa chỉ đuôi `.example`, mã phiếu, tài khoản và nhật ký mẫu. Không cần chạy lệnh Git, đăng nhập vào dịch vụ thật, vận hành quy trình tạo bản hay thử trên PROD.

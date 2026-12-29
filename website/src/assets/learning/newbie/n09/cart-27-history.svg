@@ -1,29 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 354" width="480" height="354">
-  <rect width="480" height="354" rx="12" fill="#fff6ea"/>
-  <g fill="#fff" stroke="#785d4f" stroke-width="2">
-    <rect x="16" y="16" width="222" height="70" rx="8"/>
-    <rect x="240" y="108" width="224" height="62" rx="8"/>
-    <rect x="240" y="192" width="224" height="62" rx="8"/>
-    <rect x="16" y="276" width="222" height="62" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="410" viewBox="0 0 384 328">
+  <title>Lịch sử CART-27 qua hai nhánh</title>
+  <desc>Commit 7cf142a mang tag v1.4.0 và liên kết build 142. Đường dev đi thẳng từ 7cf142a tới e7a019b. Nhánh fix/cart-total đi từ 7cf142a tới 126ab4a sửa tổng phụ, rồi 143c0de thêm kiểm tra và nhập vào e7a019b. Hai cha của e7a019b là 7cf142a và 143c0de. PR #41 đã hợp nhất vào dev.</desc>
+  <defs>
+    <marker id="child" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="m1 1 6 3-6 3" fill="none" stroke="#596a80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="382" height="326" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <g fill="none" stroke="#596a80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#child)">
+    <path id="edge-7cf142a-e7a019b" d="M100 107V264"/>
+    <path id="edge-7cf142a-126ab4a" d="M185 77h95a6 6 0 0 1 6 6v36"/>
+    <path id="edge-126ab4a-143c0de" d="M286 179v26"/>
+    <path id="edge-143c0de-e7a019b" d="M286 265v22a6 6 0 0 1-6 6h-94"/>
   </g>
-  <g fill="none" stroke="#785d4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M126 86v186m-7-7 7 7 7-7"/>
-    <path d="M238 51h114v53m-7-7 7 7 7-7"/>
-    <path d="M352 170v18m-7-7 7 7 7-7"/>
-    <path d="M352 254v53H242m7-7-7 7 7 7"/>
+
+  <g fill="#fff" stroke="#64748b" stroke-width="1.6">
+    <rect x="16" y="14" width="168" height="92" rx="8"/>
+    <rect x="204" y="121" width="164" height="58" rx="8"/>
+    <rect x="204" y="207" width="164" height="58" rx="8"/>
+    <rect x="16" y="266" width="168" height="48" rx="8" stroke-width="2.4"/>
   </g>
-  <g font-family="sans-serif" fill="#202633">
-    <g font-weight="bold" font-size="24">
-      <text x="30" y="44">7cf142a</text>
-      <text x="254" y="135">126ab4a</text>
-      <text x="254" y="219">143c0de</text>
-      <text x="30" y="303">e7a019b</text>
+
+  <path d="M42 47h107v27H42l-11-13.5Z" fill="#fbf4f0" stroke="#c2410c" stroke-width="1.5"/>
+  <circle cx="40" cy="60.5" r="1.6" fill="#9a3412"/>
+
+  <g fill="#1e293b" font-family="ui-monospace, monospace" font-weight="700" font-size="21">
+    <text x="31" y="36">7cf142a</text>
+    <text x="219" y="145">126ab4a</text>
+    <text x="219" y="231">143c0de</text>
+    <text x="31" y="286">e7a019b</text>
+    <g font-size="18">
+      <text x="76" y="163" text-anchor="end">dev</text>
+      <text x="286" y="61" text-anchor="middle">fix/cart-total</text>
     </g>
-    <g font-size="21">
-      <text x="30" y="72" font-size="20">Tag v1.4.0 · build 142</text>
-      <text x="254" y="158">Sửa cách tính tổng</text>
-      <text x="254" y="242">Thêm kiểm tra</text>
-      <text x="30" y="326">PR #41 vào dev</text>
-    </g>
+  </g>
+
+  <g fill="#1e293b" font-family="system-ui, sans-serif" font-weight="550" font-size="18">
+    <text x="46" y="67" fill="#9a3412">Tag v1.4.0</text>
+    <text x="31" y="96">Build 142</text>
+    <text x="219" y="169">Sửa tổng phụ</text>
+    <text x="219" y="255">Thêm kiểm tra</text>
+    <text x="31" y="306">PR #41 vào dev</text>
   </g>
 </svg>

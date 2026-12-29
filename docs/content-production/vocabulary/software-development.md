@@ -97,11 +97,31 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | UAT | Kiểm thử chấp nhận của người dùng; có thể chỉ môi trường phục vụ hoạt động này | Không đồng nhất hoạt động với môi trường. |
 | Staging | Môi trường chuẩn bị phát hành | Kiểm tra mức tương đồng thực tế với PROD. |
 | PROD | Môi trường vận hành thực tế | Không dùng dữ liệu hoặc truy cập thật khi không được phép. |
+| Environment | Bối cảnh phần mềm chạy | Gồm bản phần mềm, cấu hình, tài nguyên, kết nối, dữ liệu và quyền. URL hoặc tên môi trường không xác nhận đủ các điều kiện này. |
+| Sandbox | Vùng hoặc dịch vụ dành cho thử trong điều kiện được kiểm soát | Không mặc định mọi sandbox đều không có tác động thật. |
 | Build | Tạo bản phần mềm từ nguồn và cấu hình | Phân biệt Deployment. |
 | Deployment | Đưa bản phần mềm tới môi trường | Không nhất thiết đã Release. |
 | Release | Đưa tính năng hoặc phiên bản tới đối tượng sử dụng | Không đồng nhất với Deployment. |
+| Artifact | Đầu ra được nhận diện và lưu để dùng sau | Gói phần mềm có thể dùng để triển khai; báo cáo kiểm tra cũng là một artifact nhưng không phải gói chạy. |
+| Version | Nhãn nhận diện phiên bản phần mềm theo quy ước dự án | Nhiều Build ID có thể mang cùng một Version; nhãn ở một thành phần không tự nhận diện bản của thành phần khác. |
+| Build ID | Mã nhận diện lần dựng hoặc gói phần mềm theo quy ước dự án | Không phải nhãn Version hay mã nhận diện mốc nguồn. |
+| Feature Flag | Thiết lập điều khiển việc mở tính năng theo đối tượng hoặc điều kiện | Không suy giá trị của thiết lập chỉ từ việc nút có hiện hay không; phân biệt bản đã triển khai và phạm vi được dùng. |
+| Rollback | Quay về bản hoặc trạng thái đã biết trước đó khi hệ thống hỗ trợ | Cần có quyền và bằng chứng quay về; không suy từ triển khai chưa hoàn tất hoặc mặc định dữ liệu tự hoàn tác. |
+| Pipeline | Cách tổ chức các việc dựng bản, kiểm tra và chuyển bản trong ngữ cảnh phát triển phần mềm | Các việc có thể chạy song song hoặc theo điều kiện khác nhau. Không mặc định một thứ tự duy nhất. |
+| CI (Continuous Integration) | Tích hợp thay đổi thường xuyên và dùng kiểm tra tự động để phát hiện vấn đề sớm | Dấu xanh chỉ cho biết kết quả của các kiểm tra đã chạy. |
+| Continuous Delivery (CD) | Giữ thay đổi sẵn sàng để triển khai | Việc đưa bản đủ điều kiện lên PROD có thể cần quyết định riêng; phân biệt Continuous Deployment. |
+| Continuous Deployment (CD) | Tự động đưa thay đổi đáp ứng điều kiện tới PROD theo chính sách | Không mặc định bỏ kiểm tra hoặc phê duyệt; chỉ tự động vào TEST chưa chứng minh đây là cách làm của đội. |
 | Version Control | Quản lý lịch sử thay đổi của mã nguồn hoặc sản phẩm công việc | Phân biệt Git với dịch vụ lưu trữ Git. |
+| Repository | Kho lưu dữ liệu quản lý phiên bản và lịch sử thay đổi | Có kho cục bộ và kho từ xa; phân biệt với dịch vụ hỗ trợ lưu kho và phối hợp. |
+| Staging Area | Vùng chuẩn bị của Git giữ trạng thái tệp được chọn cho lần commit tiếp | Không phải môi trường Staging; lưu thêm vào tệp không tự cập nhật phần đã chọn. |
+| Commit | Mốc ghi ảnh chụp trạng thái nội dung được quản lý | Trong Git, phần đã chọn được ghi; mã và lời nhắn commit không chứng minh hành vi đúng. |
+| Branch | Tên tham chiếu thường tiến theo các commit của một đường phát triển | Không phải môi trường chạy. |
+| Tag | Tên đánh dấu một mốc đã chọn trong lịch sử | Thường không tự tiến cùng nhánh; không chứng minh bản đã triển khai hay phát hành. |
+| Revision | Mốc trạng thái của mã nguồn được nhận diện trong lịch sử | Commit SHA nhận diện một commit Git; không phải Build ID hay bằng chứng bản đang chạy. |
+| Pull Request (PR) / Merge Request (MR) | Đề xuất xem xét và hợp nhất thay đổi từ nhánh nguồn vào nhánh đích | Trên nền tảng phối hợp, không phải commit; được duyệt hoặc có check đạt không đồng nghĩa đã hợp nhất. |
 | Log | Bản ghi sự kiện hoặc thông tin hoạt động | Không tự suy ra nguyên nhân từ một dòng log. |
+| Request ID | Mã nhận diện một yêu cầu theo quy ước hệ thống | Không mặc định dùng để nhận diện người dùng hay toàn bộ lần xử lý qua nhiều thành phần. |
+| Correlation ID | Mã liên kết các sự kiện liên quan khi được truyền và ghi nhất quán | Phân biệt Request ID; mã giống nhau hoặc thời điểm gần nhau không tự chứng minh nguyên nhân. |
 | Shift-left | Đưa hoạt động kiểm thử phù hợp về sớm hơn | Không thay thế toàn bộ kiểm thử muộn. |
 | TDD (Test-Driven Development) | Phát triển dựa trên kiểm thử được viết trước | Phân biệt BDD và [ATDD](test-design.md). |
 | BDD (Behavior-Driven Development) | Phát triển dựa trên mô tả hành vi mong muốn | Không đồng nhất với công cụ hoặc cú pháp Given/When/Then. |

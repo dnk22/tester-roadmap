@@ -31,6 +31,10 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -40,57 +44,290 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 </LearningBlock>
 
-## Mở cùng một ứng dụng chưa chắc đang dùng cùng một hệ thống
+<span
+  id="mở-cùng-một-ứng-dụng-chưa-chắc-đang-dùng-cùng-một-hệ-thống"
+  aria-hidden="true"
+/>
 
-**Môi trường phần mềm (environment)** là bối cảnh mà hệ thống thực sự chạy. Một cửa hàng web không chỉ có giao diện tại một URL: trình duyệt có thể gọi API, dịch vụ phía sau đọc cơ sở dữ liệu và cơ chế tài khoản kiểm tra người dùng đúng phạm vi. Môi trường gồm các thành phần đã triển khai, cách chúng chạy và tài nguyên cấp cho chúng, bộ thiết lập, dịch vụ nối vào, dữ liệu và quyền sử dụng. Nếu một phần thay đổi, hành vi quan sát được có thể thay đổi dù màn hình và tên ứng dụng trông như cũ.
+## Phía sau địa chỉ bạn mở có gì?
 
-- **URL** giúp tìm điểm truy cập; nó không cho biết đầy đủ phần mềm và dữ liệu phía sau. Hai địa chỉ có thể đi đến cùng một dịch vụ; hai lần ghé cùng URL cũng có thể gặp bản khác nếu nó vừa được triển khai lại.
-- **Nhánh Git** tổ chức thay đổi của mã nguồn, không phải nơi chạy phần mềm. Nhánh có tên `dev` và môi trường tên DEV có thể có quy tắc liên kết, nhưng phải có bằng chứng của quy tắc và lần triển khai.
-- **Môi trường riêng** không nhất thiết là một máy riêng. Hai hệ thống có thể chia sẻ hạ tầng nhưng tách cấu hình, dữ liệu và quyền, hoặc dùng chung một dịch vụ ngoài theo thiết kế. Không suy ra cách ly chỉ vì tên khác nhau.
+**Môi trường phần mềm (Environment)** là bối cảnh phần mềm chạy: bản ứng dụng, cấu hình, tài nguyên được cấp, dịch vụ kết nối, dữ liệu và quyền. Hai giao diện trông giống nhau vẫn có thể đang dùng hai bản hoặc hai bộ dữ liệu khác nhau.
+
+<Figure caption="Các lớp trong một cửa hàng web mẫu. Đây là quan hệ giữa các phần mềm, không phải sơ đồ số máy chủ.">
+
+- **Giao diện web (Frontend)** → Trình duyệt dùng thiết lập của bản web để gửi yêu cầu qua **API**, giao diện để các phần mềm trao đổi.
+- **API / dịch vụ** → Dịch vụ kiểm tra quyền của tài khoản và xử lý yêu cầu trên **dữ liệu** phù hợp. Nếu cần, dịch vụ còn gọi hệ thống bên ngoài, chẳng hạn dịch vụ thanh toán.
+
+</Figure>
+
+**URL** là địa chỉ truy cập. Hai địa chỉ có thể dẫn tới cùng dịch vụ; cùng một địa chỉ cũng có thể phục vụ bản mới sau khi đội đưa bản lên. Nhánh Git thì tổ chức lịch sử mã, không phải nơi phần mềm chạy. Nếu dự án nối nhánh `dev` với môi trường DEV, bạn vẫn cần xem quy định và bản ghi triển khai thực tế mới biết điều gì đã chạy ở đó.
 
 ### Tại sao tách, và tại sao kết quả vẫn có thể khác?
 
-Nhóm phát triển cần thử thay đổi mà không làm gián đoạn người đang mua. Đội kiểm thử cần dữ liệu có thể lặp lại; người nghiệm thu nghiệp vụ cần luồng giống nghiệp vụ thật nhưng chỉ dùng dữ liệu được cấp. Một **sandbox** là dịch vụ hoặc vùng chạy có điều kiện được kiểm soát để thử. Chẳng hạn sandbox thanh toán trong bài chỉ mô phỏng chấp nhận hoặc từ chối; không chuyển tiền thật. Đó là đặc tính của ví dụ đã xác nhận, không phải bảo đảm của mọi thứ mang nhãn sandbox. Dịch vụ thử có thể trả kết quả khác dịch vụ thật; bộ dữ liệu cũng có thể ít hơn, vừa được nạp lại hoặc có quyền khác. Tách nơi giúp thử an toàn; mức độ giống PROD cần được kiểm chứng riêng.
+Nhóm phát triển có thể thử thay đổi mà không làm gián đoạn khách đang mua. Người kiểm thử dùng bộ dữ liệu đã biết để có thể lặp lại ca; người nghiệm thu dùng luồng quen thuộc nhưng chỉ với dữ liệu được cấp. Tách bối cảnh không nhất thiết tách máy hoặc dịch vụ. Hai nơi có thể chia sẻ hạ tầng nhưng dùng thiết lập, dữ liệu hoặc quyền khác nhau; nơi thử cũng có thể được nạp lại dữ liệu hoặc thay thế dịch vụ thật. Vì vậy, tên khác không chứng minh hai nơi cách ly, còn tên giống không chứng minh hai nơi có cùng điều kiện.
 
-## Đọc mục đích thay vì học thuộc sáu nấc
+<span id="đọc-mục-đích-thay-vì-học-thuộc-sáu-nấc" aria-hidden="true" />
 
-| Tên thường gặp                | Dùng để làm gì?                                                  | Ai và dữ liệu nào trong một dự án mẫu?                                                                                |
-| ----------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Local                         | Chạy trên máy cá nhân để xây dựng hoặc kiểm tra nhanh.           | Người làm tính năng; cấu hình và dữ liệu giả lập riêng.                                                               |
-| DEV                           | Tích hợp một số thay đổi để các phần cùng chạy.                  | Đội dự án; bản thay đổi thường, dữ liệu dành cho phát triển.                                                          |
-| TEST/QA                       | Kiểm tra theo phạm vi đã giao với bối cảnh có thể đối chiếu.     | Tester được cấp quyền; dữ liệu thử xác định và dịch vụ ngoài giả lập.                                                 |
-| UAT (User Acceptance Testing) | Hoạt động nghiệm thu của người đại diện nghiệp vụ/người dùng.    | Dùng nơi được chỉ định, có thể dùng chính TEST theo lịch hoặc một nơi riêng. **UAT không tự mang nghĩa một máy chủ.** |
-| Staging                       | Kiểm tra trong điều kiện gần PROD theo những đặc điểm được chọn. | Đội được phép xác minh trước đưa ra người dùng; dữ liệu giả hoặc đã xử lý theo chính sách.                            |
-| PROD                          | Phục vụ người dùng thật.                                         | Dữ liệu và quyền vận hành thật; không tự thử nghiệm thao tác ngoài nhiệm vụ đã được cấp.                              |
+## Các môi trường khác nhau để làm gì?
 
-Không phải dự án nào cũng có sáu môi trường, gọi giống bảng, hay chuyển bản qua chúng theo một thứ tự. Dùng hướng dẫn và quyền thực tế của đội. “Gần PROD” là mô tả ý định; không chứng minh mọi dịch vụ, dữ liệu hay quyền đã giống PROD.
+<ConceptGrid>
 
-## Đọc các lớp môi trường qua ca đăng nhập
+<ConceptCard title="Local" variant="compact">
 
-Khi bạn mở trang, trình duyệt nhận phần giao diện web (**frontend**). Bản frontend đang chạy dùng thiết lập của nó để gọi **API** của dịch vụ phù hợp. Dịch vụ xử lý thao tác trong phạm vi tài khoản và dữ liệu được cấp. Bảng so theo từng lớp, không phải sơ đồ máy chủ; mỗi ô mô tả bối cảnh giả lập đã được nhóm xác nhận.
+- **Việc chính:** Chạy trên máy cá nhân để phát triển hoặc kiểm tra nhanh.
+- **Ai và dữ liệu nào:** Người làm tính năng dùng cấu hình và dữ liệu giả lập riêng.
 
-| So ở lớp nào?            | DEV                        | TEST                                | PROD (chỉ để đối chiếu mô hình)          |
-| ------------------------ | -------------------------- | ----------------------------------- | ---------------------------------------- |
-| Điểm vào / bản web       | `shop-dev.example` · 144   | `shop-qa.example` · 142             | `shop.example` · 140                     |
-| API và dữ liệu           | API và dữ liệu DEV         | API TEST, lô thử Q7                 | Dịch vụ phục vụ người dùng thật          |
-| Tài khoản                | Chỉ có D-B02 để phát triển | T-A17/Người mua sau khi Q7 được nạp | Người dùng thật; không thuộc phạm vi thử |
-| Điều kiện nối thanh toán | Mô phỏng                   | Sandbox thử                         | Không kiểm tra ở ca này                  |
+</ConceptCard>
 
-Bạn có thể đọc cả một cột để thấy ngữ cảnh của một lần thử, rồi đọc ngang từng hàng để biết điều gì thực sự khác. Dịch vụ hoặc hạ tầng vẫn có thể dùng chung; không suy ra mỗi cột tương ứng với một cơ sở dữ liệu hay máy vật lý riêng.
+<ConceptCard title="DEV" variant="compact">
 
-**LOGIN-6** giao `shop-qa.example` với T-A17 và lô Q7. Thông báo giả lập nói TEST được làm mới lúc 08:45; Q7 nạp xong lúc 09:00. Lúc 09:05 bạn mở DEV với T-A17 và thấy “Không thể đăng nhập”. Bạn chỉ biết thao tác bị từ chối ở DEV trong điều kiện đó, chưa biết nguyên nhân từ thông báo chung và chưa thử LOGIN-6 trên TEST. Kiểm tra đúng URL TEST, xác nhận Q7 đã nạp và dùng vai trò được giao; chỉ khi kết quả tại đúng bối cảnh lệch yêu cầu mới có cơ sở ghi sai lệch cho ca này.
+- **Việc chính:** Tích hợp thay đổi để các phần của ứng dụng chạy cùng nhau.
+- **Ai và dữ liệu nào:** Đội dự án dùng bản và dữ liệu dành cho phát triển.
+
+</ConceptCard>
+
+<ConceptCard title="TEST/QA" variant="compact">
+
+- **Việc chính:** Kiểm tra trong phạm vi đã giao, với điều kiện có thể đối chiếu.
+- **Ai và dữ liệu nào:** Người kiểm thử được cấp quyền dùng dữ liệu thử đã xác định; dịch vụ nối vào có thể được giả lập.
+
+</ConceptCard>
+
+<ConceptCard title="UAT" gloss="User Acceptance Testing" glossLang="en" variant="compact">
+
+- **Việc chính:** Kiểm thử chấp nhận của người dùng, còn gọi là nghiệm thu trong ngữ cảnh này.
+- **Ai và dữ liệu nào:** Đại diện nghiệp vụ hoặc người dùng làm việc ở nơi và thời điểm được giao, với dữ liệu được cấp. Chẳng hạn, họ có thể dùng chính TEST theo lịch.
+
+</ConceptCard>
+
+<ConceptCard title="Staging" variant="compact">
+
+- **Việc chính:** Kiểm tra trong một số điều kiện được chọn để gần môi trường thật trước phát hành.
+- **Ai và dữ liệu nào:** Đội được phép xác minh dùng dữ liệu giả hoặc đã xử lý theo quy định.
+
+</ConceptCard>
+
+<ConceptCard title="PROD (Production)" variant="compact">
+
+- **Việc chính:** Phục vụ người dùng thật.
+- **Ai và dữ liệu nào:** Dùng dữ liệu thật và quyền vận hành; không tự thử nghiệm ngoài phạm vi được phép.
+
+</ConceptCard>
+
+</ConceptGrid>
+
+UAT mô tả một hoạt động, không mặc nhiên là một máy chủ. Dự án có thể đặt tên, bố trí hoặc chuyển bản giữa các nơi theo những cách khác nhau. Chữ “gần PROD” cũng không nói dịch vụ, quyền và dữ liệu giống nhau đến mức nào.
+
+<span id="đọc-các-lớp-môi-trường-qua-ca-đăng-nhập" aria-hidden="true" />
+
+## Cùng cửa hàng, ba bối cảnh chạy
+
+Mỗi thẻ ghi bốn thông tin để bạn so cùng một lớp giữa các nơi. Trong mẫu này, số đi sau chữ **build** nhận diện bản phần mềm đã dựng của giao diện web. **Sandbox** là vùng hoặc dịch vụ dành cho việc thử trong điều kiện được kiểm soát. Sandbox thanh toán ở ca này mô phỏng chấp nhận hoặc từ chối mà không chuyển tiền thật; không thể lấy đó làm bảo đảm cho mọi dịch vụ mang tên sandbox.
+
+<ConceptGrid>
+
+<ConceptCard title="DEV">
+
+- **Web:** `shop-dev.example`, build 144.
+- **API / dữ liệu:** API và dữ liệu DEV.
+- **Tài khoản được cấp:** Chỉ có D-B02 để phát triển trong mẫu.
+- **Thanh toán:** Dịch vụ mô phỏng.
+
+</ConceptCard>
+
+<ConceptCard title="TEST">
+
+- **Web:** `shop-qa.example`, build 142.
+- **API / dữ liệu:** API TEST, lô thử Q7.
+- **Tài khoản được cấp:** T-A17, vai trò Người mua, sau khi Q7 được nạp.
+- **Thanh toán:** Sandbox thử chấp nhận hoặc từ chối, không chuyển tiền thật.
+
+</ConceptCard>
+
+<ConceptCard title="PROD (chỉ để đối chiếu)">
+
+- **Web:** `shop.example`, build 140.
+- **API / dữ liệu:** Dịch vụ và dữ liệu phục vụ người dùng thật.
+- **Tài khoản được cấp:** Người dùng thật và quyền vận hành, ngoài phạm vi ca thử.
+- **Thanh toán:** Không thử và không có quan sát trong ca này.
+
+</ConceptCard>
+
+</ConceptGrid>
+
+### LOGIN-6: So phiếu giao với bản ghi thao tác
+
+<ConceptGrid>
+
+<ConceptCard title="Phiếu giao và mốc dữ liệu" variant="compact">
+
+- **Nơi được giao:** TEST, `shop-qa.example`, web 142. Tài khoản T-A17 (Người mua).
+- **Mốc dữ liệu TEST:** 08:45 TEST được làm mới. 09:00 nạp xong lô Q7.
+
+</ConceptCard>
+
+<ConceptCard title="Bản ghi thao tác" variant="compact">
+
+- **Nơi đã mở:** 09:05, DEV, `shop-dev.example`, web 144.
+- **Kết quả ghi được:** Mã tài khoản đã nhập là T-A17. Thông báo: “Không thể đăng nhập”.
+
+</ConceptCard>
+
+</ConceptGrid>
+
+**Đọc trên giấy:** Khoanh nơi được giao, mốc Q7 và địa chỉ đã mở. Ghi điều bạn sẽ kiểm tra tiếp và điều vẫn chưa biết. Trên màn hình, bạn có thể đánh dấu căn cứ trong khung bên dưới rồi chọn cách xử lý.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n09-login-context",
+    engineKey: "artifact-inspector",
+    engineVersion: 1,
+    config: {
+      title: "Đối chiếu bối cảnh đăng nhập",
+      steps: [
+        {
+          id: "login-six",
+          mode: "status",
+          context:
+            "Đọc hai bản ghi của LOGIN-6. Đánh dấu chi tiết bạn dùng làm căn cứ rồi chọn bước kiểm tra tiếp theo.",
+          prompt:
+            "Bạn sẽ kiểm tra gì trước khi đánh giá lỗi đăng nhập LOGIN-6?",
+          columns: [
+            {
+              id: "assigned",
+              label: "Phiếu giao và mốc dữ liệu",
+              clauses: [
+                {
+                  id: "assigned-place",
+                  label: "Nơi được giao",
+                  text: "TEST · shop-qa.example · web 142. Tài khoản T-A17 (Người mua).",
+                  regions: [
+                    {
+                      id: "exp-place",
+                      label: "Nơi được giao",
+                      excerpts: ["TEST · shop-qa.example"],
+                    },
+                  ],
+                },
+                {
+                  id: "assigned-lot",
+                  label: "Mốc dữ liệu TEST",
+                  text: "08:45 TEST được làm mới. 09:00 nạp xong lô Q7.",
+                  regions: [
+                    {
+                      id: "exp-data",
+                      label: "Lô dữ liệu TEST",
+                      excerpts: ["09:00 nạp xong lô Q7"],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "observed",
+              label: "Bản ghi thao tác",
+              clauses: [
+                {
+                  id: "opened-place",
+                  label: "Nơi đã mở",
+                  text: "09:05 · DEV · shop-dev.example · web 144.",
+                  regions: [
+                    {
+                      id: "seen-place",
+                      label: "Địa chỉ đã mở",
+                      excerpts: ["DEV · shop-dev.example"],
+                    },
+                  ],
+                },
+                {
+                  id: "login-message",
+                  label: "Kết quả ghi được",
+                  text: "Mã tài khoản đã nhập: T-A17. Thông báo: “Không thể đăng nhập”.",
+                  regions: [
+                    {
+                      id: "seen-message",
+                      label: "Thông báo đăng nhập",
+                      excerpts: ["Không thể đăng nhập"],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          completeEvidence: ["exp-place", "exp-data", "seen-place"],
+          choices: [
+            {
+              id: "repeat-current",
+              label: "Thử lại ngay tại địa chỉ vừa mở",
+              feedback:
+                "Thử lại có thể cho biết thông báo có xuất hiện lần nữa không. Trước hết, hãy xem lần thử vừa rồi có đúng nơi được giao không.",
+              completeFeedback:
+                "Thông báo xuất hiện ở DEV. Lặp lại ở DEV không cho biết T-A17 có đăng nhập được trên TEST sau khi nạp Q7 hay không. Dòng thông báo cũng không cho biết vì sao thao tác bị từ chối.",
+            },
+            {
+              id: "verify-assigned",
+              label: "Đối chiếu nơi được giao, lô dữ liệu và tài khoản rồi thử",
+              feedback:
+                "Đúng hướng. Hãy nối ba chi tiết: nơi ghi trong phiếu, mốc nạp lô dữ liệu và nơi bạn đã mở. Bạn sẽ thấy vì sao cần kiểm tra lại điều kiện thử.",
+              completeFeedback:
+                "Phiếu giao TEST tại shop-qa.example với lô Q7 nạp xong lúc 09:00; lần 09:05 lại ở DEV. Xác nhận build được giao, Q7 và quyền của T-A17 trên TEST rồi thử theo yêu cầu. Chưa có kết quả trên TEST và chưa biết nguyên nhân ở DEV. Chỉ khi điều kiện thử đã đúng mà kết quả vẫn khác yêu cầu đã thống nhất mới có căn cứ ghi sai lệch.",
+            },
+            {
+              id: "report-login",
+              label:
+                "Gửi thông báo cho nhóm đăng nhập và ghi ca này là chưa đạt",
+              feedback:
+                "Có thể lưu nguyên văn điều bạn thấy. Muốn ghi ca không đạt, trước hết phải đối chiếu xem bạn đã thử đúng nơi và điều kiện chưa.",
+              completeFeedback:
+                "Bạn có thể ghi T-A17 bị từ chối ở DEV. Những bản ghi này chưa cho thấy ca TEST với Q7 đã được thực hiện, nên không đủ để đánh dấu LOGIN-6 không đạt hay quy lỗi cho phần xử lý đăng nhập. Nếu tài khoản chưa có hoặc quyền chưa rõ, hãy làm rõ điều kiện trước.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
 
 ### So sánh có kiểm soát khi hai nơi đều nói 1.4.0
 
-Sau ca đăng nhập, nhóm thử mở tính năng gợi ý giao hàng. About của DEV và TEST đều hiện **1.4.0**, nhưng bản ghi lần lượt là **144** và **142**. Thiết kế thử còn ghi DEV mở gợi ý cho hồ sơ thử của đội; TEST chưa mở cho T-A17 và chỉ kiểm tra form thông thường. Không thể báo lỗi “TEST mất nút” chỉ từ việc DEV có nút. Hỏi nơi, build và nhóm tài khoản mà tính năng phải hiện; nếu đang so trình duyệt, giữ cùng vai trò/bộ dữ liệu và dùng trình duyệt đã cấp ở cả hai lượt. Nếu lượt đầu dùng Safari trên điện thoại, lượt sau dùng Chrome trên máy tính, cả trình duyệt lẫn thiết bị đều đã đổi. Ghi rõ hai bối cảnh; chưa thể quy khác biệt cho riêng một yếu tố.
+Lần này đội thử nút gợi ý giao hàng, không dùng kết quả đăng nhập ở trên. Phiếu thử có cả thông tin từ mục **About** (giới thiệu phiên bản), phạm vi mở tính năng và điều nhìn thấy trên màn hình.
+
+<ConceptGrid>
+
+<ConceptCard title="DEV" variant="compact">
+
+- **About:** 1.4.0.
+- **Web build:** 144.
+- **Phạm vi:** Gợi ý mở cho hồ sơ thử của đội.
+- **Quan sát:** Có nút gợi ý giao hàng.
+
+</ConceptCard>
+
+<ConceptCard title="TEST" variant="compact">
+
+- **About:** 1.4.0.
+- **Web build:** 142.
+- **Phạm vi:** Chưa mở gợi ý cho T-A17; theo phiếu, tài khoản này chỉ dùng biểu mẫu thông thường.
+- **Quan sát:** Không có nút gợi ý giao hàng.
+
+</ConceptCard>
+
+</ConceptGrid>
+
+Có nút ở DEV và không có ở TEST chưa phải bằng chứng lỗi: nhãn giống nhau nhưng build và nhóm tài khoản được mở tính năng khác nhau. Khi cần so, hãy xác nhận nơi thử, build, bộ dữ liệu và nhóm nào phải thấy nút theo yêu cầu. Nếu đội dùng **Feature Flag** (thiết lập điều khiển việc mở tính năng), hãy kiểm tra phạm vi của thiết lập đó thay vì đoán từ việc nút có hiện hay không.
+
+Nếu một lần dùng Safari trên điện thoại và lần kia dùng Chrome trên máy tính, bạn đã đổi cả trình duyệt lẫn thiết bị. Muốn kiểm tra ảnh hưởng của trình duyệt, hãy dùng một thiết bị phù hợp được phép thử, giữ nguyên build, môi trường, dữ liệu và vai trò, rồi chỉ đổi trình duyệt nếu có thể. Nếu không giữ được các điều kiện đó, ghi cả hai bối cảnh thay vì quy chênh lệch cho trình duyệt.
 
 ### Thẻ bối cảnh cho một lượt thử
 
-- **Nơi và lúc thử:** môi trường được phép, URL, mốc có múi giờ; chưa rõ thì ghi “chưa xác minh”, không suy từ tên nhánh hay đường dẫn.
-- **Bản và kết nối:** build/phiên bản web đang hoạt động; API hoặc build API nếu được cung cấp; cờ/phạm vi mở tính năng và điều kiện cấu hình liên quan đã được phép biết.
-- **Dữ liệu và người thử:** lô, mốc nạp, vai trò/tài khoản giả, thiết bị và trình duyệt. Ghi dữ kiện đủ đối chiếu, không ghi bí mật.
+- **Ở đâu, khi nào:** môi trường được phép thử, URL, thời gian và múi giờ. Chưa biết thì ghi “chưa xác minh”.
+- **Đang chạy bản nào:** phiên bản và build web đang phục vụ; API và build API nếu có thông tin được phép xem; thiết lập hay nhóm được mở tính năng nếu có liên quan.
+- **Thử với gì:** lô và mốc nạp dữ liệu, mã tài khoản giả và vai trò, thiết bị, trình duyệt, kết quả thực tế. Ghi đủ để người khác so được; không ghi bí mật.
 
-**Chuyển sang đặt lịch:** nhóm dùng cùng TEST cho kiểm thử buổi sáng và UAT buổi chiều, với bộ lịch giả khác nhau. Ca sáng không thấy lịch UAT không chứng minh lỗi đồng bộ. Hỏi nơi và bộ dữ liệu áp dụng cho lịch đã được giao, không dùng hồ sơ bệnh nhân thật làm vật đối chứng.
+Hãy tưởng tượng một ca khác: yêu cầu đã thống nhất rằng tài khoản thử đang hoạt động và được phép đăng nhập khi nhập thông tin hợp lệ. Nếu đã xác nhận đúng nơi và build được giao, lô dữ liệu, tài khoản và quyền, mà lần thử hợp lệ vẫn bị từ chối, bạn có căn cứ ghi kết quả thực tế khác mong đợi. Điều đó chưa chỉ ra nguyên nhân. Nếu tài khoản thử chưa được tạo, quyền chưa rõ hoặc bạn thử nhầm nơi, hãy làm rõ điều kiện trước khi đánh giá ca đăng nhập.
+
+**Chuyển sang đặt lịch:** Cùng TEST được dùng để kiểm thử buổi sáng và nghiệm thu UAT buổi chiều, nhưng hai nhóm được cấp hai bộ lịch giả khác nhau. Không thấy một lịch UAT trong buổi sáng chưa chứng minh lỗi đồng bộ. Hãy hỏi nơi, thời điểm và bộ dữ liệu được giao cho lịch cần kiểm tra, thay vì dùng hồ sơ bệnh nhân thật để đối chiếu.
 
 <LearningBlock kind="takeaways" locale="vi">
 
