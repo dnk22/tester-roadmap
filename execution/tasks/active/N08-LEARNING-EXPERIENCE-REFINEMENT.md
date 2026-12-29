@@ -9,7 +9,7 @@
 
 ## Resume / next action
 
-N07 verified exact Ready non-draft #140 handoff and PO directs leaving it unmerged; N06 terminal integrated. Claim N08 exclusively from fresh dev on its independent branch, RF-01 actual protected baseline/source and render/PDF/behavior independently, then RF-02–07 only after applicable predecessor gates. Preserve QP/PP, exact approved v1.0 and original source scope. No N07/N09 merge/publication or parallel parent implementation.
+N07 #140 remains parked unmerged per PO; N08 is exclusive active parent on Draft #142. Exact integrated product 13c515943438c65a5938399c254f1462b815be0d9e23db0a651ea56307ab9370 has completed scoped independent CP03–09 local evidence; initial official artifact bound below. Complete independent AR08 product review and ER05 audit of frozen report, required exact final Website/Database CI and independent ER06, link final official artifact and PO-approved internal supplementation. No merge/publication, no N09 claim until safe canonical handoff.
 
 ## Checkpoints and verification
 
@@ -39,3 +39,344 @@ RF04 CP05 actual independent A .00 PASS/.01 99.25/.02 99.10, receipt SHA2c68a505
 Actual AR05 isolated product2cbcb2428a6b642f20e0b66b77a9abe4d195857a, tree0f96d3e723306d459bd5550fe8dddc0ce59e7b5f, fingerprint13c515943438c65a5938399c254f1462b815be0d9e23db0a651ea56307ab9370, cumulative patch169,172 B SHA cc2db469f4ee43df64e28be66457c47363ee262da8b64670c72366c6d41600d8. Mít mechanically verified all 12 raw Git blobs, remote identical product tree at 2718a14880111142ad5a35cc0505b4b3b73a05ce. A/B exact reviewed source plus only approved .03 Figure external no-inline+360×508 and actual SVG, Vocabulary. Local build212 HTML/25,439 links, 429 unit +56 docs PASS, 550 checked 0 errors/0 warnings/16 preexisting hints, 700 bank/68 Summary, normal guard478, emitted /_astro/work-item-links.fZ9QrIz6.svg exact SHA6830edbf. Default git diff-check flags 15 intentional Markdown two-space hard breaks .03 (90–92,98–100,106–108,114–116,122–124); exact standard Prettier PASS no semantics changed. Actual local unmodified lesson-quality browser 16/16 PASS; CP-QG10 missing exact bound independent review evidence for all four, not a product PASS. Five heuristic card locations × two locales require exact independent density dispositions. Draft opens for exact CI artifact/evidence capture only.
 
 Actual worker ledger: AR01 n08_rf01_ar01, AR07 n08_rf01_ar07 (baseline, independent technical design/feasibility then integrated QA), AR02 n08_rf02_ar02_a/b (R0/R1), distinct AR06 n08_rf02_ar06_a/b (CP03 R0/R1), AR03 n08_rf03_ar03_a/b (CP04 R0/R1, A sole vocabulary producer), distinct AR06 n08_rf03_ar06_a/b (CP04 source/visual/CP08), AR04 n08_rf04_ar04_a/b (actual visual proof/one isolated existing SVG prototype), AR05 n08_rf04_ar05 (sole isolated integration). Requested GPT-6.2 Sol Ultra actual launch confirmed; runtime model/effort UNKNOWN, no fallback assumed. Actual independent reviews separated from production. No child remote/Hosted write. Current active integrated technical CP06/07/09 and CP08 expert/sanitized learner packet verification; fresh learner actual not yet launched. RF07 AR08 product, execution audit, exact CI and owner acceptance pending. No merge/publication or N09 claim. 
+
+
+## RF05/RF06 actual final scoped independent evidence
+
+- **A CP08 expert PASS:** .00 orientation, .01 99.55, .02 99.35. Independent AR06 receipt 20,732 B SHA256 33bb69739f743f5f4fff2a558414781a6cebdf25e53d8a83653d7278f93e4675; actual integrated source, VI/EN body hashes and four actual PDF pages, all outcomes assessed. Original producer A packet b35f5a8… rejected **before** dispatch because Summary direct recall exposed reserved keys and omitted neutral routes. Independently corrected web-only 17,838 B SHA e6d11aead6a58e8e6a58f293c2f4f8d006476ee96ea9ab6ec26a7cae7de18746, adjudication receipt 6,983 B SHA33c22e59550df4e7771967bc44b238d9eaf06ee077eeb55121537dda10fee3de; retains visible worked teaching, eight neutral prompts and exact G12/B14/T1/AC/24h, 20/20 positive, 18/18 exclusion checks, no hidden feedback/SSR/other scope. Locked actual probe-only 7,273 B SHA131e1cfbf24653b8a2c5cc1ea2ed2ab57d28795331c6470b63cfc8c85b4af807, separate restricted expert key never dispatched. Actual standalone fresh context n08_fresh_learner_a received manually relayed approved teaching and nine probes only, requested Sol6.2 Ultra, no observed tool use, actual model/effort, strict permissions/isolation and postdispatch exact byte identity UNKNOWN. Actual raw unedited response 9,942 B (SHA5f5ea4e7… in reviewer receipt), 9/9 returned, 28 groups 26 sufficient/2 nonmaterial partial, zero unsupported/material gap, no learner/human empirical PASS. No relaunch/no posthoc probe changes.
+- **B CP08 expert PASS:** .03 99.45, .04 99.65, independent AR06 receipt 15,771 B SHA caf71cfd39d038f93046ae72d3f8282940b10caa18d5772af05fd7ab38452c37. B exact learner packet 23,403 B SHA85ebeb3565038b93dd1c8b23ccb1491aaab80fe5a78bfe2d57436f5a8bd908db independently verified 109 selected rendered teaching units and 35 Summary lines, 28 positive/30 negative; REF11 reserved worksheet/widget/feedback, BOOK stem/model/rubric/recall and raw SSR absent, generic handoff/log/DIS31/board teaching present. Locked 8,404 B probe text SHA95d104526d868e0d4c22af44d473e9f4ca4cc027e65d3687735253dc920a7b8d, restricted key separate. Actual fresh context n08_fresh_learner_b received manually relayed approved teaching and eight locked probes only; no observed tools/contamination, strict isolation, actual model/effort and postdispatch byte digest UNKNOWN. Actual returned raw 10,642 B SHA bc91748fd9f77ac71ce1db29a7295752feb93366e2c3833c1eb7d4728be63e12; 4 sufficient/4 ancillary partial probes, 8/8 core supported, zero unsupported/material learning gap. No human/empirical score or strict isolation PASS. No relaunch.
+- **Independent AR07 integrated CP06/07/09 local changed product PASS** exact fingerprint13c515943438c65a5938399c254f1462b815be0d9e23db0a651ea56307ab9370. Receipt17,165 B SHA c2c45e5f4e5522d4595bc6f7d612f591af57c330b2659004512604440f4b27ab, 348 validated evidence paths SHA a55f20fcb1b708697b9aadae80ce32da49b54de7a064f6963fd04539a6d3c137. 80/80 actual response/width/theme/locale, 34/34 direct anchors, 12 local links, 8 nav actions, 198/198 active finite observations, six repeat/reset/independent/reload/storage checks and two delayed hydration focus checks; four native BOOK and six actual dark noJS contexts, 12/15/29 disclosed feedback checks. B .03 print first assertion split hyphen at line break in PDF, focused normalized harness rerun actual29/29 both locales. Four Summary v1 VI/EN pairwise text/pixel identical, 8 distinct A4 pages visually inspected. Actual current isolated Quiz fixture PASS; shared earlier Practice partial failure unchanged, actual initial DB CI browser tested Practice and success (not proof cause). No unintended source, real user data, Hosted mutation or new flow. Actual integrated before/after visible word counts 349/1364/1357/1539/1429 → 314/1256/1434/1650/1470, same-method 1440 VI light, estimates65 min separate; not quota. Ten precise density diagnostics from five card groups scoped actual visual independent AR06/07 nonmaterial; keep exact IDs/rationales below. Standard background-off/noJS/top normal print readable; actual optional backgrounds-ON dark contrast and arbitrary-scroll sticky shared issues reproduced baseline, not claimed globally PASS or waived.
+- Initial official candidate [Website CI52507878996](https://github.com/dnk22/tester-roadmap/actions/runs/52507878996) tested merge b8feacb9edb1c3dc76c78c21b8ddd5b864255e1b, source head add9a0121aa79d154b1d47ceb17c985dd7aa7cd4, base c9ef800252a52238f6ec15cdfbbc210d8fa2bf3a. [Database CI52507878974](https://github.com/dnk22/tester-roadmap/actions/runs/52507878974) SUCCESS4/4 incl browser. Website overall FAIL: four exact candidate units only CP-QG07/08 missing bound independent receipt, separate actual synthetic F04 B03 cold resize failure (f04-proof-runtime.mjs:22 → state-transition-proof.mjs:44/788/833 → smoke.mjs:641, 0!==1 geometry-ready selector). Exact fixture/source unchanged, no proven timing root cause or waiver; subsequent required candidate will rerun automatically, no separate retry or CI edit. Initial official [candidate artifact18138412912](https://github.com/dnk22/tester-roadmap/actions/runs/52507878996/artifacts/18138412912) 23,127,182 B SHA62cf19e3a1ee8007bc8f46c77d29bb093421b34f83eefd72fe33cc8b629b5e52, 205 CRC clean entries/204 referenced checksums, manifest c275ad84492e3cdc618834391d94a8d558abda9d00864d0f5f9f528342ea8bc1, exact four source/Summary/resource/PDF/8 route hashes, 10 diagnostics, 16 actual official browser PASS; all 4 PDF layout texts and eight 115dpi rasters equal local reviewed PDFs despite metadata. Exact independent binding map 17,557 B SHA816ca047aa169da8b5a975044c1b104fa1ac486d2a2e86f512411476a679d0e0, reconciliation SHAa181719caf4ef2ce27c703cbaac5101767123e26cd217338ee3ce17e470eeb69. No actual Overview/Quiz in official archive; local after Overview and protected Quiz + actual local fixture retained per explicit PO supplemental scope. No fake full official coverage or owner access claim; direct final artifact after CI.
+
+## Execution Report (ER-01–06)
+
+### Agent Registry
+Actual requested GPT-6.2 Sol Ultra selected for all enumerated children, actual model/effort/runtime telemetry UNKNOWN. No fallback to unauthorized Work/Codex. Unique actual instance identifiers: n08_rf01_ar01 (source), n08_rf01_ar07 (independent technical baseline/feasibility/integrated QA); n08_rf02_ar02_a/b (design), n08_rf02_ar06_a/b (independent design); n08_rf03_ar03_a/b (authors; A also sole isolated Vocabulary proposal), n08_rf03_ar06_a/b (independent authored/visual/CP08 review, A also independent Vocabulary), n08_rf04_ar04_a/b (visual producers), n08_rf04_ar05 (sole isolated integrator), n08_fresh_learner_a/b (actual fresh-context attempts), n08_final_ar08 (independent final review and distinct execution audit). Mít coordinates exclusively. Peak ≥4 active in the observed production/review overlap; precise runtime maximum not independently instrumented.
+
+### Assignment Log
+RF01 at actual claim c9ef800: AR01 source and AR07 actual baseline; AR02 A/B preparation only until verified 80 before states and four Summary downloads (shared Practice separately partial). RF02 A/B R0→R1 design, independent AR06/07 R0 RETRY grounds and verified R1 correction above, then AR03 A/B source-level drafts. B R1 CP04 after 3 bounded corrections, A R1 after 2 bounded corrections, distinct independent AR06 reviewed each exact draft. AR03 A separately authored Vocabulary proposal after both CP04; independent AR06 A verified exact unique terms and read-only merge compatibility with parked #140. AR04 actual B existing SVG prototype and A native representation proof after scoped CP04; separate AR06 visual review and AR07 actual preintegration after frozen evidence, optional shared print issues actually reproduced. AR05 sole isolated writer after CP03/04/05 and preintegration CP06 PASS, exact 12 paths, approved B asset emission bind only; builds/tests/visual evidence producer self-check. Actual independent AR07 integrated tests and AR06 A/B CP08 expert/locked probes/packet verification (A original prelaunch rejected) then Mít actual two fresh learner launches; raw returns forwarded verbatim as received to separate independent experts, no self-evaluation or retry. Actual final independent AR08 product reviewer separate; exact report audit pending. See checkpoint paragraphs for immutable input/candidate and actual receipt identity, role outcomes and findings.
+
+### Role Compliance
+Mít selected admitted parent and branch from verified dev, atomically claimed index/record, routed and coordinated workers, recorded exact evidence, and mechanically materialized 12 reviewed Git blobs/object/tree and own record to same branch; no substantive research, writing, testing, independent review or acceptance. Children performed scoped professional tasks in isolated workspaces or read-only review, no authoritative Git, remote/Hosted/DB or PROD write. A/B producer scopes separate; one integrator; Vocabulary single proposal owner. Expert reviewers independent of all corresponding producer work. No shared code, engine/fixture/CI/guard or dependency edits, no new curriculum/Quiz/Practice scope.
+
+### Workflow Compliance
+Pinned L0/L1 AGENTS/context/CD and exact task approval; read-only docs:tasks c9ef800, CAP-CP-HANDOFF and role routes, all eight applicable conditional standards resolved for actual role assignments; explicit CP Quick Guide and relevant role/skill. Actual review-gated progression RF01→RF02→RF03→RF04→RF05/RF06; independent preparation before dependencies allowed but no final storyboard until baseline release. Exact scope corrections kept distinct, no repeated research. CP03→CP04→CP05/preintegration CP06→CP07→CP08/09 actual gate receipts above; official initial machine evidence discovered missing receipt bindings, current four fences bind independent evidence to immutable compatible archive and product. RF07 exact final CI and ER06 still pending. Prior N07 parked only; no overlapping parent or N09 claim. Exact workflow/spec and user authority preserved.
+
+### Independence Audit
+All independent reviewers named separate from producer; same nonauthor AR07 may cover compatible independent baseline, technical, exact QA/rebind. AR06 A/B independent domain scope and raw learner adjudication; no Mít verdict or private key to learners. Actual fresh-context learners fork none and no observed tool calls, packet content reviewed and approved before launch; strict tool/context isolation, actual model/effort and postdispatch bytes unverified. No human learner or empirical acceptance, no score inflation. A raw and B raw returned unedited, no relaunch. AR08 product and subsequent frozen ER05 audit are separate actual assignments; exact final ER06 independent technical follows CI.
+
+### Deviations
+Initial actual RF01 transport loss affected per-row JSON of 60 grouped successes, actual remaining 20 reverified, no fabricated per-row evidence. Owner MP exact baseline artifact absent, PO expressly allowed actual internal supplemental evidence, still link-first final artifact. Preexisting optional print contrast and arbitrary-scroll shell problems objectively reproduced baseline, ordinary print scope legible, no unauthorized shared fix or hidden waiver. Exact local shared Practice fixture partial/fail at line282; actual initial DB browser PASS, cause of local fail unknown; no repeated unchanged retry. Initial PR Website candidate missing machine bindings and separate unchanged F04 synthetic B03 fixture failed; no claim green or new shared source change. Initial producer .03 print harness assertion corrected only normalization of actual PDF wrap, focused retest actual29/29 both locales. A producer packet rejected before launch, replacement reviewed and raw learner returns adjudicated. All scope corrections are bounded R1 of prior reviewer findings; no new task/scope. Inherited nonmaterial print tail and feedback punctuation cosmetic disclosed. Actual 15 Markdown hard break warnings intended, standard formatting PASS. No PROD/Hosted/release or merge. Final exact CI and independently audited Execution Report remain mandatory.
+
+## Independent RF07 Product review (actual; ER05 and final CI distinct)
+
+Independent AR08 n08_final_ar08 **PRODUCT PASS**, exact local2cbcb2428a6b642f20e0b66b77a9abe4d195857a and remote fingerprint13c515943438c65a5938399c254f1462b815be0d9e23db0a651ea56307ab9370. Actual independent product receipt 11,949 UTF-8 B SHA256 417ad45384e3cccd19e29b2f3ccc4c37aa62dce420ee306f28b21f95510ee6ec. Recomputed 12/12 before/after sources, 9/9 frontmatter,4/4 objectives, four banks and protected whole trees exact, 4 units/8 route identities, all 8 actual PDF pages and representative desktop/mobile/typed feedback/native reveal independently viewed. Zero material product findings, only P3 inherited shared i18n 'em chọn' instruction outside scoped content; no change. Standard top/background-off print accepted scoped; shared optional/scrolled print and baseline Practice/initial F04 fixture limits retained. Product verdict is distinct from ER05 audit of this exact frozen report and final exact CI/ER06/MP owner access/PO acceptance; those remain pending.
+
+## Active exact four-unit machine receipts
+
+```lesson-quality
+{
+  "unit": "newbie-n08-project-roles:vi",
+  "mode": "lesson",
+  "candidate": "add9a0121aa79d154b1d47ceb17c985dd7aa7cd4",
+  "product": "13c515943438c65a5938399c254f1462b815be0d9e23db0a651ea56307ab9370",
+  "source": "7f61651b356706247e6b57cf35ed25e7a79422fd2945aa5d607e07cbd22e0299",
+  "summary": "caa8c144bb6c56bf693b39e667cf7d5449c63ddbf7ee3e7bf740a4d16a486ba9",
+  "rendered": {
+    "/learn/newbie/software-development-organization/project-roles/": "02276e6100fbf22c9da925b2abc1c3b3344075b2cd20a6c0a895813ee493ed76",
+    "/en/learn/newbie/software-development-organization/project-roles/": "02276e6100fbf22c9da925b2abc1c3b3344075b2cd20a6c0a895813ee493ed76"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52507878996/artifacts/18138412912",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "4fedfc1a62577ba5869367a66f3ecea0e528e1b9b54f68eb38d49eced97a3a47",
+    "observation": "Exact official downloadable Summary, independent actual 2 A4 pages inspected, layout text and pixels equivalent to exact reviewed local UI download. Complete standalone teaching and worked example retained, no accidental reserved feedback/model disclosure; answer-hidden learner packet separately verified."
+  },
+  "producers": [
+    "n08_rf02_ar02_a",
+    "n08_rf03_ar03_a",
+    "n08_rf04_ar04_a",
+    "n08_rf04_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "n08_rf02_ar06_a",
+      "result": "PASS",
+      "observation": "Actual independent bounded RF02 design 99.70; scoped R0 findings corrected and reviewed R1, original outcome and approved representation/action plan retained."
+    },
+    "CP-04": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Independent exact RF03 R1 authored source and actual standalone Summary/PDF 99.60; bounded corrections closed, accepted teaching/protected outcomes retained through integrated product."
+    },
+    "CP-05": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Independent actual visual-semantic learning-fit 99.25 on reviewed native visuals and paper alternatives; ordinary background-OFF/top print legible, inherited optional background-ON and arbitrary-scroll limitations explicitly retained."
+    },
+    "CP-06": {
+      "reviewer": "n08_rf01_ar07",
+      "result": "PASS",
+      "observation": "Independent exact preintegration feasibility and actual integrated native/registered action/asset/keyboard/fallback/standard-print checks PASS; same compiled product and exact emitted SVG, no shared engine/CSS/guard change; no generic print waiver."
+    },
+    "CP-08": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Independent exact integrated expert CP08 99.55 with actual rendered teaching, feedback and PDF/protected Quiz alignment. Actual fresh answer-hidden synthetic attempt 26 sufficient/2 ancillary partial criterion groups, 9/9 probes, no material teaching gap. Strict isolation, actual model/effort and exact postdispatch bytes UNKNOWN; no empirical learner or human PASS claim."
+    },
+    "CP-09": {
+      "reviewer": "n08_rf01_ar07",
+      "result": "PASS",
+      "observation": "Independent exact local changed product CP06/07/09 PASS: 80 responsive states,34 direct anchors,198 finite observations, native/JS/noJS/repeat/reset/keyboard/focus/independence and 4 actual Summary PDFs; initial official 16 browser states PASS, four PDF layout/raster equivalent and source/render/resource exact. PO-authorized internal Overview/Quiz supplement. Official first candidate missing bound receipts and separate unchanged F04 fixture failed; final exact CI mandatory and distinct."
+    }
+  },
+  "density": {
+    "97ed8f2c35d32533c5f287b6fc958c1ea6f2f87baa9fa6904db6079d870b98ed": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Actual section cùng-làm-một-tính-năng-giao-nhanh, diagnostic 358 words, max actual paragraph 83. Actual 4 parallel bordered contribution groups (Nhu cầu và ưu tiên, Quy tắc và mẫu màn hình, Bản chạy và kết quả, Mốc và điều kiện thử), with 61/63/58/88 whitespace words per card, max paragraph 83. One explicit common goal before, QA distinction after. 320px stacks cards with 12px gap; 1440px two columns. No single uninterrupted 358-word wall. Splitting the nested roles into unrelated lines or moving QA away would obscure shared goal and role/authority distinction; preserve units.",
+      "rationale": "Actual 4 parallel bordered contribution groups (Nhu cầu và ưu tiên, Quy tắc và mẫu màn hình, Bản chạy và kết quả, Mốc và điều kiện thử), with 61/63/58/88 whitespace words per card, max paragraph 83. One explicit common goal before, QA distinction after. 320px stacks cards with 12px gap; 1440px two columns. No single uninterrupted 358-word wall. Splitting the nested roles into unrelated lines or moving QA away would obscure shared goal and role/authority distinction; preserve units."
+    },
+    "1d35f59ede21bb4bc451071db171c321531bbef86c349e5c2e8016901e8a2dc7": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Actual section ba-câu-hỏi-dành-cho-ba-vai-trò-dễ-nhầm, diagnostic 254 words, max actual paragraph 90. Actual 3 labeled comparison cards Product Manager/Product Owner/Project Manager, 30/34/30 words, desktop three columns/mobile single column, 12px gap. Separate clarification and worked competing priorities paragraphs (max90), not an uninterrupted 254-word wall. Cutting the acronym ambiguity or authority boundary would weaken the three-role distinction; no arbitrary paragraph split.",
+      "rationale": "Actual 3 labeled comparison cards Product Manager/Product Owner/Project Manager, 30/34/30 words, desktop three columns/mobile single column, 12px gap. Separate clarification and worked competing priorities paragraphs (max90), not an uninterrupted 254-word wall. Cutting the acronym ambiguity or authority boundary would weaken the three-role distinction; no arbitrary paragraph split."
+    },
+    "72374c0c7916d450dfeb6c544a471cc4ff267e9fa8aa2389000144742d1ea505": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Actual section cùng-làm-một-tính-năng-giao-nhanh, diagnostic 358 words, max actual paragraph 83. Actual 4 parallel bordered contribution groups (Nhu cầu và ưu tiên, Quy tắc và mẫu màn hình, Bản chạy và kết quả, Mốc và điều kiện thử), with 61/63/58/88 whitespace words per card, max paragraph 83. One explicit common goal before, QA distinction after. 320px stacks cards with 12px gap; 1440px two columns. No single uninterrupted 358-word wall. Splitting the nested roles into unrelated lines or moving QA away would obscure shared goal and role/authority distinction; preserve units.",
+      "rationale": "Actual 4 parallel bordered contribution groups (Nhu cầu và ưu tiên, Quy tắc và mẫu màn hình, Bản chạy và kết quả, Mốc và điều kiện thử), with 61/63/58/88 whitespace words per card, max paragraph 83. One explicit common goal before, QA distinction after. 320px stacks cards with 12px gap; 1440px two columns. No single uninterrupted 358-word wall. Splitting the nested roles into unrelated lines or moving QA away would obscure shared goal and role/authority distinction; preserve units."
+    },
+    "8d8ea6f7157d2f979e06ae98dd24eb74b2bab87f7789e4c128e3859c1ff27f36": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Actual section ba-câu-hỏi-dành-cho-ba-vai-trò-dễ-nhầm, diagnostic 254 words, max actual paragraph 90. Actual 3 labeled comparison cards Product Manager/Product Owner/Project Manager, 30/34/30 words, desktop three columns/mobile single column, 12px gap. Separate clarification and worked competing priorities paragraphs (max90), not an uninterrupted 254-word wall. Cutting the acronym ambiguity or authority boundary would weaken the three-role distinction; no arbitrary paragraph split.",
+      "rationale": "Actual 3 labeled comparison cards Product Manager/Product Owner/Project Manager, 30/34/30 words, desktop three columns/mobile single column, 12px gap. Separate clarification and worked competing priorities paragraphs (max90), not an uninterrupted 254-word wall. Cutting the acronym ambiguity or authority boundary would weaken the three-role distinction; no arbitrary paragraph split."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "newbie-n08-requirements-acceptance-criteria:vi",
+  "mode": "lesson",
+  "candidate": "add9a0121aa79d154b1d47ceb17c985dd7aa7cd4",
+  "product": "13c515943438c65a5938399c254f1462b815be0d9e23db0a651ea56307ab9370",
+  "source": "6955f5d4889779526189e6aba436ecc393f5cd3bbd9981639c3285022a47a935",
+  "summary": "4b9ac3bc8b765a1db3acdf0868ccca6fe72fa1d9022a05b8bb922d85e6344419",
+  "rendered": {
+    "/learn/newbie/software-development-organization/requirements-acceptance-criteria/": "28d273403757f4f6b3b8921e173a1ceb8d74b5444bc9ca400acff555cd5bd9c0",
+    "/en/learn/newbie/software-development-organization/requirements-acceptance-criteria/": "28d273403757f4f6b3b8921e173a1ceb8d74b5444bc9ca400acff555cd5bd9c0"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52507878996/artifacts/18138412912",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "664b36f43a40d80c69a38d09963df6e2eb50bb83415e385090ae6aae142e4d5e",
+    "observation": "Exact official downloadable Summary, independent actual 2 A4 pages inspected, layout text and pixels equivalent to exact reviewed local UI download. Complete standalone teaching and worked example retained, no accidental reserved feedback/model disclosure; answer-hidden learner packet separately verified."
+  },
+  "producers": [
+    "n08_rf02_ar02_a",
+    "n08_rf03_ar03_a",
+    "n08_rf04_ar04_a",
+    "n08_rf04_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "n08_rf02_ar06_a",
+      "result": "PASS",
+      "observation": "Actual independent bounded RF02 design 99.70; scoped R0 findings corrected and reviewed R1, original outcome and approved representation/action plan retained."
+    },
+    "CP-04": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Independent exact RF03 R1 authored source and actual standalone Summary/PDF 99.40; bounded corrections closed, accepted teaching/protected outcomes retained through integrated product."
+    },
+    "CP-05": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Independent actual visual-semantic learning-fit 99.10 on reviewed native visuals and paper alternatives; ordinary background-OFF/top print legible, inherited optional background-ON and arbitrary-scroll limitations explicitly retained."
+    },
+    "CP-06": {
+      "reviewer": "n08_rf01_ar07",
+      "result": "PASS",
+      "observation": "Independent exact preintegration feasibility and actual integrated native/registered action/asset/keyboard/fallback/standard-print checks PASS; same compiled product and exact emitted SVG, no shared engine/CSS/guard change; no generic print waiver."
+    },
+    "CP-08": {
+      "reviewer": "n08_rf03_ar06_a",
+      "result": "PASS",
+      "observation": "Independent exact integrated expert CP08 99.35 with actual rendered teaching, feedback and PDF/protected Quiz alignment. Actual fresh answer-hidden synthetic attempt 26 sufficient/2 ancillary partial criterion groups, 9/9 probes, no material teaching gap. Strict isolation, actual model/effort and exact postdispatch bytes UNKNOWN; no empirical learner or human PASS claim."
+    },
+    "CP-09": {
+      "reviewer": "n08_rf01_ar07",
+      "result": "PASS",
+      "observation": "Independent exact local changed product CP06/07/09 PASS: 80 responsive states,34 direct anchors,198 finite observations, native/JS/noJS/repeat/reset/keyboard/focus/independence and 4 actual Summary PDFs; initial official 16 browser states PASS, four PDF layout/raster equivalent and source/render/resource exact. PO-authorized internal Overview/Quiz supplement. Official first candidate missing bound receipts and separate unchanged F04 fixture failed; final exact CI mandatory and distinct."
+    }
+  },
+  "density": {}
+}
+```
+
+```lesson-quality
+{
+  "unit": "newbie-n08-team-collaboration:vi",
+  "mode": "lesson",
+  "candidate": "add9a0121aa79d154b1d47ceb17c985dd7aa7cd4",
+  "product": "13c515943438c65a5938399c254f1462b815be0d9e23db0a651ea56307ab9370",
+  "source": "5b00b2b78713b303bda06eea259bd881cb9e15a9df03e43d22951b62985ebc90",
+  "summary": "fdaf304c949e8dfcdeca8506c8a43e14d30fe3f692a976c1fd1a172abd9ee44a",
+  "rendered": {
+    "/learn/newbie/software-development-organization/team-collaboration/": "fc44692d1d0d95e90b0133fe5607b5d1478820a57db67a37d75ab704120d4fc8",
+    "/en/learn/newbie/software-development-organization/team-collaboration/": "fc44692d1d0d95e90b0133fe5607b5d1478820a57db67a37d75ab704120d4fc8"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52507878996/artifacts/18138412912",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "e9eb7cdd3e12a8be8d252334ebc595a0e258ba42029d13d299683b800d486cf1",
+    "observation": "Exact official downloadable Summary, independent actual 2 A4 pages inspected, layout text and pixels equivalent to exact reviewed local UI download. Complete standalone teaching and worked example retained, no accidental reserved feedback/model disclosure; answer-hidden learner packet separately verified."
+  },
+  "producers": [
+    "n08_rf02_ar02_b",
+    "n08_rf03_ar03_b",
+    "n08_rf04_ar04_b",
+    "n08_rf04_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "n08_rf02_ar06_b",
+      "result": "PASS",
+      "observation": "Actual independent bounded RF02 design 99.20; scoped R0 findings corrected and reviewed R1, original outcome and approved representation/action plan retained."
+    },
+    "CP-04": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Independent exact RF03 R1 authored source and actual standalone Summary/PDF 99.70; bounded corrections closed, accepted teaching/protected outcomes retained through integrated product."
+    },
+    "CP-05": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Independent actual visual-semantic learning-fit 99.25 on reviewed native visuals and actual existing SVG/native presentation; ordinary background-OFF/top print legible, inherited optional background-ON and arbitrary-scroll limitations explicitly retained."
+    },
+    "CP-06": {
+      "reviewer": "n08_rf01_ar07",
+      "result": "PASS",
+      "observation": "Independent exact preintegration feasibility and actual integrated native/registered action/asset/keyboard/fallback/standard-print checks PASS; same compiled product and exact emitted SVG, no shared engine/CSS/guard change; no generic print waiver."
+    },
+    "CP-08": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Independent exact integrated expert CP08 99.65 with actual rendered teaching, feedback and PDF/protected Quiz alignment. Actual fresh answer-hidden synthetic attempt 4 sufficient/4 ancillary partial probes, 8/8 core supported, no material teaching gap. Strict isolation, actual model/effort and exact postdispatch bytes UNKNOWN; no empirical learner or human PASS claim."
+    },
+    "CP-09": {
+      "reviewer": "n08_rf01_ar07",
+      "result": "PASS",
+      "observation": "Independent exact local changed product CP06/07/09 PASS: 80 responsive states,34 direct anchors,198 finite observations, native/JS/noJS/repeat/reset/keyboard/focus/independence and 4 actual Summary PDFs; initial official 16 browser states PASS, four PDF layout/raster equivalent and source/render/resource exact. PO-authorized internal Overview/Quiz supplement. Official first candidate missing bound receipts and separate unchanged F04 fixture failed; final exact CI mandatory and distinct."
+    }
+  },
+  "density": {
+    "9386a7c51b5845ef3fe5f2a0f5026f4b29f2326cac24f2103b3719ca8fb775e6": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Actual section vì-sao-nhóm-cần-thống-nhất-cách-tính, diagnostic 283 words, max actual paragraph 76. Actual 4 contribution cards BA/Designer/Developer/Tester (42/20/23/29 words), common customer goal before, shared responsibility/authority and distinct artifact evidence after (max76). Mobile 1/desktop 2 columns, 12px gap. Separating these parallel contributions into unrelated prose would break observation vs rule continuity; retaining concrete DIS-31/R1 and B23 preserves essential context.",
+      "rationale": "Actual 4 contribution cards BA/Designer/Developer/Tester (42/20/23/29 words), common customer goal before, shared responsibility/authority and distinct artifact evidence after (max76). Mobile 1/desktop 2 columns, 12px gap. Separating these parallel contributions into unrelated prose would break observation vs rule continuity; retaining concrete DIS-31/R1 and B23 preserves essential context."
+    },
+    "b05ee263b40f32cb7ffe6d9a5f0b6341984b4c349a495c4b688dc8b429269273": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Actual section cùng-một-giỏ-hai-cách-hiểu, diagnostic 286 words, max actual paragraph 82. Actual 2 bordered contrasting cards before/after automated discount (20/21 words), same 220k→190k amounts; distinct preceding observation, two follow-up paragraphs and worked handoff blockquote, max82. Mobile stacked/desktop two columns, gap12px. The alternatives are side-by-side where space permits and materially clarify threshold comparison; deleting the caveat or example would collapse assumption/decision/observation distinction. 286-word run aggregates separate representations.",
+      "rationale": "Actual 2 bordered contrasting cards before/after automated discount (20/21 words), same 220k→190k amounts; distinct preceding observation, two follow-up paragraphs and worked handoff blockquote, max82. Mobile stacked/desktop two columns, gap12px. The alternatives are side-by-side where space permits and materially clarify threshold comparison; deleting the caveat or example would collapse assumption/decision/observation distinction. 286-word run aggregates separate representations."
+    },
+    "eea5ec50b0b91998d3eff2566247ae7239d4fbf0f2e0dfade92e5c5562ccaed5": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Actual section vì-sao-nhóm-cần-thống-nhất-cách-tính, diagnostic 283 words, max actual paragraph 76. Actual 4 contribution cards BA/Designer/Developer/Tester (42/20/23/29 words), common customer goal before, shared responsibility/authority and distinct artifact evidence after (max76). Mobile 1/desktop 2 columns, 12px gap. Separating these parallel contributions into unrelated prose would break observation vs rule continuity; retaining concrete DIS-31/R1 and B23 preserves essential context.",
+      "rationale": "Actual 4 contribution cards BA/Designer/Developer/Tester (42/20/23/29 words), common customer goal before, shared responsibility/authority and distinct artifact evidence after (max76). Mobile 1/desktop 2 columns, 12px gap. Separating these parallel contributions into unrelated prose would break observation vs rule continuity; retaining concrete DIS-31/R1 and B23 preserves essential context."
+    },
+    "a4eade440f5ab38092b1306d9a72c17c34e2038dce1044de01d486393af74a4c": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Actual section cùng-một-giỏ-hai-cách-hiểu, diagnostic 286 words, max actual paragraph 82. Actual 2 bordered contrasting cards before/after automated discount (20/21 words), same 220k→190k amounts; distinct preceding observation, two follow-up paragraphs and worked handoff blockquote, max82. Mobile stacked/desktop two columns, gap12px. The alternatives are side-by-side where space permits and materially clarify threshold comparison; deleting the caveat or example would collapse assumption/decision/observation distinction. 286-word run aggregates separate representations.",
+      "rationale": "Actual 2 bordered contrasting cards before/after automated discount (20/21 words), same 220k→190k amounts; distinct preceding observation, two follow-up paragraphs and worked handoff blockquote, max82. Mobile stacked/desktop two columns, gap12px. The alternatives are side-by-side where space permits and materially clarify threshold comparison; deleting the caveat or example would collapse assumption/decision/observation distinction. 286-word run aggregates separate representations."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "newbie-n08-work-organization:vi",
+  "mode": "lesson",
+  "candidate": "add9a0121aa79d154b1d47ceb17c985dd7aa7cd4",
+  "product": "13c515943438c65a5938399c254f1462b815be0d9e23db0a651ea56307ab9370",
+  "source": "4afdff41c8f990fc85ee813ca854c671d3b29cb0b0186d7a9ab002c12eba4937",
+  "summary": "11db61ec0d919a413ea5c88e44ffc4f8db21d7ef043e0db91e54d88794076728",
+  "rendered": {
+    "/learn/newbie/software-development-organization/work-organization/": "c39194c4e719dd906baea69d7fca9fb2fb5579a99ca54605686ff69567fb1c60",
+    "/en/learn/newbie/software-development-organization/work-organization/": "c39194c4e719dd906baea69d7fca9fb2fb5579a99ca54605686ff69567fb1c60"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52507878996/artifacts/18138412912",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "a9f317996e310d424a97705e75d453ee9df43701c6fabdfcefad66d9b55a70a7",
+    "observation": "Exact official downloadable Summary, independent actual 2 A4 pages inspected, layout text and pixels equivalent to exact reviewed local UI download. Complete standalone teaching and worked example retained, no accidental reserved feedback/model disclosure; answer-hidden learner packet separately verified."
+  },
+  "producers": [
+    "n08_rf02_ar02_b",
+    "n08_rf03_ar03_b",
+    "n08_rf04_ar04_b",
+    "n08_rf04_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "n08_rf02_ar06_b",
+      "result": "PASS",
+      "observation": "Actual independent bounded RF02 design 99.00; scoped R0 findings corrected and reviewed R1, original outcome and approved representation/action plan retained."
+    },
+    "CP-04": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Independent exact RF03 R1 authored source and actual standalone Summary/PDF 99.70; bounded corrections closed, accepted teaching/protected outcomes retained through integrated product."
+    },
+    "CP-05": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Independent actual visual-semantic learning-fit 99.35 on reviewed native visuals and actual existing SVG/native presentation; ordinary background-OFF/top print legible, inherited optional background-ON and arbitrary-scroll limitations explicitly retained."
+    },
+    "CP-06": {
+      "reviewer": "n08_rf01_ar07",
+      "result": "PASS",
+      "observation": "Independent exact preintegration feasibility and actual integrated native/registered action/asset/keyboard/fallback/standard-print checks PASS; same compiled product and exact emitted SVG, no shared engine/CSS/guard change; no generic print waiver."
+    },
+    "CP-08": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Independent exact integrated expert CP08 99.45 with actual rendered teaching, feedback and PDF/protected Quiz alignment. Actual fresh answer-hidden synthetic attempt 4 sufficient/4 ancillary partial probes, 8/8 core supported, no material teaching gap. Strict isolation, actual model/effort and exact postdispatch bytes UNKNOWN; no empirical learner or human PASS claim."
+    },
+    "CP-09": {
+      "reviewer": "n08_rf01_ar07",
+      "result": "PASS",
+      "observation": "Independent exact local changed product CP06/07/09 PASS: 80 responsive states,34 direct anchors,198 finite observations, native/JS/noJS/repeat/reset/keyboard/focus/independence and 4 actual Summary PDFs; initial official 16 browser states PASS, four PDF layout/raster equivalent and source/render/resource exact. PO-authorized internal Overview/Quiz supplement. Official first candidate missing bound receipts and separate unchanged F04 fixture failed; final exact CI mandatory and distinct."
+    }
+  },
+  "density": {
+    "913445101eeb4cf100e971f34069ea748de8fe5b1896c14504a74dc6cbf52942": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Actual section bảng-đang-nói-việc-nào-cần-chờ, diagnostic 500 words, max actual paragraph 88. Actual 5 separate ticket record cards GI-12/T11/BUG-27/PAY-20/SB-3 with repeated status/priority/reporter/assignee/evidence labels and 41/34/44/39/53 words, mobile 1 and desktop 3 columns, 12px gap; four explanatory paragraphs before/after, max88. The static board makes status and scope comparable; flattening records or omitting linked evidence would weaken work-item and blocker reasoning. 500 is a counting aggregation, not a wall of uninterrupted text.",
+      "rationale": "Actual 5 separate ticket record cards GI-12/T11/BUG-27/PAY-20/SB-3 with repeated status/priority/reporter/assignee/evidence labels and 41/34/44/39/53 words, mobile 1 and desktop 3 columns, 12px gap; four explanatory paragraphs before/after, max88. The static board makes status and scope comparable; flattening records or omitting linked evidence would weaken work-item and blocker reasoning. 500 is a counting aggregation, not a wall of uninterrupted text."
+    },
+    "082db4863e327daabe027035a3b211525bd6db915ba8fce5fa2ec709556ddd64": {
+      "reviewer": "n08_rf03_ar06_b",
+      "result": "PASS",
+      "observation": "Actual section bảng-đang-nói-việc-nào-cần-chờ, diagnostic 500 words, max actual paragraph 88. Actual 5 separate ticket record cards GI-12/T11/BUG-27/PAY-20/SB-3 with repeated status/priority/reporter/assignee/evidence labels and 41/34/44/39/53 words, mobile 1 and desktop 3 columns, 12px gap; four explanatory paragraphs before/after, max88. The static board makes status and scope comparable; flattening records or omitting linked evidence would weaken work-item and blocker reasoning. 500 is a counting aggregation, not a wall of uninterrupted text.",
+      "rationale": "Actual 5 separate ticket record cards GI-12/T11/BUG-27/PAY-20/SB-3 with repeated status/priority/reporter/assignee/evidence labels and 41/34/44/39/53 words, mobile 1 and desktop 3 columns, 12px gap; four explanatory paragraphs before/after, max88. The static board makes status and scope comparable; flattening records or omitting linked evidence would weaken work-item and blocker reasoning. 500 is a counting aggregation, not a wall of uninterrupted text."
+    }
+  }
+}
+```
