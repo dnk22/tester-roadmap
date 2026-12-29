@@ -12,7 +12,7 @@ version: 1
 
 Cửa hàng muốn khách mua nhiều sản phẩm trong một đơn. Mục tiêu này dẫn tới yêu cầu chức năng: cho khách thêm từng mã vào cùng một giỏ. **Business Rule** (quy tắc nghiệp vụ cần tuân theo) giới hạn số lượng mỗi mã ở mức tồn áp dụng, chưa quy định câu thông báo.
 
-- **Yêu cầu chất lượng:** trong môi trường thử đã chỉ định, giỏ có 20 dòng, cả mạng và tải đều theo cấu hình T1, tổng mới phải hiện trong 2 giây kể từ lúc tăng số lượng. Mốc 2 giây chỉ áp dụng cho ví dụ với những điều kiện này.
+- **Yêu cầu chất lượng:** tại môi trường thử đã chỉ định, với giỏ 20 dòng, cả mạng và tải đều theo cấu hình T1, tổng mới phải hiện trong 2 giây kể từ lúc tăng số lượng. Mốc này không phải ngưỡng chung.
 - **Ràng buộc giải pháp:** tích hợp với dịch vụ tồn kho do cửa hàng chọn. Cả giới hạn tích hợp và yêu cầu 2 giây đều ghi riêng, không tự trở thành tiêu chí chấp nhận của GI-12.
 
 ## GI-12/R1: Thêm nhiều sản phẩm vào giỏ hàng
@@ -35,9 +35,9 @@ Mẫu giao diện đặt tổng dưới danh sách; nhiệm vụ triển khai c�
 
 ## Đọc kết quả và giới hạn kết luận
 
-**Ca minh họa AC1:** từ giỏ rỗng, thêm 1 A rồi 1 B. AC1 yêu cầu hai dòng A = 1, B = 1 và tổng 65.000 ₫. **Actual Result** (kết quả thực tế) là điều bạn ghi khi thử. Nếu màn hình trong ca này hiện đúng hai dòng, lượng và tổng như trên, kết quả khớp AC1. Kết quả đó không thay cho các ca khác.
+**Actual Result** (kết quả thực tế) là điều bạn ghi khi thử. Ví dụ, sau khi thêm hai mã như AC1, màn hình hiện hai dòng A = 1, B = 1 và tổng 65.000 ₫. Kết quả khớp AC1, nhưng không thay cho các ca khác.
 
-**Ca minh họa riêng cho AC3:** giỏ bắt đầu với một dòng A = 3, tồn áp dụng 3, tổng 120.000 ₫ (3 × 40.000). Bạn thử thêm 1 A, hệ thống từ chối và giữ nguyên lượng, tổng. Kết quả khớp AC3; R1 chưa cho biết phải hiện câu thông báo nào.
+**Ca minh họa riêng cho AC3:** giỏ chỉ có một dòng A = 3, tồn áp dụng 3, tổng 120.000 ₫ (3 × 40.000). Thử thêm 1 A, hệ thống từ chối và giữ nguyên lượng, tổng; khớp AC3. R1 không quy định câu thông báo.
 
 **Tự đối chiếu B14:** ở bản thử giả lập, từ giỏ A = 1, B = 1, bạn thêm 1 A. Màn hình hiện hai dòng A = 2, B = 1 và tổng tiền hàng 65.000 ₫. So từng phần với AC2: màn hình khớp điều nào, không khớp điều nào? Việc nhận ra chênh lệch, nếu có, không đồng nghĩa với biết nguyên nhân.
 
@@ -49,7 +49,7 @@ Với “luôn cho thêm”, hỏi về giới hạn tồn. Với “tính đún
 
 Nếu cùng nói về thêm một mã đã có mà một tài liệu yêu cầu tăng lượng trên dòng cũ, tài liệu kia yêu cầu mỗi lần thêm tạo một dòng mới, ghi lại tên và phiên bản của cả hai nguồn. Nhờ BA đối chiếu và hỏi người được quyền chốt quy tắc nào áp dụng trước khi dùng làm kỳ vọng.
 
-“Được hủy trước giờ hẹn” cần nêu thời lượng và liệu đúng mốc có được phép. Nếu chính sách giả định nói “còn ít nhất 24 giờ”, với hẹn 10:00 thứ Ba, cùng múi giờ, hủy lúc 10:00 thứ Hai thì được; 10:01 chỉ còn 23 giờ 59 phút nên không. Nếu chưa có quy tắc, chưa dùng mốc này làm kỳ vọng.
+“Được hủy trước giờ hẹn” cần nói rõ phải còn bao lâu, có tính đúng mốc không. Giả sử quy tắc là “còn ít nhất 24 giờ”, hẹn 10:00 thứ Ba, cùng múi giờ: hủy lúc 10:00 thứ Hai (còn đúng 24 giờ) thì được; 10:01 (còn 23 giờ 59 phút) thì không. Chỉ dùng mốc này làm kỳ vọng khi đã chốt quy tắc.
 
 ## Tài liệu tham khảo
 
