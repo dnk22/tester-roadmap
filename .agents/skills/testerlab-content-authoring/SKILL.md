@@ -38,4 +38,16 @@ Quick application of [LANG-01/03/04/06](../../../docs/content-production/shared-
 - Place necessary qualifications beside the relevant evidence; avoid repeated generic warnings while keeping independent context.
 - Takeaways reinforce memorable knowledge, not a routine list of commands.
 
+Apply the existing voice rules with examples from N03/N05/N06 review (illustrative edits, not fixed wording or banned terms):
+
+| Avoid report-style teaching | Prefer beginner-facing teaching |
+| --- | --- |
+| “... bằng chứng được phép xem từ chính lần trao đổi dữ liệu của lượt thử đó.” | “Muốn biết nơi nào kiểm tra, hãy xem tài liệu ứng dụng hoặc dữ liệu gửi đi nếu bạn được phép.” |
+| “Dùng quy tắc và dữ liệu ở từng mốc để chọn lời kết luận có thể bảo vệ được.” | “Từ những gì đã thấy ở thời điểm này, bạn có thể kết luận điều gì?” |
+| “Vòng đời được định nghĩa bằng hành vi quan sát được.” | “Ở mỗi trạng thái, người dùng có thể làm gì?” |
+| “Sai lệch nằm ở hai kết quả được ghi rõ.” | “Theo yêu cầu, tài khoản chưa xác minh không được đăng nhập. Nhưng trong ví dụ P, hệ thống vẫn cho đăng nhập và tạo phiên mới.” |
+| “Hai dòng đang mang hai mã sản phẩm khác nhau.” | “Hai dòng này thuộc hai sản phẩm khác nhau.” |
+
+Teach the concept first, then use authentic test-report language where the learner is actually writing evidence. Let figures, tables and interactions carry their own information: nearby prose adds meaning or guidance instead of repeating the result; keep answer-hidden feedback and complete no-JS/print/standalone Summary context. Put actions/conditions/results in ordinary Vietnamese, preserve essential qualifications and professional distinctions. Neither word frequency (e.g. lượt, phiếu, đối chiếu) nor a preferred heading format is a gate. These examples apply existing LANG/PED rules prospectively to new work; already admitted tasks retain their pinned policy and separately approved corrections.
+
 Cut duplication, not depth. CP-04 edits language/meaning after drafting; independent EDU-02/06/10 reviewers locate material ambiguous wording, term/gloss gaps and learner impact in actual text/feedback/standalone Summary, verify correction and AR-08 checks integrated consistency. Material comprehension obstruction fails existing gate; no separate score or workflow. Check desktop layout/mobile readability; density and repetition trigger review, not quotas. Expert reviews use pinned criteria, actual non-author evidence; no blind context or repeated baseline lock. CP-08: AR-06 freezes probes/key before learner dispatch, verifies render support and facts independently. Mít launches Fresh-context Learner (`fork_turns=none`) with render/probes only; AR-06 compares. Strict isolation suspended; for the new-policy pilot apply OPT-03 sanitized bundle under the Verification Loop, preserve exact artifact IDs and report actual access/contamination limits. Use OPT-01 risk checkpoint packaging only as approved; CP-08/09 remain independent. Missing expert evidence/material gaps block.
