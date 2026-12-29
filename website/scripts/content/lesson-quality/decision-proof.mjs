@@ -412,13 +412,36 @@ export async function verifyDecision(item, card, fallback, { stem, mobile }) {
         assert.ok(selectedMarks.includes(await current.inputValue()));
         assert.equal(await current.isChecked(), false);
       }
-      await use(
-        active.getByRole("radio").or(active.getByRole("checkbox")).first(),
-        mobile,
-      );
+      const choices = active.getByRole("radio");
+      const evidence = active.getByRole("checkbox");
+      const requiresChoice = (await choices.count()) > 0;
+      const submit = button(active, "confirm");
+      // Status evidence is optional context, not a submitted status. Its
+      // checkboxes can precede the radios in DOM order.
+      if (requiresChoice && (await evidence.count()) > 0) {
+        const mark = evidence.first();
+        await use(mark, mobile);
+        assert.equal(await mark.isChecked(), true);
+        assert.ok(await mark.getAttribute("aria-describedby"));
+        assert.equal(
+          await active.locator('input[type="radio"]:checked').count(),
+          0,
+        );
+        await noAnswer(active);
+        assert.equal(await submit.getAttribute("aria-disabled"), "true");
+        await use(submit, false, "Enter");
+        await noAnswer(active);
+      }
+      const retryControl = requiresChoice ? choices.first() : evidence.first();
+      await use(retryControl, mobile);
+      assert.equal(await retryControl.isChecked(), true);
+      if (!requiresChoice)
+        assert.ok(await retryControl.getAttribute("aria-describedby"));
       await noAnswer(active);
-      await use(button(active, "confirm"), mobile, "Enter");
+      assert.equal(await submit.getAttribute("aria-disabled"), "false");
+      await use(submit, mobile, "Enter");
       await feedback(active);
+      assert.equal(await submit.getAttribute("aria-disabled"), "true");
     }
     if (index < item.stepIds.length - 1) {
       await use(button(active, "next"), mobile, "Enter");
