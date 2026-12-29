@@ -10,7 +10,7 @@ version: 1
 
 ## Đọc một quyết định truy cập
 
-**Authentication** (kiểm tra bằng chứng xác thực) giúp ứng dụng xác định tài khoản đang được dùng. Kiểm tra phiên xét trạng thái xác thực còn hiệu lực hay không. **Authorization** (xét quyền làm một thao tác trên tài nguyên) cần đủ bốn phần: ai, làm gì, trên đối tượng nào và trong điều kiện nào.
+**Authentication** (xác thực) là việc kiểm tra bằng chứng cho thấy người đăng nhập kiểm soát phương thức xác thực gắn với tài khoản. Kiểm tra phiên xét trạng thái xác thực còn hiệu lực hay không. **Authorization** (xét quyền làm một thao tác trên tài nguyên) cần đủ bốn phần: ai, làm gì, trên đối tượng nào và trong điều kiện nào.
 
 **Permission** (quyền làm một thao tác cụ thể) khác với **Role** (nhóm quyền theo nhiệm vụ). **RBAC** (Role-Based Access Control, kiểm soát truy cập theo vai trò) xét quyền dựa trên vai trò. Ứng dụng còn có thể giới hạn dữ liệu được truy cập theo chủ sở hữu hoặc chi nhánh.
 

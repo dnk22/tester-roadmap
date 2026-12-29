@@ -56,7 +56,7 @@ import tokenDestinationsWide from "../../../../../assets/learning/newbie/n06/n06
 
 ## Mỗi lần mở trang, vì sao không phải nhập lại mật khẩu?
 
-Bạn đăng nhập vào ứng dụng lịch hẹn, xem lịch rồi tải lại trang. Lịch hiện lại mà bạn không cần nhập mật khẩu lần nữa. Từng yêu cầu HTTP không tự cho máy chủ biết chúng thuộc cùng lần đăng nhập. Để nhận ra điều đó, ứng dụng cần một cách nối yêu cầu mới với lần xác thực đã thành công.
+Bạn đăng nhập vào ứng dụng lịch hẹn, xem lịch rồi tải lại trang. Lịch hiện lại mà bạn không cần nhập mật khẩu lần nữa. Một yêu cầu HTTP tự nó không cho máy chủ biết yêu cầu đó thuộc lần đăng nhập nào. Ứng dụng cần một cách nối yêu cầu mới với lần xác thực đã thành công.
 
 **Session** (phiên sử dụng gắn với lần xác thực) giúp ứng dụng nhận ra bạn đã đăng nhập và còn được dùng tiếp trong điều kiện nào. Hai mô hình dưới đây minh họa hai cách ứng dụng nhận biết phiên hoặc quyền truy cập. Chúng không phải hai bước bắt buộc của cùng một lần đăng nhập.
 
@@ -151,20 +151,22 @@ Bên cấp token và dịch vụ lịch là hai vai trò, không nhất thiết 
   </tbody>
 </table>
 
-**Mở lại trong điều kiện nào?** Tùy sản phẩm, **Remember Me** (Ghi nhớ đăng nhập) có thể giữ hoặc khôi phục trạng thái đăng nhập khi bạn mở lại ứng dụng. Tùy chọn này không có nghĩa trình duyệt lưu mật khẩu hay phiên tồn tại mãi. Tải lại cùng tab, đóng rồi mở trình duyệt, để ứng dụng không hoạt động và chuyển sang thiết bị khác là bốn điều kiện cần phân biệt khi đọc kết quả.
+**Mở lại trong điều kiện nào?** Tùy sản phẩm, **Remember Me** (ghi nhớ đăng nhập) có thể giữ hoặc khôi phục trạng thái đăng nhập khi bạn mở lại ứng dụng. Tùy chọn này không có nghĩa trình duyệt lưu mật khẩu hay phiên tồn tại mãi. Tải lại cùng tab, đóng rồi mở trình duyệt, để ứng dụng không hoạt động và chuyển sang thiết bị khác là bốn điều kiện cần phân biệt khi đọc kết quả.
 
 **Đăng xuất ở đâu?** Đăng xuất trên thiết bị hiện tại khác với đăng xuất khỏi mọi thiết bị. Nếu bạn đăng nhập qua nhà cung cấp, việc thoát khỏi ứng dụng cũng không nhất thiết kết thúc phiên ở nhà cung cấp đó. Sau khi bấm nút Quay lại của trình duyệt, bạn có thể vẫn thấy trang cũ. Điều đó không chứng minh máy chủ cho phép một yêu cầu mới.
 
-## Đọc một phiếu quan sát phiên
+<span id="đọc-một-phiếu-quan-sát-phiên" aria-hidden="true" />
+
+## A đăng xuất thì B có bị ảnh hưởng không? Khi nào B hết phiên?
 
 Trong ví dụ này, A và B là hai thiết bị dùng cùng một tài khoản nhưng có phiên riêng. Theo yêu cầu, mỗi phiên hết hạn sau 15 phút không có hoạt động hợp lệ và thao tác đăng xuất chỉ áp dụng cho thiết bị hiện tại.
 
 1. **09:00:** Cả A và B đều đã đăng nhập.
-2. **09:05:** A đăng xuất. Phiếu không ghi nhận lần mở lịch nào của B vào lúc này.
+2. **09:05:** A đăng xuất. Chưa có kết quả mở lịch của B ở mốc này.
 3. **09:06:** A mở lại lịch và thấy màn hình đăng nhập. B mở lịch thành công.
 4. **09:22:** B không hoạt động thêm kể từ 09:06. Đã qua 16 phút, quá giới hạn 15 phút. Khi mở lịch, B phải xác thực lại.
 
-Từ phiếu này, hãy đối chiếu kết quả mở lịch của B lúc 09:06 với quy định đăng xuất. Sau đó, chọn mốc bắt đầu tính thời gian B không hoạt động trước 09:22.
+Khi trả lời hai câu dưới đây, hãy đọc kết quả của B cùng với quy định: đăng xuất áp dụng cho thiết bị nào, còn thời gian không hoạt động tính từ mốc nào?
 
 <InteractiveBlock
   locale="vi"
@@ -178,7 +180,7 @@ Từ phiếu này, hãy đối chiếu kết quả mở lịch của B lúc 09:0
         {
           id: "logout-scope",
           context:
-            "Đối chiếu kết quả quan sát với quy định đăng xuất trong phiếu.",
+            "A đăng xuất trên thiết bị A. Xét phạm vi đăng xuất trong ví dụ.",
           prompt:
             "B mở được lịch lúc 09:06. Kết quả này có trái với quy định đăng xuất trong ví dụ không?",
           options: [
@@ -199,13 +201,14 @@ Từ phiếu này, hãy đối chiếu kết quả mở lịch của B lúc 09:0
               label:
                 "Chưa thể đối chiếu vì không có lần mở lịch của B lúc 09:05.",
               feedback:
-                "Bạn chưa biết kết quả của B ở phút đó, nhưng vẫn có kết quả lúc 09:06 để so với yêu cầu.",
+                "Bạn không cần một lần thử của B lúc 09:05 để trả lời câu này. Kết quả cần so với quy định là lần B mở lịch lúc 09:06.",
             },
           ],
         },
         {
           id: "idle-clock",
-          context: "Đối chiếu các mốc trên phiếu với giới hạn không hoạt động.",
+          context:
+            "Mỗi phiên có mốc hoạt động riêng. Xét thời gian không hoạt động của B.",
           prompt:
             "Bạn dùng mốc nào để tính thời gian B không hoạt động trước 09:22?",
           options: [
@@ -240,6 +243,6 @@ Khi ghi lại một ca như trên, bạn cần nêu thiết bị hoặc hồ sơ
 
 - Cookie có thể mang mã phiên, nhưng máy chủ vẫn phải kiểm tra phiên trước khi xét quyền.
 - Access token dùng với dịch vụ giữ tài nguyên; refresh token dùng với bên cấp để xin access token mới.
-- Mốc hết hạn và phạm vi đăng xuất thuộc về yêu cầu của sản phẩm, không suy ra được từ một màn hình cũ.
+- Sản phẩm quy định phiên nào bị ảnh hưởng khi đăng xuất và mốc nào dùng để tính hết hạn.
 
 </LearningBlock>

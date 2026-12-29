@@ -31,12 +31,12 @@ Hai vai trò có thể nằm trên cùng máy chủ. Cookie và token có thể 
 
 - **Không hoạt động:** đếm từ lần hoạt động hợp lệ gần nhất. **Hạn tổng thể:** tính từ lần xác thực hoặc xác thực lại, việc dùng ứng dụng đều đặn có thể không dời hạn này.
 - **Hạn access token:** hết hạn token không nhất thiết là hết phiên. Nếu không làm mới được, ứng dụng có thể yêu cầu xác thực lại.
-- **Remember Me** (Ghi nhớ đăng nhập) có thể giữ hoặc khôi phục đăng nhập theo chính sách, không có nghĩa lưu mật khẩu hoặc giữ phiên mãi. Tải lại cùng tab, mở lại trình duyệt, chờ không hoạt động và dùng thiết bị khác là các điều kiện khác nhau.
+- **Remember Me** (ghi nhớ đăng nhập) có thể giữ hoặc khôi phục đăng nhập theo chính sách, không có nghĩa lưu mật khẩu hoặc giữ phiên mãi. Tải lại cùng tab, mở lại trình duyệt, chờ không hoạt động và dùng thiết bị khác là các điều kiện khác nhau.
 - Đăng xuất trên thiết bị này, đăng xuất khỏi mọi thiết bị và kết thúc phiên ở nhà cung cấp là ba phạm vi khác nhau. Trang cũ khi bấm Quay lại không chứng minh yêu cầu mở mới được chấp nhận.
 
 ## Đọc bốn mốc của hai thiết bị
 
-A và B dùng chung một tài khoản, nhưng có phiên riêng. Yêu cầu của ví dụ: hết phiên sau 15 phút không có hoạt động hợp lệ; đăng xuất chỉ trên thiết bị hiện tại.
+Hai thiết bị A và B dùng chung một tài khoản, nhưng có phiên riêng. Yêu cầu của ví dụ: hết phiên sau 15 phút không có hoạt động hợp lệ; đăng xuất chỉ trên thiết bị hiện tại.
 
 1. **09:00:** A và B đều đã đăng nhập.
 2. **09:05:** A đăng xuất. Chưa có kết quả mở lịch của B ở mốc này.

@@ -53,7 +53,7 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 
 Bạn đăng nhập vào cổng đơn hàng và mở được đơn của mình. Điều đó chưa nói lên bạn có được xem đơn của người khác hay duyệt đơn hay không. Để biết vì sao, bạn hãy tách ba câu hỏi mà ứng dụng cần trả lời.
 
-- **Authentication** (kiểm tra bằng chứng xác thực) giúp ứng dụng xác định tài khoản đang được dùng có đúng với bằng chứng người dùng đưa ra hay không.
+- **Authentication** (xác thực) là việc kiểm tra bằng chứng cho thấy người đăng nhập kiểm soát phương thức xác thực gắn với tài khoản.
 - **Kiểm tra phiên** cho biết phiên từ lần xác thực ấy còn hiệu lực hay không.
 - **Authorization** (xét quyền làm một thao tác trên tài nguyên) cho biết tài khoản có được làm việc này trên đúng đơn này trong điều kiện hiện tại hay không.
 
@@ -100,7 +100,7 @@ Khi đọc kết quả từ máy chủ, bạn cần tách tình trạng xác th�
 - **403:** Máy chủ hiểu yêu cầu nhưng từ chối thực hiện. Trong cổng giả lập này, đó là kết quả quy định khi tài khoản có phiên hợp lệ nhưng đọc đơn ngoài phạm vi.
 - **404:** Máy chủ có thể dùng mã này để không tiết lộ sự tồn tại của tài nguyên mà người dùng không được xem. Chỉ nhìn mã 404 không thể kết luận đơn đã bị xóa hay không tồn tại.
 
-Giao diện web có thể đưa bạn về trang đăng nhập tùy thiết kế. Vì vậy, hãy đọc cả phản hồi của máy chủ lẫn điều giao diện hiển thị. Chẳng hạn, ở mốc 10:00 dưới đây, A thấy mặt hàng trong đơn của mình nhưng không thấy nút duyệt. Bạn có bằng chứng A đã xem được D17 và nút duyệt không hiện; bạn chưa có kết quả của thao tác duyệt.
+Giao diện web có thể đưa bạn về trang đăng nhập tùy thiết kế. Khi đọc kết quả, hãy tách điều máy chủ trả về khỏi điều giao diện hiển thị. Chẳng hạn, lúc 10:00, A xem được chi tiết đơn D17 của mình, còn nút duyệt không hiện.
 
 <span
   id="thực-hành-khoanh-đúng-sai-lệch-trước-khi-bàn-giao"
@@ -124,9 +124,9 @@ Bạn chỉ cần đọc các dòng quan sát giả lập đã cấp, không g�
           id: "access-evidence",
           mode: "inspect",
           context:
-            "Nếu dùng phần tự đối chiếu, các mục ‘Tự đối chiếu cặp đoạn’ được đánh số theo mục đích: cặp 1, đọc ngoài phạm vi khi đã có phiên hợp lệ; cặp 2, đọc khi không có phiên hợp lệ; cặp 3, điều có thể kết luận từ nút duyệt của nhân viên. Hãy chọn quy định và dòng quan sát, rồi tự dự đoán kết quả trước khi mở mục phù hợp.",
+            "Đọc một dòng quan sát rồi tìm quy định áp dụng cho dòng đó. Hãy tự trả lời câu hỏi dưới đây trước khi bấm chọn các đoạn hoặc mở phần giải thích. Nếu dùng phần tự đối chiếu, mở cặp 1 để kiểm tra dự đoán cho dòng 10:03, cặp 2 cho dòng 10:06 hoặc cặp 3 cho dòng 10:09.",
           prompt:
-            "Chọn một quy định và một dòng quan sát để kiểm tra kết quả có đúng yêu cầu không. Trước khi đối chiếu, đọc cả mã trả về và phần chi tiết đơn.",
+            "Kết quả có đúng quy định không? Khi xét lần đọc đơn, hãy so cả mã trả về và phần chi tiết. Khi xét nút duyệt, hãy xem nút có hiện đúng điều kiện không.",
           columns: [
             {
               id: "rules",
@@ -336,18 +336,18 @@ Bạn chỉ cần đọc các dòng quan sát giả lập đã cấp, không g�
             },
           ],
           unrelatedFeedback:
-            "Có những cặp giúp bạn đối chiếu một phần yêu cầu dù không thuộc ba mục tự đối chiếu ở trên. Chẳng hạn, ghép quy định về nút duyệt với một dòng ghi khách hàng không thấy nút là cách kiểm tra hiển thị hợp lý, nhưng chưa chứng minh máy chủ kiểm tra quyền duyệt. Với việc đọc đơn, hãy ghép quy định và dòng quan sát có cùng điều kiện về phiên, thao tác và phạm vi, rồi so mã trả về và phần chi tiết.",
+            "Bạn có thể ghép quy định về nút duyệt với dòng ghi khách hàng không thấy nút để kiểm tra cách giao diện hiển thị. Cách ghép này không cho biết máy chủ có kiểm tra quyền duyệt hay không. Nếu đang xét một lần đọc đơn, hãy tìm quy định khớp với tình trạng phiên và phạm vi của đơn, rồi so cả mã trả về lẫn phần chi tiết.",
         },
       ],
     },
   }}
 />
 
-Dựa vào các dòng trên, bạn hãy viết một ghi chú để đồng đội kiểm tra tiếp. Viết ba dòng, mỗi dòng trả lời một ý:
+Dùng các dòng quan sát trên để viết cho đồng đội một ghi chú ba dòng:
 
-1. Mốc nào không đúng yêu cầu và quy định nào được dùng để đối chiếu?
-2. Mã và phần chi tiết phải như thế nào? Quan sát thực tế là gì?
-3. Từ bằng chứng này, điều gì vẫn chưa thể kết luận?
+1. Kết quả ở mốc nào không đúng yêu cầu? Quy định áp dụng ở mốc đó là gì?
+2. Theo quy định, cổng phải trả mã nào và có trả chi tiết đơn không? Bạn thấy gì trong dòng quan sát?
+3. Từ dòng quan sát đó, bạn vẫn chưa thể kết luận điều gì?
 
 <details>
   <summary>Xem ghi chú mẫu</summary>
@@ -358,7 +358,7 @@ Dựa vào các dòng trên, bạn hãy viết một ghi chú để đồng đ�
 
 </details>
 
-Khi bàn giao, bạn có thể giữ tên gọi quy ước của tài khoản, vai trò, mã đơn giả lập, thời điểm, quy định, điều kiện của lần đọc và kết quả. Không cần ghi thông tin đăng nhập hay dữ liệu cá nhân. Ghi rõ điều đã quan sát để đồng đội không nhầm thao tác còn bỏ ngỏ với một thao tác đã được kiểm tra.
+Khi bàn giao, bạn có thể giữ tên gọi quy ước của tài khoản, vai trò, mã đơn giả lập, thời điểm, quy định, điều kiện của lần đọc và kết quả. Không cần ghi thông tin đăng nhập hay dữ liệu cá nhân.
 
 <LearningBlock kind="takeaways" locale="vi">
 

@@ -88,7 +88,9 @@ Một tên như “Minh” giúp bạn đọc màn hình, nhưng hai người c�
 
 Mã U17 chỉ có ý nghĩa trong hệ thống đang xét. Nếu một dịch vụ khác cũng có mã U17, riêng mã đó không cho bạn biết hai bản ghi có thuộc cùng một người hay không.
 
-**Authentication** (xác thực) không dừng ở việc tìm đúng tài khoản: hệ thống còn kiểm tra bằng chứng cho thấy người thao tác kiểm soát phương thức đã gắn với tài khoản. Mật khẩu hay mã xác thực có thể làm bằng chứng tùy phương thức; đừng đưa giá trị của chúng vào phiếu lỗi. Trong cách dùng của NIST, **Credential** (thông tin liên kết định danh với một hoặc nhiều phương thức xác thực) không có nghĩa là riêng email, tên đăng nhập hay mật khẩu.
+**Authentication** (xác thực) là bước hệ thống kiểm tra bằng chứng cho thấy người dùng kiểm soát phương thức xác thực đã gắn với tài khoản. Tùy phương thức, bằng chứng có thể là mật khẩu hoặc mã xác thực; đừng ghi giá trị của chúng vào phiếu lỗi.
+
+Theo NIST, **Credential** (dữ liệu ghi nhận liên kết xác thực) gắn định danh, thông qua mã định danh, với một hoặc nhiều phương tiện xác thực mà người dùng kiểm soát, chẳng hạn thiết bị xác thực đã đăng ký. Email, tên đăng nhập hay mật khẩu đứng riêng không ghi nhận mối liên kết đó.
 
 Trong ví dụ, nhập địa chỉ email chỉ giúp tìm bản ghi. Hoàn tất bước xác minh hộp thư mới cho thấy người thao tác kiểm soát được hộp thư ở thời điểm ấy, chứ không tự chứng minh danh tính ngoài đời.
 
@@ -127,7 +129,12 @@ Trong ví dụ, nhập địa chỉ email chỉ giúp tìm bản ghi. Hoàn tấ
 
 **Điều thay đổi** là địa chỉ liên hệ và tên đăng nhập. **Điều giữ nguyên** là mã U17 và phiếu D10 trong lịch sử. Cũng như khi đối chiếu bản ghi ở N05, bạn nhìn vào cùng mã trong cùng hệ thống để biết mình đang so đúng đối tượng. Nếu một phiếu biến mất khỏi màn hình sau khi đổi email, tên hiển thị không giúp xác định dữ liệu đã mất hay vì sao màn hình không còn hiện phiếu.
 
-## Vòng đời được định nghĩa bằng hành vi quan sát được
+<span
+  id="vòng-đời-được-định-nghĩa-bằng-hành-vi-quan-sát-được"
+  aria-hidden="true"
+/>
+
+## Ở mỗi trạng thái, người dùng có thể làm gì?
 
 Đăng ký là một sự kiện: ứng dụng ghi nhận việc tạo tài khoản. “Chờ kích hoạt” hay “Đang hoạt động” là các trạng thái mà hồ sơ có thể ở sau đó. Khi đọc sơ đồ, hãy xem điều kiện trên từng mũi tên: không phải tài khoản nào cũng đi qua bước chờ, bị khóa, bị vô hiệu hóa rồi mới bị xóa.
 
@@ -155,22 +162,22 @@ Trong ví dụ, nhập địa chỉ email chỉ giúp tìm bản ghi. Hoàn tấ
 - **Tạm khóa:** Yêu cầu chặn lượt đăng nhập mới trong thời gian khóa. Dựa vào mốc khóa và điều kiện mở khóa đã cho để biết khi nào có thể trở lại trạng thái hoạt động.
 - **Vô hiệu hóa hoặc đã xóa:** Khi tài khoản bị vô hiệu hóa, người dùng không được tiếp tục sử dụng tài khoản theo quy định quản trị. Tài khoản chỉ được bật lại nếu chính sách cho phép. Tài khoản đã xóa không còn dùng để truy cập theo yêu cầu của ví dụ. Việc giữ dữ liệu hay xử lý các phiên đã mở là các quy tắc riêng.
 
-**Đọc phiếu hồ sơ thử P lúc 14:20.** Hồ sơ P đang chờ kích hoạt và kênh liên hệ chưa xác minh. Quy định yêu cầu xác minh trước mọi lượt đăng nhập mới.
+**Hồ sơ thử P lúc 14:20.** Tài khoản đang chờ kích hoạt, kênh liên hệ chưa được xác minh.
 
 <ConceptCard title="Hồ sơ thử P · 14:20">
   <ul>
     <li>
-      <strong>Theo yêu cầu:</strong> Không chấp nhận lượt đăng nhập mới và không
-      tạo phiên đăng nhập mới.
+      <strong>Theo yêu cầu:</strong> Trước khi xác minh, ứng dụng không được cho
+      đăng nhập hay tạo phiên mới.
     </li>
     <li>
-      <strong>Kết quả ghi trong phiếu giả lập:</strong> Lượt đăng nhập mới được
-      chấp nhận; phiên đăng nhập mới được tạo.
+      <strong>Phiếu giả lập ghi nhận:</strong> Ứng dụng cho đăng nhập và tạo
+      phiên mới.
     </li>
   </ul>
 </ConceptCard>
 
-Bạn có thể ghi: “P, 14:20, hồ sơ chờ kích hoạt và chưa xác minh. Theo yêu cầu, ứng dụng chưa được cho đăng nhập, nhưng phiếu ghi nhận hệ thống chấp nhận lượt mới và tạo phiên mới.” Sai lệch nằm ở hai kết quả được ghi rõ, không phải ở cách bạn đọc một thông báo. Phiếu không cho biết nguyên nhân, các phiên đã mở ra sao hay dữ liệu và trạng thái hồ sơ có thay đổi không.
+Bạn có thể ghi lỗi như sau: “P, 14:20: Tài khoản đang chờ kích hoạt và chưa xác minh nên không được đăng nhập hay có phiên mới. Phiếu giả lập lại ghi nhận ứng dụng cho đăng nhập và tạo phiên mới.” Phiếu không cho biết vì sao, các phiên đã mở còn dùng được không, hay dữ liệu và trạng thái hồ sơ có thay đổi không.
 
 Nếu chỉ thấy “Không thể đăng nhập”, bạn chưa biết tài khoản có tồn tại hay đang ở trạng thái nào. Sản phẩm có thể cố ý dùng một thông báo chung. Khi ghi nhận, hãy lấy trạng thái đã biết từ hồ sơ thử và dẫn đúng kết quả được cho, với mã hồ sơ thử và thời điểm nếu phiếu có ghi. Không đưa email cá nhân hay dữ liệu nhận diện thật vào phiếu lỗi.
 
@@ -194,6 +201,6 @@ Bạn có thể ghi: “Q, trạng thái tạm khóa theo hồ sơ thử. Màn h
 
 - Người thao tác, tài khoản và phiên đăng nhập là ba đối tượng khác nhau. Khách chưa đăng nhập vẫn có thể có giỏ hàng.
 - Mã định danh giúp tìm đúng bản ghi trong hệ thống; xác thực cần bằng chứng về phương thức đã gắn với tài khoản.
-- Đối chiếu quy tắc của trạng thái đã biết với điều phiếu ghi nhận. Một thông báo chung không đủ để xác định trạng thái hay suy ra nguyên nhân.
+- Khi biết tài khoản đang ở trạng thái nào, bạn có thể so yêu cầu của trạng thái đó với kết quả quan sát để nhận ra sai lệch.
 
 </LearningBlock>

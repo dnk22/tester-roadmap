@@ -12,14 +12,14 @@ version: 1
 
 Tên đăng nhập cho biết người dùng muốn vào tài khoản nào. **Authentication** (xác thực) kiểm tra bằng chứng xem người dùng có kiểm soát phương thức đã gắn với tài khoản đó không. **Authorization** (phân quyền) là quyết định riêng về thao tác và dữ liệu được phép dùng.
 
-Trong hai lượt thử của A, ứng dụng yêu cầu đúng mật khẩu và **OTP** (One-Time Password, mã dùng một lần) từ thiết bị đã liên kết. A chọn cùng một tài khoản và dùng đúng mật khẩu ở cả hai lượt.
+Trong cả hai lần thử, A dùng cùng tài khoản và đúng mật khẩu. Ứng dụng còn yêu cầu **OTP** (One-Time Password, mã dùng một lần) từ thiết bị đã liên kết.
 
-| Lượt của A   | OTP từ thiết bị đã liên kết                    | Kết quả xác thực | Điều xảy ra tiếp theo                                                        |
-| ------------ | ---------------------------------------------- | ---------------- | ---------------------------------------------------------------------------- |
-| Đủ điều kiện | Mã còn hiệu lực; A đáp ứng mọi điều kiện khác. | Thành công.      | Có phiên mới nếu thiết kế yêu cầu.                                           |
-| Mã hết hạn   | Mã mẫu đã hết hạn.                             | Bị từ chối.      | Không có phiên mới. Màn hình vẫn ở bước xác thực; cách đi tiếp tùy sản phẩm. |
+| Lượt của A   | OTP từ thiết bị đã liên kết                    | Kết quả xác thực | Điều xảy ra tiếp theo                             |
+| ------------ | ---------------------------------------------- | ---------------- | ------------------------------------------------- |
+| Đủ điều kiện | Mã còn hiệu lực; A đáp ứng mọi điều kiện khác. | Thành công.      | Có phiên mới nếu thiết kế yêu cầu.                |
+| Mã hết hạn   | Mã mẫu đã hết hạn.                             | Bị từ chối.      | Không có phiên mới; màn hình vẫn ở bước xác thực. |
 
-Phiên là trạng thái giúp ứng dụng nhận biết lượt dùng đã đăng nhập. Mật khẩu đúng chưa đủ nếu còn điều kiện về tài khoản, thiết bị hay xác thực lại.
+Phiên đăng nhập giúp ứng dụng nhận biết A vẫn đang đăng nhập. A làm theo hướng dẫn của sản phẩm nếu cần xác thực tiếp. Lần từ chối này không cho biết các phiên đã mở còn hiệu lực hay không. Trạng thái tài khoản, thiết bị và yêu cầu xác thực lại cũng có thể ảnh hưởng đến kết quả.
 
 ## Xem ứng dụng kiểm tra loại bằng chứng nào
 
@@ -41,7 +41,7 @@ Lịch và Chi phí có thể mở phiên riêng. Chi phí vẫn tự tìm tài 
 
 - **Đăng nhập:** Dùng phương thức còn hợp lệ để bắt đầu sử dụng khi đủ điều kiện.
 - **Khôi phục:** Làm theo hướng dẫn của sản phẩm khi không dùng được phương thức quen thuộc; có thể cần thêm bằng chứng hoặc hỗ trợ.
-- **Đặt lại mật khẩu:** Thay mật khẩu sau khi đáp ứng các điều kiện khôi phục. Nếu bước này đã hoàn tất, vẫn phải xét riêng việc dùng mật khẩu mới, việc chấp nhận mật khẩu cũ và hiệu lực các phiên đã mở. Không mặc định đã đăng nhập hoặc đã đóng tất cả phiên cũ.
+- **Đặt lại mật khẩu:** Thay mật khẩu sau khi đáp ứng các điều kiện khôi phục. Đặt lại không đồng nghĩa với đăng nhập. Sau khi đặt lại, cần xét riêng mật khẩu mới có dùng được không, mật khẩu cũ còn hiệu lực không và các phiên đã mở có tiếp tục dùng được không.
 
 Ghi phương thức, bước, trạng thái tài khoản đã biết, phản hồi và dấu hiệu về phiên trong mẫu giả lập. Không ghi dữ liệu bí mật.
 

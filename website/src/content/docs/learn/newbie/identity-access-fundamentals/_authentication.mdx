@@ -77,9 +77,11 @@ Trong ca thử giả lập, A chọn cùng một tài khoản ở cả hai lư�
   </picture>
 </Figure>
 
-Phiên là trạng thái giúp ứng dụng tiếp tục nhận biết lượt dùng đã đăng nhập. Nếu mã đã hết hạn, A đi tiếp theo cách sản phẩm quy định.
+Với cùng mật khẩu đúng, nếu OTP còn hiệu lực và A đáp ứng các điều kiện khác, ứng dụng xác thực A thành công. Tùy thiết kế, ứng dụng có thể tạo [phiên đăng nhập mới](/learn/newbie/identity-access-fundamentals/session-cookie-token/) để tiếp tục nhận biết A đã đăng nhập.
 
-Mật khẩu đúng mới đáp ứng một điều kiện. Kết quả còn có thể phụ thuộc vào trạng thái tài khoản, thiết bị có được chấp nhận không, hoặc việc ứng dụng yêu cầu xác thực lại. Kể cả khi có [phiên đăng nhập mới](/learn/newbie/identity-access-fundamentals/session-cookie-token/), ứng dụng vẫn phải xét **Authorization** ([phân quyền theo thao tác và dữ liệu](/learn/newbie/identity-access-fundamentals/authorization-access-control/)) riêng.
+Nếu OTP hết hạn, ứng dụng từ chối xác thực và không tạo phiên mới. Để xác thực tiếp, A làm theo hướng dẫn của sản phẩm. Kết quả này không cho biết các phiên đã mở trước đó còn hiệu lực hay không.
+
+Ngoài mật khẩu và OTP, ứng dụng có thể kiểm tra trạng thái tài khoản, thiết bị có được chấp nhận không hoặc có cần xác thực lại không. Xác thực thành công cũng không tự cấp quyền: ứng dụng vẫn xét **Authorization** ([phân quyền theo thao tác và dữ liệu](/learn/newbie/identity-access-fundamentals/authorization-access-control/)) riêng.
 
 <span id="đếm-loại-yếu-tố-không-đếm-màn-hình" aria-hidden="true" />
 
@@ -295,16 +297,77 @@ Với từng tình huống giả lập, chọn điều có thể kết luận t�
   }}
 />
 
-### Sáu ca tự đối chiếu trên giấy
+<span id="sáu-ca-tự-đối-chiếu-trên-giấy" aria-hidden="true" />
 
-Bạn có thể làm lại sáu ca này trên giấy bằng cách tự viết câu trả lời, không cần xem các phương án có sẵn. Khi đối chiếu, phân biệt bằng chứng ứng dụng kiểm tra, điều giao diện cho thấy và điều dữ liệu chưa cho biết.
+Mở **Bản làm trên giấy**. Nếu muốn in kèm lời giải, mở thêm **Đối chiếu sáu câu**. Sau đó, cuộn lên đầu trang rồi in.
 
-1. **Mật khẩu và câu hỏi bí mật:** Ứng dụng kiểm tra mật khẩu và câu trả lời cho câu hỏi bí mật mà người dùng đã ghi nhớ. Ca này không có bằng chứng nào khác. Trong ca này, ứng dụng kiểm tra mấy loại yếu tố?
-2. **Mật khẩu và OTP:** Ứng dụng kiểm tra mật khẩu rồi kiểm tra một OTP còn hiệu lực. Mô tả của ca thử nói rõ: OTP này chứng minh độc lập rằng người dùng kiểm soát thiết bị đã đăng ký. Ứng dụng kiểm tra những loại bằng chứng nào?
-3. **Một ô nhập mã:** Bạn có ảnh chụp với một ô ghi “Mã dùng một lần”. Tài liệu không nói mã đến từ đâu hoặc ứng dụng còn kiểm tra bằng chứng nào khác. Bạn có thể kết luận gì về MFA chỉ từ thông tin này?
-4. **OTP từ thiết bị đã liên kết:** Theo quy định của ca thử, ứng dụng chỉ kiểm tra OTP để xác nhận người dùng kiểm soát thiết bị đã liên kết. Ứng dụng không kiểm tra thông tin bí mật phải ghi nhớ hay đặc điểm sinh trắc. Ứng dụng kiểm tra mấy loại yếu tố trong ca này?
-5. **Lượt thử của A:** Ca thử A yêu cầu mật khẩu và OTP từ thiết bị đã liên kết. Quy định nêu rõ: OTP hết hạn thì ứng dụng từ chối xác thực và không tạo phiên mới. Dữ liệu của lượt này không nói gì về các phiên mở trước đó. Quan sát: mật khẩu đúng; mã OTP mẫu từ thiết bị đã liên kết đã hết hạn. Dòng ghi chú nào nêu đúng kết quả của lượt này?
-6. **Lời nhắc vân tay:** Ảnh chụp màn hình chỉ có lời nhắc “Dùng vân tay”. Ảnh không cho biết thiết bị hay máy chủ đối chiếu vân tay, hoặc còn bước kiểm tra nào khác. Kết luận nào chỉ dựa vào những gì ảnh chụp cho thấy?
+<details>
+<summary>Bản làm trên giấy</summary>
+
+Chọn một phương án cho mỗi tình huống, rồi xem lời giải để tự đối chiếu.
+
+1. **Mật khẩu và câu hỏi bí mật:** Ứng dụng kiểm tra mật khẩu và câu trả lời cho câu hỏi bí mật mà người dùng đã ghi nhớ. Ca này không có bằng chứng nào khác.
+
+   Trong ca này, ứng dụng kiểm tra mấy loại yếu tố?
+
+   - A. Hai loại vì ứng dụng kiểm tra hai lần
+   - B. Một loại: điều người dùng biết
+   - C. Một loại: điều người dùng có
+
+2. **Mật khẩu và OTP:** Ứng dụng kiểm tra mật khẩu rồi kiểm tra một OTP còn hiệu lực. Mô tả của ca thử nói rõ: OTP này chứng minh độc lập rằng người dùng kiểm soát thiết bị đã đăng ký.
+
+   Ứng dụng kiểm tra những loại bằng chứng nào?
+
+   - A. Điều người dùng biết và điều người dùng có
+   - B. Chỉ điều người dùng biết
+   - C. Chưa đủ dữ kiện để phân loại
+
+3. **Một ô nhập mã:** Bạn có ảnh chụp với một ô ghi “Mã dùng một lần”. Tài liệu không nói mã đến từ đâu hoặc ứng dụng còn kiểm tra bằng chứng nào khác.
+
+   Bạn có thể kết luận gì về MFA chỉ từ thông tin này?
+
+   - A. Ứng dụng đã dùng MFA
+   - B. Ứng dụng chỉ dùng một loại yếu tố
+   - C. Chưa đủ dữ kiện để nói có MFA hay không
+
+4. **OTP từ thiết bị đã liên kết:** Theo quy định của ca thử, ứng dụng chỉ kiểm tra OTP để xác nhận người dùng kiểm soát thiết bị đã liên kết. Ứng dụng không kiểm tra thông tin bí mật phải ghi nhớ hay đặc điểm sinh trắc.
+
+   Ứng dụng kiểm tra mấy loại yếu tố trong ca này?
+
+   - A. Một loại: điều người dùng có
+   - B. Hai loại: biết mã và có thiết bị
+   - C. Chưa đủ dữ kiện vì chỉ có một ô nhập
+
+5. **Lần thử của A:** Ca thử A yêu cầu mật khẩu và OTP từ thiết bị đã liên kết. Quy định nêu rõ: OTP hết hạn thì ứng dụng từ chối xác thực và không tạo phiên mới. Dữ liệu của lượt này không nói gì về các phiên mở trước đó.
+
+   Mật khẩu: Đúng; OTP từ thiết bị đã liên kết: Mã mẫu đã hết hạn.
+
+   Dòng ghi chú nào nêu đúng kết quả của lượt này?
+
+   - A. Đã có phiên mới vì mật khẩu đúng
+   - B. Không tạo phiên mới; chưa biết về phiên cũ
+   - C. Không còn phiên nào, kể cả phiên mở trước đó
+
+6. **Lời nhắc vân tay:** Ảnh chụp màn hình chỉ có lời nhắc “Dùng vân tay”. Ảnh không cho biết thiết bị hay máy chủ đối chiếu vân tay, hoặc còn bước kiểm tra nào khác.
+
+   Kết luận nào chỉ dựa vào những gì ảnh chụp cho thấy?
+
+   - A. Máy chủ đã nhận dữ liệu vân tay
+   - B. Ứng dụng chắc chắn chỉ kiểm tra một loại yếu tố
+   - C. Có lời nhắc; chưa biết máy chủ có nhận dữ liệu vân tay hay luồng dùng mấy loại yếu tố
+
+<details>
+<summary>Đối chiếu sáu câu</summary>
+
+1. **B.** Mật khẩu và câu trả lời đã ghi nhớ cùng thuộc loại điều người dùng biết. Chưa có loại thứ hai, nên ca này không phải MFA.
+2. **A.** Mật khẩu là thông tin người dùng biết. OTP trong ca này chứng minh người dùng kiểm soát thiết bị đã đăng ký, nên nó thuộc một loại khác.
+3. **C.** Cần biết mã dùng để chứng minh điều gì và ứng dụng có kiểm tra thêm loại bằng chứng khác không. Ảnh chụp không trả lời được hai câu đó.
+4. **A.** Theo quy định của ca này, mã chỉ chứng minh người dùng kiểm soát thiết bị đã liên kết. Không có bằng chứng thuộc loại khác.
+5. **B.** Quy định từ chối lượt xác thực có OTP hết hạn. Kết quả đó chỉ nói về lượt A vừa thử, không cho biết những phiên đang mở có bị đóng hay không.
+6. **C.** Ảnh xác nhận có lời nhắc vân tay. Muốn kết luận về máy chủ hoặc số loại yếu tố, cần biết nơi đối chiếu và những bằng chứng thật sự được kiểm tra.
+
+</details>
+</details>
 
 <span id="đăng-nhập-qua-một-nơi-sử-dụng-ở-nơi-khác" aria-hidden="true" />
 
@@ -356,12 +419,11 @@ Thấy hai ứng dụng có cùng nút đăng nhập chưa đủ để biết ch
   <ConceptCard title="Đặt lại mật khẩu">
     <p>
       Thay mật khẩu sau khi đáp ứng các điều kiện khôi phục mà sản phẩm yêu cầu.
-      Việc đổi mật khẩu không mặc định tạo phiên mới hay đóng các phiên cũ.
     </p>
   </ConceptCard>
 </ConceptGrid>
 
-Giả sử mẫu thử báo “Đã đặt lại mật khẩu”. Khi đọc yêu cầu, bạn cần tách ba kết quả: lần đăng nhập sau dùng mật khẩu mới thế nào, ứng dụng còn chấp nhận mật khẩu cũ không, và những phiên đã mở có tiếp tục dùng được không. Thông báo chỉ cho thấy ứng dụng báo đã đặt lại mật khẩu; chưa đủ để kết luận ba kết quả kia.
+Giả sử mẫu thử báo “Đã đặt lại mật khẩu”. Thông báo chưa cho biết ứng dụng có chấp nhận mật khẩu mới ở lần đăng nhập sau không, mật khẩu cũ còn dùng được không, hay các phiên đã mở vẫn còn hiệu lực. Bạn cần kiểm tra ba kết quả đó riêng theo yêu cầu.
 
 Khi ghi nhận một lượt xác thực, hãy nêu phương thức, bước đang xét, trạng thái tài khoản đã biết, thông báo trên màn hình và dấu hiệu cho thấy có phiên mới hay không. Chỉ dùng mẫu giả lập đã cấp; không ghi mật khẩu, OTP, mã QR thiết lập hay liên kết khôi phục.
 
@@ -369,6 +431,6 @@ Khi ghi nhận một lượt xác thực, hãy nêu phương thức, bước đa
 
 - Tên đăng nhập chỉ ra tài khoản. Xác thực kiểm tra bằng chứng; phân quyền cho biết tài khoản đó được làm gì.
 - Một mã dùng một lần không tự chứng minh có MFA. Điều quyết định là những loại bằng chứng mà ứng dụng thực sự kiểm tra.
-- Phiên của nhà cung cấp và phiên tại từng ứng dụng có thể khác nhau. Đặt lại mật khẩu cũng không tự cho biết phiên nào được tạo hoặc đóng.
+- SSO có thể dùng lại phiên của nhà cung cấp, còn mỗi ứng dụng vẫn xét quyền truy cập riêng. Đặt lại mật khẩu và đăng nhập là hai việc khác nhau.
 
 </LearningBlock>

@@ -14,7 +14,9 @@ Người dùng là người thao tác; **Account** (tài khoản) là bản ghi 
 
 **Identity** (định danh trong một hệ thống) là thông tin để hệ thống phân biệt người này với người khác. **Identifier** (mã định danh) là một giá trị dùng để chỉ đúng đối tượng, chẳng hạn U17. Cùng mã ở hai hệ thống không đủ để khẳng định đó là cùng một người. Tên đăng nhập giúp chọn bản ghi; email hay số điện thoại có thể dùng để liên hệ, đăng nhập hoặc xác minh nếu ứng dụng quy định.
 
-**Authentication** (xác thực) kiểm tra bằng chứng về việc kiểm soát phương thức gắn với tài khoản, ví dụ mật khẩu hoặc mã xác thực tùy phương thức. Trong chuẩn NIST, **Credential** (thông tin liên kết định danh với một hoặc nhiều phương thức xác thực) không đồng nghĩa với riêng email, tên đăng nhập hay mật khẩu. Nhập địa chỉ email khác với xác minh: hoàn tất xác minh mới cho thấy người thao tác kiểm soát được hộp thư tại thời điểm đó; không tự xác nhận danh tính ngoài đời.
+**Authentication** (xác thực) là bước hệ thống kiểm tra bằng chứng cho thấy người dùng kiểm soát phương thức xác thực đã gắn với tài khoản. Bằng chứng có thể là mật khẩu hoặc mã xác thực, tùy phương thức. Theo NIST, **Credential** (dữ liệu ghi nhận liên kết xác thực) gắn định danh qua mã định danh với ít nhất một phương tiện xác thực do người dùng kiểm soát. Email, tên đăng nhập hay mật khẩu đứng riêng không ghi nhận liên kết đó.
+
+Nhập email để tìm tài khoản khác với xác minh hộp thư. Xác minh cho thấy người thao tác kiểm soát hộp thư lúc đó, không tự xác nhận danh tính ngoài đời.
 
 **Đổi email ở cùng một tài khoản:** Yêu cầu của ví dụ chỉ đổi email liên hệ và tên đăng nhập, không tạo tài khoản mới.
 
@@ -35,7 +37,7 @@ Người dùng là người thao tác; **Account** (tài khoản) là bản ghi 
 
 Quy tắc cho lượt đăng nhập mới không tự cho biết hệ thống xử lý phiên đã mở hay giữ dữ liệu ra sao. Thông báo “Không thể đăng nhập” cũng không đủ để xác định tài khoản có tồn tại hoặc đang ở trạng thái nào.
 
-**Phiếu giả lập P, 14:20:** Hồ sơ đang chờ kích hoạt, kênh liên hệ chưa xác minh. Yêu cầu cấm đăng nhập mới trước xác minh: không chấp nhận lượt mới, không tạo phiên mới. Phiếu lại ghi rõ lượt mới được chấp nhận và phiên mới được tạo. Khi ghi sai lệch, nêu mã P, thời điểm, quy định và hai kết quả đó. Phiếu chưa cho biết nguyên nhân, cách hệ thống xử lý phiên đã mở hay dữ liệu và trạng thái hồ sơ có thay đổi không.
+**Phiếu giả lập P, 14:20:** Tài khoản đang chờ kích hoạt và chưa xác minh kênh liên hệ. Theo yêu cầu, ứng dụng không được cho đăng nhập hay tạo phiên mới, nhưng phiếu ghi nhận ứng dụng đã làm cả hai. Khi ghi lỗi, nêu mã P, thời điểm và kết quả nào trái với yêu cầu. Phiếu không cho biết nguyên nhân, các phiên đã mở còn dùng được không, hay dữ liệu và trạng thái hồ sơ có thay đổi không.
 
 ## Tài liệu tham khảo
 
