@@ -7,6 +7,8 @@ const HIST = /^https:\/\/github\.com\/[^/]+\/[^/]+\/(?:blob|tree)\/[0-9a-f]{40}(
 const uniq = xs => [...new Set(xs)];
 const strings = xs => Array.isArray(xs) && xs.every(x => typeof x === "string" && x.length > 0);
 const ids = xs => strings(xs) && xs.every(x => ID.test(x));
+const sharedReadOrder = ["DEV-WORKFLOW","AGENT-ROLES","AR-FRAMEWORK","ASSIGNMENT","KG","MA-PROTOCOL","ES-RULES","VERIFICATION-PRODUCER","VERIFICATION-LOOP","EXECUTION-AUDIT"];
+const readRank = id => { const i=sharedReadOrder.indexOf(id);return i<0?sharedReadOrder.length:i; };
 const sorted = xs => [...xs].sort((a,b) => a < b ? -1 : a > b ? 1 : 0);
 function invariant(ok, message) { if (!ok) throw new Error(message); }
 export function isKnowledgePath(path) {
@@ -36,7 +38,7 @@ function metadata(path, content) {
   if ("conditional" in m) invariant(Array.isArray(m.conditional)&&m.conditional.every(x=>x && typeof x.id==="string" && ID.test(x.id) && x.when==="applicable:"+x.id && Object.keys(x).every(k=>["id","when"].includes(k)))&&uniq(m.conditional.map(x=>x.id)).length===m.conditional.length, "Invalid conditional: "+path);
   if ("workflow" in m || "routes" in m) {
     invariant(m.kind==="router" && typeof m.workflow==="string" && ID.test(m.workflow) && Array.isArray(m.routes)&&m.routes.length, "Invalid workflow routes: "+path);
-    for (const r of m.routes) invariant(r && ids(r.stages)&&r.stages.length && ids(r.roles)&&r.roles.length && ids(r.requires) && typeof r.guidance==="string" && typeof r.assignment==="string" && Object.keys(r).every(k=>["stages","roles","requires","guidance","assignment"].includes(k)), "Invalid route: "+path);
+    for (const r of m.routes) invariant(r && ids(r.stages)&&r.stages.length && ids(r.roles)&&r.roles.length && ids(r.requires) && typeof r.guidance==="string" && typeof r.assignment==="string" && Object.keys(r).every(k=>["stages","roles","requires","conditional","guidance","assignment"].includes(k)) && (!Object.hasOwn(r,"conditional") || Array.isArray(r.conditional) && r.conditional.every(x=>x && typeof x.id==="string" && ID.test(x.id) && x.when==="applicable:"+x.id && Object.keys(x).every(k=>["id","when"].includes(k))) && uniq(r.conditional.map(x=>x.id)).length===r.conditional.length && r.conditional.every(x=>!r.requires.includes(x.id))), "Invalid route: "+path);
   }
   if ("inputs" in m) invariant(typeof m.inputs==="string","Invalid inputs: "+path);
   return m;
@@ -70,7 +72,7 @@ export function buildGraph(files, allPaths = files.map(f=>f.path)) {
     } catch(e){errors.push(f.path+": "+e.message);}
   }
   for (const n of nodes.values()) {
-    const refs=[...(n.requires||[]),...(n.authority||[]),...(n.related||[]),...(n.conditional||[]).map(c=>c.id),...(n.routes||[]).flatMap(r=>r.requires)];
+    const refs=[...(n.requires||[]),...(n.authority||[]),...(n.related||[]),...(n.conditional||[]).map(c=>c.id),...(n.routes||[]).flatMap(r=>[...r.requires,...(r.conditional||[]).map(x=>x.id)])];
     for(const id of uniq(refs)) if(!nodes.has(id))errors.push(n.id+": missing document "+id);
     for(const r of n.routes||[])for(const role of r.roles) if(!["MIT","ANY","CHILD"].includes(role)&&nodes.get(role)?.kind!=="role")errors.push(n.id+": unknown role "+role);
   }
@@ -128,7 +130,14 @@ export function resolve(graph, opts={}) {
       if(opts.role!=="MIT") {invariant(graph.nodes.get(opts.role)?.kind==="role","Unknown role: "+opts.role);walk(opts.role,"assigned role");walk("ASSIGNMENT","assignment contract");walk("KG","knowledge gap protocol");walk("AR-FRAMEWORK","role framework");}
       const match=router.routes.filter(r=>(r.stages.includes(opts.stage)||r.stages.includes("ANY"))&&(r.roles.includes(opts.role)||r.roles.includes("ANY")||(r.roles.includes("CHILD")&&opts.role!=="MIT")));
       if(!match.some(r=>r.stages.includes(opts.stage)))unresolved.push("No exact stage/role route; consult applicable standards and approved assignment manually.");
-      for(const r of match){matched.push(r.assignment);guidance.push(r.guidance);for(const id of r.requires)walk(id,"route: "+r.assignment);}
+      for(const r of match){
+        matched.push(r.assignment);guidance.push(r.guidance);
+        for(const id of r.requires)walk(id,"route: "+r.assignment);
+        for(const x of r.conditional||[]){
+          if(include.has(x.id))walk(x.id,"applicable route: "+r.assignment);
+          else if(!exclude.has(x.id))pending.set(x.id,{id:x.id,path:graph.nodes.get(x.id).path,when:x.when,reason:"conditional route: "+r.assignment});
+        }
+      }
     }
   } else if(opts.stage||opts.role)unresolved.push("Specify workflow for stage/role routing.");
   if(!opts.workflow&&!(opts.nodes||[]).length)unresolved.push("Specify workflow/stage/role or explicit document IDs; task name alone does not establish context.");
@@ -143,18 +152,18 @@ export function resolve(graph, opts={}) {
   for(const e of graph.linkErrors)if(requiredPaths.has(e.path))unresolved.push(e.path+": "+e.message);
   if(scopedContentChild)guidance.push("Mít reconciles L2 and supplies the pinned scoped assignment, permissions, applicable gates, model/tool decision and eligible handoff. Expand context for any substantive dependency or uncertainty; no gate waiver.");
   if(opts.role&&opts.role!=="MIT")guidance.push("Resolve actual applicable native skills, required task inputs and independent verification; no role competence inferred.");
-  return {workflow:opts.workflow||null,stage:opts.stage||null,role:opts.role||null,task:opts.task||null,required:[...required.values()].sort((a,b)=>a.id.localeCompare(b.id,"en")),conditional,related:[...related.values()].filter(x=>!required.has(x.id)).sort((a,b)=>a.id.localeCompare(b.id,"en")),historical:sorted(historical),matched:uniq(matched),guidance:uniq(guidance),unresolved:uniq(unresolved),warnings:["Context routing only; verify HE-04 gates, approved revisions, actual inputs, applicable unenrolled documents, skills and evidence. Not execution authorization.",...(graph.linkErrors.some(e=>!requiredPaths.has(e.path))?["Unrelated relative-link findings exist; run docs:validate for full audit."]:[])]};
+  return {workflow:opts.workflow||null,stage:opts.stage||null,role:opts.role||null,task:opts.task||null,required:[...required.values()].sort((a,b)=>readRank(a.id)-readRank(b.id)||a.id.localeCompare(b.id,"en")),conditional,related:[...related.values()].filter(x=>!required.has(x.id)).sort((a,b)=>a.id.localeCompare(b.id,"en")),historical:sorted(historical),matched:uniq(matched),guidance:uniq(guidance),unresolved:uniq(unresolved),warnings:["Context routing only; verify HE-04 gates, approved revisions, actual inputs, applicable unenrolled documents, skills and evidence. Not execution authorization.",...(graph.linkErrors.some(e=>!requiredPaths.has(e.path))?["Unrelated relative-link findings exist; run docs:validate for full audit."]:[])]};
 }
 export function exportGraph(graph) {
   const nodes=[...graph.nodes.values()].sort((a,b)=>a.id.localeCompare(b.id,"en"));
   const edges=nodes.flatMap(n=>[
     ...["requires","authority","related"].flatMap(type=>(n[type]||[]).map(to=>({from:n.id,to,type}))),
     ...(n.conditional||[]).map(x=>({from:n.id,to:x.id,type:"conditional",when:x.when})),
-    ...(n.routes||[]).flatMap(r=>r.requires.map(to=>({from:n.id,to,type:"route",stages:r.stages,roles:r.roles}))),
+    ...(n.routes||[]).flatMap(r=>[...r.requires.map(to=>({from:n.id,to,type:"route",stages:r.stages,roles:r.roles})),...(r.conditional||[]).map(x=>({from:n.id,to:x.id,type:"conditional-route",when:x.when,stages:r.stages,roles:r.roles}))]),
     ...(n.historical||[]).map(to=>({from:n.id,to,type:"historical"}))
   ]);return {nodes:nodes.map(n=>({id:n.id,path:n.path,kind:n.kind,workflow:n.workflow})),edges};
 }
 export function mermaid(graph){
   const g=exportGraph(graph), key=id=>"N"+g.nodes.findIndex(n=>n.id===id);
-  return ["flowchart LR",...g.nodes.map(n=>key(n.id)+'["'+n.id+'"]'),...g.edges.filter(e=>e.type!=="historical").map(e=>key(e.from)+(e.type==="related"||e.type==="conditional"?" -.-> ":" --> ")+key(e.to))].join("\n");
+  return ["flowchart LR",...g.nodes.map(n=>key(n.id)+'["'+n.id+'"]'),...g.edges.filter(e=>e.type!=="historical").map(e=>key(e.from)+(e.type==="related"||e.type==="conditional"||e.type==="conditional-route"?" -.-> ":" --> ")+key(e.to))].join("\n");
 }

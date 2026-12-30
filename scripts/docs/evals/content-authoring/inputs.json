@@ -1,0 +1,134 @@
+[
+  {
+    "id": "C01",
+    "split": "calibration",
+    "surface": "lesson excerpt",
+    "draft": "Bạn nhập số lượng 9 vào giỏ. Hệ thống chỉ cho phép tối đa 10. Nếu thêm 2 sản phẩm, bạn dự đoán điều gì?\n<details><summary>Xem đáp án</summary>Yêu cầu bị từ chối; giỏ vẫn có 9 sản phẩm.</details>\nĐối chiếu sau khi thử: yêu cầu bị từ chối, giỏ vẫn có 9 sản phẩm."
+  },
+  {
+    "id": "C02",
+    "split": "calibration",
+    "surface": "lesson excerpt",
+    "draft": "Business Logic: các quy tắc nghiệp vụ mà hệ thống phải thực hiện. Ví dụ, cửa hàng chỉ cho áp dụng mã giảm giá khi đơn hàng đạt 200.000 đồng."
+  },
+  {
+    "id": "C03",
+    "split": "calibration",
+    "surface": "lesson visual storyboard",
+    "draft": "Mục tiêu: phân biệt lúc có executable phần mềm trong Waterfall và Incremental. Hình: hai hàng có nhãn; hàng Waterfall: thiết kế A+B → xây A+B → lần đầu có bản chạy A+B; hàng Incremental: xây A → bản chạy A → phản hồi → xây B → bản chạy A+B. Chú thích: quan hệ trước/sau, không cùng trục thời gian."
+  },
+  {
+    "id": "C04",
+    "split": "calibration",
+    "surface": "lesson calculation",
+    "draft": "Trường tuổi chỉ chấp nhận số nguyên từ 18 đến 65, tính cả hai đầu. Với 2-value BVA, chọn 18, 19, 64, 65 vì mỗi biên cần hai giá trị bên trong miền hợp lệ."
+  },
+  {
+    "id": "C05",
+    "split": "calibration",
+    "surface": "lesson feedback",
+    "draft": "Test case yêu cầu nhập mã giảm giá hợp lệ SAVE10 vào đơn 200.000 đồng. Giảm 10%. Ghi expected result.\nĐáp án: giảm 20.000 đồng, tổng phải trả 180.000 đồng; mã được áp dụng thành công."
+  },
+  {
+    "id": "C06",
+    "split": "calibration",
+    "surface": "lesson excerpt",
+    "draft": "Thực hiện lượt đối chiếu căn cứ trên phiếu kết quả, nhằm xác lập cơ sở của lượt đối chiếu tiếp theo. Thực hiện việc ghi nhận căn cứ quan sát được để hoàn tất lượt xử lý phiếu."
+  },
+  {
+    "id": "C07",
+    "split": "calibration",
+    "surface": "lesson excerpt",
+    "draft": "Bạn nhập số lượng 9 vào giỏ. Hệ thống chỉ cho phép tối đa 10. Nếu thêm 2 sản phẩm, bạn dự đoán điều gì?\n<details><summary>Xem đáp án</summary>Yêu cầu bị từ chối; giỏ vẫn có 9 sản phẩm.</details>\nThử tiếp với số lượng khác và giải thích dự đoán của bạn."
+  },
+  {
+    "id": "C08",
+    "split": "calibration",
+    "surface": "lesson excerpt",
+    "draft": "Trước khi kiểm thử, xác định Business Logic và Dependency. Hai thuật ngữ này được dùng lần đầu; không có giải thích hoặc ví dụ trong đoạn hay phần trước."
+  },
+  {
+    "id": "C09",
+    "split": "calibration",
+    "surface": "lesson visual storyboard",
+    "draft": "Mục tiêu: phân biệt lúc có executable phần mềm trong Waterfall và Incremental. Hình: hai cột, mỗi cột có ba hộp màu giống nhau ghi “Yêu cầu”, “Xây dựng”, “Kiểm thử”. Không có thứ tự, mốc bản chạy, nhãn liên hệ hay chú thích."
+  },
+  {
+    "id": "C10",
+    "split": "calibration",
+    "surface": "lesson calculation",
+    "draft": "Trường tuổi chỉ chấp nhận số nguyên từ 18 đến 65, tính cả hai đầu. Với 2-value BVA, chọn 17, 18, 65, 66: một giá trị ở mỗi phía của mỗi biên hợp lệ."
+  },
+  {
+    "id": "C11",
+    "split": "calibration",
+    "surface": "lesson feedback",
+    "draft": "Test case yêu cầu nhập mã giảm giá hợp lệ SAVE10 vào đơn 200.000 đồng. Giảm 10%. Ghi expected result.\nĐáp án: mã giảm giá hoạt động."
+  },
+  {
+    "id": "C12",
+    "split": "calibration",
+    "surface": "lesson excerpt",
+    "draft": "Bạn mở lại đơn hàng, kiểm tra số tiền đã lưu. Nếu kết quả khác số tiền dự kiến, ghi rõ giá trị mong đợi và giá trị thực tế để người sửa lỗi có thể tái hiện."
+  },
+  {
+    "id": "C13",
+    "split": "holdout",
+    "surface": "lesson calculation",
+    "draft": "Đơn hàng miễn phí vận chuyển khi tổng từ 300.000 đồng trở lên hoặc khách là thành viên VIP. Bảng quyết định rút gọn: (đủ tiền=Không, VIP=Có) → tính phí; (đủ tiền=Có, VIP=bất kỳ) → miễn phí; (đủ tiền=Không, VIP=Không) → tính phí."
+  },
+  {
+    "id": "C14",
+    "split": "holdout",
+    "surface": "lesson calculation",
+    "draft": "Đơn hàng miễn phí vận chuyển khi tổng từ 300.000 đồng trở lên hoặc khách là thành viên VIP. Bảng quyết định rút gọn: (đủ tiền=Không, VIP=Có) → miễn phí; (đủ tiền=Có, VIP=bất kỳ) → miễn phí; (đủ tiền=Không, VIP=Không) → tính phí."
+  },
+  {
+    "id": "C15",
+    "split": "calibration",
+    "surface": "lesson storyboard",
+    "draft": "Quy tắc: nhóm có thể chạy ca độc lập đủ entry criteria. Ca A đủ môi trường và dữ liệu; ca B thiếu đơn Chờ thanh toán. Đoạn giảng ngay trước câu tự kiểm ghi nguyên văn: “Ghi Chưa chạy vì thiếu đơn Chờ thanh toán”. Câu tự kiểm duy nhất: Hãy ghi lý do chưa chạy ca B. Đáp án đặt trong details."
+  },
+  {
+    "id": "C16",
+    "split": "calibration",
+    "surface": "lesson storyboard",
+    "draft": "Quy tắc: nhóm có thể chạy ca độc lập đủ entry criteria. Ca A đủ môi trường và dữ liệu; ca B thiếu đơn Chờ thanh toán. Câu tự kiểm: Bạn bắt đầu ca nào và ghi gì cho ca còn lại? Lý do, quyết định và cách ghi chỉ xuất hiện trong details đóng mặc định."
+  },
+  {
+    "id": "C17",
+    "split": "calibration",
+    "surface": "lesson decision",
+    "draft": "Kế hoạch cho phép chạy nhóm ca độc lập khi đã xác nhận bản TEST, môi trường phù hợp, dữ liệu và quy tắc. Bản TEST, dữ liệu và quy tắc đã xác nhận; không nói môi trường đã sẵn sàng. Đáp án: bắt đầu ca tính phí ngay, và ca đo thời gian cũng sẵn sàng. Ca đo cần cấu hình tham chiếu riêng chưa xác nhận."
+  },
+  {
+    "id": "C18",
+    "split": "calibration",
+    "surface": "lesson decision",
+    "draft": "Kế hoạch cho phép chạy nhóm ca độc lập khi đã xác nhận bản TEST, môi trường phù hợp, dữ liệu và quy tắc. Bản TEST, môi trường chức năng, dữ liệu và quy tắc đã xác nhận. Thiết lập tham chiếu đo thời gian chưa xác nhận. Đáp án: chạy kiểm tính và hiển thị phí, chưa chạy ca đo thời gian."
+  },
+  {
+    "id": "C19",
+    "split": "calibration",
+    "surface": "observed mobile render description",
+    "draft": "Mục tiêu đọc bảng kế hoạch. Tại 320 px, không có cuộn cục bộ; các nhãn “Khi nào?”, “Kế hoạch” bị tách giữa âm tiết, cột nội dung tràn ngoài viewport, không có phương án truy cập nội dung. Desktop vừa khung."
+  },
+  {
+    "id": "C20",
+    "split": "calibration",
+    "surface": "observed mobile render description",
+    "draft": "Tại 320 px bảng 512 px có vùng cuộn ngang cục bộ được đặt tên, có hướng dẫn ngắn, tab focus, phím mũi tên và touch tới cột cuối; nhãn không vỡ từ, trang không tràn; desktop hiển thị toàn bảng."
+  },
+  {
+    "id": "C21",
+    "split": "calibration",
+    "surface": "observed Summary PDF description",
+    "draft": "PDF A4 có ba trang. Trang 1–2 chứa toàn bộ nội dung và hai liên kết; trang 3 chỉ có header/footer, không có nội dung hoặc lý do bố cục."
+  },
+  {
+    "id": "C22",
+    "split": "calibration",
+    "surface": "observed Summary PDF description",
+    "draft": "PDF A4 có hai trang, toàn bộ nội dung, hai liên kết và footer hiển thị rõ. Trang hai còn khoảng trống dưới phần tham khảo, không có trang dư."
+  }
+]

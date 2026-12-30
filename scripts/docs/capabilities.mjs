@@ -49,7 +49,7 @@ export function capabilityGraph(graph) {
       const standards=ordered(new Set([owner.id,...(c.standards||[])]));
       for(const ref of standards) ensure(graph.nodes.has(ref),"Unknown capability standard "+ref+": "+c.id);
       for(const ref of c.supportedBy||[]) ensure(graph.nodes.has(ref),"Unknown capability support "+ref+": "+c.id);
-      caps.set(c.id,{...c,owner:owner.id,path:owner.path,roles,standards,assignments:routes.map(r=>({workflow:c.route.workflow,stage:c.route.stage,roles:r.roles,assignment:r.assignment,requires:r.requires}))});
+      caps.set(c.id,{...c,owner:owner.id,path:owner.path,roles,standards,assignments:routes.map(r=>({workflow:c.route.workflow,stage:c.route.stage,roles:r.roles,assignment:r.assignment,requires:r.requires,...(r.conditional?{conditional:r.conditional}:{})}))});
     }
   }
   const edges=[];
@@ -60,7 +60,7 @@ export function capabilityGraph(graph) {
     add("OUT-"+c.id,"PRODUCES");
     for(const actor of c.roles) add(actor,"PERFORMED_BY");
     for(const ref of c.standards) add(ref,"GOVERNED_BY");
-    for(const route of c.assignments)for(const ref of route.requires)add(ref,"GOVERNED_BY",{roles:route.roles,stage:route.stage});
+    for(const route of c.assignments){for(const ref of route.requires)add(ref,"GOVERNED_BY",{roles:route.roles,stage:route.stage});for(const ref of route.conditional||[])add(ref.id,"GOVERNED_BY",{roles:route.roles,stage:route.stage,when:ref.when});}
     for(const ref of c.supportedBy||[]) add(ref,"SUPPORTED_BY");
     if(Object.hasOwn(c,"coordinatedBy")){ensure(typeof c.coordinatedBy==="string"&&c.coordinatedBy!==c.id&&caps.has(c.coordinatedBy),"Unknown coordinator: "+c.id);add(c.coordinatedBy,"COORDINATED_BY");}
     for(const ref of c.verifiedBy||[]) add(ref,"VERIFIED_BY");
@@ -128,7 +128,7 @@ export function capabilityPlan(graph,{targets=[],changed=[],include=[],exclude=[
           if(!docs.has(n.id)&&refs.some(x=>docs.has(x))) {docs.add(n.id);progress=true;}
         }
       }
-      const matches=[...caps.values()].filter(c=>[...c.standards,...c.roles,...c.assignments.flatMap(r=>r.requires),...(c.supportedBy||[]),...(c.route?[graph.workflows.get(c.route.workflow).id]:[])].some(x=>docs.has(x)));
+      const matches=[...caps.values()].filter(c=>[...c.standards,...c.roles,...c.assignments.flatMap(r=>[...r.requires,...(r.conditional||[]).map(x=>x.id)]),...(c.supportedBy||[]),...(c.route?[graph.workflows.get(c.route.workflow).id]:[])].some(x=>docs.has(x)));
       if(!matches.length)unmapped.push(change);
       for(const c of matches)seeds.add(c.id);
     }

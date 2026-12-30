@@ -59,5 +59,10 @@ test("pinned routing reads only knowledge and selected queue, full audit checks 
     git("add",".");git("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-m","regular");
     const full=spawnSync(process.execPath,["scripts/docs/cli.mjs","validate","--ref",git("rev-parse","HEAD")],{cwd,encoding:"utf8"});
     assert.equal(full.status,1);assert.match(full.stdout,/curriculum\/foundation\/f02.md: broken relative link/);
+    const current=git("rev-parse","HEAD");
+    const guard=spawnSync(process.execPath,["scripts/docs/cli.mjs","guard","--ref",current,"--base",current],{cwd,encoding:"utf8"});
+    const report=JSON.parse(guard.stdout);
+    assert.ok(report.contextBudget.comparison,"exact baseline is a full graph, not only link debt");
+    assert.ok(!report.errors.some(e=>e.includes("Cannot read properties")));
   }finally{rmSync(cwd,{recursive:true,force:true});}
 });
