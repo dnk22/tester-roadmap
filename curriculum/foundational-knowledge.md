@@ -63,6 +63,9 @@ Outcome: identify ambiguities, omissions and contradictions in requirements befo
 Outcome: derive test conditions and cases, select an appropriate technique, justify expected results and coverage. Interactive demonstrations and basic exercises for EP/BVA/decision tables/state transitions/structural coverage; approved lesson tree and detailed representation intent in the blueprint, exact engines and implementation scope pending later admission. No mandatory programming.
 
 ### F05 — Managing Test Activities
+
+[Detailed F05 Module Blueprint v1.0](foundation/f05-managing-test-activities.md) — **APPROVED DESIGN / NOT ADMITTED — 2026-12-30 ICT**. Nine ordered lessons covering all 16 CTFL v4.0.1 Chapter 5 objectives (4 K1, 9 K2, 3 K3); shared F04 Project B checkout release exercise, explicit independent transfer checks, a single conditional Prioritization Workshop capability priority, and a mandatory F05.01 rendered-lesson/Harness pilot checkpoint before extending production to F05.02–F05.09. No task admission or implementation/publication authority.
+
 - Planning: scope, objectives, test plan, entry/exit criteria, estimation, prioritization, test pyramid, testing quadrants.
 - Risk: product vs project risk, likelihood/impact, analysis, prioritization, mitigation/control, residual risk.
 - Monitoring, control, completion; metrics, progress and completion reporting; configuration management.
@@ -110,5 +113,6 @@ The current [learning design standards](../docs/content-production/learning-desi
 - [F02 — Testing in SDLC](foundation/f02-testing-in-sdlc.md)
 - [F03 — Static Testing](foundation/f03-static-testing.md)
 - [F04 — Test Analysis & Design Fundamentals](foundation/f04-test-analysis-design.md)
+- [F05 — Managing Test Activities](foundation/f05-managing-test-activities.md)
 
-The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F03 and F04 have approved detailed designs; F04 is not admitted, and F05–F07 remain module-level scope pending separate detailed design approval.
+The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F03–F05 have approved detailed designs; F05 is not admitted, and F06–F07 remain module-level scope pending separate detailed design approval. Actual F03/F04 execution and publication state belongs to the task index, not these historical design approvals.
