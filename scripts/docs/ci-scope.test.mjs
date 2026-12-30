@@ -1,6 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {fullWebsite,databaseImpact,determineScope,websiteEvidence,fullStep,docsStep} from "./ci-scope.mjs";
+import {readFileSync} from "node:fs";
+import {fullWebsite,databaseImpact,determineScope,websiteEvidence,fullStep,docsStep,websiteScope,editorialPaths,qualityPaths,scopes,activeLanes,markerByScope,websiteJobsOK,editorialStep} from "./ci-scope.mjs";
 
 export const step = (name, conclusion="success") => ({name,status:"completed",conclusion});
 export function fixtureSteps(scope="full") {
@@ -40,4 +41,36 @@ test("full and docs evidence are distinct and fail closed",()=>{
  assert.equal(websiteEvidence(job([step("Normal built-site smoke"),step("Exact candidate lesson quality gates")])),"full");
  assert.equal(websiteEvidence(job([])),"unknown");
  assert.equal(websiteEvidence([]),"unknown");
+});
+
+test("exact scoped validation paths, mixed changes and unknown tools",()=>{
+  for(const path of editorialPaths) {
+    assert.equal(websiteScope([path,"docs/a.md"]),"editorial");
+    assert.equal(databaseImpact([path]),false);
+  }
+  for(const path of qualityPaths) {
+    assert.equal(websiteScope([path,editorialPaths[0]]),"quality");
+    assert.equal(databaseImpact([path]),false);
+  }
+  for(const path of ["website/src/content/docs/learn/_lesson.mdx","website/src/ui.ts","website/package.json","website/scripts/content/lesson-quality/new-unknown.mjs","question-bank/bank.json","supabase/migrations/x.sql",".github/workflows/website-ci.yml"]) {
+    assert.equal(websiteScope([editorialPaths[0],path]),"full");
+    assert.equal(databaseImpact([editorialPaths[0],path]),true);
+  }
+  assert.equal(websiteScope([]),"full");
+});
+test("Database CI exact negations match the shared impact classifier",()=>{
+  const workflow = readFileSync(new URL("../../.github/workflows/database-ci.yml", import.meta.url),"utf8");
+  assert.deepEqual([...workflow.matchAll(/^\s+- "!([^"]+)"$/gmu)].map(m=>m[1]).sort(), [...editorialPaths,...qualityPaths].sort());
+});
+test("scoped markers and actual skipped lanes cannot masquerade as full evidence",()=>{
+  for(const scope of scopes) {
+    const steps = [...Object.entries(markerByScope).map(([k,name])=>step(name,k===scope?"success":"skipped")),step("Normal built-site smoke",scope==="full"?"success":"skipped"),step("Exact candidate lesson quality gates",["full","quality"].includes(scope)?"success":"skipped")];
+    const jobs = [{name:"scope",status:"completed",conclusion:"success"},{name:"validate",status:"completed",conclusion:"success",steps},...Object.entries(activeLanes(scope)).map(([name,on])=>({name,status:"completed",conclusion:on?"success":"skipped"}))];
+    assert.equal(websiteEvidence(jobs),scope);
+    assert.equal(websiteJobsOK(jobs,scope),true);
+    assert.equal(websiteJobsOK(jobs.slice(0,-1),scope),false);
+    const wrong=jobs.map(j=>j.name==="normal-site"?{...j,conclusion:j.conclusion==="success"?"skipped":"success"}:j);
+    assert.equal(websiteJobsOK(wrong,scope),false);
+    assert.equal(websiteEvidence([{name:"validate",steps:steps.filter(s=>s.name!==editorialStep)}]),"unknown");
+  }
 });

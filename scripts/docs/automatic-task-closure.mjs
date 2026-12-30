@@ -4,7 +4,7 @@ import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseIndex } from "./harness.mjs";
-import { databaseImpact, fullWebsite, websiteEvidence } from "./ci-scope.mjs";
+import { databaseImpact, websiteScope, websiteEvidence, websiteJobsOK } from "./ci-scope.mjs";
 
 export const REPO = "dnk22/tester-roadmap";
 export const INDEX = "execution/task-index.md";
@@ -76,11 +76,11 @@ export function eligible({ beforeIndex, mergeIndex, beforeRecord, mergeRecord, i
   if (!marker) return null;
   check(equal(before, after) && beforeRecord === mergeRecord, "PR changed authoritative task state or approval");
   check(equal(marker.requiredCi, requiredCI(paths)), "Required CI differs from actual merged paths");
-  return { row: before, record: beforeRecord, workflows: marker.requiredCi, docsOnly: !fullWebsite(paths) };
+  return { row: before, record: beforeRecord, workflows: marker.requiredCi, scope: websiteScope(paths) };
 }
 
 // Only exact push runs of the canonical workflows are evidence; a green PR run is not enough.
-export async function inspectCI(api, file, merge, { allowDocs = false } = {}) {
+export async function inspectCI(api, file, merge, { allowDocs = false, allowScope = null } = {}) {
   const workflow = await api("/actions/workflows/" + file);
   check(workflow.path === ".github/workflows/" + file && workflow.state === "active", "Required workflow unavailable: " + file);
   const result = await api("/actions/workflows/" + file + "/runs?branch=dev&event=push&head_sha=" + merge + "&per_page=100");
@@ -97,7 +97,7 @@ export async function inspectCI(api, file, merge, { allowDocs = false } = {}) {
   check(Array.isArray(resultJobs.jobs) && resultJobs.total_count === resultJobs.jobs.length &&
     resultJobs.total_count < 100, "Incomplete job evidence: " + file);
   const jobs = resultJobs.jobs;
-  check(jobs.every(j => j.status === "completed" && j.conclusion === "success") &&
+  check((file === "website-ci.yml" ? websiteJobsOK(jobs, websiteEvidence(jobs)) : jobs.every(j => j.status === "completed" && j.conclusion === "success")) &&
     expectedJobs[file].every(name => jobs.filter(j => j.name === name).length === 1),
     "Required job missing or not successful: " + file);
   const latest = await api("/actions/runs/" + run.id);
@@ -108,16 +108,16 @@ export async function inspectCI(api, file, merge, { allowDocs = false } = {}) {
   let validationScope;
   if (file === "website-ci.yml") {
     const scope = websiteEvidence(jobs);
-    check(scope === "full" || (allowDocs && scope === "docs"), "Applicable Website CI evidence missing or ambiguous");
+    check(scope === "full" || scope === allowScope || (allowDocs && scope === "docs"), "Applicable Website CI evidence missing or ambiguous");
     validationScope = scope;
   }
   return { file, id: run.id, attempt: run.run_attempt, jobs: jobs.map(j => j.name), ...(validationScope ? {validationScope} : {}) };
 }
 
-export async function waitForCI(api, workflows, merge, { interval = 30_000, timeout = 28 * 60_000, allowDocs = false } = {}) {
+export async function waitForCI(api, workflows, merge, { interval = 30_000, timeout = 28 * 60_000, allowDocs = false, allowScope = null } = {}) {
   const deadline = Date.now() + timeout;
   do {
-    const evidence = await Promise.all(workflows.map(f => inspectCI(api, f, merge, {allowDocs})));
+    const evidence = await Promise.all(workflows.map(f => inspectCI(api, f, merge, {allowDocs,allowScope})));
     if (evidence.every(Boolean)) return evidence;
     if (Date.now() >= deadline) break;
     await sleep(interval);
@@ -252,7 +252,7 @@ export async function main(env = process.env, cwd = process.cwd()) {
     paths:git("diff","--no-renames","--name-only","-z",before,merge).split("\0").filter(Boolean)});
   if (!candidate) { console.log("Task type or state not eligible."); return; }
   assertFresh(git,merge);
-  const evidence = await waitForCI(api,candidate.workflows,merge,{allowDocs:candidate.docsOnly});
+  const evidence = await waitForCI(api,candidate.workflows,merge,{allowScope:candidate.scope});
   const result = publishClosure({cwd,git,merge,before,id,number,candidate,evidence,
     guard:(final,base) => execFileSync(process.execPath,["scripts/docs/cli.mjs","guard","--ref",final,"--base",base],{cwd,stdio:"inherit"})});
   console.log("Integrated "+id+"; evidence "+result.evidenceSha+"; dev "+result.final);

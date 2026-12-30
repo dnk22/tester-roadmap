@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseIndex } from "./harness.mjs";
-import { websiteEvidence } from "./ci-scope.mjs";
+import { websiteEvidence, websiteJobsOK } from "./ci-scope.mjs";
 
 export const REPO = "dnk22/tester-roadmap";
 export const INDEX = "execution/task-index.md";
@@ -90,7 +90,7 @@ export async function inspect(api, file, revision) {
   check(run.conclusion === "success", "Latest required CI failed or was cancelled: " + file);
   const jobs = await api("/actions/runs/" + run.id + "/attempts/" + run.run_attempt + "/jobs?per_page=100");
   check(Array.isArray(jobs.jobs) && jobs.total_count === jobs.jobs.length &&
-    jobs.total_count < 100 && jobs.jobs.every(j => j.status === "completed" && j.conclusion === "success") &&
+    jobs.total_count < 100 && (file === "website-ci.yml" ? websiteJobsOK(jobs.jobs, websiteEvidence(jobs.jobs)) : jobs.jobs.every(j => j.status === "completed" && j.conclusion === "success")) &&
     WORKFLOWS[file].every(name => jobs.jobs.filter(j=>j.name===name).length === 1),
     "Required CI jobs missing or unsuccessful: " + file);
   const latest = await api("/actions/runs/" + run.id);
@@ -101,7 +101,7 @@ export async function inspect(api, file, revision) {
     latest.conclusion === "success", "CI attempt changed: " + file);
   if (file === "website-ci.yml") {
     const scope = websiteEvidence(jobs.jobs);
-    if (scope === "docs" && run.event === "push") return "missing";
+    if (["docs","editorial","quality"].includes(scope) && run.event === "push") return "missing";
     check(scope === "full", "Full Website CI evidence is missing or ambiguous");
   }
   return "success";
