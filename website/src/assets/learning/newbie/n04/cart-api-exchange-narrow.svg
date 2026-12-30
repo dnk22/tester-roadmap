@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="572" viewBox="0 0 288 572" role="img" aria-labelledby="cart-title cart-desc" lang="vi">
+  <title id="cart-title">Đọc và cập nhật M07 trong giỏ hàng giả lập</title>
+  <desc id="cart-desc">Giỏ hàng giả lập M07: trước khi sửa, giao diện gửi GET /cart/items/M07, hệ thống nhận trả HTTP 200 với {"productId":"M07","quantity":1}. Bạn chọn số lượng đích 2. Giao diện gửi PATCH /cart/items/M07 kèm {"quantity":2}; hệ thống nhận xử lý yêu cầu theo hợp đồng và trả HTTP 200 với {"productId":"M07","quantity":2}. Trong ví dụ này, giao diện hiện M07 với số lượng 2.</desc>
+  <defs>
+    <marker id="cart-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l8 4-8 4" fill="none" stroke="#596a80" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { fill: #1e293b; font-family: "Be Vietnam Pro", "DejaVu Sans", Arial, sans-serif; font-size: 15px; }
+    .title { font-size: 21px; font-weight: 700; }
+    .step { font-size: 17px; font-weight: 700; }
+    .code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 15px; }
+    .json { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 13.2px; }
+    .edge { fill: none; stroke: #596a80; stroke-width: 2; stroke-linecap: round; marker-end: url(#cart-arrow); }
+  </style>
+  <rect x="1" y="1" width="286" height="570" rx="12" fill="#f8fafc" stroke="#b9c5d3"/>
+  <text id="cart-heading" class="title" x="15" y="31">Giỏ hàng giả lập</text>
+  <path id="cart-read-edge" class="edge" d="M144 190v20"/>
+  <path id="cart-patch-edge" class="edge" d="M144 325v20"/>
+  <path id="cart-response-edge" class="edge" d="M144 463v19"/>
+  <rect x="9" y="48" width="270" height="141" rx="8" fill="#f1f5f9" stroke="#b9c5d3"/>
+  <text id="cart-read-heading" class="step" x="17" y="75">1. Đọc trước khi sửa</text>
+  <text id="cart-read-request" x="17" y="100">Giao diện gửi yêu cầu</text>
+  <text id="cart-get" class="code" x="17" y="121">GET /cart/items/M07</text>
+  <text id="cart-read-status" x="17" y="148">Hệ thống trả · HTTP 200</text>
+  <text id="cart-read-body" class="json" x="17" y="171">{"productId":"M07","quantity":1}</text>
+  <rect x="9" y="212" width="270" height="112" rx="8" fill="#fbf4f0" stroke="#9a3412"/>
+  <text id="cart-target" class="step" x="17" y="239">2. Bạn chọn số lượng 2</text>
+  <text id="cart-patch-request" x="17" y="263">Giao diện gửi yêu cầu</text>
+  <text id="cart-patch" class="code" x="17" y="285">PATCH /cart/items/M07</text>
+  <text id="cart-patch-body" class="code" x="17" y="307">{"quantity":2}</text>
+  <rect x="9" y="347" width="270" height="115" rx="8" fill="#f1f5f9" stroke="#b9c5d3"/>
+  <text id="cart-process" class="step" x="17" y="374">3. Hệ thống nhận</text>
+  <text id="cart-contract" x="17" y="396">Xử lý yêu cầu theo hợp đồng</text>
+  <text id="cart-update-status" x="17" y="421">Trả phản hồi · HTTP 200</text>
+  <text id="cart-update-body" class="json" x="17" y="444">{"productId":"M07","quantity":2}</text>
+  <rect x="9" y="484" width="270" height="72" rx="8" fill="#ffffff" stroke="#8393a6"/>
+  <text id="cart-result-heading" class="step" x="17" y="511">4. Giao diện hiện kết quả</text>
+  <text id="cart-ui-result" x="17" y="536">M07 · Số lượng 2</text>
+</svg>

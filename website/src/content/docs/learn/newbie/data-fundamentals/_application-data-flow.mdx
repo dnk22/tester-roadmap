@@ -31,6 +31,10 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import dataLifecycleWide from "../../../../../assets/learning/newbie/n05/ref12-data-lifecycle.svg?url&no-inline";
+import dataLifecycleNarrow from "../../../../../assets/learning/newbie/n05/ref12-data-lifecycle-narrow.svg?url&no-inline";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -40,47 +44,321 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 </LearningBlock>
 
-## Từ nhập số lượng đến xem tổng tiền
+<span id="từ-nhập-số-lượng-đến-xem-tổng-tiền" aria-hidden="true" />
 
-Trong luồng mẫu, người dùng nhập số lượng, ứng dụng kiểm tra dữ liệu hợp lệ, áp dụng quy tắc, lưu kết quả rồi đọc lại để hiện ở chi tiết hay danh sách. Hệ thống thực tế có thể đổi thứ tự một số bước, tính lại khi đọc, hoặc trì hoãn đồng bộ danh sách. **CRUD** gọi tên bốn loại thao tác dữ liệu: tạo (Create), đọc (Read), cập nhật (Update) và xóa (Delete). Dùng tên thao tác để mô tả điều đang thử, không suy ra đường đi bên trong chỉ từ tên nút.
+## Từ số lượng bạn nhập đến tổng tiền bạn thấy
 
-| Mốc              | Điều diễn ra trong phiếu thử                                                                                           |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Nhập và kiểm tra | Nhập số lượng 2. Quy tắc mẫu không chấp nhận số lượng âm.                                                              |
-| Xử lý            | Quy tắc dùng số lượng 2 và đơn giá 25.000 ₫ (dữ liệu nguồn); tổng 50.000 ₫ là giá trị dẫn xuất.                        |
-| Lưu nếu hợp lệ   | Lưu thay đổi theo thiết kế. Có thể lưu tổng, hoặc chỉ lưu đủ dữ liệu để tính lại lúc đọc.                              |
-| Đọc và hiển thị  | Xem lại ở chi tiết và danh sách. `50.000 ₫` là cách trình bày giá trị 50000 với đơn vị đồng, không phải một tổng khác. |
+Bạn đổi số lượng trên một phiếu thành **2**. Khi mở lại, màn hình hiện **50.000 ₫**. Để kiểm tra con số đó, hãy tách điều bạn nhập, quy tắc tính tổng và cách ứng dụng trình bày kết quả.
 
-## Chọn mốc đọc để tìm sai lệch
+Ứng dụng cần có quy tắc để kiểm tra dữ liệu trước khi dùng. Ví dụ này **không chấp nhận số lượng âm**. Với số lượng 2 và đơn giá 25.000 đồng, ứng dụng tính tổng theo quy tắc dưới đây, rồi lưu thay đổi nếu dữ liệu hợp lệ. Khi bạn mở lại phiếu, ứng dụng đọc dữ liệu cần dùng và hiển thị tổng.
 
-- **Đúng:** giá trị có khớp quy tắc? Hai món giá 25.000 ₫, không thuế, phí hay giảm giá, tổng phải là 50.000 ₫.
-- **Đủ:** có tất cả mục cần thấy, ví dụ mã phiếu, số lượng và tổng theo thiết kế?
-- **Nhất quán:** cùng mã phiếu, cùng trạng thái và sau thời gian đồng bộ, các màn hình có thể hiện giá trị tương thích?
-- **Duy trì:** tải lại hoặc mở lại theo mốc đã quy định, thay đổi đã lưu có còn xuất hiện?
+<Figure caption="Khi mở lại phiếu, ứng dụng có thể đọc tổng đã lưu hoặc tính lại từ dữ liệu đã lưu.">
+  <picture>
+    <source
+      media="screen and (max-width: 599px), screen and (min-width: 1024px) and (max-width: 1119px)"
+      srcSet={dataLifecycleNarrow}
+      width={288}
+      height={587}
+    />
+    <img
+      src={dataLifecycleWide}
+      width={624}
+      height={219}
+      alt="Ứng dụng nhận số lượng 2, kiểm tra quy tắc không chấp nhận số âm, tính tổng với đơn giá 25.000 đồng, lưu nếu hợp lệ rồi đọc lại để hiển thị 50.000 ₫."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Bộ nhớ đệm (cache) giữ kết quả từng đọc để dùng lại; danh sách cũng có thể được cập nhật chậm vì thiết kế xử lý khác. Nếu chi tiết mới, danh sách cũ, hãy ghi thời gian từng lượt đọc và kiểm tra lại sau mốc đồng bộ đã công bố. Không chốt “lỗi cache” hay “lỗi cơ sở dữ liệu” từ hai màn hình. Nếu hợp đồng không nói thời gian đồng bộ, ghi điều chưa biết hoặc hỏi lại thay vì tự đặt ngưỡng.
+Sơ đồ cho thấy một luồng thường gặp, không phải thứ tự bắt buộc của mọi ứng dụng. Chỉ nhìn tổng tiền khi mở lại, bạn chưa biết ứng dụng đã đọc tổng đã lưu hay tính lại.
+
+**CRUD** (Create, Read, Update, Delete: tạo, đọc, cập nhật, xóa) gọi tên mục đích của thao tác với dữ liệu. Đổi số lượng trên phiếu có sẵn là cập nhật, còn mở lại để kiểm tra là đọc. Tên thao tác không cho biết ứng dụng đã xử lý hoặc lưu dữ liệu bằng cách nào.
+
+### 50.000 ₫ có khác 50000 không?
+
+| Bạn đang nhìn phần nào?                            | Trong phiếu mẫu                                                                 |
+| -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Dữ liệu nguồn:** các giá trị dùng để tính        | Số lượng **2**, đơn giá **25.000 đồng**                                         |
+| **Giá trị tính được:** kết quả áp dụng quy tắc     | Lấy `2 × 25000` được giá trị số `50000` đồng, không tính thuế, phí hay giảm giá |
+| **Cách hiển thị:** cách viết giá trị trên màn hình | **50.000 ₫**                                                                    |
+
+Ở đây, `50000` và **50.000 ₫** cùng chỉ một số tiền tính bằng đồng. Khi so hai màn hình, hãy đối chiếu số tiền và đơn vị, không chỉ cách viết.
+
+<span id="chọn-mốc-đọc-để-tìm-sai-lệch" aria-hidden="true" />
+
+## Khi đọc lại phiếu, bạn đang kiểm tra điều gì?
+
+- **Đúng:** tổng có khớp quy tắc tính với số lượng và đơn giá đang xét?
+- **Đủ:** màn hình có hiển thị các trường mà thiết kế yêu cầu ở đó, chẳng hạn mã phiếu, số lượng và tổng?
+- **Data Consistency** (tính nhất quán): hai màn hình đọc cùng phiếu có cho giá trị phù hợp với nhau sau thời gian đồng bộ đã quy định?
+- **Data Persistence** (khả năng dữ liệu được lưu và duy trì): khi tải lại hoặc mở lại ở mốc đã quy định, bạn còn thấy thay đổi đã lưu không?
+
+Một thay đổi có thể vẫn xuất hiện khi mở lại chi tiết, trong khi danh sách chưa khớp. Đó là hai câu hỏi khác nhau. **Cache** (bộ nhớ đệm, giữ lại dữ liệu để dùng tiếp) là một khả năng; cũng có hệ thống cập nhật danh sách vào lúc khác. Hai màn hình khác nhau chưa đủ để biết nguyên nhân. Nếu chưa có quy định khi nào chúng phải khớp, hãy ghi nhận điều đã thấy và hỏi lại thay vì tự đặt thời hạn.
+
+## Đọc bốn mốc của cùng phiếu D10
+
+Trong tình huống riêng này, bạn theo dõi phiếu giả lập D10 sau khi đổi số lượng. Đây không phải đơn D10 trong bài về các bảng. Phiếu dùng đơn giá **25.000 ₫**, không tính thuế, phí hay giảm giá. Theo quy tắc của ví dụ, **số lượng và tổng ở danh sách phải khớp chi tiết trong tối đa 30 giây kể từ khi màn hình báo đã lưu**.
+
+Màn hình báo đã lưu lúc **10:00:05**, nên **10:00:35** là hạn phải khớp. Đây là giờ tính từ quy tắc, không phải một lần đọc. Bảng chỉ ghi bốn mốc bạn có thể đối chiếu:
+
+| Mốc                         | Điều quan sát được ở D10                                                                                                               |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **10:00:00**, trước khi sửa | Chi tiết và danh sách đều hiện **1 món, 25.000 ₫**.                                                                                    |
+| **10:00:05**, báo đã lưu    | Chi tiết hiện **2 món, 50.000 ₫**.<br /> Không quan sát danh sách ở mốc này.                                                           |
+| **10:00:15**, sau 10 giây   | Danh sách hiện **1 món, 25.000 ₫**.<br /> Không đọc lại chi tiết;<br /> lần gần nhất, lúc 10:00:05, chi tiết hiện **2 món, 50.000 ₫**. |
+| **10:00:45**, sau 40 giây   | Khi mở lại, chi tiết hiện **2 món, 50.000 ₫**;<br /> danh sách hiện **1 món, 25.000 ₫**.<br /> Cả hai lượt đọc đều là D10.             |
+
+Khi đối chiếu, hãy dùng thời gian tính từ lúc **báo đã lưu**, không tính từ lúc đọc trước khi sửa. “Không quan sát” không có nghĩa là trống hay đã khớp. Nếu bạn dùng giá trị từ lượt đọc trước, ghi rõ giờ của lượt đó để người nhận không tưởng bạn đã thấy hai màn hình ở cùng mốc.
+
+### Mỗi lượt đọc đủ để nói điều gì?
+
+Từ những gì đã thấy ở thời điểm này, bạn có thể kết luận điều gì? Dựa vào giờ đọc và thời hạn để chọn. Chưa đủ bằng chứng để kết luận vi phạm không có nghĩa là hai màn hình đã khớp.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n05-data-consistency-timeline",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Chọn kết luận cho từng lượt đọc",
+      steps: [
+        {
+          id: "before-save",
+          context:
+            "D10 là phiếu giả lập riêng. Số lượng và tổng ở danh sách phải khớp chi tiết trong tối đa 30 giây kể từ lúc màn hình báo đã lưu.",
+          records: [
+            {
+              label: "Mốc đọc",
+              text: "10:00:00 · Trước khi sửa",
+            },
+            {
+              label: "Chi tiết",
+              text: "1 món, 25.000 ₫",
+            },
+            {
+              label: "Danh sách",
+              text: "1 món, 25.000 ₫",
+            },
+          ],
+          prompt: "Lượt đọc này cho bạn biết điều gì?",
+          options: [
+            {
+              id: "count-from-first-read",
+              label: "Thời hạn 30 giây bắt đầu ở 10:00:00",
+              feedback:
+                "Đây là lúc đọc trước khi sửa. Chỉ lúc màn hình báo đã lưu mới bắt đầu tính 30 giây.",
+            },
+            {
+              id: "match-before-save",
+              label: "Hai nơi đọc đang khớp trước khi sửa",
+              feedback:
+                "Cả hai đều hiện 1 món, 25.000 ₫ ở mốc này. Bạn chưa quan sát lượt nào sau khi lưu.",
+            },
+            {
+              id: "predict-match",
+              label: "Hai nơi cũng sẽ khớp ở lượt đọc sau khi sửa",
+              feedback:
+                "Các giá trị trước khi sửa không cho biết hai màn hình sẽ hiện gì sau lần lưu tiếp theo.",
+            },
+          ],
+        },
+        {
+          id: "save-acknowledged",
+          context:
+            "D10 là phiếu giả lập riêng. Số lượng và tổng ở danh sách phải khớp chi tiết trong tối đa 30 giây kể từ lúc màn hình báo đã lưu.",
+          records: [
+            {
+              label: "Mốc bắt đầu",
+              text: "10:00:05 · Màn hình báo đã lưu",
+            },
+            {
+              label: "Chi tiết",
+              text: "2 món, 50.000 ₫",
+            },
+            {
+              label: "Danh sách",
+              text: "Không quan sát ở mốc này.",
+            },
+          ],
+          prompt: "Bạn có thể ghi mốc và giá trị nào theo dữ liệu đang có?",
+          options: [
+            {
+              id: "deadline-and-detail",
+              label: "Hạn 10:00:35; sau khi báo lưu mới chỉ đọc chi tiết",
+              feedback:
+                "Cộng 30 giây từ 10:00:05 được 10:00:35. Không điền giá trị cho danh sách khi chưa đọc.",
+            },
+            {
+              id: "guess-list",
+              label: "Danh sách lúc 10:00:05 cũng là 2 món, 50.000 ₫",
+              feedback:
+                "Đó là số lượng và tổng ở chi tiết. Chưa có lần đọc danh sách tại 10:00:05.",
+            },
+            {
+              id: "wrong-start",
+              label: "Hạn là 10:00:30 vì lần đọc đầu lúc 10:00:00",
+              feedback:
+                "Lượt trước khi sửa không bắt đầu thời hạn. Mốc bắt đầu là lúc màn hình báo đã lưu.",
+            },
+          ],
+        },
+        {
+          id: "within-window",
+          context:
+            "D10 là phiếu giả lập riêng. Số lượng và tổng ở danh sách phải khớp chi tiết trong tối đa 30 giây kể từ lúc màn hình báo đã lưu.",
+          records: [
+            {
+              label: "Mốc đọc",
+              text: "10:00:15",
+            },
+            {
+              label: "Chi tiết, lần đọc 10:00:05",
+              text: "2 món, 50.000 ₫. Không đọc lại lúc 10:00:15.",
+            },
+            {
+              label: "Danh sách",
+              text: "1 món, 25.000 ₫",
+            },
+          ],
+          prompt: "Đã đủ bằng chứng rằng D10 vi phạm thời hạn chưa?",
+          options: [
+            {
+              id: "mismatch-at-same-time",
+              label: "Đủ, vì cả hai màn hình lệch lúc 10:00:15",
+              feedback:
+                "Bạn chỉ đọc lại danh sách ở mốc này, và mới 10 giây từ lúc báo lưu. Chưa thể kết luận đã vi phạm.",
+            },
+            {
+              id: "last-known-detail",
+              label:
+                "Chưa đủ: mới qua 10 giây, còn giá trị chi tiết là từ lần đọc trước",
+              feedback:
+                "Hãy ghi đúng giờ của từng lượt đọc và đọc lại sau thời hạn để kiểm tra quy tắc.",
+            },
+            {
+              id: "assume-detail-rollback",
+              label: "Không lệch, vì chi tiết hẳn đã trở về 1 món",
+              feedback:
+                "Không có lần đọc chi tiết mới để biết nó đã quay về 1 món hay chưa.",
+            },
+          ],
+        },
+        {
+          id: "after-window",
+          context:
+            "D10 là phiếu giả lập riêng. Số lượng và tổng ở danh sách phải khớp chi tiết trong tối đa 30 giây kể từ lúc màn hình báo đã lưu.",
+          records: [
+            {
+              label: "Mốc bắt đầu",
+              text: "10:00:05 · Màn hình báo đã lưu",
+            },
+            {
+              label: "Hạn tính được",
+              text: "10:00:35 · Không có lần đọc ở mốc này.",
+            },
+            {
+              label: "Mốc mở lại",
+              text: "10:00:45",
+            },
+            {
+              label: "Chi tiết",
+              text: "2 món, 50.000 ₫",
+            },
+            {
+              label: "Danh sách",
+              text: "1 món, 25.000 ₫",
+            },
+          ],
+          prompt: "Bạn có thể viết kết luận nào từ lần mở lại?",
+          options: [
+            {
+              id: "observed-after-forty",
+              label: "Hai nơi còn lệch ở lần đọc sau 40 giây",
+              feedback:
+                "Bạn đã đọc cả hai màn hình của D10 sau 40 giây. Hai nơi vẫn lệch ở lượt đọc này, nên không đáp ứng quy tắc phải khớp trong 30 giây.",
+            },
+            {
+              id: "invent-at-deadline",
+              label: "Đã quan sát hai nơi lệch lúc 10:00:35",
+              feedback:
+                "10:00:35 là hạn tính được, không phải giờ bạn đã đọc. Không gán giá trị cho mốc đó.",
+            },
+            {
+              id: "assume-cache",
+              label: "Danh sách hiện số cũ nên xác định được lỗi Cache",
+              feedback:
+                "Hai màn hình lệch sau hạn, nhưng lượt đọc này chưa cho biết có phải do Cache không.",
+            },
+          ],
+        },
+        {
+          id: "unknown-requirement",
+          context:
+            "Giả sử vẫn thấy hai giá trị khác nhau khi mở lại D10 lúc 10:00:45, nhưng lần này không có thời gian đồng bộ được quy định.",
+          records: [
+            {
+              label: "Chi tiết",
+              text: "2 món, 50.000 ₫",
+            },
+            {
+              label: "Danh sách",
+              text: "1 món, 25.000 ₫",
+            },
+          ],
+          prompt:
+            "Nếu chưa biết khi nào hai nơi phải khớp, bạn vẫn có thể ghi điều gì?",
+          options: [
+            {
+              id: "copy-previous-rule",
+              label: "Dùng 30 giây làm hạn vì phiếu trước cũng dùng mốc này",
+              feedback:
+                "Không mang thời hạn từ tình huống có quy định sang tình huống chưa biết quy định.",
+            },
+            {
+              id: "record-and-ask",
+              label:
+                "Ghi hai giá trị quan sát được và hỏi lúc nào chúng phải khớp",
+              feedback:
+                "Ghi lại hai giá trị bạn thấy, rồi hỏi khi nào chúng phải khớp để biết có vi phạm quy tắc không.",
+            },
+            {
+              id: "assume-allowed",
+              label: "Xem chênh lệch là bình thường vì chưa có thời hạn",
+              feedback:
+                "Chưa biết thời hạn không chứng minh chênh lệch được phép; giữ điều quan sát được và hỏi lại.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
 
 ### Thực hành: bàn giao bằng chứng về phiếu D10
 
-Bạn đang đọc bản ghi giả lập dưới đây, không bấm lưu hay gửi yêu cầu tới hệ thống nào. Quy tắc thử: sau khi lưu, số lượng và tổng ở danh sách phải khớp chi tiết trong tối đa 30 giây; đơn giá 25.000 ₫, không phí hoặc ưu đãi.
+Dựa vào bảng, hãy viết ba dòng để một người chưa xem hai màn hình cũng biết bạn đối chiếu điều gì:
 
-| Mốc                     | Quan sát cùng phiếu D10                                            |
-| ----------------------- | ------------------------------------------------------------------ |
-| 10:00:00 trước sửa      | Chi tiết và danh sách đều hiện 1 món, 25.000 ₫.                    |
-| 10:00:05 sau khi lưu    | Màn hình báo đã lưu. Chi tiết hiện 2 món, 50.000 ₫.                |
-| 10:00:15                | Danh sách hiện 1 món, 25.000 ₫.                                    |
-| 10:00:45 sau khi mở lại | Chi tiết hiện 2 món, 50.000 ₫; danh sách vẫn hiện 1 món, 25.000 ₫. |
+1. Ghi mã phiếu và quy tắc mong đợi, kể cả mốc bắt đầu tính thời hạn.
+2. Nêu lần đọc đủ bằng chứng về sai lệch: lúc nào, đã thấy số lượng và tổng nào ở từng màn hình?
+3. Đề xuất một lần kiểm tra tiếp theo chỉ đọc dữ liệu, không lưu lại hay lặp lại thao tác thay đổi phiếu.
 
-Viết ba dòng: (1) phiếu và quy tắc mong đợi, (2) lần đọc nào chứng minh sai lệch, (3) kiểm tra kế tiếp mà không ghi thêm dữ liệu. Tự đối chiếu với mẫu:
+<details>
+<summary>Đối chiếu ba dòng bàn giao</summary>
 
-> D10 đã báo lưu lúc 10:00:05; chậm nhất 10:00:35, danh sách cần hiện 2 món và 50.000 ₫. Đến 10:00:45, mở lại chi tiết thấy 2 món và 50.000 ₫, nhưng danh sách vẫn hiện 1 món và 25.000 ₫. Tôi sẽ xem đúng bộ lọc và mã D10 nếu đọc lại danh sách; chưa có bằng chứng xác định bước gây sai.
+1. D10 báo đã lưu lúc 10:00:05. Chậm nhất 10:00:35, số lượng và tổng ở danh sách phải khớp với chi tiết: 2 món, 50.000 ₫.
+2. Khi mở lại lúc 10:00:45, đã qua 40 giây từ lúc báo lưu. Chi tiết hiện 2 món, 50.000 ₫, còn danh sách hiện 1 món, 25.000 ₫.
+3. Tôi sẽ tìm lại đúng D10 trong danh sách với cùng bộ lọc rồi so với chi tiết, không lưu thêm.
 
-Lần đọc 10:00:15 chưa vượt 30 giây nên không đủ chứng minh vi phạm. Khi bàn giao ca thật, gửi đủ thời điểm và giá trị cần đọc; che tên, số điện thoại và định danh không cần thiết.
+</details>
+
+Khi ghi lại kết quả kiểm thử, hãy giữ mã thử, giờ và các giá trị cần đối chiếu; che tên, số điện thoại và định danh không cần thiết. Chỉ ghi giá trị ở mốc bạn đã đọc. Một lần đọc sau hạn không cho biết hai màn hình có lệch suốt khoảng thời gian trước đó hay không.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Tách dữ liệu nguồn, quy tắc tính và định dạng hiển thị.
-- Đối chiếu cùng bản ghi qua các mốc lưu, mở lại và màn hình liên quan.
-- Ghi chênh lệch sau điều kiện đã biết, không ghi phỏng đoán như kết luận.
+- Số lượng và đơn giá dùng để tính tổng; cách viết số tiền không làm thay đổi giá trị.
+- Đối chiếu đúng phiếu ở hai màn hình và so giờ đọc với thời hạn phải khớp.
+- Ghi mã phiếu, giờ và giá trị ở từng màn hình để người khác biết bạn đã thấy gì.
 
 </LearningBlock>

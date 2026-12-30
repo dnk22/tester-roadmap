@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="1005" viewBox="0 0 288 1005" role="img" aria-labelledby="network-title network-desc" lang="vi">
+  <title id="network-title">Đọc bằng chứng Network của lần cập nhật M07 giả lập</title>
+  <desc id="network-desc">Network giả lập lúc 10:15. M07 đang hiện số lượng 1; bạn chọn 2 và bấm Cập nhật. Bộ lọc: All, Doc, Fetch/XHR, Img. Các dòng gồm Img GET product-M07.svg, 200, 30 ms; Doc GET /catalog, 200, 120 ms, minh họa; và dòng đã chọn Fetch/XHR PATCH /cart/items/M07, 200, 240 ms. Bốn thẻ của cùng dòng mở lần lượt: Headers · General cho thấy đường dẫn trích từ URL /cart/items/M07, method PATCH và HTTP 200; Payload gửi {"quantity":2}; Response trả {"productId":"M07","quantity":2}; Timing chờ phản hồi máy chủ 180 ms, tổng 240 ms. Cùng mục M07 sau thao tác vẫn hiện số lượng 1.</desc>
+  <defs>
+    <marker id="network-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l8 4-8 4" fill="none" stroke="#596a80" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { fill: #1e293b; font-family: "Be Vietnam Pro", "DejaVu Sans", Arial, sans-serif; font-size: 15px; }
+    .title { font-size: 18px; font-weight: 700; }
+    .strong { font-size: 16.5px; font-weight: 700; }
+    .code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 15px; }
+    .json { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 13.2px; }
+    .edge { fill: none; stroke: #596a80; stroke-width: 1.8; stroke-linecap: round; marker-end: url(#network-arrow); }
+  </style>
+  <rect x="1" y="1" width="286" height="1003" rx="12" fill="#f8fafc" stroke="#b9c5d3"/>
+  <text id="network-heading" class="title" x="15" y="29">Network · Dữ liệu giả lập</text>
+  <text id="network-setup-time" x="15" y="54">10:15 · M07 đang hiện số lượng 1</text>
+  <text id="network-setup-input" x="15" y="76">Bạn chọn 2 và bấm Cập nhật.</text>
+  <text id="network-list-heading" class="strong" x="15" y="107">Danh sách Network</text>
+  <text id="network-filters" x="15" y="130">Lọc: All · Doc · Fetch/XHR · Img</text>
+  <rect x="9" y="144" width="270" height="61" rx="8" fill="#f1f5f9" stroke="#b9c5d3"/>
+  <text id="network-img-type" class="strong" x="17" y="167">Img</text>
+  <text id="network-img-data" x="271" y="167" text-anchor="end">200 · 30 ms</text>
+  <text id="network-img-path" class="code" x="17" y="190">GET product-M07.svg</text>
+  <rect x="9" y="214" width="270" height="81" rx="8" fill="#f1f5f9" stroke="#b9c5d3"/>
+  <text id="network-doc-type" class="strong" x="17" y="237">Doc</text>
+  <text id="network-doc-data" x="271" y="237" text-anchor="end">200 · 120 ms</text>
+  <text id="network-doc-path" class="code" x="17" y="258">GET /catalog</text>
+  <text id="network-doc-context" x="17" y="281">Minh họa tải danh mục</text>
+  <rect x="9" y="304" width="270" height="82" rx="8" fill="#fbf4f0" stroke="#9a3412"/>
+  <text id="network-selected" class="strong" x="17" y="328">Dòng đã chọn</text>
+  <text id="network-patch-path" class="code" x="17" y="350">PATCH /cart/items/M07</text>
+  <text id="network-patch-data" x="17" y="372">Fetch/XHR · 200 · 240 ms</text>
+  <text id="network-detail-heading" class="strong" x="15" y="414">Mở lần lượt bốn thẻ</text>
+  <text id="network-detail-context" x="15" y="436">Trên dòng PATCH đã chọn</text>
+  <path id="network-step-edge-12" class="edge" d="M144 553v14"/>
+  <path id="network-step-edge-23" class="edge" d="M144 631v14"/>
+  <path id="network-step-edge-34" class="edge" d="M144 709v14"/>
+  <rect x="9" y="448" width="270" height="104" rx="8" fill="#f1f5f9" stroke="#b9c5d3"/>
+  <text id="network-headers" class="strong" x="17" y="473">1. Headers · General</text>
+  <text id="network-path-label" x="17" y="495">Đường dẫn trích từ URL</text>
+  <text id="network-excerpt" class="code" x="17" y="517">/cart/items/M07</text>
+  <text id="network-http" x="17" y="540">PATCH · HTTP 200</text>
+  <rect x="9" y="569" width="270" height="61" rx="8" fill="#f1f5f9" stroke="#b9c5d3"/>
+  <text id="network-payload" class="strong" x="17" y="594">2. Payload · Dữ liệu gửi</text>
+  <text id="network-payload-body" class="code" x="17" y="616">{"quantity":2}</text>
+  <rect x="9" y="647" width="270" height="61" rx="8" fill="#f1f5f9" stroke="#b9c5d3"/>
+  <text id="network-response" class="strong" x="17" y="672">3. Response · Dữ liệu trả</text>
+  <text id="network-response-body" class="json" x="17" y="694">{"productId":"M07","quantity":2}</text>
+  <rect x="9" y="725" width="270" height="83" rx="8" fill="#f1f5f9" stroke="#b9c5d3"/>
+  <text id="network-timing" class="strong" x="17" y="750">4. Timing</text>
+  <text id="network-wait" x="17" y="772">Chờ phản hồi máy chủ: 180 ms</text>
+  <text id="network-total" x="17" y="795">Tổng: 240 ms</text>
+  <text id="network-compare-title" class="strong" x="15" y="840">Cùng mục M07 sau thao tác</text>
+  <rect x="9" y="853" width="270" height="61" rx="8" fill="#ffffff" stroke="#8393a6"/>
+  <text id="network-comparison-returned" x="17" y="877">Phản hồi của dòng cập nhật</text>
+  <text id="network-returned-quantity" class="strong" x="17" y="900">M07 · Số lượng 2</text>
+  <rect x="9" y="924" width="270" height="61" rx="8" fill="#ffffff" stroke="#8393a6"/>
+  <text id="network-comparison-displayed" x="17" y="948">Màn hình sau thao tác</text>
+  <text id="network-displayed-quantity" class="strong" x="17" y="971">M07 · Số lượng 1</text>
+</svg>

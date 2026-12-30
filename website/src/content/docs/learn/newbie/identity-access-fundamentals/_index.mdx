@@ -12,8 +12,10 @@ difficulty: "beginner"
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
 
-Hai người đều đăng nhập được vào hệ thống đơn hàng. Người thứ nhất chỉ xem được đơn của mình; người thứ hai còn được xử lý đơn trong khu vực phụ trách. Nếu màn hình báo “không truy cập được”, chỉ nhìn nút đăng nhập là chưa đủ: cần biết đang dùng tài khoản nào, phiên còn hợp lệ không và thao tác đó thuộc phạm vi của ai.
+Một khách hàng và một nhân viên đều đăng nhập được vào hệ thống đơn hàng. Khách chỉ xem được đơn của mình, còn nhân viên xử lý đơn trong khu vực phụ trách. Nếu nhân viên không mở được một đơn dù đã đăng nhập, bạn cần xem gì để biết ứng dụng từ chối có đúng không?
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -26,11 +28,59 @@ Hai người đều đăng nhập được vào hệ thống đơn hàng. Ngư�
 
 ## Từ nhận diện đến quyết định cho phép
 
-Ở N04, bạn đã đọc một yêu cầu HTTP; ở N05, bạn dùng mã để tìm đúng bản ghi. Chương này ghép hai việc: ứng dụng cần biết đang xử lý yêu cầu của tài khoản nào, rồi mới xét tài khoản đó có quyền trên đúng bản ghi hay không.
+Ở N04, bạn đọc các yêu cầu HTTP mà ứng dụng gửi. Ở N05, bạn dùng mã để tìm đúng bản ghi. Chương này nối hai việc đó: xác định yêu cầu của tài khoản nào và tài khoản đó được làm gì với bản ghi đang xét.
 
-1. [Bài 1: Người dùng và tài khoản](/learn/newbie/identity-access-fundamentals/user-identity-account/). Khi đổi email hoặc khóa tài khoản, điều gì thay đổi và điều gì vẫn giữ nguyên?
-2. [Bài 2: Xác thực](/learn/newbie/identity-access-fundamentals/authentication/). Hệ thống dựa vào đâu để tin rằng người đang đăng nhập kiểm soát thông tin xác thực?
-3. [Bài 3: Phiên, cookie và token](/learn/newbie/identity-access-fundamentals/session-cookie-token/). Vì sao mở trang mới không phải nhập lại mật khẩu? Khi nào kỳ vọng đó không còn đúng?
-4. [Bài 4: Kiểm soát truy cập](/learn/newbie/identity-access-fundamentals/authorization-access-control/). Cùng một vai trò, vì sao mỗi người có thể chỉ nhìn thấy dữ liệu của mình?
+<ConceptGrid>
+  <ConceptCard
+    title="Identification"
+    gloss="nhận diện tài khoản"
+    glossLang="vi"
+  >
+    <p>
+      Yêu cầu đang nói đến tài khoản nào?
+      <br />
+      <a href="/learn/newbie/identity-access-fundamentals/user-identity-account/">
+        Bài 1: Người dùng và tài khoản
+      </a>
+    </p>
+  </ConceptCard>
+  <ConceptCard
+    title="Authentication"
+    gloss="kiểm tra bằng chứng xác thực"
+    glossLang="vi"
+  >
+    <p>
+      Ứng dụng dựa vào bằng chứng nào?
+      <br />
+      <a href="/learn/newbie/identity-access-fundamentals/authentication/">
+        Bài 2: Xác thực
+      </a>
+    </p>
+  </ConceptCard>
+  <ConceptCard title="Session" gloss="phiên sử dụng ứng dụng" glossLang="vi">
+    <p>
+      Phiên đang dùng còn hợp lệ không?
+      <br />
+      <a href="/learn/newbie/identity-access-fundamentals/session-cookie-token/">
+        Bài 3: Phiên, cookie và token
+      </a>
+    </p>
+  </ConceptCard>
+  <ConceptCard
+    title="Authorization"
+    gloss="xét quyền trên thao tác và dữ liệu"
+    glossLang="vi"
+  >
+    <p>
+      Tài khoản này được làm gì với bản ghi đang xét?
+      <br />
+      <a href="/learn/newbie/identity-access-fundamentals/authorization-access-control/">
+        Bài 4: Kiểm soát truy cập
+      </a>
+    </p>
+  </ConceptCard>
+</ConceptGrid>
 
-Chương dùng màn hình, bảng sự kiện và tài khoản giả lập. Không cần đăng ký dịch vụ ngoài, biết lập trình, đọc token thật hay gửi yêu cầu tới hệ thống đang vận hành.
+Đây là bốn câu hỏi để đọc tình huống, không phải thứ tự xử lý chung cho mọi ứng dụng. Khi có yêu cầu mới, hệ thống có thể kiểm tra lại phiên và quyền.
+
+Bạn chỉ cần các mẫu giả lập trong chương, không cần lập trình, cài đặt hay đăng ký dịch vụ ngoài.

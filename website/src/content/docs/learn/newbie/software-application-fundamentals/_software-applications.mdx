@@ -30,42 +30,113 @@ references:
     verifiedAt: "2026-12-18"
 ---
 
+import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import stocktakeLayersNarrow from "../../../../../assets/learning/newbie/n03/ref02-stocktake-layers-narrow.svg?url&no-inline";
+import stocktakeLayersWide from "../../../../../assets/learning/newbie/n03/ref02-stocktake-layers-wide.svg?url&no-inline";
+import stocktakePlatformsNarrow from "../../../../../assets/learning/newbie/n03/ref03-stocktake-platforms-narrow.svg?url&no-inline";
+import stocktakePlatformsWide from "../../../../../assets/learning/newbie/n03/ref03-stocktake-platforms-wide.svg?url&no-inline";
+
+Trong kho của cửa hàng giả lập, bạn cần kiểm kê mặt hàng có mã M07. Điện thoại có thể quét mã trên tem, nhưng khi mở bản web, bạn chỉ thấy ô nhập tay. Để hiểu vì sao hai bản khác nhau, hãy bắt đầu từ việc mỗi phần mềm làm gì khi bạn quét mã.
 
 <LearningBlock kind="objectives" locale="vi">
 
 - Phân biệt phần mềm hệ thống và phần mềm ứng dụng qua công việc chúng thực hiện.
 - So sánh ứng dụng desktop, web và mobile trong cùng một sản phẩm.
-- Xác định thao tác nào có thể diễn ra tại máy, thao tác nào cần nơi tiếp nhận từ xa.
+- Phân biệt những thao tác được xử lý ngay trên thiết bị với những thao tác cần trao đổi dữ liệu từ xa.
 
 </LearningBlock>
 
 ## Hệ điều hành và ứng dụng lo những việc gì?
 
-Khi người dùng quét mã hàng, hệ điều hành điều phối việc sử dụng camera và áp dụng quyền đã cấp. Ứng dụng kiểm kê dùng hình ảnh đó để đọc mã, tìm mục hàng và hiện biểu mẫu. Hệ điều hành thuộc **phần mềm hệ thống**, tạo môi trường để chương trình chạy. **Phần mềm ứng dụng** giúp người dùng hoàn thành công việc cụ thể, như kiểm kê hoặc soạn văn bản. Cấp quyền camera không tự tạo phiếu kiểm kê; đó là hai trách nhiệm khác nhau.
+Khi bạn chọn quét mã M07, **Operating System** (OS, hệ điều hành quản lý tài nguyên của thiết bị) điều phối việc dùng camera và áp dụng quyền truy cập. Nếu được phép dùng camera, ứng dụng kiểm kê có thể lấy hình ảnh để đọc mã, tìm mặt hàng và mở biểu mẫu.
+
+Hệ điều hành là một ví dụ về **System Software** (phần mềm hệ thống hỗ trợ hoạt động của máy). Nó tạo môi trường để chương trình chạy. Còn **Application Software** (phần mềm ứng dụng giúp bạn làm một việc cụ thể) phục vụ những việc như kiểm kê, mua hàng hoặc soạn văn bản.
+
+<Figure caption="Mũi tên chỉ hướng yêu cầu hoặc điều phối khi quét mã trong ví dụ này. Cho phép dùng camera không đồng nghĩa với việc đã lập phiếu kiểm kê.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1055px)"
+      srcSet={stocktakeLayersNarrow}
+      width={288}
+      height={536}
+    />
+    <img
+      src={stocktakeLayersWide}
+      width={704}
+      height={270}
+      alt="Bạn chọn quét mã trong ứng dụng kiểm kê. Ứng dụng yêu cầu dùng camera, còn hệ điều hành áp dụng quyền và điều phối thiết bị."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
 ## Một sản phẩm, nhiều cách sử dụng
 
-Nhà kho giả lập dùng cùng một sản phẩm trên máy bàn, trình duyệt và điện thoại. Chúng có thể cùng làm việc với một danh sách hàng nhưng không nhất thiết cho phép các thao tác giống hệt nhau.
+Sản phẩm kiểm kê trong ví dụ có bản **Desktop** (bản cài trên máy tính), bản **Web** (mở bằng trình duyệt) và bản **Mobile** (bản cài trên điện thoại). Bạn cũng có thể mở bản web trên điện thoại nếu trình duyệt được hỗ trợ. Tên của các bản giúp bạn biết mình đang mở ứng dụng bằng cách nào, chưa cho biết mỗi thao tác cần dữ liệu ở đâu.
 
-| Bản     | Mở và cập nhật                                                                        | Xử lý hoặc lưu tại máy                                     | Vì sao vẫn có thể cần mạng?                      |
-| ------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------ |
-| Desktop | Mở bản đã cài đúng hệ điều hành; có thể cần cập nhật bản đó.                          | Nhập mã từ tệp tại máy.                                    | Lấy danh sách hàng dùng chung hoặc gửi phiếu.    |
-| Web     | Mở địa chỉ trong trình duyệt; lần tải mới có thể lấy bản mới, tab cũ có thể chưa đổi. | Nhập mã, lọc dữ liệu sẵn trong trình duyệt.                | Tải dữ liệu chưa có tại máy, hoặc gửi phiếu mới. |
-| Mobile  | Mở bản tương thích đã cài; các máy không nhất thiết đã cập nhật cùng phiên bản.       | Quét mã khi có quyền camera và giữ nháp nếu được thiết kế. | Gửi nháp đến nơi đồng nghiệp có thể xem.         |
+<Figure caption="Ba bản có thể dùng chung một danh sách hàng dù cách nhập mã khác nhau. Việc nhập mã không tự gửi phiếu.">
+  <picture>
+    <source
+      media="screen and (max-width: 55.99rem), screen and (min-width: 1024px) and (max-width: 1055px)"
+      srcSet={stocktakePlatformsNarrow}
+      width={288}
+      height={610}
+    />
+    <img
+      src={stocktakePlatformsWide}
+      width={704}
+      height={430}
+      alt="Desktop nhập mã từ tệp tại máy, web nhập M07 bằng tay, mobile quét M07 nếu có quyền camera. Mỗi bản có thể lấy danh sách hàng có M07 khi cần. Gửi phiếu mới là một thao tác riêng có thể cần kết nối."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Cùng danh sách hàng M07, bản mobile quét qua camera, bản web có thể cho nhập tay, còn bản desktop có thể đọc mã từ tệp. Khác cách đưa dữ liệu vào không đồng nghĩa với khác danh sách hàng dùng chung. Khi quan sát lỗi, ghi riêng ba thứ: thiết bị và quyền được cấp, phiên bản ứng dụng, và thao tác cần dữ liệu tại máy hay từ xa.
+Bản web có thể lọc danh sách hàng đã tải ngay trong trình duyệt, còn bản mobile có thể giữ phiếu nháp trên điện thoại nếu ứng dụng được thiết kế để làm việc đó. Lấy dữ liệu chưa có ở máy hoặc gửi phiếu mới để đồng nghiệp xem được là việc khác: ứng dụng có thể cần kết nối với hệ thống dùng chung.
 
-**Progressive Web App (PWA, ứng dụng web có thể hoạt động như ứng dụng cài đặt)** dùng công nghệ web; trình duyệt hỗ trợ có thể cho người dùng cài để mở riêng. Một số ứng dụng web lưu đủ dữ liệu để làm được một số việc ngoại tuyến. Ngược lại, chương trình desktop đã cài vẫn có thể cần kết nối để gửi phiếu. **Hỏi “tính năng này cần trao đổi với đâu?” thay vì suy từ cách mở ứng dụng.**
+### Mở và kiểm tra phiên bản
 
-## Khi kết quả giữa hai bản khác nhau
+<div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="So sánh cách mở và điều kiện của ba bản, có thể cuộn ngang" tabIndex="0">
 
-Mã M07 quét được trên điện thoại, còn web chỉ có ô nhập tay. Trước khi báo thiếu chức năng, đối chiếu yêu cầu dành cho từng nền tảng. Nếu cần so thao tác **Gửi** trên web và mobile, chuẩn bị hai phiếu thử có cùng mã hàng, số lượng và cùng trạng thái **Chưa gửi**. Giữ cùng tài khoản và môi trường thử; ghi phiên bản và thiết bị mỗi lượt. Lần gửi đầu có thể chuyển phiếu sang **Đã gửi**. Nếu dùng nguyên phiếu đó ở lượt sau, nút Gửi bị khóa có thể là do trạng thái đã đổi, không phải do khác nền tảng. Mở được phiếu cũ và gửi được phiếu mới là hai kết quả cần thử riêng.
+| Bản      | Mở và cập nhật                                                                                             | Điều kiện cần đối chiếu                          |
+| -------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Máy tính | Mở bản đã cài. Có thể cần cập nhật chính bản đó.                                                           | Bản cài phù hợp với hệ điều hành.                |
+| Web      | Mở địa chỉ trong trình duyệt. Lần tải mới có thể nhận phiên bản mới, còn tab cũ có thể vẫn chạy bản trước. | Trình duyệt được hỗ trợ.                         |
+| Di động  | Mở bản đã cài. Các máy có thể chưa cập nhật cùng phiên bản.                                                | Thiết bị tương thích; quyền camera nếu thử quét. |
+
+</div>
+
+Ranh giới giữa mở trên web và mở từ bản cài không phải lúc nào cũng rõ. Một **Progressive Web App** (PWA, ứng dụng web có thể có một số đặc điểm của bản cài) có thể được cài để mở riêng nếu trình duyệt hỗ trợ. Tính năng được thiết kế để dùng ngoại tuyến vẫn có thể chạy khi mất kết nối, miễn là thiết bị đã có đủ dữ liệu. Ngược lại, bản desktop đã cài vẫn có thể cần kết nối để gửi phiếu.
+
+<span id="khi-kết-quả-giữa-hai-bản-khác-nhau" aria-hidden="true" />
+
+## So hai bản từ cùng điều kiện ban đầu
+
+Điện thoại quét được M07, còn bản web chỉ có ô nhập tay. Hãy đối chiếu yêu cầu của từng bản trước khi báo thiếu chức năng: nếu bản web được thiết kế để nhập tay, việc không có nút quét chưa phải là lỗi.
+
+Để so thao tác **Gửi** trong môi trường thử được giao, dùng một phiếu **Chưa gửi** trên web và một phiếu **Chưa gửi** khác trên mobile. Hai phiếu có cùng mã M07 và cùng số lượng; giữ cùng tài khoản thử và môi trường. Ghi lại thiết bị và phiên bản ứng dụng. Nếu thử bản web, ghi thêm phiên bản trình duyệt; nếu quét mã, ghi thêm quyền camera.
+
+Sau lần gửi đầu, phiếu đó có thể chuyển sang **Đã gửi** và nút **Gửi** có thể bị khóa. Nếu dùng lại phiếu đó để thử bản kia, bạn không còn bắt đầu từ cùng trạng thái. Khi ấy, nút bị khóa chưa cho thấy hai bản xử lý khác nhau. Dùng hai phiếu thử riêng, không lặp lại thao tác trên một phiếu thật.
+
+### Tự kiểm tra: hai kết quả khác nhau
+
+Trong ví dụ giả lập, bản web vẫn mở được phiếu M07 đã lưu khi mất kết nối. Nếu cần xác định một phiếu M07 mới có tới danh sách đồng nghiệp hay không, bạn sẽ ghi lại điều gì đã thấy và kiểm tra thêm ở đâu? Hãy thử trả lời bằng hai dòng trước khi mở phần đối chiếu.
+
+<details>
+  <summary>Đối chiếu cách kiểm tra</summary>
+
+- **Phiếu cũ:** Khi mất kết nối, bản web vẫn mở được phiếu đã lưu. Điều đó chỉ cho thấy bản bạn đang thử đọc được dữ liệu sẵn có.
+- **Phiếu mới:** Dùng một phiếu mới để thử riêng: ghi lại thông báo khi gửi rồi xem chính phiếu đó có xuất hiện trong danh sách dùng chung không. Việc mở được phiếu cũ không trả lời câu hỏi đó.
+
+</details>
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Phần mềm hệ thống hỗ trợ môi trường chạy; ứng dụng phục vụ công việc người dùng.
-- Một sản phẩm có thể có nhiều ứng dụng cùng sử dụng dữ liệu.
-- Khả năng làm việc ngoại tuyến phụ thuộc thao tác và thiết kế, không chỉ loại thiết bị.
+- Hệ điều hành điều phối quyền và thiết bị; ứng dụng dùng chúng để làm việc người dùng yêu cầu.
+- Cách mở ứng dụng không quyết định thao tác nào cần mạng. Xem được dữ liệu cũ là một kết quả; dữ liệu mới đến được nơi dùng chung là một kết quả khác.
+- Khi so hai bản, hai phiếu thử tương đương giúp bạn tách được khác biệt về nền tảng khỏi thay đổi trạng thái do lượt thử trước.
 
 </LearningBlock>

@@ -8,17 +8,35 @@ locale: vi
 version: 1
 ---
 
-## Theo dõi từng trạng thái, không gộp tất cả thành “đã xong”
+## Cùng một mã đơn, nhiều trạng thái
 
-**Tích hợp** là cách các phần của ứng dụng hoặc hệ thống khác nhau phối hợp để hoàn thành công việc. Dịch vụ đặt hàng, kho và vận chuyển có thể dùng chung mã đơn nhưng mỗi nơi ghi nhận một kết quả khác nhau. Dịch vụ thanh toán hoặc gửi thông báo có thể nằm ngoài sản phẩm. **Phụ thuộc** nghĩa là một bước cần kết quả hoặc dữ liệu của bước khác; thời điểm hoàn thành không nhất thiết giống nhau.
+**Integration** (sự phối hợp giữa các thành phần hoặc hệ thống) thể hiện qua việc gửi yêu cầu và trả kết quả. **Dependency** (sự phụ thuộc vào dữ liệu hoặc kết quả của phần khác) là điều kiện để một bước có thể đi tiếp. Các bên có thể dùng chung mã đơn nhưng cập nhật trạng thái vào những lúc khác nhau.
 
-Theo quy tắc cửa hàng thử: đơn gửi số lượng cho kho. Đủ hàng mới yêu cầu thanh toán. Khi thanh toán thành công, cửa hàng xác nhận, chuyển việc giao hàng và gửi thông báo. Kho có thể trả ngay, thanh toán hoặc vận chuyển có thể hoàn tất sau. Thanh toán thành công mà chưa có mã giao chỉ cho biết hai mốc không đồng thời; không tự suy ra đơn đã hủy hoặc tiền đã hoàn.
+Ví dụ ở cửa hàng thử, hệ thống đặt hàng và kho là hai phần nội bộ. Thanh toán và vận chuyển do đối tác xử lý; hệ thống thông báo có thể thuộc cửa hàng hoặc một bên khác. Trình tự dưới đây chỉ áp dụng cho ví dụ này:
 
-**Ví dụ giả lập DH-047:** Quy tắc thử nói rằng đơn được xác nhận trong 2 phút kể từ khi thanh toán thành công. Hệ thống ghi thanh toán đang xử lý lúc 10:00, thành công lúc 10:01. Lúc 10:04, đơn vẫn chờ xác nhận. Đến 10:04 đã qua thời hạn 10:03; ghi lại cả hai trạng thái, mã đơn và mốc thời gian. Lúc 10:00 thì chưa thể kết luận đơn bị chậm theo quy tắc này vì thanh toán chưa hoàn tất.
+1. Hệ thống đặt hàng nhận yêu cầu và gửi mã đơn, số lượng cho kho. Kho có thể trả kết quả ngay. Có mã đơn không có nghĩa đơn đã xác nhận; nếu kho không giữ được hàng, hệ thống đặt hàng chưa yêu cầu thanh toán.
+2. Khi kho giữ được hàng, hệ thống đặt hàng mới yêu cầu đối tác thanh toán xử lý. “Đang xử lý” là chờ; nếu thất bại, đơn không được xác nhận. Thanh toán thành công mới cho phép hệ thống đặt hàng xác nhận đơn.
+3. Sau khi xác nhận, hệ thống đặt hàng gửi hai yêu cầu riêng cho bên vận chuyển và hệ thống thông báo. Hai bên có thể trả kết quả vào những lúc khác nhau, không phải đợi nhau hoàn tất.
 
-Không nhận email không đủ để kết luận đơn hoặc thanh toán thất bại. Kiểm tra các trạng thái qua màn hình được phép, xác nhận mốc bắt đầu và thời gian chờ theo yêu cầu trước khi báo sai lệch. Không tạo giao dịch thật hoặc thử thanh toán lại để thay thế bước đối chiếu.
+“Đã nhận yêu cầu” chưa phải “Đã hoàn thành”, và “Đã gửi” chưa chứng minh người nhận đã nhận hoặc đọc thư. Đã thanh toán mà thiếu mã giao thì cần xem quy định giao hàng; riêng việc thiếu mã không chứng minh đơn đã hủy hay tiền đã hoàn. Tương tự, chưa thấy email không đủ để kết luận đơn hoặc thanh toán thất bại.
+
+## Đọc thời gian chờ của DH-047
+
+Trong ví dụ giả lập, yêu cầu là đơn phải được xác nhận **trong hai phút sau khi thanh toán thành công**. Cùng đơn DH-047 vẫn hiện **Chờ xác nhận** ở cả năm mốc; 10:02 và 10:03 là hai điểm minh họa để đọc khoảng chờ.
+
+| Mốc   | Thanh toán và cách đọc yêu cầu                                                                                                               |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 10:00 | Đang xử lý; chưa bắt đầu tính hai phút.                                                                                                      |
+| 10:01 | Thành công; bắt đầu tính từ 10:01, hạn xác nhận là 10:03.                                                                                    |
+| 10:02 | Đã thành công lúc 10:01; đã qua một phút, còn một phút trong ví dụ.                                                                          |
+| 10:03 | Đã thành công lúc 10:01; chạm mốc hạn. Giờ chỉ hiển thị đến phút nên trùng mốc chưa chứng minh đơn đã quá hạn hay đã được xác nhận đúng hạn. |
+| 10:04 | Đã thành công lúc 10:01; khi quan sát, đơn vẫn chờ dù đã qua hạn 10:03.                                                                      |
+
+Nếu có yêu cầu như trên, ghi lại mã đơn, thời điểm, hai trạng thái và quy tắc dùng để báo sai lệch. Muốn phân định sát 10:03, cần biết quy tắc áp dụng tại đúng hạn và có thời gian chi tiết hơn. Nếu không có quy tắc thời gian, việc đơn vẫn chờ không đủ để gọi là quá hạn. Chỉ đối chiếu qua trang chi tiết đơn và màn hình trạng thái mà bạn được phép xem; không tạo giao dịch thật hay thử thanh toán lại.
 
 ## Tài liệu tham khảo
+
+Hai tài liệu minh họa cách các trạng thái của thanh toán và xử lý đơn được ghi nhận riêng. Quy tắc hai phút ở trên là của cửa hàng thử.
 
 - [Stripe: các trạng thái trong vòng đời thanh toán](https://docs.stripe.com/payments/paymentintents/lifecycle)
 - [Stripe: xử lý hoàn tất đơn hàng và các phương thức thanh toán chậm](https://docs.stripe.com/checkout/fulfillment)

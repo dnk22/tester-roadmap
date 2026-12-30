@@ -45,6 +45,7 @@ const draftOverview = "/learn/sample-topic/draft-preview/";
 const draftLesson = draftOverview + "timestamp/";
 const familyOverview = "/learn/sample-topic/family-preview/";
 const familyLesson = familyOverview + "families/";
+const statusFirstLesson = familyOverview + "status-first/";
 const dir = new URL("../../../test-results/lesson-quality/", import.meta.url);
 await mkdir(dir, { recursive: true });
 const output = decodeURIComponent(dir.pathname);
@@ -268,17 +269,52 @@ status: draft
       sentinelGrid +
       "</details>",
   );
+  // Reuse the literal canonical Inspector steps in reverse order so
+  // the initial status's selectable evidence precedes the required radio.
+  const statusFirstPath = "src/content/docs/learn/_status-first-fixture.mdx";
+  await writeFile(
+    join(site, statusFirstPath),
+    `---
+kind: lesson
+id: stable-status-first
+slug: status-first
+title: Kiểm tra chọn trạng thái trước khi xác nhận
+description: Dữ liệu cô lập kiểm thử việc chọn lại trạng thái và trích đoạn.
+moduleId: stable-family-preview
+order: 2
+version: 1
+status: draft
+---
+`,
+  );
+  const statusFirstDefinition = {
+    ...inspectorExample,
+    id: "notice-status-first",
+    config: {
+      ...inspectorExample.config,
+      steps: [...inspectorExample.config.steps].reverse(),
+    },
+  };
+  const statusFirst = await body(
+    statusFirstPath,
+    `import InteractiveBlock from "../../../features/learning/interactive/InteractiveBlock.astro";
+
+## Xác nhận trạng thái có căn cứ
+
+<InteractiveBlock locale="vi" definition={${JSON.stringify(statusFirstDefinition)}} />`,
+  );
   // A real canonical Summary exercises the existing lazy PDF download.
   for (const [unit, slug] of [
     [good, "reading"],
     [live, "interactive"],
     [narrow, "timestamp"],
     [family, "families"],
+    [statusFirst, "status-first"],
   ]) {
     const moduleId =
       unit === narrow
         ? "stable-draft-preview"
-        : unit === family
+        : unit === family || unit === statusFirst
           ? "stable-family-preview"
           : "stable-chapter-id";
     const summaryDir = join(
@@ -319,6 +355,7 @@ version: 1
       draftLesson,
       familyOverview,
       familyLesson,
+      statusFirstLesson,
     ])
       await assert.rejects(
         readFile(join(site, "dist", prefix + route, "index.html")),
@@ -370,6 +407,16 @@ version: 1
     narrowPreview,
     familyPreview,
   ] = report.units;
+  const statusFirstPreview = await inspectUnit(
+    dist,
+    statusFirst,
+    ["vi", "en"].map((shellLocale) => ({
+      source: statusFirst.lesson.path,
+      path: (shellLocale === "en" ? "/en" : "") + statusFirstLesson,
+      shellLocale,
+    })),
+  );
+  assert.deepEqual(statusFirstPreview.issues, []);
   assert.deepEqual(valid.issues, []);
   assert.deepEqual(allowedIslands.issues, []);
   assert.deepEqual(familyPreview.issues, []);
@@ -483,6 +530,113 @@ version: 1
           await context.close();
         }
       }
+      // Real hydrated retry/submit regression in both input modes. The
+      // original ScenarioChoice and evidence-first Inspector are untouched.
+      report.decisionRetry = [];
+      for (const [width, colorScheme, shell, mobile] of [
+        [1440, "light", "vi", false],
+        [390, "dark", "en", true],
+      ]) {
+        const context = await learnerBrowser.newContext({
+          viewport: { width, height: 900 },
+          colorScheme,
+          hasTouch: mobile,
+        });
+        const noScripts = await learnerBrowser.newContext({
+          viewport: { width, height: 900 },
+          colorScheme,
+          javaScriptEnabled: false,
+        });
+        try {
+          await isolate(context, preview.url);
+          await isolate(noScripts, preview.url);
+          const page = await context.newPage();
+          const noJs = await noScripts.newPage();
+          for (const [previewUnit, kind, firstControl] of [
+            [narrowPreview, "ScenarioChoice", "radio"],
+            [narrowPreview, "ArtifactInspector", "checkbox"],
+            [statusFirstPreview, "ArtifactInspector", "checkbox"],
+          ]) {
+            const rendered = previewUnit.rendered.find(
+              ({ shellLocale }) => shellLocale === shell,
+            );
+            const item = rendered.interactions.find(
+              (entry) => entry.kind === kind,
+            );
+            assert.ok(item);
+            const statusFirstMode = previewUnit === statusFirstPreview;
+            const url = preview.url + rendered.route;
+            assert.equal((await page.goto(url))?.status(), 200);
+            assert.equal((await noJs.goto(url))?.status(), 200);
+            const card = page
+              .locator(".learning-interactive")
+              .nth(item.ordinal);
+            const fallback = noJs
+              .locator(".learning-interactive")
+              .nth(item.ordinal);
+            await card.scrollIntoViewIfNeeded();
+            const proof = await verifyDecision(item, card, fallback, {
+              mobile,
+            });
+            assert.deepEqual(
+              proof.steps.map(({ id }) => id),
+              item.stepIds,
+            );
+            const active = card.locator("[data-decision-active]");
+            const submit = active.locator('[data-decision-action="confirm"]');
+            // verifyDecision returns after Reset: no mark/status/feedback
+            // survives, and Submit is disabled again.
+            assert.equal(await active.locator("input:checked").count(), 0);
+            assert.equal(await submit.getAttribute("aria-disabled"), "true");
+            assert.equal(
+              (
+                await active.locator("[data-decision-feedback]").innerText()
+              ).trim(),
+              "",
+            );
+            assert.equal(
+              await active
+                .locator(
+                  "[data-decision-inline-feedback],[data-inspection-highlight]",
+                )
+                .count(),
+              0,
+            );
+            assert.equal(
+              await active
+                .getByRole("radio")
+                .or(active.getByRole("checkbox"))
+                .first()
+                .getAttribute("type"),
+              firstControl,
+            );
+            if (statusFirstMode) {
+              assert.ok(await active.getByRole("radio").count());
+              assert.ok(await active.getByRole("checkbox").count());
+              assert.equal(
+                await fallback
+                  .locator("[data-decision-static-step]")
+                  .first()
+                  .getAttribute("data-decision-mode"),
+                "status",
+              );
+            }
+            report.decisionRetry.push({
+              kind,
+              firstStep: item.stepIds[0],
+              width,
+              shell,
+              mobile,
+              resetClean: true,
+              submitDisabled: true,
+            });
+          }
+        } finally {
+          await context.close();
+          await noScripts.close();
+        }
+      }
+      assert.equal(report.decisionRetry.length, 6);
       const [observed] = narrowPreview.rendered;
       const item = observed.interactions.find(
         ({ kind }) => kind === "ScenarioChoice",

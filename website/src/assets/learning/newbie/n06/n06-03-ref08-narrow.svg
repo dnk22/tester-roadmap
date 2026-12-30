@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="540" viewBox="0 0 288 540" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">Phiên máy chủ và cookie trình duyệt</title>
+<style>
+svg{font-family:Arial,'Liberation Sans',sans-serif;color-scheme:light dark;--base:#f8fafc;--panel:#e4eefc;--paper:#fff;--line:#536982;--guide:#8394ae;--ink:#172c46;--direct:#14548a;--green:#146051;--access:#e3f4ee;--amber:#744514;--refresh:#f9eedb}
+@media screen and (prefers-color-scheme:dark){svg{--base:#141e2c;--panel:#253952;--paper:#1c2a3b;--line:#a4b4cb;--guide:#627794;--ink:#f0f5ff;--direct:#a3cffa;--green:#b2ead8;--access:#223e39;--amber:#ffdb9e;--refresh:#423421}}
+text{font-size:15px;fill:var(--ink)}
+.role,.label,.section{font-weight:700}
+.role,.label{font-size:16px}
+.section{font-size:15px}
+.sub{font-size:14px}
+.ink{fill:var(--ink)}
+.direct{fill:var(--direct)}
+.good,.access{fill:var(--green)}
+.other,.refresh{fill:var(--amber)}
+.rail{stroke:var(--guide);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+.branch,.arrow{stroke:var(--line);stroke-width:1.8;fill:none}
+.arrow.blue{stroke:var(--direct)}
+.arrow.green{stroke:var(--green)}
+.arrow.amber{stroke:var(--amber)}
+.head{fill:var(--line)}
+.head.blue{fill:var(--direct)}
+.head.green{fill:var(--green)}
+.head.amber{fill:var(--amber)}
+</style>
+<rect x="1" y="1" width="286" height="538" rx="14" fill="var(--base)" stroke="var(--line)"/>
+<rect x="9" y="13" width="110" height="33" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+<rect x="169" y="13" width="110" height="33" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+<text x="64" y="35" text-anchor="middle" class="role">Trình duyệt</text>
+<text x="224" y="35" text-anchor="middle" class="role">Máy chủ</text>
+<path d="M64 47 V236 M224 47 V293" class="rail"/>
+<rect x="109" y="58" width="170" height="67" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="194" y="80" text-anchor="middle" class="label"><tspan x="194" y="80">Tạo phiên sau khi</tspan><tspan x="194" y="101">xác thực thành công</tspan></text>
+<rect x="23" y="130" width="242" height="24" rx="3" fill="var(--base)" stroke="var(--base)"/>
+<text x="144" y="146" text-anchor="middle" class="direct label">Đặt cookie mang mã phiên</text>
+<path d="M224 158 H73" class="arrow blue"/>
+<path d="M64 158 l9 -5 v10 Z" class="head blue"/>
+<rect x="12" y="174" width="264" height="82" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="144" y="195" text-anchor="middle" class="direct label">Mở lịch và gửi cookie</text>
+<text x="144" y="218" text-anchor="middle"><tspan x="144" y="218">Nếu đúng quy tắc về nơi nhận,</tspan><tspan x="144" y="236">đường dẫn và thời hạn</tspan></text>
+<path d="M64 268 H215" class="arrow blue"/>
+<path d="M224 268 l-9 -5 v10 Z" class="head blue"/>
+<path d="M224 269 V290 H144" class="branch"/>
+<rect x="49" y="291" width="190" height="60" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+<text x="144" y="315" text-anchor="middle">Máy chủ tìm phiên</text>
+<text x="144" y="338" text-anchor="middle" class="label">Phiên còn hiệu lực?</text>
+<path d="M144 351 V372 H72 M144 372 H216" class="branch"/>
+<path d="M72 372 V380" class="branch"/>
+<path d="M72 388 l-5 -8 h10 Z" class="head"/>
+<path d="M216 372 V380" class="branch"/>
+<path d="M216 388 l-5 -8 h10 Z" class="head"/>
+<rect x="9" y="388" width="126" height="103" rx="9" fill="var(--access)" stroke="var(--line)"/>
+<rect x="153" y="388" width="126" height="103" rx="9" fill="var(--refresh)" stroke="var(--line)"/>
+<text x="72" y="411" text-anchor="middle" class="good label">Có</text>
+<text x="72" y="435" text-anchor="middle"><tspan x="72" y="435">Xét quyền</tspan><tspan x="72" y="454">xem lịch</tspan></text>
+<text x="216" y="411" text-anchor="middle" class="other label">Không</text>
+<text x="216" y="435" text-anchor="middle"><tspan x="216" y="435">Không chấp</tspan><tspan x="216" y="454">nhận phiên</tspan></text>
+<text x="144" y="512" text-anchor="middle" class="sub"><tspan x="144" y="512">Nếu phiên không hợp lệ, ứng dụng</tspan><tspan x="144" y="528">có thể hiện màn hình đăng nhập.</tspan></text>
+</svg>

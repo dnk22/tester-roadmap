@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="514" viewBox="0 0 288 514" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">Hai đường đi của access token và refresh token</title>
+<style>
+svg{font-family:Arial,'Liberation Sans',sans-serif;color-scheme:light dark;--base:#f8fafc;--panel:#e4eefc;--paper:#fff;--line:#536982;--guide:#8394ae;--ink:#172c46;--direct:#14548a;--green:#146051;--access:#e3f4ee;--amber:#744514;--refresh:#f9eedb}
+@media screen and (prefers-color-scheme:dark){svg{--base:#141e2c;--panel:#253952;--paper:#1c2a3b;--line:#a4b4cb;--guide:#627794;--ink:#f0f5ff;--direct:#a3cffa;--green:#b2ead8;--access:#223e39;--amber:#ffdb9e;--refresh:#423421}}
+text{font-size:15px;fill:var(--ink)}
+.role,.label,.section{font-weight:700}
+.role,.label{font-size:16px}
+.section{font-size:15px}
+.sub{font-size:14px}
+.ink{fill:var(--ink)}
+.direct{fill:var(--direct)}
+.good,.access{fill:var(--green)}
+.other,.refresh{fill:var(--amber)}
+.rail{stroke:var(--guide);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+.branch,.arrow{stroke:var(--line);stroke-width:1.8;fill:none}
+.arrow.blue{stroke:var(--direct)}
+.arrow.green{stroke:var(--green)}
+.arrow.amber{stroke:var(--amber)}
+.head{fill:var(--line)}
+.head.blue{fill:var(--direct)}
+.head.green{fill:var(--green)}
+.head.amber{fill:var(--amber)}
+</style>
+<rect x="1" y="1" width="286" height="512" rx="14" fill="var(--base)" stroke="var(--line)"/>
+<rect x="8.0" y="12" width="88" height="48" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+<text x="52" y="32" text-anchor="middle" class="role"><tspan x="52" y="32">Bên cấp</tspan><tspan x="52" y="50">token</tspan></text>
+<path d="M52 61 V482" class="rail"/>
+<rect x="100.0" y="12" width="88" height="48" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+<text x="144" y="42" text-anchor="middle" class="role">Ứng dụng</text>
+<path d="M144 61 V482" class="rail"/>
+<rect x="192.0" y="12" width="88" height="48" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+<text x="236" y="32" text-anchor="middle" class="role"><tspan x="236" y="32">Dịch vụ</tspan><tspan x="236" y="50">lịch</tspan></text>
+<path d="M236 61 V482" class="rail"/>
+<rect x="10" y="70" width="268" height="99" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="144" y="92" text-anchor="middle" class="section"><tspan x="144" y="92">Sau khi luồng xác thực</tspan><tspan x="144" y="110">hoặc cấp quyền được chấp thuận</tspan></text>
+<text x="144" y="133" text-anchor="middle"><tspan x="144" y="133">Cấp access token theo phạm vi</tspan><tspan x="144" y="152">và thời hạn; có thể kèm refresh token</tspan></text>
+<path d="M52 181 H135" class="arrow blue"/>
+<path d="M144 181 l-9 -5 v10 Z" class="head blue"/>
+<rect x="10" y="202" width="268" height="32" rx="9" fill="var(--access)" stroke="var(--line)"/>
+<text x="144" y="223" text-anchor="middle" class="access label">Gửi access token để mở lịch</text>
+<path d="M144 246 H227" class="arrow green"/>
+<path d="M236 246 l-9 -5 v10 Z" class="head green"/>
+<rect x="10" y="258" width="268" height="69" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="144" y="281" text-anchor="middle"><tspan x="144" y="281">Dịch vụ lịch kiểm tra hiệu lực,</tspan><tspan x="144" y="302">phạm vi token và quyền xem lịch.</tspan></text>
+<rect x="10" y="341" width="268" height="61" rx="9" fill="var(--refresh)" stroke="var(--line)"/>
+<text x="144" y="363" text-anchor="middle" class="refresh section"><tspan x="144" y="363">Nếu hỗ trợ và refresh token</tspan><tspan x="144" y="383">còn hợp lệ: gửi về bên cấp</tspan></text>
+<path d="M144 414 H61" class="arrow amber"/>
+<path d="M52 414 l9 -5 v10 Z" class="head amber"/>
+<rect x="10" y="429" width="268" height="31" rx="9" fill="var(--paper)" stroke="var(--line)"/>
+<text x="144" y="450" text-anchor="middle" class="direct label">Trả access token mới</text>
+<path d="M52 472 H135" class="arrow blue"/>
+<path d="M144 472 l-9 -5 v10 Z" class="head blue"/>
+<rect x="10" y="484" width="268" height="21" rx="2" fill="var(--base)" stroke="var(--base)"/>
+<text x="144" y="499" text-anchor="middle" class="sub">Refresh token không gửi tới dịch vụ lịch.</text>
+</svg>

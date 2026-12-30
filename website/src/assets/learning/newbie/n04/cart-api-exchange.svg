@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="580" viewBox="0 0 624 580" role="img" aria-labelledby="cart-title cart-desc" lang="vi">
+  <title id="cart-title">Đọc và cập nhật M07 trong giỏ hàng giả lập</title>
+  <desc id="cart-desc">Giỏ hàng giả lập M07: trước khi sửa, giao diện gửi GET /cart/items/M07, hệ thống nhận trả HTTP 200 với {"productId":"M07","quantity":1}. Bạn chọn số lượng đích 2. Giao diện gửi PATCH /cart/items/M07 kèm {"quantity":2}; hệ thống nhận xử lý yêu cầu theo hợp đồng và trả HTTP 200 với {"productId":"M07","quantity":2}. Trong ví dụ này, giao diện hiện M07 với số lượng 2.</desc>
+  <defs>
+    <marker id="cart-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l8 4-8 4" fill="none" stroke="#596a80" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { fill: #1e293b; font-family: "Be Vietnam Pro", "DejaVu Sans", Arial, sans-serif; font-size: 19px; }
+    .title { font-size: 22px; font-weight: 700; }
+    .strong { font-size: 19px; font-weight: 700; }
+    .detail { font-size: 18.5px; }
+    .code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 18.5px; }
+    .edge { fill: none; stroke: #596a80; stroke-width: 2; stroke-linecap: round; marker-end: url(#cart-arrow); }
+    .lane { fill: none; stroke: #8393a6; stroke-width: 1.5; stroke-dasharray: 4 5; }
+  </style>
+  <rect x="1" y="1" width="622" height="578" rx="12" fill="#f8fafc" stroke="#b9c5d3"/>
+  <text id="cart-heading" class="title" x="18" y="30">Giỏ hàng giả lập</text>
+  <rect x="18" y="46" width="184" height="38" rx="7" fill="#e2e8f0"/>
+  <rect x="420" y="46" width="184" height="38" rx="7" fill="#e2e8f0"/>
+  <text id="cart-ui-lane" class="strong" x="110" y="71" text-anchor="middle">Giao diện</text>
+  <text id="cart-system-lane" class="strong" x="512" y="71" text-anchor="middle">Hệ thống nhận</text>
+  <rect x="10" y="96" width="604" height="145" rx="8" fill="#f1f5f9"/>
+  <text id="cart-read-heading" class="strong" x="19" y="120">1. Đọc trước khi sửa</text>
+  <path class="lane" d="M110 126V221M512 126V221"/>
+  <text id="cart-get" x="311" y="145" text-anchor="middle">Yêu cầu · <tspan class="code">GET /cart/items/M07</tspan></text>
+  <path id="cart-get-edge" class="edge" d="M110 157H512"/>
+  <text id="cart-read-status" x="311" y="185" text-anchor="middle">Phản hồi · HTTP 200</text>
+  <text id="cart-read-body" class="code" x="311" y="207" text-anchor="middle">{"productId":"M07","quantity":1}</text>
+  <path id="cart-read-edge" class="edge" d="M512 221H110"/>
+  <rect x="10" y="252" width="604" height="318" rx="8" fill="#f1f5f9"/>
+  <text id="cart-update-heading" class="strong" x="19" y="277">2. Cập nhật số lượng</text>
+  <path class="lane" d="M110 332V528M512 330V518"/>
+  <rect x="17" y="291" width="186" height="44" rx="8" fill="#fbf4f0" stroke="#9a3412"/>
+  <text id="cart-target" class="detail" x="110" y="319" text-anchor="middle">Chọn số lượng 2</text>
+  <text id="cart-patch" x="311" y="358" text-anchor="middle">Yêu cầu · <tspan class="code">PATCH /cart/items/M07</tspan></text>
+  <text id="cart-patch-body" class="code" x="311" y="380" text-anchor="middle">{"quantity":2}</text>
+  <path id="cart-patch-edge" class="edge" d="M110 393H512"/>
+  <rect x="420" y="406" width="184" height="54" rx="8" fill="#ffffff" stroke="#8393a6"/>
+  <text id="cart-process" class="strong" x="512" y="428" text-anchor="middle">Xử lý yêu cầu</text>
+  <text id="cart-contract" class="detail" x="512" y="450" text-anchor="middle">theo hợp đồng</text>
+  <text id="cart-update-status" x="311" y="482" text-anchor="middle">Phản hồi · HTTP 200</text>
+  <text id="cart-update-body" class="code" x="311" y="504" text-anchor="middle">{"productId":"M07","quantity":2}</text>
+  <path id="cart-response-edge" class="edge" d="M512 518H110"/>
+  <rect x="17" y="529" width="186" height="33" rx="8" fill="#ffffff" stroke="#8393a6"/>
+  <text id="cart-ui-result" class="detail" x="110" y="552" text-anchor="middle">M07: số lượng 2</text>
+</svg>

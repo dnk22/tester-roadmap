@@ -39,6 +39,11 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import cartExchangeWide from "../../../../../assets/learning/newbie/n04/cart-api-exchange.svg?url";
+import cartExchangeNarrow from "../../../../../assets/learning/newbie/n04/cart-api-exchange-narrow.svg?url";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -48,29 +53,33 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 </LearningBlock>
 
-## Một điểm giao tiếp có quy ước
+<span id="một-điểm-giao-tiếp-có-quy-ước" aria-hidden="true" />
 
-**API** là cách một phần mềm cho phần mềm khác sử dụng chức năng hoặc lấy dữ liệu theo quy ước. Ví dụ giao diện danh mục gọi hệ thống sản phẩm để lấy tên và giá. **Hợp đồng** cho biết dùng đầu vào nào, cách gọi và kiểu kết quả có thể nhận. Với một API dùng HTTP, **endpoint** là điểm tiếp nhận tại một địa chỉ xác định; method cùng địa chỉ giúp biết thao tác được gọi.
+## Hai phần mềm cần thống nhất điều gì?
 
-Luồng có thể đi **nội bộ** giữa giao diện và dịch vụ sản phẩm, hoặc tới dịch vụ **bên ngoài** như đối tác giao hàng. Không phải API nào cũng là HTTP hay REST; API đọc vị trí của thiết bị là một ví dụ API mà không cần gửi yêu cầu HTTP cho một website để gọi chính chức năng đó.
+Khi bạn mở một sản phẩm trong danh mục, giao diện cần lấy tên và giá từ hệ thống sản phẩm. Hai bên trao đổi qua một **API** (giao diện để phần mềm cung cấp chức năng hoặc dữ liệu theo quy ước). Quy ước này là **hợp đồng**: gửi thông tin gì, gọi bằng cách nào và có thể nhận lại gì.
+
+Trong API dùng HTTP, **Endpoint** (điểm tiếp nhận yêu cầu tại một địa chỉ xác định) thuộc hệ thống nhận. Nhìn địa chỉ cùng **Method** (phương thức cho biết ý định của yêu cầu), bạn mới biết giao diện đang hỏi dữ liệu hay muốn thay đổi gì.
+
+Giao diện và dịch vụ sản phẩm có thể thuộc cùng một hệ thống. Khi cần trao đổi với đối tác giao hàng, ứng dụng cũng có thể gọi API của đối tác. Nhưng API không nhất thiết dùng HTTP, và REST chỉ là một cách thiết kế API. Chẳng hạn, ứng dụng có thể gọi API do nền tảng thiết bị cung cấp để đọc vị trí mà không cần gửi yêu cầu HTTP đến một website để gọi chức năng đó.
 
 ## Một địa chỉ có thể phục vụ những ý định khác nhau
 
-Các method dưới đây là ý nghĩa phổ biến trong API HTTP. Ví dụ chỉ để đọc, không gửi yêu cầu.
+- **GET**: Lấy thông tin sản phẩm M07.
+- **POST**: Gửi yêu cầu thêm sản phẩm vào giỏ.
+- **PUT**: Gửi bản dữ liệu thay thế cho tài nguyên tại địa chỉ đích.
+- **PATCH**: Gửi thay đổi một phần, như số lượng, nếu API hỗ trợ.
+- **DELETE**: Yêu cầu loại bỏ tài nguyên hoặc liên kết, ví dụ bỏ một mục khỏi giỏ.
 
-| Method | Ý định trong một ví dụ minh họa                                  |
-| ------ | ---------------------------------------------------------------- |
-| GET    | Lấy dữ liệu của sản phẩm M07.                                    |
-| POST   | Gửi một yêu cầu thêm sản phẩm vào giỏ theo quy tắc của hệ thống. |
-| PUT    | Gửi biểu diễn thay thế cho đối tượng tại địa chỉ đích.           |
-| PATCH  | Gửi thay đổi một phần, chẳng hạn số lượng, nếu API hỗ trợ.       |
-| DELETE | Yêu cầu loại bỏ một liên kết/tài nguyên, chẳng hạn mục khỏi giỏ. |
-
-Hãy dùng hợp đồng cụ thể để biết đầu vào, mã phản hồi và kết quả. Đừng đoán POST lúc nào cũng tạo bản ghi mới, hay DELETE lúc nào cũng xóa vật lý khỏi cơ sở dữ liệu.
+Phương thức giúp bạn nhận ra thao tác, còn hợp đồng cho biết API nhận dữ liệu gì, có thể trả mã nào và xử lý ra sao. Ví dụ, POST không phải lúc nào cũng tạo bản ghi mới. DELETE có thể chỉ bỏ một mục khỏi giỏ; chỉ nhìn phương thức thì chưa biết hệ thống có xóa vật lý dữ liệu hay không.
 
 ## Đọc dữ liệu theo từng trường
 
-Giả sử chọn xem sản phẩm M07, giao diện gửi `GET /products/M07`. Phản hồi minh họa:
+Khi bạn xem Bút xanh, giao diện gửi `GET /products/M07`. Phản hồi bên dưới dùng **JSON** (định dạng văn bản có cấu trúc để biểu diễn dữ liệu). Hãy dùng mã M07 để ghép dữ liệu trả về với đúng sản phẩm trên màn hình.
+
+<Figure caption="Cùng sản phẩm M07, giá trả về và giá hiển thị không trùng nhau.">
+  <ConceptGrid>
+    <ConceptCard title="Phản hồi API">
 
 ```json
 {
@@ -82,26 +91,59 @@ Giả sử chọn xem sản phẩm M07, giao diện gửi `GET /products/M07`. P
 }
 ```
 
-Đây là **JSON**, một dạng văn bản có cấu trúc. Bạn đang đọc một vài trường: mã, tên, giá, đơn vị tiền và khả năng còn hàng. Nếu giao diện cho cùng mã M07 hiển thị 45.000 VND, hai giá trị khác nhau. Kiểm tra yêu cầu nghiệp vụ xem có giá riêng theo ưu đãi, thời điểm hay thuế không. Ghi trường nào trả gì và màn hình hiện gì; không mặc định giao diện sai chỉ vì cách hiển thị không chép nguyên JSON.
+    </ConceptCard>
+    <ConceptCard title="Màn hình giả lập">
+      <p>Mã: M07</p>
+      <p>Tên: Bút xanh</p>
+      <p>Giá: <strong>45.000 VND</strong></p>
+      <p>Tình trạng: Còn hàng</p>
+    </ConceptCard>
+
+  </ConceptGrid>
+</Figure>
+
+Bạn có thể ghi nhận phản hồi trả 40.000 VND còn màn hình hiện 45.000 VND. Trước khi báo lỗi, kiểm tra hai giá có áp dụng cho cùng sản phẩm, cùng đơn vị tiền và cùng điều kiện về ưu đãi, thời điểm hay thuế hay không. Màn hình không nhất thiết phải hiện nguyên tên và giá trị của mọi trường JSON.
 
 ## Một hợp đồng, cùng một mục giỏ hàng
 
-Trong một ví dụ độc lập với giá sản phẩm, quy ước mục giỏ M07 dùng trường **quantity** theo số lượng đích, không phải số lượng cộng thêm. Đọc bản tin minh họa dưới đây như nhật ký của giao diện, không gửi các yêu cầu.
+Bây giờ hãy theo dõi một thao tác khác: cập nhật số lượng trong giỏ giả lập. Ở đây, `quantity: 2` nghĩa là đặt số lượng thành **2**, không phải cộng thêm 2.
 
-| Quan sát        | Nội dung theo hợp đồng giả lập                                                    |
-| --------------- | --------------------------------------------------------------------------------- |
-| Đọc mục M07     | GET /cart/items/M07 → HTTP 200 và JSON `{"productId":"M07","quantity":1}`.        |
-| Chọn số lượng 2 | Giao diện ghi nhận PATCH /cart/items/M07, JSON gửi là `{"quantity":2}`.           |
-| Nhận kết quả    | HTTP 200 và JSON `{"productId":"M07","quantity":2}`. Giao diện hiện 2 ở đúng mục. |
+<Figure caption="Trong ví dụ này, yêu cầu, phản hồi và số lượng hiển thị đều nói về cùng mục M07.">
+  <picture>
+    <source
+      media="screen and (max-width: 671px), screen and (min-width: 1024px) and (max-width: 1279px)"
+      srcSet={cartExchangeNarrow}
+    />
+    <img
+      src={cartExchangeWide}
+      alt="Giỏ giả lập: GET đọc M07 số lượng 1. Giao diện chọn số lượng đích 2 và gửi PATCH đến hệ thống nhận; HTTP 200 trả M07 số lượng 2, rồi giao diện hiện 2."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Địa chỉ với mã M07 cho biết mục đang nói tới; method phân biệt đọc và thay đổi. Cặp gửi/trả ở bước cập nhật cho phép so 2 dự kiến với 2 được phản hồi và 2 trên màn hình, không cho biết cách backend đã lưu. Nếu màn hình vẫn hiện 1, ghi phản hồi, mã mục và điều kiện so sánh thay vì báo “HTTP 200 nên không lỗi”.
+1. **Đọc trước khi sửa:** `GET /cart/items/M07` nhận HTTP 200. Phản hồi trả `productId` là `M07` và `quantity` là `1`.
+2. **Gửi thay đổi:** Bạn chọn 2. Giao diện gửi `PATCH /cart/items/M07` với `{"quantity":2}`. Hệ thống nhận xử lý yêu cầu theo hợp đồng.
+3. **Nhận phản hồi:** HTTP 200, `productId` là `M07` và `quantity` là `2`.
+4. **Nhìn lại giỏ:** Màn hình hiện số lượng **2** tại mục M07.
 
-Khi ghi bằng chứng thử, chép đúng những trường giả lập cần so sánh. Không sao chép nội dung nhạy cảm chỉ để thấy toàn bộ phản hồi.
+Giao diện có thể lấy số lượng từ phản hồi cập nhật hoặc từ một lượt đọc sau đó. Việc hai giá trị của M07 khớp nhau không cho biết hệ thống có lưu số lượng hay lưu bằng cách nào.
+
+Nếu đồng nghiệp chỉ gửi bạn phản hồi HTTP 200 trả M07 với số lượng 2, bạn đã có thể ghi là màn hình hiện 2 chưa?
+
+<details>
+  <summary>Xem cách đối chiếu</summary>
+  <p>
+    Chưa. Số 2 nằm trong phản hồi; hãy nhìn đúng mục M07 trên màn hình để biết
+    người dùng thấy số nào.
+  </p>
+</details>
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- API là giao diện có quy ước, không đồng nghĩa với HTTP hay REST.
-- Method gợi ý ý định; hợp đồng cụ thể quyết định tác động và kiểu dữ liệu.
-- So đúng mã đối tượng và đúng trường JSON với kỳ vọng nghiệp vụ.
+- API là giao diện có hợp đồng; HTTP chỉ là một cách để hai phần mềm giao tiếp.
+- Địa chỉ và phương thức giúp nhận ra thao tác; hợp đồng cho biết chính xác dữ liệu và tác động.
+- Muốn đối chiếu dữ liệu trả về với giao diện, cần ghép đúng đối tượng, đúng trường và đúng điều kiện.
 
 </LearningBlock>

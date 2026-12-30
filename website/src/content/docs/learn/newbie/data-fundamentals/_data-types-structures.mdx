@@ -31,6 +31,11 @@ references:
 ---
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import orderTreeWide from "../../../../../assets/learning/newbie/n05/order-object-array.svg?url&no-inline";
+import orderTreeNarrow from "../../../../../assets/learning/newbie/n05/order-object-array-narrow.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -40,35 +45,79 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 </LearningBlock>
 
-## Trước khi đọc giá trị, hỏi trường này dùng để làm gì
+<span
+  id="trước-khi-đọc-giá-trị-hỏi-trường-này-dùng-để-làm-gì"
+  aria-hidden="true"
+/>
 
-**Kiểu dữ liệu** cho biết hệ thống hiểu giá trị theo cách nào và có thể làm gì với nó. Số lượng 7 có thể dùng để cộng, còn mã hàng `"0007"` dùng để tìm đúng mặt hàng. Mã và số điện thoại thường hợp lý hơn dưới dạng chuỗi nếu hợp đồng cần giữ số 0 đầu hoặc dấu cộng. Đây là quyết định theo ý nghĩa, không phải cứ thấy chữ số là ép thành số.
+## Mã sản phẩm và số lượng không dùng để làm cùng một việc
 
-| Dữ liệu                | Cách đọc và điều cần giữ                                                                                         |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Chuỗi văn bản (string) | `"0007"` có bốn ký tự; phải giữ nguyên nếu đó là mã.                                                             |
-| Số nguyên (integer)    | `7` biểu diễn số lượng nguyên. Không suy ra trường nào cũng cho nhập số âm.                                      |
-| Số có phần thập phân   | Giá `19.995` và số hiển thị `20.00` có thể khác nếu có quy tắc làm tròn; kiểm tra quy tắc và điểm áp dụng trước. |
-| Luận lý (boolean)      | `true` hoặc `false`; chuỗi `"false"` không phải giá trị luận lý `false`.                                         |
-| Ngày, giờ, ngày-giờ    | `2026-12-19` là ngày; `09:00` là giờ; `2026-12-19T09:00:00+07:00` kèm thông tin độ lệch múi giờ.                 |
+Bạn tìm một mặt hàng bằng mã sản phẩm, còn khi đếm hàng thì dùng số lượng. Cả hai trường đều có thể nhìn như một dãy chữ số, nhưng chúng không nhất thiết có cùng kiểu. **Data Type** (kiểu dữ liệu) cho biết hệ thống hiểu và dùng giá trị đó như thế nào.
 
-Chẳng hạn `2026-12-19T09:00:00+07:00` và `2026-12-19T02:00:00Z` chỉ cùng một thời điểm: `Z` chỉ UTC. Không tự đổi một ngày sinh thuần túy sang giờ địa phương như thể đó là mốc thời gian. Màn hình cũng có thể hiện `19/12/2026` thay cho `2026-12-19` mà ngày vẫn giữ nguyên.
+<ConceptGrid>
+  <ConceptCard title="Mã sản phẩm" example={'"0007" | Giữ đủ bốn ký tự'}>
 
-## Có tên trường không có nghĩa là đã có giá trị cần dùng
+    **String** (chuỗi ký tự). Quy ước của mẫu yêu cầu giữ đủ bốn ký tự để tìm đúng mặt hàng.
 
-| Mẫu quan sát         | Có thể khẳng định điều gì?                                                   |
-| -------------------- | ---------------------------------------------------------------------------- |
-| `"note": null`       | Trường hiện diện, giá trị là null. Ý nghĩa nghiệp vụ do hợp đồng định nghĩa. |
-| `"note": ""`         | Trường hiện diện và chứa chuỗi độ dài 0.                                     |
-| Không có khóa `note` | Trường không xuất hiện trong mẫu đang đọc.                                   |
-| `"quantity": 0`      | Có một giá trị số bằng 0.                                                    |
-| `"archived": false`  | Có một giá trị luận lý sai.                                                  |
+  </ConceptCard>
+  <ConceptCard title="Số lượng" example="7 | Dùng để cộng">
 
-**Mặc định** là giá trị do quy tắc chọn khi có điều kiện cụ thể, chẳng hạn tạo phiếu mà không gửi `archived` thì hệ thống đặt `false`. Không thể suy ra gửi rõ `null` cũng được xử lý giống như bỏ trường. Khi test, ghi đúng mẫu đầu vào thay vì ghi chung là “để trống”.
+    **Integer** (số nguyên). Kiểu số nguyên không quyết định trường này có cho nhập số âm hay không.
 
-## Đọc từ ngoài vào trong
+  </ConceptCard>
+</ConceptGrid>
 
-Một **đối tượng** (object) gom thông tin theo tên trường. Một **mảng** (array) là dãy các phần tử có thứ tự. Chúng có thể lồng nhau:
+Số điện thoại cũng có thể dùng kiểu chuỗi nếu cần giữ số 0 đầu hoặc dấu cộng. Điều quan trọng là trường đó dùng để nhận diện hay để tính toán, chứ không phải có bao nhiêu chữ số.
+
+- **Giá có phần thập phân:** Giá `19.995` có thể hiện thành `20.00` nếu quy tắc làm tròn cho kết quả đó. Hãy xem quy tắc được áp dụng lúc tính, lúc ghi dữ liệu hay chỉ lúc hiển thị. Riêng số `20.00` trên màn hình không cho bạn biết giá được lưu bằng kiểu nào.
+- **Cờ đúng/sai:** **Boolean** (kiểu giá trị đúng hoặc sai) có hai giá trị `true` và `false`. Chuỗi `"false"` chứa chữ “false”, không phải giá trị Boolean `false`.
+
+## Cùng ngày trên lịch hay cùng một thời điểm?
+
+- **Ngày trên lịch:** `2026-12-19` và `19/12/2026` là hai cách ghi cùng một ngày.
+- **Giờ trên đồng hồ:** `09:00` cho biết giờ và phút. Riêng cách ghi này không đủ để xác định một thời điểm, vì chưa có ngày và thông tin về múi giờ.
+
+### Cùng một thời điểm, hai cách ghi
+
+<ConceptGrid>
+  <ConceptCard title="UTC+07:00" example="2026-12-19T09:00:00+07:00">
+    <p>09:00 ở nơi đi trước UTC bảy tiếng.</p>
+  </ConceptCard>
+  <ConceptCard title="UTC" example="2026-12-19T02:00:00Z">
+    <p>02:00 theo giờ chuẩn quốc tế.</p>
+  </ConceptCard>
+</ConceptGrid>
+
+Trong cặp cuối, `+07:00` nghĩa là giờ ghi trong mẫu đi trước giờ UTC bảy tiếng, còn `Z` chỉ UTC. Vì vậy, 09:00 ở cách ghi thứ nhất và 02:00 ở cách ghi thứ hai không phải hai lần xảy ra khác nhau. Nếu hệ thống chỉ lưu ngày sinh như một ngày trên lịch, bạn không tự đổi ngày đó sang múi giờ khác.
+
+<span
+  id="có-tên-trường-không-có-nghĩa-là-đã-có-giá-trị-cần-dùng"
+  aria-hidden="true"
+/>
+
+## Một ô trống chưa cho biết bạn đã gửi gì
+
+**Null** (`null`, giá trị biểu thị chưa có hoặc không có thông tin theo quy ước) khác với việc không gửi tên trường. Để biết mình đang gặp trường hợp nào, hãy đọc dữ liệu của mẫu chứ đừng chỉ nhìn ô trống trên màn hình.
+
+### Trường ghi chú
+
+- `"note": null`: có trường `note`, với giá trị `null`. Giá trị này có được chấp nhận hay không tùy quy ước.
+- `"note": ""`: có trường `note`, với chuỗi dài 0 ký tự.
+- **Không có khóa `note`:** trường không xuất hiện trong đối tượng đầy đủ đang đọc.
+
+### Số lượng và cờ lưu trữ
+
+- `"quantity": 0`: trường có giá trị số bằng 0. Việc đặt hàng với số lượng này có được phép hay không còn tùy quy tắc đặt hàng.
+- `"archived": false`: trường có giá trị Boolean `false`.
+- **Không gửi `archived` khi tạo phiếu:** nếu quy ước của ví dụ yêu cầu, hệ thống điền `false`. Đây là **Default Value** (giá trị hệ thống dùng khi điều kiện đã định được đáp ứng), không phải một kiểu dữ liệu.
+
+Quy tắc điền mặc định trong ví dụ nói về trường bị bỏ đi. Nó không cho biết điều gì sẽ xảy ra nếu bạn gửi `"archived": null`. Khi ghi chú lần thử, hãy chép giá trị đã gửi hoặc nói rõ trường nào không được gửi, thay vì ghi chung là “để trống”.
+
+<span id="đọc-từ-ngoài-vào-trong" aria-hidden="true" />
+
+## Tìm số lượng của một sản phẩm trong phiếu
+
+**Object** (đối tượng gom dữ liệu theo tên trường) có thể chứa **Array** (mảng, một danh sách phần tử có thứ tự). Trong mẫu JSON dưới đây, đối tượng ở ngoài cùng giữ mã phiếu, còn mảng `items` giữ từng mặt hàng để bạn có thể đọc mã và số lượng cùng nhau.
 
 ```json
 {
@@ -80,12 +129,49 @@ Một **đối tượng** (object) gom thông tin theo tên trường. Một **m
 }
 ```
 
-Đọc từ ngoài vào: đối tượng gốc có cặp tên–giá trị `orderCode` và `"0072"`; giá trị này là chuỗi. Trường `items` chứa một mảng. Mỗi phần tử là một đối tượng có mã hàng (chuỗi) và số lượng (số). Tìm phần tử có mã `0007`, rồi đọc `quantity` bằng 0. Nếu danh sách đổi thứ tự, mã vẫn giúp bạn tìm đúng dòng; “dòng đầu” thì không. Trong môi trường thử, nếu xuất dữ liệu từ một phiếu có mã `0072` và tệp ghi `72`, hãy ghi hai giá trị, cùng phiếu và quy tắc giữ mã. Chưa biết bước nào làm mất hai số 0.
+<Figure caption="Trong mảng items, mỗi mã sản phẩm đi cùng số lượng trong cùng một đối tượng.">
+  <picture>
+    <source
+      media="screen and (max-width: 671px), screen and (min-width: 1024px) and (max-width: 1279px)"
+      srcSet={orderTreeNarrow}
+      width={304}
+      height={643}
+    />
+    <img
+      src={orderTreeWide}
+      width={560}
+      height={420}
+      alt="Đối tượng gốc có trường orderCode là chuỗi 0072 và mảng items. Vị trí 1: mã productCode là chuỗi 0007, quantity là số 0. Vị trí 2: mã productCode là chuỗi 0008, quantity là số 2."
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+### Thử đọc khi danh sách đổi thứ tự
+
+Giả sử hai phần tử trong `items` đổi chỗ, nhưng mỗi sản phẩm vẫn giữ nguyên mã và số lượng. Bạn sẽ nhìn vào đâu để tìm sản phẩm `0007`, và sẽ ghi số lượng bao nhiêu?
+
+Hãy tự trả lời rồi mở phần đối chiếu. Nếu muốn in kèm lời giải, hãy mở phần này trước khi in.
+
+<details>
+  <summary>Đối chiếu cách tìm số lượng của 0007</summary>
+
+Sau khi đổi chỗ:
+
+- Vị trí 1: mã `0008`, số lượng `2`.
+- Vị trí 2: mã `0007`, số lượng `0`.
+
+Tìm phần tử có `productCode` là `"0007"` rồi đọc `quantity` trong chính phần tử đó: kết quả vẫn là `0`. Nếu đọc theo vị trí cũ, bạn sẽ lấy nhầm số `2` của sản phẩm `0008`.
+
+</details>
+
+Nếu cùng phiếu này có mã `0072` ở nguồn nhưng tệp xuất ghi `72`, hãy ghi cả hai mã và yêu cầu giữ đủ bốn ký tự. Bạn thấy mã không khớp, nhưng chưa biết hai số 0 mất ở bước nào.
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Ý nghĩa của trường quyết định cách đọc, không phải nhìn thấy chữ số hay dấu trích dẫn trên giao diện.
-- Null, thiếu trường, chuỗi rỗng, số 0, false và mặc định không thay thế nhau.
-- Đối chiếu đúng đối tượng, tên trường, giá trị và quy tắc định dạng.
+- Chức năng của trường giúp bạn đọc đúng giá trị, kể cả khi hai cách hiển thị nhìn gần giống nhau.
+- Trường vắng mặt khác với trường có giá trị, dù giá trị đó là `null`, chuỗi rỗng, `0` hay `false`. Mặc định là quy tắc điền, không phải một trạng thái bạn đã gửi.
+- Trong một mảng, mã và số lượng của cùng một sản phẩm vẫn đi cùng nhau khi hai phần tử đổi chỗ.
 
 </LearningBlock>

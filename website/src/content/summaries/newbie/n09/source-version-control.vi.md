@@ -8,25 +8,35 @@ locale: "vi"
 version: 2
 ---
 
-## Từ tệp đang sửa tới kho nhóm
+## Từ tệp đang sửa tới kho của nhóm
 
-Git giữ lịch sử; GitHub/GitLab hỗ trợ chia sẻ và review. Tệp sửa ở thư mục làm việc chưa vào lịch sử. Chọn phiên bản tệp ở vùng chuẩn bị, rồi commit ghi ảnh chụp trạng thái được quản lý vào lịch sử cục bộ. Push cập nhật kho từ xa khi được chấp nhận; pull lấy và tích hợp thay đổi từ xa theo quy trình. Nhánh là tên có thể tiến theo commit, tag thường không tự tiến. PR là đề xuất hợp nhất, không phải commit.
+**Source Code** (mã nguồn) là đầu vào để phát triển phần mềm. **Git** giữ lịch sử của dự án; **Repository** (kho mã) lưu dữ liệu Git và lịch sử đó. Nhóm có thể dùng kho cục bộ trên máy và kho từ xa để chia sẻ; GitHub/GitLab giúp lưu kho và xem xét thay đổi, không phải chính Git.
 
-**Staging area** của Git là vùng chuẩn bị phần thay đổi cho commit kế tiếp; **môi trường Staging** là nơi chạy bản để thử, thường được bố trí gần điều kiện Production.
+1. Sửa và lưu tệp trong **Working Directory** (thư mục làm việc).
+2. Chọn phiên bản tệp sẽ ghi vào **Staging Area** (vùng chuẩn bị của Git).
+3. **Commit** ghi ảnh chụp trạng thái được quản lý trong kho cục bộ. Nếu sửa tiếp sau khi chọn mà không chọn lại, phần vừa sửa chưa vào ảnh chụp.
+4. **Push** gửi commit cần thiết và cập nhật tham chiếu tương ứng ở kho từ xa nếu được chấp nhận. **Pull** lấy thay đổi từ xa và tích hợp vào nhánh đang làm theo cấu hình.
 
-## CART-27: đọc mũi tên từ cha đến con
+**Staging Area** giữ nội dung trước commit; **môi trường Staging** là nơi chạy phần mềm để thử. **Branch** (nhánh) là tên tham chiếu thường tiến theo lịch sử. **Tag** đánh dấu một **Revision** (mốc trạng thái mã nguồn), không tự tiến cùng nhánh. Mã commit giúp tìm lần ghi, còn lời nhắn mô tả thay đổi; cả hai không chứng minh hành vi đúng.
 
-```text
-7cf142a -> 126ab4a -> 143c0de
-   |                    |
-   +-------> e7a019b <--+
-```
+## CART-27: Đọc lịch sử và hồ sơ đề xuất
 
-`7cf142a` ở dev trước sửa, có tag v1.4.0 và build 142. Nhánh fix/cart-total thêm `126ab4a` sửa tổng rồi `143c0de` thêm kiểm tra. PR #41 vào dev có merge commit `e7a019b` với cha là `7cf142a` và `143c0de`. PR #42 đổi nhãn ưu đãi còn mở dù check đạt. Không áp sơ đồ này cho mọi cách merge: gộp hoặc đặt lại commit có thể tạo mã khác.
+Phiếu CART-27 ghi rằng giỏ không tính lại tổng phụ khi thêm A lần thứ hai. Đọc các bản ghi minh họa theo quan hệ commit cha và commit con:
 
-## Cần bằng chứng nào trước lần thử?
+- Trên `dev`, `7cf142a` là một cha của `e7a019b`.
+- Trên nhánh sửa, `7cf142a` là cha của `126ab4a` (sửa tổng phụ); `126ab4a` là cha của `143c0de` (thêm kiểm tra). `143c0de` là cha thứ hai của `e7a019b`.
+- Tag `v1.4.0` vẫn chỉ `7cf142a` (revision của build 142), dù `dev` đã tiến.
 
-Commit đã push chưa chắc vào nhánh đích; PR duyệt chưa chắc merge. Merge xác nhận thay đổi vào nhánh đích, không xác nhận bản chạy. Hỏi build nào từ `e7a019b` đã thực sự hoạt động ở TEST; chỉ ca thử trên đúng bản mới cho kết quả retest. Với PR đổi lời nhắc đặt lịch còn mở, chưa có bằng chứng nội dung mới được triển khai.
+**Pull Request (PR)**, hay **Merge Request**, là đề xuất phối hợp trên nền tảng, không phải commit.
+
+- **#41 (CART-27):** nguồn `fix/cart-total`, đích `dev`, trạng thái Merged, commit hợp nhất `e7a019b`.
+- **#42 (đổi nhãn ưu đãi, không thuộc CART-27):** nguồn `feature/discount-label`, đích `dev`, kiểm tra đạt nhưng vẫn Open.
+
+Kiểm tra đạt hoặc được duyệt không thay cho bản ghi hợp nhất. Ghi chú: Gộp commit (**squash**) hoặc đặt lại chuỗi commit trên nền khác (**rebase**) có thể tạo mã và quan hệ cha–con khác ví dụ.
+
+## Từ mã đã hợp nhất đến bản đang chạy
+
+Muốn biết TEST có phần sửa, tìm bản dựng từ revision đã tích hợp, rồi đối chiếu hồ sơ triển khai với bản thực sự đang chạy trên TEST. Tag hay PR hợp nhất không thay cho những dấu vết này; kết quả kiểm thử lại còn cần thao tác trên đúng bản và dữ liệu. Tương tự, PR đổi lời nhắc đặt lịch còn mở: đã duyệt và có bản mẫu giao diện chưa đủ để nói Staging chạy câu mới.
 
 ## Tài liệu tham khảo
 

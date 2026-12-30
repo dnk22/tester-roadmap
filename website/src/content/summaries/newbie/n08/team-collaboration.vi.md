@@ -8,22 +8,36 @@ locale: "vi"
 version: 1
 ---
 
-## DIS-31: từ hiện tượng đến quyết định
+## DIS-31: cùng mục tiêu, nhiều phần việc
 
-R1 ghi SALE20 giảm 20.000 ₫ nếu đạt tối thiểu 200.000 ₫, chưa nói tính trước hay sau ưu đãi tự động. **B23**: giỏ 220.000 ₫ trừ 30.000 ₫ còn 190.000 ₫ trước phí, mã bị từ chối. Quan sát là số tiền và thông báo; chọn một mốc tính khi chưa chốt là giả định, chưa đủ gọi sai lệch.
+Khách cần biết có dùng được SALE20 trước khi “Đặt đơn”. **PO** (Product Owner, người phụ trách giá trị sản phẩm) ưu tiên việc đó. **BA** (Business Analyst, người phân tích nghiệp vụ) ghi chính sách vào yêu cầu; người thiết kế chuẩn bị cách hiển thị, người phát triển làm bản thử, người kiểm thử đọc yêu cầu và kiểm tra khi có bản. Các việc có thể diễn ra song song. Người sở hữu chương trình có quyền chốt cách tính trong ví dụ này; PO xác nhận phạm vi áp dụng.
 
-BA đối chiếu chính sách; chủ chương trình chốt ngưỡng từ đủ 200.000 ₫ sau ưu đãi tự động, trước phí; PO ghi phạm vi và tiêu chí vào **DIS-31/R2**. Designer cập nhật lời nhắc, Developer cập nhật cách xử lý, Tester đối chiếu theo R2; giữ bằng chứng cũ gắn R1.
+**DIS-31/R1:** Giảm 20.000 ₫ nếu đủ 200.000 ₫. R1 chưa nói lấy tiền trước hay sau ưu đãi tự động, cũng chưa nói có tính phí giao hàng không. Trên **B23**, tiền hàng 220.000 ₫ trừ 30.000 ₫ ưu đãi tự động còn 190.000 ₫ trước phí; SALE20 báo “Chưa đủ 200.000 ₫”. Nếu lấy 220.000 ₫ thì đủ ngưỡng, nếu lấy 190.000 ₫ thì không. Số tiền và thông báo là **quan sát**; tự chọn mốc là **giả định**, chưa thể báo sai lệch theo R1.
 
-| B24, theo R2                               | Kết quả quan sát                    |
-| ------------------------------------------ | ----------------------------------- |
-| Còn 190.000 ₫ trước phí                    | Từ chối, không trừ thêm.            |
-| 230.000 ₫ trừ 30.000 ₫, còn đúng 200.000 ₫ | Áp SALE20, còn 180.000 ₫ trước phí. |
+Khi bàn giao, ghi DIS-31/R1, B23, số tiền và thông báo. Hỏi BA về cả hai điểm chưa rõ để người sở hữu chương trình chốt chính sách và PO xác nhận phạm vi DIS-31.
 
-Hai kết quả khớp R2; phản hồi “lời nhắc chưa nói rõ mốc tính” là câu hỏi riêng về cách trình bày, cần chốt và kiểm tra ở bản sau. Nếu B24 chưa sẵn ở nơi thử thì việc kiểm tra bản đó bị chặn; vẫn có thể đọc quy tắc/mẫu. Không gọi thiếu bản là lỗi chức năng.
+## Quyết định mới, bằng chứng mới
 
-## Bàn giao có điều kiện
+Người sở hữu chương trình chốt ngưỡng **từ 200.000 ₫ trở lên, sau ưu đãi tự động và trước phí giao hàng**. Nhóm ghi người chốt và cách tính vào **DIS-31/R2**, giữ riêng quan sát B23 theo R1. Người thiết kế sửa lời nhắc, người phát triển cập nhật B24, người kiểm thử kiểm tra theo R2.
 
-Ghi phiếu, bản, mốc và dữ liệu; tách kỳ vọng đã chốt, quan sát, câu hỏi và bước tiếp. Ví dụ **BOOK-14/R1, B31**: H05 đổi 09:00 sang 11:00, nhật ký giả 08:00 vẫn ghi nhắc 09:00; không chứng minh SMS đã gửi. Hỏi BA và người sở hữu quy trình về lời nhắc cũ. **B32 chưa sẵn**: nhờ đầu mối báo khi có, đối chiếu nhật ký theo quy tắc đã chốt.
+| Dữ liệu trước phí                | Mong đợi theo R2                    | Thực tế trên B24                |
+| -------------------------------- | ----------------------------------- | ------------------------------- |
+| Còn 190.000 ₫ sau ưu đãi tự động | Từ chối, không trừ thêm 20.000 ₫.   | Từ chối, không trừ thêm.        |
+| 230.000 ₫ − 30.000 ₫ = 200.000 ₫ | Áp SALE20, còn 180.000 ₫ trước phí. | Đã áp, còn 180.000 ₫ trước phí. |
+
+Hai ca khớp R2 về số tiền. Nhân viên hỗ trợ nói thông báo chưa giải thích mốc tính; đó là phản hồi về cách trình bày, không thay đổi kết quả B24. PO ưu tiên làm rõ, BA ghi câu chữ khi đã chốt.
+
+## Khi thử lại hoặc thay đổi quy tắc
+
+Trên bản áp dụng câu chữ mới, đọc lại thông báo và chạy lại cả hai ca. Nếu ngưỡng đổi thành 250.000 ₫, ghi phiên bản mới và bản áp dụng; không sửa ngược kết quả cũ.
+
+Ở lần thử khác, thiếu B24 hoặc cấu hình giả lập là **Blocker** (vướng mắc khiến phần kiểm tra cần điều kiện đó chưa chạy được). Hỏi đúng đầu mối về điều kiện còn thiếu; nhóm vẫn có thể đọc quy tắc hoặc mẫu mà không cần chạy ca.
+
+## Tự nhớ cách bàn giao
+
+Tách bốn ý: bạn đã thấy gì, còn chưa rõ gì, cần hỏi ai và sẽ làm gì tiếp. Ghi mã và phiên bản yêu cầu, bản thử, mốc giờ, dữ liệu và điều quan sát được. Nếu đã có quy tắc được thống nhất, ghi kết quả mong đợi theo quy tắc đó. Đừng suy từ một dòng nhật ký rằng một hành động khác chắc chắn đã xảy ra.
+
+**Tự thử với BOOK-14/R1:** Yêu cầu nhắc SMS cho lịch đã xác nhận, chưa nói xử lý lời nhắc cũ thế nào nếu đổi giờ sau khi đã xếp hàng. Trên B31, lịch giả H05 đổi từ 09:00 sang 11:00; nhật ký giả lúc 08:00 ghi “nhắc H05 09:00”. B32 chưa có ở nơi thử. Không cần dùng SMS thật. Bạn sẽ ghi nhận điều gì, hỏi gì và hỏi ai, rồi làm gì khi có đủ điều kiện để thử lại?
 
 ## Tài liệu tham khảo
 
