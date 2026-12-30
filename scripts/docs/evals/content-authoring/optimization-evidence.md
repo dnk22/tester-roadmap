@@ -89,3 +89,19 @@ Initial [Website CI audit](https://github.com/dnk22/tester-roadmap/actions/runs/
 | ED-L10 | 8 | 4 | 4 | 0 | 4 | 100% |
 
 The remaining shadow codes had zero findings, which supplies no precision estimate. Do not activate on this evidence. Follow-up: observe F05 actual lint-to-review detection, claims/merge elapsed time, avoidable process commits, and independently supported actual usage/caching when accessible. Do not estimate token count from words. Existing pilot evaluation is diagnostic, not retrospective re-admission. Neither Database CI nor PR147 changed.
+
+### Recalibration after threshold and AST refinements
+
+[Website Regression](https://github.com/dnk22/tester-roadmap/actions/runs/52764612792/job/163314176034) passed on synthetic merge `b32ec44e3e439c8791264127b9c0fff3a8e68c0d`, 68 authored lessons. No product content edited. Existing ED-L04 unchanged (47). Shadow findings 197 → 103 (-47.7%); lower prevalence is not proof of improved precision. New inline-code placeholders can add visible prose boundary signals (ED-L05 +2); all added heuristics remain opt-in.
+
+| Code | Before findings / files | After findings / files |
+|---|---:|---:|
+| ED-L04 | 47 / 12 | 47 / 12 |
+| ED-L05 | 76 / 39 | 78 / 39 |
+| ED-L06 | 2 / 2 | 2 / 2 |
+| ED-L07 | 14 / 13 | 13 / 12 |
+| ED-L08 | 38 / 13 | 6 / 5 |
+| ED-L09 | 59 / 22 | 0 / 0 |
+| ED-L10 | 8 / 4 | 4 / 3 |
+
+The temporary whole-corpus CI test is removed from the final patch. Keep the standalone `lesson:lint --audit` command for deliberate sampling. No recurring scan introduced.
