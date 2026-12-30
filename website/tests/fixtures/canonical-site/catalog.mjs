@@ -88,7 +88,12 @@ export function seedCanonicalFixture(root) {
         },
       ],
     }),
-    "## Điều kiện thử nghiệm\n\nreadablekernelfixture\n\n```text\nfixture code\n```",
+    [
+      "## Điều kiện thử nghiệm",
+      "readablekernelfixture",
+      "```text\nfixture code\n```",
+      "| Tệp | Giá trị | Kết quả |\n| --- | --- | --- |\n| Bản lưu | `archive/output/long-report-file-segment-for-a-wrap-check-2026.txt` | Đọc được |",
+    ].join("\n\n"),
   );
   author(
     root,
@@ -96,7 +101,15 @@ export function seedCanonicalFixture(root) {
     lesson("stable-second", "interactive", "Ví dụ Markdown mở rộng", {
       order: 2,
     }),
-    'import Term from "../../../features/learning/Term.astro";\n\n## Đọc MDX\n\nNative MDX works without scripts.\n\n### Fixture anchor\n\n<Term term="Automated check" gloss="kiểm tra tự động" locale="vi" />',
+    [
+      'import Term from "../../../features/learning/Term.astro";',
+      "## Đọc MDX",
+      "Native MDX works without scripts.",
+      "### Fixture anchor",
+      '<Term term="Automated check" gloss="kiểm tra tự động" locale="vi" />',
+      '<div class="lc-table-scroll lc-table-scroll--matrix" role="region" aria-label="Bảng so sánh thông thường" tabIndex="0">\n\n| Tên | Điều kiện | Kết quả |\n| --- | --- | --- |\n| `development.fixture.example` | So sánh các thuộc tính của một ví dụ kỹ thuật. | Quan sát thông tin được trình bày trong ô. |\n\n</div>',
+      '<div class="lc-table-scroll lc-table-scroll--matrix lc-table-scroll--matrix-compact" role="region" aria-label="Bảng so sánh địa chỉ" tabIndex="0">\n\n| Môi trường | Mục đích | Địa chỉ |\n| --- | --- | --- |\n| DEV | Thử thay đổi đang làm. | `development.fixture.example` |\n| SIT | Thử các phần phối hợp với nhau. | `integration.fixture.example` |\n\n</div>',
+    ].join("\n\n"),
   );
   author(
     root,

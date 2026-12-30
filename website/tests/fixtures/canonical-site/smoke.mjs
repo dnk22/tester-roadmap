@@ -18,6 +18,61 @@ import {
   topic,
 } from "./catalog.mjs";
 
+async function rawTableGeometry(page) {
+  const table = page.locator(".lesson-body.learning-content table");
+  await table.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  return table.evaluate((node) => {
+    const article = node.closest(".lesson-body.learning-content");
+    return {
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth,
+      article: article.clientWidth,
+      table: node.getBoundingClientRect().width,
+      codeFragments: node.querySelector("code").getClientRects().length,
+    };
+  });
+}
+
+async function matrixGeometry(region) {
+  await region.waitFor();
+  return region.evaluate((node) => {
+    const table = node.querySelector("table");
+    const style = getComputedStyle(table);
+    return {
+      rootFont: parseFloat(getComputedStyle(document.documentElement).fontSize),
+      minWidth: parseFloat(style.minInlineSize),
+      layout: style.tableLayout,
+      width: node.clientWidth,
+      scrollWidth: node.scrollWidth,
+      codeWhitespace: [...table.querySelectorAll("code")].map(
+        (code) => getComputedStyle(code).whiteSpace,
+      ),
+      codeFragments: [...table.querySelectorAll("code")].map(
+        (code) => code.getClientRects().length,
+      ),
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth,
+    };
+  });
+}
+
+async function assertLocalKeyboardScroll(page, region) {
+  assert.equal(await region.getAttribute("tabindex"), "0");
+  await region.focus();
+  assert.ok(await region.evaluate((node) => node === document.activeElement));
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(() => document.activeElement.scrollLeft > 0);
+  assert.ok(
+    await region.evaluate(
+      (node) =>
+        node.matches(":focus-visible") &&
+        getComputedStyle(node).outlineStyle !== "none" &&
+        window.scrollX === 0,
+    ),
+  );
+}
+
 const { checkout, build, openPreview, sourceRevision, env, dispose } =
   await createStaticFixture("canonical");
 
@@ -131,6 +186,12 @@ try {
     });
     assert.equal((await page.goto(url + reading)).status(), 200);
     await page.getByRole("heading", { name: "Điều kiện thử nghiệm" }).waitFor();
+    const wideRaw = await rawTableGeometry(page);
+    assert.ok(
+      wideRaw.document <= wideRaw.viewport &&
+        wideRaw.table <= wideRaw.article + 1,
+      "Raw table fits the article on desktop: " + JSON.stringify(wideRaw),
+    );
     const toolbar = page.locator(".content-toolbar");
     const breadcrumbs = toolbar.locator('nav[data-ui-aria="breadcrumb"]');
     assert.equal(await breadcrumbs.count(), 1);
@@ -267,6 +328,14 @@ try {
       hasTouch: true,
     });
     await mobile.goto(url + reading);
+    const narrowRaw = await rawTableGeometry(mobile);
+    assert.ok(
+      narrowRaw.document <= narrowRaw.viewport &&
+        narrowRaw.table <= narrowRaw.article + 1 &&
+        narrowRaw.codeFragments > 1,
+      "Raw table wraps long inline code without page overflow: " +
+        JSON.stringify(narrowRaw),
+    );
     const mobileBreadcrumb = mobile.locator("[data-adaptive-breadcrumb]");
     await mobileBreadcrumb
       .locator("[data-breadcrumb-compact]")
@@ -324,6 +393,39 @@ try {
     );
     await mobile.keyboard.press("Escape");
     await drawer.waitFor({ state: "hidden" });
+    await mobile.goto(url + interactive);
+    await mobile.evaluate(() => document.fonts.ready);
+    const regular = mobile.getByRole("region", {
+      name: "Bảng so sánh thông thường",
+    });
+    const compact = mobile.getByRole("region", {
+      name: "Bảng so sánh địa chỉ",
+    });
+    const standardMatrix = await matrixGeometry(regular);
+    assert.ok(
+      standardMatrix.minWidth === 44 * standardMatrix.rootFont &&
+        standardMatrix.layout === "fixed" &&
+        standardMatrix.scrollWidth > standardMatrix.width &&
+        standardMatrix.codeWhitespace.every((value) => value !== "nowrap") &&
+        standardMatrix.document <= standardMatrix.viewport,
+      "Default matrix retains readable local scrolling: " +
+        JSON.stringify(standardMatrix),
+    );
+    const compactMatrix = await matrixGeometry(compact);
+    assert.ok(
+      compactMatrix.minWidth === 32 * compactMatrix.rootFont &&
+        compactMatrix.layout === "auto" &&
+        compactMatrix.scrollWidth > compactMatrix.width &&
+        compactMatrix.scrollWidth < standardMatrix.scrollWidth &&
+        compactMatrix.codeWhitespace.length === 2 &&
+        compactMatrix.codeWhitespace.every((value) => value === "nowrap") &&
+        compactMatrix.codeFragments.every((count) => count === 1) &&
+        compactMatrix.document <= compactMatrix.viewport,
+      "Opt-in compact matrix keeps domain identifiers intact: " +
+        JSON.stringify(compactMatrix),
+    );
+    await assertLocalKeyboardScroll(mobile, regular);
+    await assertLocalKeyboardScroll(mobile, compact);
   } finally {
     await browser?.close();
     server.kill();
