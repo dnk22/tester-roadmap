@@ -28,12 +28,14 @@ export const editorialConfig = Object.freeze({
   denseRatio: 0.025,
 });
 const wordCount = (s) => (s.match(/[\p{L}\p{N}]+/gu) ?? []).length;
-const normalized = (s) => s.normalize("NFC").replace(/\s+/gu, " ").trim().toLocaleLowerCase("vi");
+const normalized = (s) =>
+  s.normalize("NFC").replace(/\s+/gu, " ").trim().toLocaleLowerCase("vi");
 const sentences = new Intl.Segmenter("vi", { granularity: "sentence" });
-const literalTerm = (term) => new RegExp(
-  "(?<![\\p{L}\\p{N}])" + escaped(term) + "(?![\\p{L}\\p{N}])", "giu",
-);
-
+const literalTerm = (term) =>
+  new RegExp(
+    "(?<![\\p{L}\\p{N}])" + escaped(term) + "(?![\\p{L}\\p{N}])",
+    "giu",
+  );
 
 export function preferredTerms(markdown) {
   return markdown
@@ -80,7 +82,11 @@ function trailingDisclosure(node) {
     : null;
 }
 
-export function lintEditorial(tree, terms = [], { extended = false, config = editorialConfig } = {}) {
+export function lintEditorial(
+  tree,
+  terms = [],
+  { extended = false, config = editorialConfig } = {},
+) {
   const findings = [];
   function report(code, severity, node, excerpt) {
     findings.push({
@@ -116,20 +122,29 @@ export function lintEditorial(tree, terms = [], { extended = false, config = edi
         report("ED-L07", "warning", node, segment);
       const key = normalized(segment);
       if (count >= config.repeatSentenceWords && /[.!?…]$/u.test(key)) {
-        if (seenSentences.has(key))
-          report("ED-L10", "warning", node, segment);
+        if (seenSentences.has(key)) report("ED-L10", "warning", node, segment);
         seenSentences.add(key);
       }
     }
     // A long explanatory parenthesis immediately after a bold term.
     const children = node.children ?? [];
     for (let i = 0; i + 1 < children.length; i++) {
-      if (children[i].type !== "strong" || children[i + 1].type !== "text") continue;
+      if (children[i].type !== "strong" || children[i + 1].type !== "text")
+        continue;
       const annotation = children[i + 1].value.match(/^\s*\(([^()]+)\)/u);
       if (annotation && wordCount(annotation[1]) > config.annotationWords)
-        report("ED-L09", "warning", node, nodeText(children[i]) + " " + annotation[0].trim());
+        report(
+          "ED-L09",
+          "warning",
+          node,
+          nodeText(children[i]) + " " + annotation[0].trim(),
+        );
     }
-    if (/(?:^|[.!?]\s+)(?:khi in (?:bài|trang|tài liệu)|(?:trong|với|ở) bản in|hướng dẫn in|in bài này ra)\b/iu.test(visible))
+    if (
+      /(?:^|[.!?]\s+)(?:khi in (?:bài|trang|tài liệu)|(?:trong|với|ở) bản in|hướng dẫn in|in bài này ra)\b/iu.test(
+        visible,
+      )
+    )
       report("ED-L11", "warning", node, visible);
   }
   function inspect(node) {
@@ -203,14 +218,24 @@ export function lintEditorial(tree, terms = [], { extended = false, config = edi
   if (extended && prose.length) {
     const all = prose.map(({ visible }) => visible).join(" ");
     const total = wordCount(all);
-    const counts = config.denseTerms.map(term => [term, (all.match(literalTerm(term)) ?? []).length]);
+    const counts = config.denseTerms.map((term) => [
+      term,
+      (all.match(literalTerm(term)) ?? []).length,
+    ]);
     const hits = counts.reduce((sum, [, count]) => sum + count, 0);
     if (hits >= config.denseMinimum && hits / total >= config.denseRatio)
-      report("ED-L06", "warning", prose[0].node, counts.filter(([, n]) => n).map(([term, n]) => term + ": " + n).join("; "));
+      report(
+        "ED-L06",
+        "warning",
+        prose[0].node,
+        counts
+          .filter(([, n]) => n)
+          .map(([term, n]) => term + ": " + n)
+          .join("; "),
+      );
     const em = prose.find(({ visible }) => literalTerm("em").test(visible));
     const ban = prose.find(({ visible }) => literalTerm("bạn").test(visible));
-    if (em && ban)
-      report("ED-L13", "warning", em.node, "em / bạn");
+    if (em && ban) report("ED-L13", "warning", em.node, "em / bạn");
   }
   return findings;
 }
