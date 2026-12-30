@@ -1,0 +1,137 @@
+---
+kind: "lesson"
+id: "foundation-f05-test-completion-reporting"
+slug: "test-completion-reporting"
+title: "Hoàn tất và báo cáo kiểm thử"
+description: "Chuyển kết quả kiểm thử thành thông tin giúp nhóm điều chỉnh công việc, tổng kết và bàn giao phần còn mở."
+order: 9
+moduleId: "foundation-f05"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §§5.3.2–5.3.3: Báo cáo và trao đổi tình trạng kiểm thử"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=54"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB CTFL v4.0.1, §1.4.1: Các hoạt động hoàn tất kiểm thử"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=19"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Khi đang kiểm checkout, bạn cần nhờ một thành viên chuẩn bị đơn để chạy ca hủy. Đến giờ phải bàn giao, đơn đó vẫn chưa có và kết quả kiểm phí vẫn còn phần không đạt. Trong cả hai cuộc trao đổi, bạn có thể dùng cùng bảng kết quả, nhưng thông tin người đọc cần để quyết định việc tiếp theo sẽ khác nhau.
+
+<LearningBlock kind="objectives" locale="vi" id="f05-09-objectives">
+
+- Phân biệt báo cáo dùng để điều chỉnh công việc đang diễn ra với báo cáo tổng kết khi dừng hoặc hoàn tất.
+- Từ kết quả, kế hoạch và phần việc chưa được đánh giá, trình bày tình trạng kiểm thử có căn cứ.
+- Đề xuất hướng xử lý, nêu rõ người có quyền quyết định và chuẩn bị thông tin cho lần kiểm thử tiếp theo.
+
+</LearningBlock>
+
+## Báo cáo để người đọc làm được việc gì?
+
+Một **Test Progress Report** (báo cáo tiến độ để nhóm kịp điều chỉnh việc kiểm thử) cho biết công việc đang diễn ra thế nào so với kế hoạch. Một **Test Completion Report** (báo cáo tổng kết một phần việc kiểm thử khi kết thúc hoặc phải dừng) giúp người đọc đánh giá việc đã làm và việc còn lại so với mục tiêu ban đầu. Dù điều kiện hoàn tất chưa đạt, nhóm vẫn có thể cần dừng theo lịch và tổng kết tình trạng thực tế.
+
+| Báo cáo tiến độ                                                                                                                  | Báo cáo hoàn tất                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Mục đích:** giúp quyết định nên giữ hay đổi cách làm trong phần việc đang diễn ra.                                             | **Mục đích:** tổng kết kết quả so với mục tiêu và điều kiện hoàn tất đã thống nhất.                                                       |
+| **Thời điểm:** theo kỳ hoặc khi có thay đổi đáng kể trong quá trình kiểm thử.                                                    | **Thời điểm:** tại mốc kết thúc một vòng làm việc, một đợt kiểm thử hoặc khi phải dừng.                                                   |
+| **Nội dung:** kỳ báo cáo, tiến độ, chênh lệch so với kế hoạch, vướng mắc, cách xử lý, chỉ số và rủi ro thay đổi, việc tiếp theo. | **Nội dung:** phần đã kiểm, kết quả và chênh lệch, điều kiện đã hoặc chưa đạt, vướng mắc, lỗi và rủi ro còn mở, bài học và việc bàn giao. |
+| **Người đọc:** nhóm kiểm thử, người có thể gỡ vướng và bên liên quan cần điều chỉnh công việc.                                   | **Người đọc:** người có quyền quyết định, các bên liên quan và nhóm tiếp nhận phần việc.                                                  |
+
+Hai báo cáo không nhất thiết được gửi cho hai nhóm người khác nhau. Khi cần cấp dữ liệu để tiếp tục kiểm, một tin nhắn ngắn kèm thông tin cụ thể có thể đủ. Khi cần xem xét kết quả của cả đợt, người đọc cần một bản tổng kết có thể tra lại căn cứ và điều kiện đã thống nhất.
+
+Nhóm lựa chọn cách trao đổi và mức độ chi tiết phù hợp với việc người nhận cần làm; không phải cứ nhắn chat là báo tiến độ hay cứ dùng tài liệu là báo hoàn tất.
+
+## Từ bảng kết quả đến một đề xuất có căn cứ
+
+Hãy dùng lại Project B, cửa hàng giả lập được kiểm thử trên TEST. Bảng dưới đây là dữ liệu giả lập của buổi kiểm checkout, không phải bằng chứng của một đợt triển khai thật.
+
+Toàn bộ phần việc có 10 ca dự kiến: 7 đã chạy (6 Pass, 1 Fail), 1 Blocked trước khi chạy và 2 Not Run. Trong đó, có ba ca ưu tiên mà nhóm đã thống nhất phải chạy trước khi ghi nhận hoàn tất:
+
+| Ca bắt buộc và kết quả                     | Điều ghi nhận trong buổi kiểm                                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| **TC04: Pass (đạt)**                       | Thành viên, tiền hàng 499.000 đồng. Hiện phí 0 đồng, đúng quy tắc.                                 |
+| **TC05: Fail (không đạt)**                 | Không phải thành viên, tiền hàng 499.000 đồng. Hiện phí 0 trên bản TEST 1.4.2 thay vì 30.000 đồng. |
+| **TC09: Blocked (bị chặn trước khi chạy)** | Hủy đơn Chờ thanh toán. Thiếu đơn riêng, chưa có quan sát.                                         |
+
+Theo quy tắc, thành viên hoặc khách có tiền hàng từ 500.000 đồng trở lên được miễn phí. Các trường hợp còn lại trả 30.000 đồng. Hai mức phí đều là quan sát giả lập ở màn hình xem lại trước khi xác nhận đơn.
+
+Ngoài ba ca bắt buộc, TC08 và TC10 nằm trong phần chưa chạy (Not Run):
+
+- TC08: kiểm nhận hàng trên cùng đơn đã thanh toán để đơn chuyển sang Hoàn tất.
+- TC10: đo từ lúc mở màn hình xem lại tới khi hiện phí, yêu cầu không quá 2 giây trong thiết lập tham chiếu đã thống nhất.
+
+Nhóm đã chốt điều kiện hoàn tất: có bằng chứng đã chạy cả ba ca ưu tiên bắt buộc, xử lý vướng mắc cản trở theo quy ước và báo phần chưa đánh giá cùng rủi ro còn lại cho người có quyền quyết định.
+
+### Viết hai lời báo từ cùng một bảng
+
+1. **Trong buổi kiểm:** viết một tin ngắn cho nhóm kiểm thử hoặc người chuẩn bị dữ liệu. Chọn một vướng mắc hoặc vấn đề liên quan đến phần việc đang diễn ra, nêu ai cần làm gì tiếp theo và điều kiện cần xác nhận. Đây là loại báo cáo nào? Người nhận sẽ dùng nó để làm gì?
+2. **Đến giờ dừng theo lịch:** chưa có kết quả nào mới. Viết một ghi chú gửi người có quyền quyết định. Nêu kết quả chung và kết quả của ba ca bắt buộc, điều kiện đã hay chưa đạt, rủi ro còn lại và hướng xử lý bạn đề xuất trong tình huống này.
+
+<details>
+  <summary>Đối chiếu hai cách báo cùng một tình hình</summary>
+
+#### Trong buổi kiểm checkout trên TEST
+
+> Đã chạy 7/10 ca. TC05 hiện phí 0 đồng thay vì 30.000 đồng ở màn hình xem lại. TC09 đang chờ đơn riêng còn Chờ thanh toán. Nhờ người chuẩn bị dữ liệu xác nhận khi nào có thể cấp đơn và báo nếu cần đổi lịch chạy ca hủy. Xem xét chạy TC08 theo ưu tiên của nhóm khi đã xác nhận đúng đơn đã thanh toán dùng lại từ TC07. Cần kiểm lại TC05 khi có bản sửa phù hợp.
+
+Người đọc cần quyết định có phải đổi lịch chạy, phối hợp với ai và việc nào có thể làm tiếp. Đây là một cập nhật tiến độ. Trong báo cáo thực tế, nhóm ghi rõ kỳ báo cáo hoặc thời điểm cập nhật; trong ví dụ chỉ có thông tin về buổi kiểm.
+
+#### Khi dừng theo lịch
+
+> **Buổi kiểm checkout trên TEST: dừng theo lịch, chưa đạt điều kiện hoàn tất kiểm thử.** Tổng cộng 7/10 ca đã chạy, gồm 6 đạt và 1 không đạt; còn 1 ca bị chặn, 2 ca chưa chạy.
+>
+> Trong ba ca bắt buộc, 2 đã chạy gồm TC04 đạt và TC05 không đạt; TC09 chưa chạy. Ngay cả khi lỗi TC05 được xử lý sau đó, vẫn thiếu bằng chứng đã chạy ca hủy bắt buộc.
+>
+> TC05 cho thấy nguy cơ thu thiếu phí, nhưng chưa có quan sát về số tiền thực thu. Hành vi hủy đơn đang Chờ thanh toán, chuyển đơn đã thanh toán sang Hoàn tất khi nhận hàng, và thời gian hiện phí theo thiết lập tham chiếu vẫn chưa được đánh giá.
+>
+> Đề xuất người có quyền quyết định lùi thời điểm xem xét phát hành nếu lịch cho phép, để chuẩn bị đơn riêng và chạy TC09.
+>
+> Khi có bản sửa phù hợp, cần thực hiện **Confirmation Testing** (kiểm lại để xác nhận lỗi đã được sửa) cho lỗi ghi nhận qua TC05. Chọn phần có thể bị ảnh hưởng để thực hiện **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi). Cần bàn tiếp cách xử lý TC08, TC10 và phần rủi ro còn lại.
+
+Người có quyền quyết định cần thấy cả kết quả và giới hạn của chúng, không chỉ một tỷ lệ. Báo cáo này tổng kết phần việc theo điều kiện ban đầu và nêu đề xuất. Nếu không thể kéo dài lịch kiểm thử, vẫn phải báo rõ điều kiện chưa đạt và những lựa chọn được phép theo quy định đã thống nhất. Tester cung cấp căn cứ và kiến nghị, không tự miễn yêu cầu bắt buộc, chuyển ca chưa chạy thành đạt hay phê duyệt phát hành.
+
+Bạn không cần viết y hệt hai mẫu trên. Điều cần giữ là mối liên hệ giữa thông tin đã có và hành động mà người đọc có thể quyết định.
+
+</details>
+
+## Sau báo cáo, giữ lại điều gì cho lần kiểm tiếp theo?
+
+**Test Completion** (hoạt động hoàn tất kiểm thử tại một mốc) không chỉ là viết báo cáo. Người tiếp nhận cần đủ thông tin để tiếp tục công việc mà không phải đoán vì sao một ca chưa được đánh giá hoặc kết quả cũ thuộc bản nào.
+
+- Giữ kế hoạch và tiêu chí đã thống nhất, phiên bản quy tắc, bản phần mềm và cấu hình, các ca, dữ liệu, kết quả và liên kết tới hồ sơ lỗi trong phạm vi được lưu.
+- Ghi rõ những việc còn mở, phần chưa được kiểm, ai tiếp nhận và khi nào cần thực hiện tiếp. Đưa việc cần xử lý vào danh sách công việc phù hợp thay vì biến nó thành một kết quả đạt.
+- Bàn giao cho nhóm liên quan và đưa môi trường về trạng thái đã thống nhất nếu việc đó phù hợp và được phép.
+- Xem điều gì đã giúp nhóm kiểm thử, điều gì gây chậm hoặc dẫn tới thiếu bằng chứng, rồi ghi cải tiến cụ thể cho buổi sau.
+
+### Bàn giao ca hủy
+
+Tester khác sẽ tiếp tục TC09 ở buổi sau. Bạn sẽ giữ lại hồ sơ nào, chuyển việc chưa có dữ liệu cho ai và đề xuất nhóm thay đổi điều gì để không gặp lại tình trạng này?
+
+<details>
+  <summary>Đối chiếu việc bàn giao</summary>
+
+Giữ quy tắc B03 về trạng thái đơn, ca TC09 và phiên bản của nó, thông tin về bản và điều kiện kiểm, cùng kết quả ghi rõ chưa chạy vì thiếu đơn riêng còn Chờ thanh toán. Bàn giao mục đang bị chặn cho người phụ trách chuẩn bị dữ liệu và nhóm kiểm thử, nêu điều kiện để có thể chạy ca hủy sau đó.
+
+Ở buổi sau, nhóm có thể xác nhận trước rằng đã có đơn riêng đúng trạng thái, chỉ định người chuẩn bị và thống nhất việc độc lập có thể làm nếu đơn chưa sẵn sàng. Đây là cải tiến cách chuẩn bị, chưa phải kết luận rằng phần mềm đã xử lý hủy đúng.
+
+</details>
+
+<LearningBlock kind="takeaways" locale="vi" id="f05-09-takeaways">
+
+- Báo cáo tiến độ giúp điều chỉnh phần việc đang làm; báo cáo hoàn tất giúp đánh giá và bàn giao tại mốc kết thúc.
+- Báo cáo có ích khi người đọc biết đã kiểm gì, kết quả ra sao, điều kiện nào chưa đạt và rủi ro nào còn lại.
+- Khuyến nghị của tester dựa trên bằng chứng, còn quyết định phát hành thuộc người có thẩm quyền. Giữ đủ hồ sơ và việc còn mở cho lần kiểm tiếp theo.
+
+</LearningBlock>

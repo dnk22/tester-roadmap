@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="252" viewBox="0 0 580 252" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Test Pyramid gồm ba lớp</title>
+<desc id="desc">Đỉnh: Xuyên suốt. Giữa: Tích hợp thành phần. Đáy rộng: Thành phần. Bề rộng chỉ số lượng thường gặp tương đối, không phải tỷ lệ cố định hay số đo độ bao phủ.</desc>
+<style>
+svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230;--outer:#66758a;--peak:#fae9dc;--mid:#e8eff5;--base:#dbe8ef}
+@media(prefers-color-scheme:dark){svg{--paper:#171f2c;--ink:#f7f8fa;--outer:#aebcce;--peak:#5a3931;--mid:#354758;--base:#294555}}
+@media print{svg{--paper:#fff;--ink:#111;--outer:#444;--peak:#fff;--mid:#eee;--base:#ddd}}
+.paper{fill:var(--paper);stroke:var(--outer);stroke-opacity:.45}.outline{fill:none;stroke:var(--outer);stroke-width:1.5}
+.peak{fill:var(--peak)}.mid{fill:var(--mid)}.base{fill:var(--base)}.label{fill:var(--ink)}
+</style>
+<rect class="paper" x="0.5" y="0.5" width="579" height="251" rx="12"/>
+<polygon class="peak" data-band="end-to-end" points="290,16 378.396,104 201.604,104"/>
+<polygon class="mid" data-band="component-integration" points="201.604,104 378.396,104 435.653,161 144.347,161"/>
+<polygon class="base" data-band="component" points="144.347,161 435.653,161 513,238 67,238"/>
+<path class="outline" d="M290 16 L513 238 H67 Z M201.604 104 H378.396 M144.347 161 H435.653"/>
+<text class="label" x="290" y="86" text-anchor="middle" font-size="19" font-weight="650">Xuyên suốt</text>
+<text class="label" x="290" y="137.5" text-anchor="middle" font-size="19" font-weight="650">Tích hợp thành phần</text>
+<text class="label" x="290" y="204.5" text-anchor="middle" font-size="19" font-weight="650">Thành phần</text>
+</svg>

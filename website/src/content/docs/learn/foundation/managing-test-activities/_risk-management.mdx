@@ -1,0 +1,194 @@
+---
+kind: "lesson"
+id: "foundation-f05-risk-management"
+slug: "risk-management"
+title: "Quản lý rủi ro"
+description: "Đọc ma trận rủi ro, chọn phần cần kiểm kỹ hơn và theo dõi điều còn chưa biết sau khi kiểm."
+order: 2
+moduleId: "foundation-f05"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §5.2: Phân tích và kiểm soát rủi ro"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=51"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import riskCompact from "../../../../../assets/learning/foundation/f05/risk-management/risk-matrix-compact.svg?url&no-inline";
+import riskWide from "../../../../../assets/learning/foundation/f05/risk-management/risk-matrix-wide.svg?url&no-inline";
+
+Trước buổi kiểm thử ở Project B, một cửa hàng giả lập, nhóm lo phần mềm có thể tính sai phí giao hàng. Cùng lúc đó, người chuẩn bị dữ liệu báo có thể chưa kịp cấp đơn riêng để kiểm thao tác hủy. Nếu chỉ ghi “checkout có rủi ro”, nhóm sẽ khó biết phải kiểm kỹ phần nào và cần nhờ ai gỡ vướng trước khi chạy.
+
+<LearningBlock id="f05-02-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Phân biệt rủi ro sản phẩm và rủi ro dự án, rồi đọc mức rủi ro từ khả năng xảy ra và mức ảnh hưởng.
+- Giải thích rủi ro làm thay đổi phạm vi, cách kiểm và thứ tự kiểm thử như thế nào.
+- Đề xuất cách ứng phó, dấu hiệu để theo dõi và điều cần báo lại khi vẫn chưa đủ bằng chứng.
+
+</LearningBlock>
+
+## Điều gì có thể xảy ra, và ảnh hưởng đến ai?
+
+**Risk** (rủi ro, tức điều có thể xảy ra và gây hậu quả bất lợi) không phải một lỗi đã xác nhận. Khi nói “phần mềm có thể tính sai phí”, bạn đang nói về một khả năng. Khi một lần chạy cho thấy số phí khác quy tắc, đó mới là một kết quả quan sát được trong điều kiện đã thử.
+
+- **Product Risk** (rủi ro về chất lượng hoặc hành vi của sản phẩm): nếu hệ thống tính sai phí, người mua có thể phải trả số tiền không đúng.
+- **Project Risk** (rủi ro cản trở dự án đạt mục tiêu): nếu thiếu đơn dành cho ca hủy, nhóm có thể không chạy được ca này theo lịch. Khi ấy, nhóm biết công việc đang vướng nhưng chưa biết phần mềm xử lý hủy đúng hay sai.
+
+Để so sánh các rủi ro, nhóm xét cả **Risk Likelihood** (khả năng rủi ro xảy ra, ký hiệu L) và **Risk Impact** (mức ảnh hưởng nếu rủi ro xảy ra, ký hiệu I). Bạn có thể hỏi người đã làm phần tính phí vì sao họ cho rằng nguy cơ xảy ra cao, rồi hỏi người phụ trách nghiệp vụ chuyện gì sẽ xảy ra nếu phí sai. Hai câu trả lời giúp nhóm nói rõ vì sao mình chọn từng mức.
+
+### Đọc ma trận của Project B
+
+**Risk Matrix** (ma trận để tra mức rủi ro từ hai yếu tố) đặt mỗi rủi ro vào một ô. Ở đây, nhóm chấm L và I trên thang từ 1 (thấp nhất) đến 5 (cao nhất). Chọn hàng theo L, cột theo I, rồi đọc **Risk Level** (mức rủi ro dùng để cân nhắc cách xử lý). Theo quy ước của bài, điểm bằng L × I: **T = Thấp (1–7), V = Vừa (8–14), C = Cao (15–25)**.
+
+<Figure caption="Ma trận Project B: tìm ô theo hàng L và cột I. Các ô viền đậm đánh dấu rủi ro đang xét.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={riskWide}
+      width={640}
+      height={304}
+    />
+    <img
+      src={riskCompact}
+      width={288}
+      height={373}
+      alt="Ma trận rủi ro 5 × 5: hàng là khả năng xảy ra, cột là mức ảnh hưởng. R02 và PR01 cùng ô hàng 3, cột 4; bảng dưới có các điểm theo từng ô."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+<table aria-label="Ma trận: hàng là khả năng xảy ra, cột là mức ảnh hưởng">
+  <thead>
+    <tr>
+      <th scope="col">L / I</th>
+      <th scope="col">1</th>
+      <th scope="col">2</th>
+      <th scope="col">3</th>
+      <th scope="col">4</th>
+      <th scope="col">5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">1</th>
+      <td>1 T</td>
+      <td>2 T</td>
+      <td>3 T</td>
+      <td>4 T</td>
+      <td>5 T</td>
+    </tr>
+    <tr>
+      <th scope="row">2</th>
+      <td>2 T</td>
+      <td>4 T</td>
+      <td>6 T</td>
+      <td>8 V</td>
+      <td>10 V</td>
+    </tr>
+    <tr>
+      <th scope="row">3</th>
+      <td>3 T</td>
+      <td>6 T</td>
+      <td>9 V</td>
+      <td>12 V</td>
+      <td>15 C</td>
+    </tr>
+    <tr>
+      <th scope="row">4</th>
+      <td>4 T</td>
+      <td>8 V</td>
+      <td>12 V</td>
+      <td>16 C</td>
+      <td>20 C</td>
+    </tr>
+    <tr>
+      <th scope="row">5</th>
+      <td>5 T</td>
+      <td>10 V</td>
+      <td>15 C</td>
+      <td>20 C</td>
+      <td>25 C</td>
+    </tr>
+  </tbody>
+</table>
+
+Bắt đầu với **R01, tính sai phí giao hàng**: hàng 4, cột 5 cho 20 điểm, mức Cao. Ba rủi ro sản phẩm còn lại là **R02, chấp nhận số lượng không hợp lệ** (L=3, I=4, 12 V); **R03, cho phép chuyển trạng thái đơn sai quy tắc** (L=3, I=5, 15 C); và **R04, hiện phí quá chậm** (L=2, I=3, 6 T).
+
+**PR01, thiếu đơn riêng còn Chờ thanh toán để kiểm hủy**, cũng nằm ở hàng 3, cột 4. Nó cùng mức Vừa với R02 nhưng đòi hỏi cách xử lý khác: một bên cần chuẩn bị dữ liệu đúng lúc, bên kia cần kiểm xem phần mềm chấp nhận giá trị nào. Số 12 là điểm trên thang giả định, không phải xác suất 12% hay **Severity** (mức độ ảnh hưởng của một vấn đề đã ghi nhận). Nhóm khác có thể dùng thang và ngưỡng khác.
+
+## Từ ô Cao đến cách kiểm cụ thể
+
+**Risk-based Testing** (chọn, ưu tiên và điều chỉnh công việc kiểm thử dựa trên rủi ro) không có nghĩa là rủi ro Cao thì cứ thêm thật nhiều ca. Trước hết, hãy hỏi nên kiểm phần nào để giảm điều chưa biết. Phạm vi cho biết nhóm chọn kiểm hành vi nào, chẳng hạn cả cách tính lẫn số phí hiển thị. Độ sâu cho biết nhóm kiểm kỹ tới đâu, chẳng hạn thử riêng quy tắc tính, thử giá trị ngay quanh ngưỡng rồi đối chiếu số phí ở màn hình xem lại.
+
+Với R01, nhóm có lý do để dành thời gian cho những khác biệt đó và chạy sớm, thay vì chỉ lặp lại một giỏ dễ chuẩn bị.
+
+Project B miễn phí giao hàng nếu khách là thành viên **hoặc** tiền hàng từ 500.000 đồng trở lên; các trường hợp còn lại trả 30.000 đồng. Ba ca dưới đây được **lên kế hoạch**, chưa phải kết quả chạy:
+
+| Ca · quy tắc | Giỏ dùng để kiểm và phí mong đợi                               |
+| ------------ | -------------------------------------------------------------- |
+| TC05 · 4     | Không phải thành viên, 499.000 đồng: phí mong đợi 30.000 đồng. |
+| TC06 · 3     | Không phải thành viên, 500.000 đồng: phí mong đợi 0 đồng.      |
+| TC04 · 2     | Thành viên, 499.000 đồng: phí mong đợi 0 đồng.                 |
+
+So TC05 với TC06 để xem phí thay đổi ra sao ở ngưỡng 500.000 đồng khi khách vẫn không phải thành viên. So TC05 với TC04 để xem tư cách thành viên thay đổi mức phí thế nào khi tiền hàng giữ nguyên.
+
+Theo **Decision Table Testing** (thiết kế kiểm thử theo các tổ hợp điều kiện và kết quả mong đợi), cả bốn tổ hợp đều có thể xảy ra. Ba giỏ dự kiến kiểm 3/4 quy tắc trong bảng đầy đủ. Chưa có giỏ kiểm quy tắc 1: thành viên có tiền hàng từ 500.000 đồng. Con số đó nói về thiết kế các ca, chưa cho biết chúng đã chạy, đã đạt hay rủi ro đã giảm đến đâu.
+
+Với R03, nhóm cần xét cả chuyển trạng thái hợp lệ lẫn chuyện phần mềm có từ chối đúng khi khách thao tác sai trạng thái. Với R04, mức Thấp không xóa tiêu chí đã thống nhất: từ lúc mở màn hình xem lại đến khi thấy phí, thời gian không quá 2 giây trong thiết lập tham chiếu giả lập. Nhóm có thể xếp ca đo sau nếu thời gian có hạn, nhưng vẫn phải tính đến tiêu chí ấy khi chọn việc cần kiểm.
+
+### Ba chuyển hợp lệ đã đủ chưa?
+
+Mô hình đơn hàng cho phép thanh toán hoặc hủy khi đơn còn **Chờ thanh toán**, và nhận hàng khi đơn ở trạng thái **Đã thanh toán**. Những cặp trạng thái và thao tác khác phải bị từ chối, không đổi trạng thái.
+
+**Bạn chỉ có ba ca đi theo các bước chuyển hợp lệ. Để giảm bất định về việc hệ thống có cho hủy nhầm, hãy viết thêm một ca: bạn chuẩn bị đơn ở trạng thái nào, thử làm gì và cần nhìn thấy kết quả gì?**
+
+<details>
+  <summary>Đối chiếu ca bạn đề xuất</summary>
+
+Một phương án là chuẩn bị riêng đơn giả lập **Đã thanh toán**, rồi thử hủy. Mong đợi hệ thống từ chối và đơn vẫn **Đã thanh toán**. Ghi rõ bản TEST, trạng thái trước khi thao tác và kết quả nhìn thấy sau đó để nhóm biết mình đang nói về cặp nào.
+
+Ca này kiểm một lần thử chuyển không hợp lệ; ba ca chuyển hợp lệ không trả lời được câu hỏi đó. Các cặp không hợp lệ khác vẫn chưa được đánh giá. Đây là đề xuất bổ sung, không phải kết quả chạy hay thay đổi danh sách ca ban đầu.
+
+</details>
+
+## Theo dõi sau khi đã chọn cách ứng phó
+
+Trong **Risk Analysis** (phân tích rủi ro), nhóm nhận diện điều có thể xảy ra, đánh giá mức độ và quyết định việc nào cần chú ý trước. **Risk Control** (kiểm soát rủi ro) là thực hiện cách ứng phó và theo dõi xem nó có hiệu quả không. Khi có thông tin mới, nhóm xem lại đánh giá thay vì giữ nguyên điểm đã chấm lúc lập kế hoạch.
+
+Với R01, nhóm có thể giảm rủi ro bằng cách rà soát quy tắc, chạy các ca phân biệt tiền hàng và tư cách thành viên, rồi xác nhận lại nếu phát hiện lỗi và có bản sửa. Kiểm thử giúp tìm lỗi và cho biết phần nào đã được đánh giá; tự việc chạy một ca không sửa được lỗi. **Residual Risk** (rủi ro còn lại sau khi đã ứng phó) vẫn cần được nêu: chẳng hạn, ba giỏ cho kết quả đúng cũng chưa nói gì về giỏ thuộc quy tắc 1 nếu nhóm chưa thử.
+
+Với PR01, việc đầu tiên là thống nhất ai chuẩn bị đơn riêng còn **Chờ thanh toán**, cần có trước thời điểm nào và ai xác nhận có thể dùng. Khi đến giờ đã hẹn, nếu đơn chưa sẵn sàng, nhóm cập nhật lịch và chỉ chạy riêng những phần đã đủ dữ liệu, nếu đã thống nhất làm vậy. Khi có đơn, nhóm kiểm được điều kiện để bắt đầu ca hủy, chưa có bằng chứng rằng thao tác hủy chạy đúng.
+
+Tùy tình huống, nhóm còn có thể chuẩn bị phương án dự phòng, chuyển giao phần trách nhiệm theo một thỏa thuận thực sự hoặc trình người có thẩm quyền xem xét chấp nhận phần rủi ro còn lại. Việc chuyển giao hay chấp nhận không làm biến mất sự bất định. Tester giúp người quyết định thấy rõ phần đã kiểm và phần vẫn chưa có kết quả.
+
+### Bộ giỏ thử phí chưa đến
+
+Tình huống minh họa riêng: lịch giao bộ giỏ dùng để kiểm phí có thể trễ. Nhóm ước lượng **L=2, I=4**.
+
+1. Đây là loại rủi ro nào? Tìm ô và mức tương ứng.
+2. Nếu sát giờ vẫn chưa có giỏ, hãy viết một câu nhắc ai kiểm tra điều gì và một câu nêu việc bạn sẽ làm, kèm điều vẫn chưa biết về sản phẩm.
+
+<details>
+  <summary>Đối chiếu mức rủi ro và cách xử lý</summary>
+
+Đây là **rủi ro dự án**: giao giỏ chậm có thể làm trễ việc kiểm thử, chưa cho thấy phần mềm tính phí sai. Hàng 2, cột 4 cho 8 điểm, mức **Vừa**.
+
+Ví dụ: “Nhờ người chuẩn bị dữ liệu xác nhận bộ giỏ đã dùng được trên bản TEST trước giờ hẹn. Nếu chưa có, tôi cập nhật kế hoạch và chỉ chạy phần độc lập đã sẵn sàng theo thỏa thuận của nhóm; cách tính phí ở các giỏ còn thiếu vẫn chưa được kiểm.”
+
+</details>
+
+<LearningBlock id="f05-02-takeaways" kind="takeaways" locale="vi" label="Nhớ để áp dụng">
+
+- Cùng một điểm không có nghĩa cùng một vấn đề: rủi ro sản phẩm nói về hành vi hoặc chất lượng; rủi ro dự án nói về khả năng làm được công việc như dự kiến.
+- Hai yếu tố tạo nên mức rủi ro. Việc chọn ca còn phụ thuộc điều gì chưa biết, ca nào giúp tìm câu trả lời và tiêu chí nào nhóm phải đáp ứng.
+- Một cách ứng phó có ích đi kèm người thực hiện, dấu hiệu để kiểm tra và lời giải thích về điều còn chưa rõ.
+
+</LearningBlock>

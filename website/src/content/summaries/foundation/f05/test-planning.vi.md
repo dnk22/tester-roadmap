@@ -25,7 +25,7 @@ Ví dụ với bước đặt hàng ở Project B, một cửa hàng giả lập
 
 ## Ba loại điều kiện không thay thế nhau
 
-- **Entry Criteria** (điều kiện cần có để bắt đầu việc kiểm thử đang xét): đúng bản, yêu cầu đủ rõ, môi trường và dữ liệu phù hợp. Thiếu đơn riêng sẽ chặn ca hủy. Ca phí có thể chạy nếu đủ điều kiện, độc lập và nhóm đã đồng ý chạy riêng.
+- **Entry Criteria** (điều kiện cần có để bắt đầu việc kiểm thử đang xét): đúng bản, yêu cầu đủ rõ, môi trường và dữ liệu phù hợp. Trong ví dụ, nhóm đã đồng ý chạy riêng những ca độc lập đã sẵn sàng. Thiếu đơn riêng sẽ chặn ca hủy, nhưng ca phí không cần đơn này nên vẫn có thể chạy khi đủ điều kiện.
 - **Exit Criteria** (điều cần đạt để coi việc kiểm thử ấy là hoàn tất): chẳng hạn có bằng chứng đã chạy đủ ca ưu tiên bắt buộc, xử lý vướng mắc theo quy ước và báo phần chưa đánh giá. Điều kiện này tùy phần việc và thỏa thuận của nhóm.
 - **Acceptance Criteria** (điều kiện tính năng cần đáp ứng để được chấp nhận): chẳng hạn phí phải hiện ở màn hình xem lại trước khi xác nhận đơn. Tester so điều quan sát với tiêu chí tính năng, rồi dùng kết quả cùng các bằng chứng khác để xét điều kiện hoàn tất.
 
@@ -41,9 +41,9 @@ Trong trích đoạn giả lập gồm ba ca này, 2/3 ca đã chạy và một 
 
 ## Tester góp gì trước khi có kết quả?
 
-Khi bàn **cả đợt phát hành**, tester giúp chọn phạm vi, đề xuất cách kiểm, chỉ ra rủi ro, công kiểm dự kiến và những việc phải có trước. Chẳng hạn, nếu đợt này kiểm cả phí lẫn trạng thái đơn, nhóm cần chuẩn bị thêm đơn riêng cho ca hủy.
+Trong **Release Planning** (lập kế hoạch cho cả đợt phát hành), tester giúp chọn phạm vi, đề xuất cách kiểm, chỉ ra rủi ro, công kiểm dự kiến và những việc phải có trước. Chẳng hạn, nếu đợt này kiểm cả phí lẫn trạng thái đơn, nhóm cần chuẩn bị thêm đơn riêng cho ca hủy.
 
-Trong **vòng làm việc**, nếu nhóm chọn phần phí, tester giúp chia việc chuẩn bị giỏ, viết ca, chạy và ghi kết quả rồi ước lượng theo từng việc. Ở cả hai thời điểm, tester có thể cùng nhóm viết **User Story** (mô tả ngắn điều người dùng cần và lý do) và tiêu chí chấp nhận đủ rõ để kiểm, cũng như bàn rủi ro và ước lượng với mức chi tiết khác nhau. Ví dụ: với giỏ hợp lệ của khách không phải thành viên có tiền hàng đúng 500.000 đồng, khi mở màn hình xem lại trước xác nhận, phí phải hiện là 0 đồng. Làm rõ dữ liệu và điều cần quan sát giúp yêu cầu dễ kiểm hơn.
+Trong **Iteration Planning** (lập kế hoạch cho một vòng làm việc), nếu nhóm chọn phần phí, tester giúp chia việc chuẩn bị giỏ, viết ca, chạy và ghi kết quả rồi ước lượng theo từng việc. Ở cả hai thời điểm, tester có thể cùng nhóm viết **User Story** (mô tả ngắn điều người dùng cần và lý do) và tiêu chí chấp nhận đủ rõ để kiểm, cũng như bàn rủi ro và ước lượng với mức chi tiết khác nhau. Ví dụ: với giỏ hợp lệ của khách không phải thành viên có tiền hàng đúng 500.000 đồng, khi mở màn hình xem lại trước xác nhận, phí phải hiện là 0 đồng. Làm rõ dữ liệu và điều cần quan sát giúp yêu cầu dễ kiểm hơn.
 
 ## Đọc thêm
 

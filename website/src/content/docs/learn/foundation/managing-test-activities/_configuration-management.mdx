@@ -1,0 +1,108 @@
+---
+kind: "lesson"
+id: "foundation-f05-configuration-management"
+slug: "configuration-management"
+title: "Quản lý cấu hình"
+description: "Lần theo kết quả đến đúng bản và điều kiện đã kiểm thử, rồi xét khi nào có thể dùng lại kết quả cũ."
+order: 6
+moduleId: "foundation-f05"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §5.4: Quản lý cấu hình"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=56"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB CTFL v4.0.1, §1.4.4: Khả năng truy vết"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=20"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Bạn nhận bảng kết quả kiểm phí giao hàng trên TEST. Người phụ trách sắp chuẩn bị một bản phần mềm hoặc thiết lập mới tại cùng môi trường. Bảng kết quả cũ vẫn còn nguyên. Nếu muốn dùng kết quả đó để đánh giá lần này, bạn cần tra gì ngoài dòng Đạt hoặc Không đạt?
+
+<LearningBlock kind="objectives" locale="vi" id="f05-06-objectives">
+
+- Lần từ kết quả kiểm thử về đúng quy tắc, bản phần mềm, cấu hình và dữ liệu đã dùng.
+- Giải thích vì sao nhóm cần giữ được các phiên bản liên quan và quản lý thay đổi.
+- Đánh giá kết quả cũ còn sử dụng được trong phạm vi nào sau một thay đổi và cần kiểm lại điều gì.
+
+</LearningBlock>
+
+## Một kết quả thuộc về lần kiểm nào?
+
+URL cho biết nơi truy cập, không xác nhận phần mềm nào đang chạy ở đó. Kể cả khi tên phiên bản không đổi, một **Feature Flag** (thiết lập điều khiển việc mở tính năng theo đối tượng hoặc điều kiện) vẫn có thể làm bạn gặp cách xử lý khác của cùng một tính năng.
+
+Bây giờ quay lại Project B, cửa hàng giả lập chúng ta đang kiểm thử trước buổi bàn giao. Một dòng trong bảng kết quả ghi TC05 không đạt. Để một tester khác hiểu và kiểm lại đúng việc, hãy lần qua các phần hồ sơ dưới đây.
+
+### Hồ sơ của ca TC05
+
+B02 v2 ở đây chỉ là nhãn phiên bản tài liệu minh họa cho quy tắc B02 đã thống nhất, không phải quy tắc tính phí mới.
+
+| Mục cần nhận diện | Hồ sơ TC05 |
+| --- | --- |
+| Quy tắc dùng để so | B02 v2: thành viên **hoặc** tiền hàng từ 500.000 đồng trở lên được miễn phí; còn lại trả 30.000 đồng. |
+| Bản và điều kiện thực sự dùng | Checkout trên TEST, build 1.4.2. Giá trị cờ tính năng và chi tiết cấu hình chưa được ghi trong hồ sơ này. |
+| Ca và dữ liệu đã dùng | TC05: giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng. Mở màn hình xem lại trước khi xác nhận đơn. |
+| Quan sát có thể lần lại | Dòng TC05 trong bảng kết quả giả lập: cần hiện 30.000 đồng, màn hình hiện 0 đồng, ghi Fail (không đạt). |
+
+**Test Object** (đối tượng đang được kiểm thử) ở đây là phần checkout. B02 là phần **Test Basis** (thông tin làm căn cứ để xác định cần kiểm thử những gì) dùng để tính mức phí mong đợi cho TC05. Dữ liệu, ca kiểm thử, kế hoạch và kết quả là những ví dụ về **Testware** (các sản phẩm công việc được tạo hoặc sử dụng trong kiểm thử).
+
+Bảng giúp bạn đọc theo hai hướng. Nếu bắt đầu từ mức phí 0 đồng, bạn có thể tìm lại giỏ đã dùng, bước quan sát, bản TEST và quy tắc để hiểu vì sao TC05 không đạt. Nếu nhóm thay đổi quy tắc, build hoặc dữ liệu chuẩn bị cho một ca kiểm thử, bạn có thể lần theo các mối liên hệ để tìm những kết quả cần xem xét lại. Đó là **Traceability** (khả năng lần theo mối liên hệ giữa các sản phẩm công việc).
+
+Lần được về hồ sơ TC05 không có nghĩa hồ sơ ấy đã đủ thông tin để tái hiện. Ví dụ, nếu 1.4.2 là nhãn phiên bản được dùng cho nhiều build, bạn cần hỏi người phụ trách bản chạy về **Build ID** (mã nhận diện lần dựng hoặc gói phần mềm) thực sự đã dùng.
+
+Nếu thiết lập có thể ảnh hưởng đến phí, hãy đề nghị người phụ trách cung cấp bản ghi cấu hình có liên quan. Không có bản ghi nào trong ví dụ này xác nhận giá trị cờ tính năng hoặc nguyên nhân của mức phí sai.
+
+## Giữ được một bộ điều kiện đã thống nhất
+
+**Configuration Management** (quản lý cấu hình) giúp nhóm nhận diện, kiểm soát và theo dõi thay đổi của những sản phẩm công việc cần quản lý. Trong kiểm thử, không chỉ mã phần mềm có phiên bản. Tài liệu quy tắc, kế hoạch, Test Case, dữ liệu và kết quả cũng cần được nhận diện, lưu và liên kết rõ ràng.
+
+Mỗi mục được lựa chọn để quản lý như vậy gọi là một **Configuration Item** (mục có danh tính, phiên bản và thay đổi được theo dõi). Một môi trường TEST có thể là một mục gồm nhiều phần: bản phần mềm, kết nối, dữ liệu và thiết lập liên quan. Khi đọc hồ sơ, tester cần biết các phần nào đã được sử dụng cùng nhau, không chỉ biết tên TEST.
+
+Khi nhóm đã xem xét và phê duyệt một bộ mục cùng phiên bản của chúng cho phần việc đang xét, đó là một **Baseline** (bộ cấu hình đã được phê duyệt để làm mốc). Ví dụ, nhóm thống nhất dùng quy tắc B02 v2, build đã xác nhận cho checkout, các thiết lập và bộ dữ liệu phù hợp, rồi liên kết những ca cần chạy với bộ đó.
+
+Nếu cần thay đổi một mục đã được duyệt, nhóm xem xét phần bị ảnh hưởng, phê duyệt thay đổi theo quy trình đã thống nhất và ghi lại bộ mới. Tester không tự sửa thông tin của một lần chạy cũ để nó trông như thuộc bộ mới. Nhờ lưu được bộ cũ và các liên kết của nó, nhóm có thể dựng lại điều kiện trước đây để tái hiện kết quả nếu các thành phần còn sẵn có và việc ấy được cho phép.
+
+## Dùng lại bằng chứng hay kiểm lại?
+
+Kết quả trước đây vẫn có giá trị đối với lần kiểm đã sinh ra nó. Để sử dụng kết quả cho điều kiện mới, cần xem sự thay đổi ảnh hưởng đến hành vi đang kiểm hoặc cách đánh giá kết quả hay không.
+
+Nếu nhóm có đủ thông tin để chứng minh một phần không bị ảnh hưởng, có thể cân nhắc dùng lại kết quả trong phạm vi đó theo quy định của dự án. Nếu còn thiếu bằng chứng về điều kiện cũ hoặc mới, hãy làm rõ với người phụ trách. Chọn những ca cần chạy lại dựa trên phần có thể bị ảnh hưởng, thay vì mặc định chạy lại mọi thứ hoặc giữ nguyên mọi kết quả.
+
+### Một thay đổi trước buổi kiểm tiếp theo
+
+Giả sử nhóm đã duyệt một thiết lập kiểm thử mới. Người phụ trách cho biết giá trị của cờ tính năng dùng để chọn nhánh hiển thị phí trên màn hình xem lại đã thay đổi. Quy tắc B02 v2 và hướng dẫn TC05 vẫn giữ nguyên. Hồ sơ TC05 ở trên không có thông tin về giá trị cờ trước đây.
+
+- Ngoài hướng dẫn TC05, bạn cần xác nhận những thông tin nào về lần chạy cũ và thiết lập mới?
+- Bạn có thể dùng kết quả TC05 cũ để kết luận về cách hiển thị phí trong thiết lập mới không? Bạn sẽ kiểm lại điều gì?
+
+<details>
+  <summary>Đối chiếu trước khi dùng kết quả cũ</summary>
+
+Trước hết, tìm bản ghi của người phụ trách để biết đúng build và giá trị cờ đã dùng cho lần chạy TC05 cũ, cùng đúng build và giá trị cờ được duyệt và đang áp dụng trong thiết lập mới. Đối chiếu cả quy tắc B02 v2, dữ liệu giỏ, bước quan sát và liên kết tới kết quả gốc.
+
+Chưa thể dùng dòng Fail cũ để kết luận về nhánh hiển thị phí trong thiết lập mới. Cờ này liên quan trực tiếp đến phần đang xét và hồ sơ cũ chưa cho biết đã dùng giá trị nào. Điều đó cũng chưa chứng minh cờ là nguyên nhân của sai lệch.
+
+Khi đã xác nhận điều kiện bắt đầu, hãy chạy lại TC05 trong thiết lập mới được phép sử dụng: giỏ hợp lệ không phải thành viên, tiền hàng 499.000 đồng, mở màn hình xem lại trước khi xác nhận đơn. So phí quan sát được với 30.000 đồng, ghi kết quả cùng build, cấu hình và dữ liệu thực sự dùng lần này. Dòng Fail trước vẫn được giữ cho lần chạy cũ.
+
+Với một ca khác, kết quả có thể được cân nhắc dùng lại nếu nhóm đã xem xét ảnh hưởng của thay đổi và có bằng chứng cho thấy điều kiện cũng như hành vi cần kiểm ở ca đó vẫn tương đương. Việc hai ca có cùng tên môi trường không đủ để chứng minh điều ấy.
+
+</details>
+
+<LearningBlock kind="takeaways" locale="vi" id="f05-06-takeaways">
+
+- Một kết quả kiểm thử cần gắn được với đúng quy tắc, phần mềm, cấu hình, ca và dữ liệu đã dùng.
+- Baseline là bộ đã được phê duyệt. Quản lý thay đổi giữ rõ bộ cũ, bộ mới và những phần liên quan.
+- Kết quả cũ nói về lần chạy cũ. Việc dùng lại cần dựa trên bằng chứng về phạm vi không bị ảnh hưởng; phần còn nghi ngờ cần xác minh hoặc kiểm lại.
+
+</LearningBlock>
