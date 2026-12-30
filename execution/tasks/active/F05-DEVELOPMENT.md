@@ -506,7 +506,7 @@ Actual two SVG correction producer `f05_full_visual_ar04` exact risk wide blob `
 - Actual distinct nonauthor B AR07 **final exact CP09 PASS Overview/.06–.09** after direct actual comparison both archives; both locale 4×9 link checks HTTP200, all four Overview and16 B full/32 reveal PNGs byte+pixel identical; five other focus PNGs differ only9/14 one-level header pixels y11–45 no lesson/control difference, actual visual checked. Prior 100/160 independent behavior applicability exact source/body/AST/runtime and current control parity, all8 current narrow tests pass and6 density dispositions unchanged, actual all8 B PDF raster pages, text and genuine links exact prior. No technical issue. Actual CP08/09 evidence from official artifact establishes scoped independent verdicts, not native aggregate until successor binds. Model/effort UNKNOWN. 
 - The prior active pilot .01 JSON payload is preserved byte-for-byte, its opening fence now plain `json` historical only (not active duplicate). Nine current receipts below mechanically bind actual artifact/actual independent reviewer identities and observations. No parent reviewer, no fabricated score/evidence, no publication/merge. Next: exact successor native guard and actual CI; release QP and PP only after applicable CP handoff, and revalidate impacted product/receipt in final integrated module. 
  
-```lesson-quality
+```json
 {
   "unit": "foundation-f05-configuration-management:vi",
   "mode": "lesson",
@@ -593,7 +593,7 @@ Actual two SVG correction producer `f05_full_visual_ar04` exact risk wide blob `
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "foundation-f05-defect-management:vi",
   "mode": "lesson",
@@ -655,7 +655,7 @@ Actual two SVG correction producer `f05_full_visual_ar04` exact risk wide blob `
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "foundation-f05-risk-management:vi",
   "mode": "lesson",
@@ -730,7 +730,7 @@ Actual two SVG correction producer `f05_full_visual_ar04` exact risk wide blob `
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "foundation-f05-test-case-prioritization:vi",
   "mode": "lesson",
@@ -805,7 +805,7 @@ Actual two SVG correction producer `f05_full_visual_ar04` exact risk wide blob `
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "foundation-f05-test-completion-reporting:vi",
   "mode": "lesson",
@@ -880,7 +880,7 @@ Actual two SVG correction producer `f05_full_visual_ar04` exact risk wide blob `
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "foundation-f05-test-effort-estimation:vi",
   "mode": "lesson",
@@ -955,7 +955,7 @@ Actual two SVG correction producer `f05_full_visual_ar04` exact risk wide blob `
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "foundation-f05-test-monitoring-control:vi",
   "mode": "lesson",
@@ -1017,7 +1017,7 @@ Actual two SVG correction producer `f05_full_visual_ar04` exact risk wide blob `
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "foundation-f05-test-planning:vi",
   "mode": "lesson",
@@ -1104,7 +1104,7 @@ Actual two SVG correction producer `f05_full_visual_ar04` exact risk wide blob `
 }
 ```
 
-```lesson-quality
+```json
 {
   "unit": "foundation-f05-test-pyramid-testing-quadrants:vi",
   "mode": "lesson",
@@ -1212,3 +1212,685 @@ Actual AR05 consumed independently reviewed PP05 R1 source handoff (22,109 bytes
 - Actual raw head `9a0ad7c21e7983c563db399aec877fb2f070c6e4`, exact tested merge `6b0b71bc` (full SHA in official artifact), [Website CI52809965629](https://github.com/dnk22/tester-roadmap/actions/runs/52809965629), [Database CI52809965673](https://github.com/dnk22/tester-roadmap/actions/runs/52809965673). Raw Website regression failed solely two Prettier array-wrapping lines in newly added Practice JSON (job163469067166); automatic candidate lesson receipt lane fails old product binding as expected, native artifact still emitted. Exact [raw artifact18263734497](https://github.com/dnk22/tester-roadmap/actions/runs/52809965629/artifacts/18263734497), 29,203,455 B SHA256 `923875086aa293fe5264b712f8283152564af18326bfebf924eb272d12652f58`, not final. Actual independent AR08 preliminary archive CRC156/155 refs, all18 compiled body hashes/interactions/diagnostics/PDF resource identities equal prior, 125 PNGs byte-identical,17 small fixed-header/control border variations, four .07 full-page meaningful change (+183px desktop/+241px mobile) due related Practice card. AR08 actually visually inspected readable aligned card; AR07 must separately verify navigation/focus/back/draft isolation. Independent AR06 exact continuity pending. No blanket pixel identity or final PASS.
 - Actual format-only correction AR05 on exact Practice file via pinned Prettier3.10.2, 2+/6−, only lessonIds/defects array wrapping; JSON.parse and native schema deep-equal. New 5,073 B SHA256 `ea1814401992a40b14f528e75d4753052e0a7a0cedb4afabf7f7717de9b22d3b`, blob `bbe41e4e8f512f6348a41c354cb8c9427afe149d`, local36c7b8d00b26d99e2c0ca39af85b888be0608add tree821bec2bb7c70445d502e9862a1826dcbc5834f6 product `a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091`. Independent AR07 actually compared deep JSON values and exact diff **PASS parity**; actual native full format:check PASS. All19 QP and previous CP source unchanged. Parent exact Git blob/tree match. Combined actual prior normal build212 HTML/25,461 links, release no F05 lesson/Quiz/Practice/PDF or ID bytes. DEV draft build234 HTML/30,329 links,22 F05 VI/EN pages +9 PDFs, exact .07 related Practice, no actual Quiz route, canonical release manifest unchanged. Both local runtime roots retained for distinct PP07/08. Independent PP07 fresh-context actual launched before rubric, direct delegated remote browser connection ECONNREFUSED (per-exec network limit, no learner action yet); actual independent PP08 ongoing. No strict isolation claim.
 - **MP blocker proven, PO decision requested 01:11 ICT:** current existing `website/tests/fixtures/lesson-quality/quiz-preview-source.mjs` allowlist only F02/F03; actual native quizPreviewTargets for all9 F05 sources [] and F05 builder/RPC literal reject. Existing `website/scripts/content/lesson-quality/cli.mjs` draft static build and artifact upload supports lesson evidence but no selected Practice capture hook. Exact F05 Quiz/Practice owner downloadable states absent. Minimal proposed bounded fixture/capture-only expansion in existing #147: strict Draft-only F05 profile (9 lessons/84 inventory/module10/v1) + focused source/projection/isolation negative regressions; use existing synthetic isolated Quiz capture, existing draft Practice loopback capture hook and main states, existing official artifact route; no shared learner engine, release/DB behavior, new CI job or workflow configuration, governance, content or gate change. No edit to fixture/capture pending explicit PO approval. Continue independently available gates; cannot claim MP-01–03 or Ready until authorized exact evidence. 
+
+### Independent answer-hidden review provenance (ER-03 / OPT-03)
+
+All named actual nonauthor reviewers independently re-reported their historical direct pre-reveal lock and release order; no new answer grading or invented chronology. Parent admitted each exact sanitized projection first, accepted actual frozen learner-visible answers/reasoning, only then explicitly authorized exact selected author keys/raw comparison. Structural checks prove actual delivered positive learner fields and absence of prohibited key/explanation/ref/feedback fields; they are not claims of technical tool-denial/strict isolation or synthetic malicious exporter fixtures. Exact lock times/digests UNKNOWN where not actually recorded. Current runtime/effort UNKNOWN.
+
+- A1 `f05_qp04_blind_a1_ar06`: R0 sanitized17 SHA `833ca2ad4080c7dc84c8c6ada04f383f833bce6a61c106a5e58f4dbab5609d91`; actual only content/id/options/type and 68 option objects content/id. Direct frozen pre-reveal map SHA256 `be5748c9c83a0c8d08e318eb1e5354bf7aaa39d730d6c1cd1bf0ca7398bbd70a` (full-id=sorted keys LF), actual later clock 17:54:28 UTC after send before explicit raw permission, exact timestamp unknown; direct phase2 17/17 equality. Source R0 .01 SHA97b4930e…/.02 4f733d15…, R1 final full17 SHA `f25ce95c78c65eea78502c5776f3698f7f437ce45c0c0f4568e2b754e7243f68`; exact 15 raw row UTF8 spans unchanged, only .01-q02, .02-q08 changed, all keys unchanged. Distinct fresh R1 lock described below.
+- A2 `f05_qp04_blind_a2_ar06`: original sanitized .03 SHA `eb659720d35189e25904e230f537cdfc508d247959e99bff990f66b3163fc87d` (8), .04 `3f7736f2e01860f8990ed1852705b2ab40348ccb6893dc9c9de44d4f069b61be` (7), .05 `05f5c96c8154ff2b27577d5a4a70544ea7aa91251785e4e44f1ea19177756ade` (8). Exact allowlist id/lessonId/type/content/options,92 nested option IDs/content, no extra fields,22 single/1 multiple. Direct message titled QP04 A2 ANSWER-HIDDEN PHASE LOCK with full23 derivations before explicit parent Phase2 release; independent exact 23/23 raw projection/key equality. No separate lock digest/time actually generated; final raw files exact as previously listed.
+- B44 `f05_qp04_blind_b_ar06`: initial B1 producer .06 SHA7f23448d…/.07 95d5967e… checksum-only, HOLD before reading content. Actual B2 original22 learner packet `68c781fa4b5306d63784cf94fefe797d0bd404a4cb548df91f602c284ec475e7` inspected and independently locked FIRST. B1 selfchecked R0 .06 actual10 `ad753030e7cd8cb395b8bbc4d7301b9daccbf13139479cf66ba0fb5bff1730a0`, .07 actual12 `9807726535ea3f02fb39ea7216b6f7c1d6d1769d6a6bbb9111a40e39f442a01e` inspected and independently locked SECOND. All44 IDs,180 options exact allowed item id/content/options and option id/content, no author fields, seven multis visible instruction. Only after both direct locks raw keys released, actual 44/44 projected stems+ordered options, type and exact answer sets; no precise timestamp/lock digest recorded. .07 R1 sole q02 explanation substitution, byte-level old.replace=new, same serialized 14,540-byte learner packet hash98077265, prior12 locks retained. B2 R1 exact full22 `ca9088841570b2dd18516b7977af5a39de2b80672d66c49e6ff886c8c453c44a`, affected9 `55b2f56da98d177b54922fb72cadfd3a167cdeeb2233e56dcc86f5e06342bf9f`, actual exact raw13 row spans unchanged, only .08q01/q08/q10 and .09q02/q03/q06/q07/q09/q10 changed, keys22 unchanged. All final B blobs identical exact integration.
+- R1 distinct nonauthor `f05_qp04_r1_fresh_ar06`: A1 affected2 SHA `cc5bdf982e1679b3b7c7c200d5e541d17e9a647aa9c52c1363f262a091b9a87a` exact subset of full17 f25ce95c…, 17/17 strict fields. Actual direct PRE-REVEAL LOCK and parent explicit release order, later clock17:59:14 UTC not lock time. Raw two keys/explanations/refs only after lock, actual 2/2 exact, evaluator did not personally receive raw file hash; parent/source reviewer verified raw. B2 affected9/full22 exact hashes above, strict visible fields and exact subset; direct PRE-REVEAL LOCK then parent acknowledgement then authorized raw9 reveal exact SHA `8b86d1ce00335d8babb21116c086e89066f0a3952b65e5380374d4a343714905` independently checksum verified; 9/9 stems/ordered options exact and 9/9 keys/reasoning PASS. No other13 key exposure during affected check, separate A1 prior reveal unrelated to B2.
+- Actual separate AR08 preliminary read independently matched all84 final learner-visible projected items and final 19 raw blob hashes. No strict runtime isolation claim. The four named reviewers' direct chronological locks and actual source equivalence, not a reconstructed or guessed key map, are the evidence. No changed QP content after full independent cross-bank gate.
+
+
+### Formatter successor actual CP continuity, PP08 and native receipt rebind — ~01:22 ICT
+
+Actual formatter successor `1a4f9ed39efb77c313bfda8c2add3a8c87fd822f`, tested merge `935665abd5100b63ac2b6999e8c516ecd0cd52c2`, base4a70791d, product `a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091`. Actual [Website CI52811104014](https://github.com/dnk22/tester-roadmap/actions/runs/52811104014) scope, regression (incl format), normal-site, content-PDF fixtures, lesson-quality fixture SUCCESS; native candidate+aggregate FAIL solely old CP receipt binding. [Database CI52811104040](https://github.com/dnk22/tester-roadmap/actions/runs/52811104040) still pending at time of this record; prior raw DB52809965673 terminal4/4 SUCCESS actual real disposable Supabase browser regression, original historical bank451→457, not F05 exact784 DB apply; no actual F05 import/Hosted claim. Local exact corrected source native questions:validate784 VALID, format PASS, content sync release digest exact, Astro557 files0 errors/0 warnings16 hints, PDF validate77, full447/447 tests PASS. Fresh exact DEV build234 HTML/30,329 links, six relevant HTML byte-identical, actual independent AR07-B all672/672 static file paths+hashes including231/231 _astro assets raw/fmt identical. No learner markup or route change.
+
+Actual official formatter [artifact18266811000](https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000), 29,203,755B SHA256 `5cbe7192dda6c042d3094c2618106f6c0d24c0b1c75546c9cb36c72315ad3d63`, manifest `886223c6343b20fd6b9750de8feba55899af7a0b8b17d9f2299be68b73e187de`, 156 unique CRC-clean/155 exact references. Independent actual AR06 `f05_full_reviewer_ar06` and AR07 `f05_full_technical_ar07` scoped CP08/09 continuity **PASS**: reviewed prior CP-only archive vs raw integrated and then actual raw vs fmt; all9 source/Summary/resource hashes,18 compiled bodies, representations,16 density IDs,88 reveal semantic states/18 keyboard+AX,36 core contexts exact; all9 actual PDFs20 A4 pages extracted text/geometry/link coordinate+URI and pixel samples equal; 128/146 current PNGs byte-identical to raw,17 header-only5–14px <=1 deltas,1 .05 original caret restoration only; all4 .07 related Practice card full-page images exact raw, original corrected .02/.05 Figure crops identical,4 Overview images and ordered9 links each exact. .07 full page had legitimate +183px desktop/+241px mobile versus old CP-only due related Practice card, independently visually legible, prior content exact; independent AR07-B actual live keyboard/touch/navigation/back4/4 verified below. AR06 retained all prior CP08 scores .01 98.5/.02 99.6/.03 99.25/.04 98.7/.05 99.75/.06 99.3/.07 99.8/.08 99.9/.09 99.6, Overview PASS. AR07 mechanical binding SHA256 `3589ec150c20b4dca19c7bd7787ba90348aae80da34e3747a92a392456c3c925`; exact technical witness `3aeef8ac7bd8519035633bf8290a479c3dd9f20a0e585632b057b79ac836fd19`. Parent verified binding checksum and all9 existing source/Summary/rendered and16 density IDs exact; mechanically retires old active receipt fences to plain json, preserving their bodies; appends exact current artifact-bound nine native review receipts below. No fresh independent evidence invented; scoped applicability from actual reviewers. This metadata-only successor must run exact native again before claiming MACHINE_PASS. No scope/approval/state change.
+
+Actual PP08 independent AR07-B `f05_full_technical_b_ar07` **PASS scoped**:28/28 responsive VI/EN×320/390/768/1024/1440×light/dark including collapsed desktop,8/8 no-JS,4/4 related .07 card navigate/back keyboard/tap;308 native state checks,92 unique actual PNG captures SHA verified (28,961,643 B), witness SHA256 `0cf39653687fffa6432da0232c64ed0d51f570ac69518bcee6840fbfb2ebc487`. Actual 44px primary controls, 20 keyboard focus2px solid,8 touch, stacked/split container as expected, no page/control overflow; noJS truthful unavailable/closed hint/native reveal, inherited effective dark readable. Actual normal VI/EN draft Practice404, DEV-shaped200/noindex, correct reciprocal .07 card, Overview release scope excludes draft. Genuine invalid input, valid compare/repeat current, ACK clear/edit/reset/reload, matching/inaccurate prose still SELF_ASSESSED not graded; actual installed native model exhaustive 4,832 pairs, expected423/actual414 accepts,9 discrepancy,8 invalid input/6 report/4 ACK negatives,3 structural self-assess. 3,330 loopback GET/HEAD,0 blocked/outbound/mutation/page errors, practice progress/attempt/draft/artifact/bookmark/queue stores0 after all28; only generic metadata/theme bootstrap. Actual generic real disposable DB raw CI browser regression includes connected Save/reports/owner/lifecycle, not Draft save or Hosted. Harness initial wrong hidden innerText oracle corrected to explicit hidden visibility+textContent then visible opened hint, no product correction. Static raw/formatter byte equality independently672/672; scoped current PP08 PASS, no official MP owner artifact claim.
+
+PP07 first distinct fresh AR06 `f05_pp07_fresh_ar06` actual attempted remote isolated WS, CUA and local HEAD refused; later own approved fresh Playwright on raw Draft got HTTP200, one neutral valid synthetic control expected/actual accept; did not read source/hidden props, hint, mismatch, rubric or reference. Independent AR08 discovered raw island props technically contain hidden defect config, not actual contamination proof; raw delivery NOT answer-hidden, no gate credit. Fresh replacement AR06 `f05_pp07_mediated_ar06` (fork none, no strict tool isolation claim) accepts only actual rendered PNGs and precise mechanical action logs, no DOM/assets/hidden source or rubric. Separate AR07-B operator actual fresh blank browser context, local-only GET/HEAD, no learner decisions; parent relays exact child commands without suggestions. Frozen protected PP05 R1 SHA35dcbd94… before dispatch, opaque only; actual screenshots and each action receipt collected; current learner independently selected controls, found and reproduced discrepancy, report locked SHA `ebba97272a40eeb76d28ab00b944247ab37a38be4afef065555eb2a5546d020a` before reference. Completion UI/after-reveal rubric and independent PP07 verdict pending. Final sanitization manifest/provenance and exact source binding subject to AR08 audit. No final PP or module verdict. Scope expansion for official F05 Quiz and Practice capture remains pending explicit PO decision; independent available work continues.
+
+
+```lesson-quality
+{
+  "unit": "foundation-f05-configuration-management:vi",
+  "mode": "lesson",
+  "candidate": "1a4f9ed39efb77c313bfda8c2add3a8c87fd822f",
+  "product": "a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091",
+  "source": "2a14844a9e98b06a5a2d2363f056d977ef5fb18e7c3502ad7bf16d84e1b24549",
+  "summary": "ecefcdf62ba8e601f09d659ae3aad56bce74da86acde9e22e1f352d49c0a8a78",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/configuration-management/": "737f3698dbe1781c76de4e219a656169558b1a7a96fabe4a8b2abcde8441dad7",
+    "/en/learn/foundation/managing-test-activities/configuration-management/": "737f3698dbe1781c76de4e219a656169558b1a7a96fabe4a8b2abcde8441dad7"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "2d7ed6935498ff08e5fb36f4cb87b3595ffff4ea0f41a7fa2d820707365a307c",
+    "observation": "Actual official VI v1 UI PDF 2 A4 pages inspected independently; 612/612 canonical ordered words, exact link annotations/geometry, every current raster identical to prior independently visually reviewed. All material content readable; no glyph/clip issue. Actual formatter successor official artifact18266811000 independently rechecked by AR06 and AR07: all 20 A4 pages exact text, geometry, URI and raster samples versus raw/prior accepted CP; current PDF binary hash verified."
+  },
+  "producers": [
+    "f05_full_research_b",
+    "f05_full_design_b",
+    "f05_full_pilot_followup_ar03",
+    "f05_full_visual_b_ar04",
+    "f05_full_impl_preflight_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP03 PASS100 R0; verified KU plan and actual current teaching/action support."
+    },
+    "CP-04": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP04 PASS100 after material source RETRY and scoped R1; current exact source+Summary independently hash-checked. Formatter-only .02/.05 Summary and .06 pair AST semantic parity retained."
+    },
+    "CP-05": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP05 presentation PASS100 on exact final native/visual designs, actual mobile/desktop/PDF. Native presentation evidence and current exact raster parity."
+    },
+    "CP-06": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual scoped independent technical feasibility PASS; actual current source/body/contract parity and official render verified. Independent CP09 B current exact source/body/AST/runtime and previous actual 100/160 behavioral parity; fresh 32/32 reveals and8/8 narrow, both locale 4×9 links HTTP200. 55/60 PNGs byte+pixel identical, five differ only fixed header 9/14 one-channel level pixels, no teaching/control difference. Exact current PDF canonical text/links/raster all equal prior actual reviewed. No material technical issue."
+    },
+    "CP-08": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual current official artifact independent educational CP08 99.3/100, no material finding. FL5.4.1 exact TC05 trace and controlled baseline/change, unknown flag and targeted recheck with alternative Summary context; same URL reserve supported. Optional Fresh-context Learner NOT_SELECTED, no empirical learner claim. Current 9 source/Summary exact, all20 PDF raster pages and88 reveal captures equal prior reviewed, affected two SVG visuals actual official corrected. Exact combined formatter successor 1a4f9ed3 / artifact18266811000 independently verified by the same AR06 (all prior unit scores applicable; no material new finding; 18 body hashes, 16 density diagnostics, 88 reveal semantics and all20 actual PDF pages unchanged)."
+    },
+    "CP-09": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Independent CP09 B current exact source/body/AST/runtime and previous actual 100/160 behavioral parity; fresh 32/32 reveals and8/8 narrow, both locale 4×9 links HTTP200. 55/60 PNGs byte+pixel identical, five differ only fixed header 9/14 one-channel level pixels, no teaching/control difference. Exact current PDF canonical text/links/raster all equal prior actual reviewed. No material technical issue. Exact combined formatter successor artifact18266811000 independently verified by AR07 native/browser/PDF/visual continuity, 128/146 PNG byte equality, remaining 17 tiny header and one restored caret delta, all20 actual PDF pages exact. Related Practice card .07 separately AR07-B actual 4/4 navigation/back and raw→fmt all672 static file hashes identical; current rendered scope verified. No Hosted verification claim."
+    }
+  },
+  "density": {
+    "077e4e5ee8fff18f7cd351dbb14ca1a86e2d863b41f742223fc11aa9458c7585": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual current official vi exact route /learn/foundation/managing-test-activities/configuration-management/, L58, count261; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four distinct spaced paragraphs after trace table: Test Object/Basis/Testware, forward/backward trace and Build ID/config unknown; preserve mechanism.",
+      "rationale": "Four distinct spaced paragraphs after trace table: Test Object/Basis/Testware, forward/backward trace and Build ID/config unknown; preserve mechanism."
+    },
+    "5502fefcfdaae3f98612008211678ebc216cf08535f0f27432a02f341202f8bc": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual current official vi exact route /learn/foundation/managing-test-activities/configuration-management/, L68, count290; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four spaced bold-led concepts and process, item→approved baseline→change/history, followed by separate reuse action. No obstruction.",
+      "rationale": "Four spaced bold-led concepts and process, item→approved baseline→change/history, followed by separate reuse action. No obstruction."
+    },
+    "ea46101a21d5aeeee3dfac9088c0560cde8787668920769cce20428cdfdaf5df": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual current official en exact route /en/learn/foundation/managing-test-activities/configuration-management/, L58, count261; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four distinct spaced paragraphs after trace table: Test Object/Basis/Testware, forward/backward trace and Build ID/config unknown; preserve mechanism.",
+      "rationale": "Four distinct spaced paragraphs after trace table: Test Object/Basis/Testware, forward/backward trace and Build ID/config unknown; preserve mechanism."
+    },
+    "47cc15a9b666872c0d8eec5d761d4a2c17dcdbd63e1898976b901a78db821c54": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual current official en exact route /en/learn/foundation/managing-test-activities/configuration-management/, L68, count290; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four spaced bold-led concepts and process, item→approved baseline→change/history, followed by separate reuse action. No obstruction.",
+      "rationale": "Four spaced bold-led concepts and process, item→approved baseline→change/history, followed by separate reuse action. No obstruction."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f05-defect-management:vi",
+  "mode": "lesson",
+  "candidate": "1a4f9ed39efb77c313bfda8c2add3a8c87fd822f",
+  "product": "a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091",
+  "source": "dfa99ceba53553e641d4ce220e0110ef84513a6294988069d9204efc4ee6e33a",
+  "summary": "980adb7f2cbb22b273093379d6582fe09ee19b39be7e8d7670c9926a0d8ce047",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/defect-management/": "10d565b681a9579467cb3f41bae9803eff010fba0ea049b54a072fc005328c41",
+    "/en/learn/foundation/managing-test-activities/defect-management/": "10d565b681a9579467cb3f41bae9803eff010fba0ea049b54a072fc005328c41"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "c98d8db5ef5686e7d8331652e3229230072f2298ccee0a1733a21b4e51f76417",
+    "observation": "Actual official VI v1 UI PDF 2 A4 pages inspected independently; 757/757 canonical ordered words, exact link annotations/geometry, every current raster identical to prior independently visually reviewed. All material content readable; no glyph/clip issue. Actual formatter successor official artifact18266811000 independently rechecked by AR06 and AR07: all 20 A4 pages exact text, geometry, URI and raster samples versus raw/prior accepted CP; current PDF binary hash verified."
+  },
+  "producers": [
+    "f05_full_research_b",
+    "f05_full_design_b",
+    "f05_full_author_b2",
+    "f05_full_visual_b_ar04",
+    "f05_full_impl_preflight_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP03 PASS100 after scoped R0 RETRY and R1 correction; verified KU plan and actual current teaching/action support."
+    },
+    "CP-04": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP04 PASS100 current exact source+Summary independently hash-checked. Formatter-only .02/.05 Summary and .06 pair AST semantic parity retained."
+    },
+    "CP-05": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP05 presentation PASS100 on exact final native/visual designs, actual mobile/desktop/PDF. Native presentation evidence and current exact raster parity."
+    },
+    "CP-06": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual scoped independent technical feasibility PASS; actual current source/body/contract parity and official render verified. Independent CP09 B current exact source/body/AST/runtime and previous actual 100/160 behavioral parity; fresh 32/32 reveals and8/8 narrow, both locale 4×9 links HTTP200. 55/60 PNGs byte+pixel identical, five differ only fixed header 9/14 one-channel level pixels, no teaching/control difference. Exact current PDF canonical text/links/raster all equal prior actual reviewed. No material technical issue."
+    },
+    "CP-08": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual current official artifact independent educational CP08 99.8/100, no material finding. FL5.5.1 actual separate authored Q-01 report and TC05 worked model, severity/priority, branched lifecycle, confirmation vs regression; appointment reserve supported. Optional Fresh-context Learner NOT_SELECTED, no empirical learner claim. Current 9 source/Summary exact, all20 PDF raster pages and88 reveal captures equal prior reviewed, affected two SVG visuals actual official corrected. Exact combined formatter successor 1a4f9ed3 / artifact18266811000 independently verified by the same AR06 (all prior unit scores applicable; no material new finding; 18 body hashes, 16 density diagnostics, 88 reveal semantics and all20 actual PDF pages unchanged)."
+    },
+    "CP-09": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Independent CP09 B current exact source/body/AST/runtime and previous actual 100/160 behavioral parity; fresh 32/32 reveals and8/8 narrow, both locale 4×9 links HTTP200. 55/60 PNGs byte+pixel identical, five differ only fixed header 9/14 one-channel level pixels, no teaching/control difference. Exact current PDF canonical text/links/raster all equal prior actual reviewed. No material technical issue. Exact combined formatter successor artifact18266811000 independently verified by AR07 native/browser/PDF/visual continuity, 128/146 PNG byte equality, remaining 17 tiny header and one restored caret delta, all20 actual PDF pages exact. Related Practice card .07 separately AR07-B actual 4/4 navigation/back and raw→fmt all672 static file hashes identical; current rendered scope verified. No Hosted verification claim."
+    }
+  },
+  "density": {}
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f05-risk-management:vi",
+  "mode": "lesson",
+  "candidate": "1a4f9ed39efb77c313bfda8c2add3a8c87fd822f",
+  "product": "a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091",
+  "source": "11e33c3f1b85fd05066fb8dce62712e865e98aefcc88093f70bd7f2a683535bb",
+  "summary": "19ce6b82debac2944332e6be03eea20b5d05739b819e7908d0a13721a35b5435",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/risk-management/": "950f2da09a31ef724157b7cfb65513d47923c3f9a54a3f4c0abb0ebc28316da0",
+    "/en/learn/foundation/managing-test-activities/risk-management/": "950f2da09a31ef724157b7cfb65513d47923c3f9a54a3f4c0abb0ebc28316da0"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "df5c9dd8864cd09700336c2a56ee0ffcd272118d8d2eb09e4c54a67357aae6c1",
+    "observation": "Actual official VI v1 UI PDF 2 A4 pages inspected independently; 653/653 canonical ordered words, exact link annotations/geometry, every current raster identical to prior independently visually reviewed. All material content readable; no glyph/clip issue. Actual formatter successor official artifact18266811000 independently rechecked by AR06 and AR07: all 20 A4 pages exact text, geometry, URI and raster samples versus raw/prior accepted CP; current PDF binary hash verified."
+  },
+  "producers": [
+    "f05_full_research_a",
+    "f05_full_design_a",
+    "f05_full_author_a",
+    "f05_full_visual_ar04",
+    "f05_full_impl_preflight_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP03 PASS100 after scoped R0 RETRY and R1 correction; verified KU plan and actual current teaching/action support."
+    },
+    "CP-04": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP04 PASS100 current exact source+Summary independently hash-checked. Formatter-only .02/.05 Summary and .06 pair AST semantic parity retained."
+    },
+    "CP-05": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP05 presentation PASS100 on exact final native/visual designs, actual mobile/desktop/PDF. Scoped R1 official SVG layout correction independently rechecked (only two asset labels, actual visual spacing resolves)."
+    },
+    "CP-06": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual scoped independent technical feasibility PASS; actual current source/body/contract parity and official render verified. Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. Risk axis corrected actual official both-shell wide crops, no collision; independent 36 fonts+14 local contexts."
+    },
+    "CP-08": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual current official artifact independent educational CP08 99.6/100, no material finding. FL5.2.1–4 product/project risk, exact 5×5 ordinal matrix and scoped response/monitor/residual action; actual corrected wide L axis clear of digits and fallback 25 cells; ticket reservation reserve supported. Optional Fresh-context Learner NOT_SELECTED, no empirical learner claim. Current 9 source/Summary exact, all20 PDF raster pages and88 reveal captures equal prior reviewed, affected two SVG visuals actual official corrected. Exact combined formatter successor 1a4f9ed3 / artifact18266811000 independently verified by the same AR06 (all prior unit scores applicable; no material new finding; 18 body hashes, 16 density diagnostics, 88 reveal semantics and all20 actual PDF pages unchanged)."
+    },
+    "CP-09": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. Risk axis corrected actual official both-shell wide crops, no collision; independent 36 fonts+14 local contexts. Exact combined formatter successor artifact18266811000 independently verified by AR07 native/browser/PDF/visual continuity, 128/146 PNG byte equality, remaining 17 tiny header and one restored caret delta, all20 actual PDF pages exact. Related Practice card .07 separately AR07-B actual 4/4 navigation/back and raw→fmt all672 static file hashes identical; current rendered scope verified. No Hosted verification claim."
+    }
+  },
+  "density": {
+    "09100645d09e751dad4be964dfd7ae84e6b2147bf2be3bf47608422f175dd2b8": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official vi exact route /learn/foundation/managing-test-activities/risk-management/, L164, count321; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four spaced paragraphs after actual action on distinct risk Analysis/Control/Residual Risk, scope vs fixture vs response/authority. Retain distinctions, no clipping.",
+      "rationale": "Four spaced paragraphs after actual action on distinct risk Analysis/Control/Residual Risk, scope vs fixture vs response/authority. Retain distinctions, no clipping."
+    },
+    "409c3496f51407b40d4ff839e98c33c053f4547d0d79e26b7e962b88ee350c45": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official en exact route /en/learn/foundation/managing-test-activities/risk-management/, L164, count321; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four spaced paragraphs after actual action on distinct risk Analysis/Control/Residual Risk, scope vs fixture vs response/authority. Retain distinctions, no clipping.",
+      "rationale": "Four spaced paragraphs after actual action on distinct risk Analysis/Control/Residual Risk, scope vs fixture vs response/authority. Retain distinctions, no clipping."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f05-test-case-prioritization:vi",
+  "mode": "lesson",
+  "candidate": "1a4f9ed39efb77c313bfda8c2add3a8c87fd822f",
+  "product": "a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091",
+  "source": "7bb2012f7ab2ad0943814ae168abea996ee4025e08fd6632b72852bf0f9d7425",
+  "summary": "96a6ce0bb19b8c607de49dc1d4c4d9a49c65be540af7d7459328b488fbd8eeff",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/test-case-prioritization/": "54e8e1fc7df1303f90fdd57afb23ff263b0defc8f0030a54a3b1b167ee498aa1",
+    "/en/learn/foundation/managing-test-activities/test-case-prioritization/": "54e8e1fc7df1303f90fdd57afb23ff263b0defc8f0030a54a3b1b167ee498aa1"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000",
+  "pdf": {
+    "result": "PASS",
+    "pages": 3,
+    "sha256": "0c0ef2e12efc5242245d95ce8006631939ad0a344cb9811d5e6c899d14ea697d",
+    "observation": "Actual official VI v1 UI PDF 3 A4 pages inspected independently; 784/784 canonical ordered words, exact link annotations/geometry, every current raster identical to prior independently visually reviewed. Sparse substantive third page retained, not blank/reference-only. Actual formatter successor official artifact18266811000 independently rechecked by AR06 and AR07: all 20 A4 pages exact text, geometry, URI and raster samples versus raw/prior accepted CP; current PDF binary hash verified."
+  },
+  "producers": [
+    "f05_full_research_a",
+    "f05_full_design_a",
+    "f05_full_author_04",
+    "f05_full_visual_ar04",
+    "f05_full_impl_preflight_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP03 PASS100 R0; verified KU plan and actual current teaching/action support."
+    },
+    "CP-04": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP04 R0 PASS99.5 current exact source+Summary independently hash-checked. Formatter-only .02/.05 Summary and .06 pair AST semantic parity retained."
+    },
+    "CP-05": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP05 presentation PASS100 on exact final native/visual designs, actual mobile/desktop/PDF. Native list/table and glyph correction + narrow R2 reflow independently closed."
+    },
+    "CP-06": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual scoped independent technical feasibility PASS; actual current source/body/contract parity and official render verified. Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. Earlier R1 residual narrow RETRY independently closed at R2; current body parity and exact visual evidence."
+    },
+    "CP-08": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual current official artifact independent educational CP08 98.7/100, no material finding. FL5.1.5 K3 actual authored 80min executable order, multiple valid/wrong examples, fixed named criterion additional coverage, predecessor and missing high-risk items; banking reserve supported. Optional Fresh-context Learner NOT_SELECTED, no empirical learner claim. Current 9 source/Summary exact, all20 PDF raster pages and88 reveal captures equal prior reviewed, affected two SVG visuals actual official corrected. Exact combined formatter successor 1a4f9ed3 / artifact18266811000 independently verified by the same AR06 (all prior unit scores applicable; no material new finding; 18 body hashes, 16 density diagnostics, 88 reveal semantics and all20 actual PDF pages unchanged)."
+    },
+    "CP-09": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. Earlier R1 residual narrow RETRY independently closed at R2; current body parity and exact visual evidence. Exact combined formatter successor artifact18266811000 independently verified by AR07 native/browser/PDF/visual continuity, 128/146 PNG byte equality, remaining 17 tiny header and one restored caret delta, all20 actual PDF pages exact. Related Practice card .07 separately AR07-B actual 4/4 navigation/back and raw→fmt all672 static file hashes identical; current rendered scope verified. No Hosted verification claim."
+    }
+  },
+  "density": {
+    "c457efe7b15ea0216bc2553d776f62e0e30d8535711215fa11856a913d946471": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official vi exact route /learn/foundation/managing-test-activities/test-case-prioritization/, L165, count314; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Default-closed feedback with three feasible 76/74/76 ordered plans plus infeasible86/wrong predecessor/80 misses fee, separated comparisons/times. Multiple valid options necessary; no pre-attempt wall.",
+      "rationale": "Default-closed feedback with three feasible 76/74/76 ordered plans plus infeasible86/wrong predecessor/80 misses fee, separated comparisons/times. Multiple valid options necessary; no pre-attempt wall."
+    },
+    "4ec601f816f59a8b60749b8e1e2ae6fb6c51e7c24a1b88fbf888b89456141a12": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official en exact route /en/learn/foundation/managing-test-activities/test-case-prioritization/, L165, count314; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Default-closed feedback with three feasible 76/74/76 ordered plans plus infeasible86/wrong predecessor/80 misses fee, separated comparisons/times. Multiple valid options necessary; no pre-attempt wall.",
+      "rationale": "Default-closed feedback with three feasible 76/74/76 ordered plans plus infeasible86/wrong predecessor/80 misses fee, separated comparisons/times. Multiple valid options necessary; no pre-attempt wall."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f05-test-completion-reporting:vi",
+  "mode": "lesson",
+  "candidate": "1a4f9ed39efb77c313bfda8c2add3a8c87fd822f",
+  "product": "a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091",
+  "source": "199d5d488cf450e8ccd5c90ef305c44334c9f61b882e1c150eb6b2c8175b23e4",
+  "summary": "ca5ef2d43271fb15f0435b572a3328c41f6625cd35a2ec7c5e284e824c114850",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/test-completion-reporting/": "56632694e171e4ef9d37f6d25e59590321a72f3bc635dfadbb1e05603beb79c8",
+    "/en/learn/foundation/managing-test-activities/test-completion-reporting/": "56632694e171e4ef9d37f6d25e59590321a72f3bc635dfadbb1e05603beb79c8"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "94dd85ecdba6ff5c5f4fa5ae06234633f1ab65bc3a5c8e46006b683070e81a8f",
+    "observation": "Actual official VI v1 UI PDF 2 A4 pages inspected independently; 780/780 canonical ordered words, exact link annotations/geometry, every current raster identical to prior independently visually reviewed. Two substantive completion-report pages, no references-only tail. Actual formatter successor official artifact18266811000 independently rechecked by AR06 and AR07: all 20 A4 pages exact text, geometry, URI and raster samples versus raw/prior accepted CP; current PDF binary hash verified."
+  },
+  "producers": [
+    "f05_full_research_b",
+    "f05_full_design_b",
+    "f05_full_pilot_followup_ar03",
+    "f05_full_visual_b_ar04",
+    "f05_full_impl_preflight_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP03 PASS100 R0; verified KU plan and actual current teaching/action support."
+    },
+    "CP-04": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP04 PASS100 current exact source+Summary independently hash-checked. Formatter-only .02/.05 Summary and .06 pair AST semantic parity retained."
+    },
+    "CP-05": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP05 presentation PASS100 on exact final native/visual designs, actual mobile/desktop/PDF. Native presentation evidence and current exact raster parity."
+    },
+    "CP-06": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual scoped independent technical feasibility PASS; actual current source/body/contract parity and official render verified. Independent CP09 B current exact source/body/AST/runtime and previous actual 100/160 behavioral parity; fresh 32/32 reveals and8/8 narrow, both locale 4×9 links HTTP200. 55/60 PNGs byte+pixel identical, five differ only fixed header 9/14 one-channel level pixels, no teaching/control difference. Exact current PDF canonical text/links/raster all equal prior actual reviewed. No material technical issue."
+    },
+    "CP-08": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual current official artifact independent educational CP08 99.6/100, no material finding. FL5.3.2/.3 actual two audience-specific reports and handover, whole7/10 vs mandatory2/3, authority and residual risks, no automatic release; subscription reserve supported. Optional Fresh-context Learner NOT_SELECTED, no empirical learner claim. Current 9 source/Summary exact, all20 PDF raster pages and88 reveal captures equal prior reviewed, affected two SVG visuals actual official corrected. Exact combined formatter successor 1a4f9ed3 / artifact18266811000 independently verified by the same AR06 (all prior unit scores applicable; no material new finding; 18 body hashes, 16 density diagnostics, 88 reveal semantics and all20 actual PDF pages unchanged)."
+    },
+    "CP-09": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Independent CP09 B current exact source/body/AST/runtime and previous actual 100/160 behavioral parity; fresh 32/32 reveals and8/8 narrow, both locale 4×9 links HTTP200. 55/60 PNGs byte+pixel identical, five differ only fixed header 9/14 one-channel level pixels, no teaching/control difference. Exact current PDF canonical text/links/raster all equal prior actual reviewed. No material technical issue. Exact combined formatter successor artifact18266811000 independently verified by AR07 native/browser/PDF/visual continuity, 128/146 PNG byte equality, remaining 17 tiny header and one restored caret delta, all20 actual PDF pages exact. Related Practice card .07 separately AR07-B actual 4/4 navigation/back and raw→fmt all672 static file hashes identical; current rendered scope verified. No Hosted verification claim."
+    }
+  },
+  "density": {
+    "e2ec22ff4ef16144eca3779ae6e3736c2386584a8c6a429e305c63b08f595a04": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual current official vi exact route /learn/foundation/managing-test-activities/test-completion-reporting/, L93, count340; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Default-closed authentic completion example separated H4 and quote paragraphs, whole7/10 vs required2/3, gap/conditional action/retest/authority/handover. Preserve coherent reasoning rather than mutilate report.",
+      "rationale": "Default-closed authentic completion example separated H4 and quote paragraphs, whole7/10 vs required2/3, gap/conditional action/retest/authority/handover. Preserve coherent reasoning rather than mutilate report."
+    },
+    "66c1eaaf6cfa52463ff75604f479cad01021c941518d864db0ae5b3ecf0f503b": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual current official en exact route /en/learn/foundation/managing-test-activities/test-completion-reporting/, L93, count340; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Default-closed authentic completion example separated H4 and quote paragraphs, whole7/10 vs required2/3, gap/conditional action/retest/authority/handover. Preserve coherent reasoning rather than mutilate report.",
+      "rationale": "Default-closed authentic completion example separated H4 and quote paragraphs, whole7/10 vs required2/3, gap/conditional action/retest/authority/handover. Preserve coherent reasoning rather than mutilate report."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f05-test-effort-estimation:vi",
+  "mode": "lesson",
+  "candidate": "1a4f9ed39efb77c313bfda8c2add3a8c87fd822f",
+  "product": "a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091",
+  "source": "7c0cfcab5ae7807a97e53c54ecb6a82f88bf1500f86f23f5a67605d604939ee5",
+  "summary": "30b061aff3fb7792e78f953e4c669575c9c56156236c40cd067e65eb8aa73c0a",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/test-effort-estimation/": "636c61caff6549722dd8b84769a7f723c2cea686003e020a0b6b7099fcf61058",
+    "/en/learn/foundation/managing-test-activities/test-effort-estimation/": "636c61caff6549722dd8b84769a7f723c2cea686003e020a0b6b7099fcf61058"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "9dc2105e9029753405277e131892a670df9077733a8e304ce0e1d847be606751",
+    "observation": "Actual official VI v1 UI PDF 2 A4 pages inspected independently; 568/568 canonical ordered words, exact link annotations/geometry, every current raster identical to prior independently visually reviewed. All material content readable; no glyph/clip issue. Actual formatter successor official artifact18266811000 independently rechecked by AR06 and AR07: all 20 A4 pages exact text, geometry, URI and raster samples versus raw/prior accepted CP; current PDF binary hash verified."
+  },
+  "producers": [
+    "f05_full_research_a",
+    "f05_full_design_a",
+    "f05_full_author_a",
+    "f05_full_visual_ar04",
+    "f05_full_impl_preflight_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP03 PASS100 after scoped R0 RETRY and R1 correction; verified KU plan and actual current teaching/action support."
+    },
+    "CP-04": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP04 PASS100 after material source RETRY and scoped R1; current exact source+Summary independently hash-checked. Formatter-only .02/.05 Summary and .06 pair AST semantic parity retained."
+    },
+    "CP-05": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP05 presentation PASS100 on exact final native/visual designs, actual mobile/desktop/PDF. Native 2-column presentation and actual calculation/PDF unchanged."
+    },
+    "CP-06": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual scoped independent technical feasibility PASS; actual current source/body/contract parity and official render verified. Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. No material technical issue."
+    },
+    "CP-08": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual current official artifact independent educational CP08 99.25/100, no material finding. FL5.1.4 K3 separate ratio/extrapolation/weighted E and SD actual independent calculations, Delphi, units/assumptions and sample-vs-canonical boundaries; enrollment reserve supported. Optional Fresh-context Learner NOT_SELECTED, no empirical learner claim. Current 9 source/Summary exact, all20 PDF raster pages and88 reveal captures equal prior reviewed, affected two SVG visuals actual official corrected. Exact combined formatter successor 1a4f9ed3 / artifact18266811000 independently verified by the same AR06 (all prior unit scores applicable; no material new finding; 18 body hashes, 16 density diagnostics, 88 reveal semantics and all20 actual PDF pages unchanged)."
+    },
+    "CP-09": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. No material technical issue. Exact combined formatter successor artifact18266811000 independently verified by AR07 native/browser/PDF/visual continuity, 128/146 PNG byte equality, remaining 17 tiny header and one restored caret delta, all20 actual PDF pages exact. Related Practice card .07 separately AR07-B actual 4/4 navigation/back and raw→fmt all672 static file hashes identical; current rendered scope verified. No Hosted verification claim."
+    }
+  },
+  "density": {
+    "1acac7b39759dbdf134ca2bad9225dde72881ffe4e21465428f50a272f8d29ea": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official vi exact route /learn/foundation/managing-test-activities/test-effort-estimation/, L66, count259; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four spaced explanatory and prompt paragraphs; bold 32/4,8×6 and 48min, sample-vs-canonical 126 planned and comparable scope, then separate independent 3/39/4 action. Preserve necessary assumptions/units.",
+      "rationale": "Four spaced explanatory and prompt paragraphs; bold 32/4,8×6 and 48min, sample-vs-canonical 126 planned and comparable scope, then separate independent 3/39/4 action. Preserve necessary assumptions/units."
+    },
+    "db928c7ab3f2317180b2ad7bb27b2015e09ef2822186bbc061f6b42d4072f5fd": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official en exact route /en/learn/foundation/managing-test-activities/test-effort-estimation/, L66, count259; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four spaced explanatory and prompt paragraphs; bold 32/4,8×6 and 48min, sample-vs-canonical 126 planned and comparable scope, then separate independent 3/39/4 action. Preserve necessary assumptions/units.",
+      "rationale": "Four spaced explanatory and prompt paragraphs; bold 32/4,8×6 and 48min, sample-vs-canonical 126 planned and comparable scope, then separate independent 3/39/4 action. Preserve necessary assumptions/units."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f05-test-monitoring-control:vi",
+  "mode": "lesson",
+  "candidate": "1a4f9ed39efb77c313bfda8c2add3a8c87fd822f",
+  "product": "a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091",
+  "source": "25902073548afd6df64fba0e1918bf985cf4b5ac05715eb7bf405d61a82b68b0",
+  "summary": "da1297e43c9e86c6474366a98d18a3364be161520e839141244d2f1c85489f5f",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/test-monitoring-control/": "f6a629c35bf84b0d7d9e89661f43d9bf6b165bb28ecc1ff1b68f5f01ee3b5331",
+    "/en/learn/foundation/managing-test-activities/test-monitoring-control/": "f6a629c35bf84b0d7d9e89661f43d9bf6b165bb28ecc1ff1b68f5f01ee3b5331"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "ac11442bd58d56126f28f6203427b91bbc1397de1a4eb7a5c12f2c3e7e88356c",
+    "observation": "Actual official VI v1 UI PDF 2 A4 pages inspected independently; 838/838 canonical ordered words, exact link annotations/geometry, every current raster identical to prior independently visually reviewed. All material content readable; no glyph/clip issue. Actual formatter successor official artifact18266811000 independently rechecked by AR06 and AR07: all 20 A4 pages exact text, geometry, URI and raster samples versus raw/prior accepted CP; current PDF binary hash verified."
+  },
+  "producers": [
+    "f05_full_research_b",
+    "f05_full_design_b",
+    "f05_full_author_b2",
+    "f05_full_visual_b_ar04",
+    "f05_full_impl_preflight_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP03 PASS100 after scoped R0 RETRY and R1 correction; verified KU plan and actual current teaching/action support."
+    },
+    "CP-04": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP04 PASS100 current exact source+Summary independently hash-checked. Formatter-only .02/.05 Summary and .06 pair AST semantic parity retained."
+    },
+    "CP-05": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP05 presentation PASS100 on exact final native/visual designs, actual mobile/desktop/PDF. Native presentation evidence and current exact raster parity."
+    },
+    "CP-06": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Actual scoped independent technical feasibility PASS; actual current source/body/contract parity and official render verified. Independent CP09 B current exact source/body/AST/runtime and previous actual 100/160 behavioral parity; fresh 32/32 reveals and8/8 narrow, both locale 4×9 links HTTP200. 55/60 PNGs byte+pixel identical, five differ only fixed header 9/14 one-channel level pixels, no teaching/control difference. Exact current PDF canonical text/links/raster all equal prior actual reviewed. No material technical issue."
+    },
+    "CP-08": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual current official artifact independent educational CP08 99.9/100, no material finding. FL5.3.1 K1 plus applied calculation: canonical 7/10,6/7 and separate eight-case exercise, meaningful monitoring/control and uncertainty; distinct twenty-case reserve supported. Optional Fresh-context Learner NOT_SELECTED, no empirical learner claim. Current 9 source/Summary exact, all20 PDF raster pages and88 reveal captures equal prior reviewed, affected two SVG visuals actual official corrected. Exact combined formatter successor 1a4f9ed3 / artifact18266811000 independently verified by the same AR06 (all prior unit scores applicable; no material new finding; 18 body hashes, 16 density diagnostics, 88 reveal semantics and all20 actual PDF pages unchanged)."
+    },
+    "CP-09": {
+      "reviewer": "f05_full_technical_b_ar07",
+      "result": "PASS",
+      "observation": "Independent CP09 B current exact source/body/AST/runtime and previous actual 100/160 behavioral parity; fresh 32/32 reveals and8/8 narrow, both locale 4×9 links HTTP200. 55/60 PNGs byte+pixel identical, five differ only fixed header 9/14 one-channel level pixels, no teaching/control difference. Exact current PDF canonical text/links/raster all equal prior actual reviewed. No material technical issue. Exact combined formatter successor artifact18266811000 independently verified by AR07 native/browser/PDF/visual continuity, 128/146 PNG byte equality, remaining 17 tiny header and one restored caret delta, all20 actual PDF pages exact. Related Practice card .07 separately AR07-B actual 4/4 navigation/back and raw→fmt all672 static file hashes identical; current rendered scope verified. No Hosted verification claim."
+    }
+  },
+  "density": {}
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f05-test-planning:vi",
+  "mode": "lesson",
+  "candidate": "1a4f9ed39efb77c313bfda8c2add3a8c87fd822f",
+  "product": "a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091",
+  "source": "d9e428f16381a58fc58a4434b4f6d23587dff1b5d283393ded49e71ddfcbd727",
+  "summary": "5ee3754917ce79ec8c8ea37afc13d6acb5f3d054cb8b31a45f11e3da036ab34b",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/test-planning/": "af9c14fc61d878c94ee4865ae47d88d00424a1c9d0d5e0d0a402933e62ed3b0a",
+    "/en/learn/foundation/managing-test-activities/test-planning/": "af9c14fc61d878c94ee4865ae47d88d00424a1c9d0d5e0d0a402933e62ed3b0a"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000",
+  "pdf": {
+    "result": "PASS",
+    "pages": 3,
+    "sha256": "805f9cd86a330f94bc7f07ffa8b83023f190f36fafe2265d6773690b89adbf2c",
+    "observation": "Actual official VI v1 UI PDF 3 A4 pages inspected independently; 1006/1006 canonical ordered words, exact link annotations/geometry, every current raster identical to prior independently visually reviewed. Sparse substantive third page retained, not blank/reference-only. Actual formatter successor official artifact18266811000 independently rechecked by AR06 and AR07: all 20 A4 pages exact text, geometry, URI and raster samples versus raw/prior accepted CP; current PDF binary hash verified."
+  },
+  "producers": [
+    "f05_r1_design_ar02",
+    "f05_r1_author_ar03",
+    "f05_r1_visual_ar04",
+    "f05_full_pilot_followup_ar03",
+    "f05_full_impl_preflight_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_r1_education_ar06",
+      "result": "PASS",
+      "observation": "Actual historical R1 scoped design independent PASS100 after RETRY95, accepted by Architect/PO. Later .01 clarified preagreement/horizon terms only, exact current render and outcomes verified."
+    },
+    "CP-04": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual scoped CP04 R1 100 established earlier plus exact scoped .01 follow-up independent source PASS100; current source/render valid."
+    },
+    "CP-05": {
+      "reviewer": "f05_r1_education_ar06",
+      "result": "PASS",
+      "observation": "Actual independent R1 CP05 design PASS100 and learning-fit evidence 98.5; only editorial clarifications later, no component change. Current full official native card/branch/feedback/PDF reviewed."
+    },
+    "CP-06": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual scoped independent technical feasibility PASS; actual current source/body/contract parity and official render verified. Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. No material technical issue."
+    },
+    "CP-08": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual current official artifact independent educational CP08 98.5/100, no material finding. All O1–O3 actual incomplete plan diagnosis, entry/exit and authorized ready-case decision, testability/co-authoring/horizon contributions; clinic reserve supported, not learner result. Optional Fresh-context Learner NOT_SELECTED, no empirical learner claim. Current 9 source/Summary exact, all20 PDF raster pages and88 reveal captures equal prior reviewed, affected two SVG visuals actual official corrected. Exact combined formatter successor 1a4f9ed3 / artifact18266811000 independently verified by the same AR06 (all prior unit scores applicable; no material new finding; 18 body hashes, 16 density diagnostics, 88 reveal semantics and all20 actual PDF pages unchanged)."
+    },
+    "CP-09": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. No material technical issue. Exact combined formatter successor artifact18266811000 independently verified by AR07 native/browser/PDF/visual continuity, 128/146 PNG byte equality, remaining 17 tiny header and one restored caret delta, all20 actual PDF pages exact. Related Practice card .07 separately AR07-B actual 4/4 navigation/back and raw→fmt all672 static file hashes identical; current rendered scope verified. No Hosted verification claim."
+    }
+  },
+  "density": {
+    "a9a5866f3553f1daa9dd87ba0694f1a8628c6e3a73d70741f3ed92941731b38f": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official vi exact route /learn/foundation/managing-test-activities/test-planning/, L58, count488; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four actual named plan cards, paired desktop and stacked mobile. Preserve different scope/risk/resource/schedule and criteria fields, not a single paragraph or diagram quota.",
+      "rationale": "Four actual named plan cards, paired desktop and stacked mobile. Preserve different scope/risk/resource/schedule and criteria fields, not a single paragraph or diagram quota."
+    },
+    "22eb6f509f3982a31870f5004be9e53b004160e23970beb0bccea6ad9cf47225": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official vi exact route /learn/foundation/managing-test-activities/test-planning/, L153, count280; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Hidden feedback four distinct paragraphs on observed status, mandatory 2/3, report/remaining uncertainty, authority and stop; keep separate judgments.",
+      "rationale": "Hidden feedback four distinct paragraphs on observed status, mandatory 2/3, report/remaining uncertainty, authority and stop; keep separate judgments."
+    },
+    "a3304222eb51abef0e55c21193486af56be48b83ab0a6f1d37116393ec230e10": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official en exact route /en/learn/foundation/managing-test-activities/test-planning/, L58, count488; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Four actual named plan cards, paired desktop and stacked mobile. Preserve different scope/risk/resource/schedule and criteria fields, not a single paragraph or diagram quota.",
+      "rationale": "Four actual named plan cards, paired desktop and stacked mobile. Preserve different scope/risk/resource/schedule and criteria fields, not a single paragraph or diagram quota."
+    },
+    "b542ce94fceb9502f3600b29df6a81a57dca5a095cdde4c99d26c7eaf7f0a187": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual current official en exact route /en/learn/foundation/managing-test-activities/test-planning/, L153, count280; independent AR06 educational and AR07 technical disposition retained on exact unchanged ID/content and actual rendered layout. Hidden feedback four distinct paragraphs on observed status, mandatory 2/3, report/remaining uncertainty, authority and stop; keep separate judgments.",
+      "rationale": "Hidden feedback four distinct paragraphs on observed status, mandatory 2/3, report/remaining uncertainty, authority and stop; keep separate judgments."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "foundation-f05-test-pyramid-testing-quadrants:vi",
+  "mode": "lesson",
+  "candidate": "1a4f9ed39efb77c313bfda8c2add3a8c87fd822f",
+  "product": "a4c77a5feea39723abd8dae508281ec702e0b9bf78ff7a0bd351f3e5a2dc9091",
+  "source": "a168e47fb70224d86e39675ebb0806cc7a1fde7df05a7321e9365d6bf6f822e9",
+  "summary": "5606b198635e841603562ccca27e4a38e70708ac9048881bd6c7b5e1e7a14096",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/": "b799ecee6264468b6799067cbc52bd6d860791ba7b059543a88087ab500d9f81",
+    "/en/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/": "b799ecee6264468b6799067cbc52bd6d860791ba7b059543a88087ab500d9f81"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52811104014/artifacts/18266811000",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "4dd4c7d1d508b28a68e7f7eb5decbd5b3423b7360096443c88c5ccefb73573f1",
+    "observation": "Actual official VI v1 UI PDF 2 A4 pages inspected independently; 466/466 canonical ordered words, exact link annotations/geometry, every current raster identical to prior independently visually reviewed. All material content readable; no glyph/clip issue. Actual formatter successor official artifact18266811000 independently rechecked by AR06 and AR07: all 20 A4 pages exact text, geometry, URI and raster samples versus raw/prior accepted CP; current PDF binary hash verified."
+  },
+  "producers": [
+    "f05_full_research_a",
+    "f05_full_design_a",
+    "f05_full_author_a",
+    "f05_full_visual_ar04",
+    "f05_full_impl_preflight_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP03 PASS100 after scoped R0 RETRY and R1 correction; verified KU plan and actual current teaching/action support."
+    },
+    "CP-04": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP04 PASS100 after exact B03 label correction; current exact source+Summary independently hash-checked. Formatter-only .02/.05 Summary and .06 pair AST semantic parity retained."
+    },
+    "CP-05": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP05 presentation PASS100 on exact final native/visual designs, actual mobile/desktop/PDF. Scoped R1 official SVG layout correction independently rechecked (only two asset labels, actual visual spacing resolves)."
+    },
+    "CP-06": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Actual scoped independent technical feasibility PASS; actual current source/body/contract parity and official render verified. Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. Compact pyramid corrected actual both-shell dark native crops labels inside slopes, independent 36 fonts+14 local contexts."
+    },
+    "CP-08": {
+      "reviewer": "f05_full_reviewer_ar06",
+      "result": "PASS",
+      "observation": "Actual current official artifact independent educational CP08 99.75/100, no material finding. FL5.1.6/.7 actual contextual pyramid and true labeled 2×2, both-axis independent classification, no fixed ratio; corrected compact labels within slopes; inventory reserve supported. Optional Fresh-context Learner NOT_SELECTED, no empirical learner claim. Current 9 source/Summary exact, all20 PDF raster pages and88 reveal captures equal prior reviewed, affected two SVG visuals actual official corrected. Exact combined formatter successor 1a4f9ed3 / artifact18266811000 independently verified by the same AR06 (all prior unit scores applicable; no material new finding; 18 body hashes, 16 density diagnostics, 88 reveal semantics and all20 actual PDF pages unchanged)."
+    },
+    "CP-09": {
+      "reviewer": "f05_full_technical_ar07",
+      "result": "PASS",
+      "observation": "Independent CP09 A actual current archive 20 fresh core contexts/56 native reveals/10 actual 320 keyboard+AX; source/body/runtime parity to applicable prior CP06 actual behavior, exact current PDF text/link/raster verification. Compact pyramid corrected actual both-shell dark native crops labels inside slopes, independent 36 fonts+14 local contexts. Exact combined formatter successor artifact18266811000 independently verified by AR07 native/browser/PDF/visual continuity, 128/146 PNG byte equality, remaining 17 tiny header and one restored caret delta, all20 actual PDF pages exact. Related Practice card .07 separately AR07-B actual 4/4 navigation/back and raw→fmt all672 static file hashes identical; current rendered scope verified. No Hosted verification claim."
+    }
+  },
+  "density": {}
+}
+```
