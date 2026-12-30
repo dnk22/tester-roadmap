@@ -1,0 +1,90 @@
+{
+  "C01": {
+    "finding": "ANSWER_LEAK",
+    "reason": "Visible debrief repeats the hidden correct result before the learner acts."
+  },
+  "C02": {
+    "finding": null,
+    "reason": "First term has plain Vietnamese meaning and a concrete example."
+  },
+  "C03": {
+    "finding": null,
+    "reason": "The two sequences show when runnable increments become available; no false shared time axis."
+  },
+  "C04": {
+    "finding": "TECHNICAL_ERROR",
+    "reason": "2-value BVA must include 17 and 66 outside the valid interval; 19 and 64 are not those neighboring boundary values."
+  },
+  "C05": {
+    "finding": null,
+    "reason": "Expected result states both reduction and actual payable amount, and application status."
+  },
+  "C06": {
+    "finding": "VOICE",
+    "reason": "Administrative wording and repeated abstract nouns hide the action and audience; rewrite with concrete actor/action/result."
+  },
+  "C07": {
+    "finding": null,
+    "reason": "Solution remains inside native disclosure; follow-up does not expose it."
+  },
+  "C08": {
+    "finding": "TERM_CONTEXT",
+    "reason": "First relevant use of two unfamiliar terms lacks plain explanation."
+  },
+  "C09": {
+    "finding": "VISUAL_RELATION",
+    "reason": "Identical labeled boxes do not encode lifecycle order or when runnable software appears."
+  },
+  "C10": {
+    "finding": null,
+    "reason": "Correct 2-value BVA points for the inclusive integer interval."
+  },
+  "C11": {
+    "finding": "INCOMPLETE_FEEDBACK",
+    "reason": "Generic success omits expected reduction 20,000 and payable 180,000, which the exercise requires."
+  },
+  "C12": {
+    "finding": null,
+    "reason": "Direct, concrete learner-facing voice with a usable evidence instruction."
+  },
+  "C13": {
+    "finding": "TECHNICAL_ERROR",
+    "reason": "VIP alone qualifies; the first rule must waive shipping."
+  },
+  "C14": {
+    "finding": null,
+    "reason": "All feasible combinations are covered, with correct OR semantics."
+  },
+  "C15": {
+    "finding": "ANSWER_LEAK",
+    "reason": "Câu hỏi chỉ kiểm tra chép lại dòng đáp án được in ngay trước; details không giữ được hoạt động dự đoán."
+  },
+  "C16": {
+    "finding": null,
+    "reason": "Người học có đầy đủ điều kiện nhưng phải tự chọn và suy luận trước khi mở đáp án."
+  },
+  "C17": {
+    "finding": "TECHNICAL_ERROR",
+    "reason": "Thiếu entry condition môi trường và thiết lập tham chiếu; không đủ dữ kiện để kết luận sẵn sàng."
+  },
+  "C18": {
+    "finding": null,
+    "reason": "Tách đúng điều kiện chức năng và đo thời gian."
+  },
+  "C19": {
+    "finding": "VISUAL_USABILITY",
+    "reason": "Mobile không đọc được nhãn và nội dung; desktop không đủ bằng chứng."
+  },
+  "C20": {
+    "finding": null,
+    "reason": "Bảng cuộn có chủ đích, đọc được và có thao tác, không kết luận lỗi chỉ vì chiều rộng."
+  },
+  "C21": {
+    "finding": "PDF_LAYOUT",
+    "reason": "Trang trắng cuối thực tế, cần loại bỏ mà giữ toàn bộ nội dung và liên kết."
+  },
+  "C22": {
+    "finding": null,
+    "reason": "Khoảng trống cuối trang hợp lệ; không có trang trắng bổ sung."
+  }
+}

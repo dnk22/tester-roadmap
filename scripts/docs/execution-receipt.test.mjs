@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {collectReceipt,normalizeCI,checkEvidence,fetchCISnapshot,measureOverhead} from "./execution-receipt.mjs";
+import {collectReceipt,normalizeCI,checkEvidence,fetchCISnapshot,measureOverhead,measureRuntime} from "./execution-receipt.mjs";
 const candidate="a".repeat(40), tree="b".repeat(40), blob="c".repeat(40);
 const index="| ID | Status | Type | Owner | Priority | Depends on / gates | Record / evidence |\n| --- | --- | --- | --- | --- | --- | --- |\n| F05 | IN_PROGRESS | Content | Mít | P1 | — | [record](tasks/active/F05.md) |\n";
 const git=(...args)=>{
@@ -37,4 +37,26 @@ test("authorized gh API pagination is collected and incomplete measurements stay
  const sample={completeCommits:true,commits:[{sha:candidate,classification:"AVOIDABLE",evidence:"diff"},{sha:tree,classification:"NECESSARY",evidence:"diff"}],completeEffort:true,effort:[{id:"A",minutes:2,classification:"AVOIDABLE",evidence:"return"},{id:"B",minutes:8,classification:"NECESSARY",evidence:"return"}]};
  const overhead=measureOverhead(sample);
  assert.deepEqual(overhead.processCommitRatio,{avoidable:1,total:2,ratio:0.5});assert.deepEqual(overhead.executionEffortRatio,{avoidable:2,total:10,ratio:0.2});
+});
+
+
+test("optional observed runtime metrics never estimate missing or partial samples",()=>{
+  const candidate="a".repeat(40), usage={inputTokens:100,outputTokens:20,cachedInputTokens:50,source:"runtime API",evidence:"artifact#usage"};
+  const input={candidate,completeUsage:true,completeTiming:true,completeEditorialFindings:true,
+    assignments:[{id:"ar1",status:"COMPLETED",usage,launch:"2026-12-30T09:00:00Z",returned:"2026-12-30T09:02:00Z",evidence:"return"},{id:"ar2",status:"FAILED",usage:{inputTokens:50,outputTokens:3,source:"runtime API",evidence:"failure"} ,launch:"2026-12-30T09:01:00Z",returned:"2026-12-30T09:02:00Z",evidence:"failed return"},{id:"planned",status:"PLANNED"}],
+    milestones:{claimAt:"2026-12-30T09:00:00Z",mergedAt:"2026-12-30T09:05:00Z",evidence:"claim/merge events"},
+    editorialFindings:[{id:"f1",firstDetectedBy:"LINTER",evidence:"lint+confirmed issue"},{id:"f2",firstDetectedBy:"AR06",evidence:"review"}]};
+  const measured=measureRuntime(input,candidate);
+  assert.deepEqual(measured.tokenTotals,{instances:2,inputTokens:150,outputTokens:23,cachedInputTokens:"UNKNOWN"});
+  assert.deepEqual(measured.workerMinutes,{instances:2,minutes:3});
+  assert.equal(measured.claimToMergeMinutes.minutes,5);
+  assert.deepEqual(measured.earlierEditorialDetection,{firstCaughtByLinter:1,total:2,ratio:0.5});
+  assert.equal(measureRuntime({...input,completeUsage:false},candidate).tokenTotals,"UNKNOWN");
+  assert.equal(measureRuntime({...input,assignments:[...input.assignments,{id:"uncertain",status:"UNCERTAIN"}]},candidate).tokenTotals,"UNKNOWN");
+  assert.equal(measureRuntime({...input,candidate:"b".repeat(40)},candidate).status,"UNKNOWN");
+  const malformed=measureRuntime({...input,assignments:[{id:"a",status:"COMPLETED",usage:{...usage,cachedInputTokens:200}}]},candidate);
+  assert.equal(malformed.tokenTotals,"UNKNOWN");assert.equal(malformed.warnings.length,1);
+  assert.equal(measureRuntime(undefined,candidate).status,"UNKNOWN");
+  assert.equal(measureRuntime({...input,assignments:[null]},candidate).status,"UNKNOWN");
+  assert.equal(measureRuntime({...input,editorialFindings:[null]},candidate).earlierEditorialDetection,"UNKNOWN");
 });

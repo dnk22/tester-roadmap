@@ -33,3 +33,42 @@ test("real MDX parser excludes fenced examples and detects internal marker and v
     1,
   );
 });
+
+test("shadow diagnostics use real GFM/MDX paragraph, table, heading and disclosure nodes", () => {
+  const body = [
+    "## Kết quả",
+    "",
+    "- Kiểm tra lại",
+    "",
+    "| Mục | Nội dung |",
+    "| --- | --- |",
+    "| A | " + "chữ ".repeat(46) + "|",
+    "",
+    "<details>",
+    "<summary>Xem đáp án</summary>",
+    "",
+    "Đáp án: A",
+    "",
+    "</details>",
+    "",
+    "Đối chiếu sau khi thử",
+    "",
+    "**Test condition** (" + "chữ ".repeat(25) + ").",
+    "",
+    "Em thử lại.",
+    "",
+    "Bạn kiểm tra kết quả.",
+  ].join("\n");
+  const result = lintEditorial(
+    parseLessonBody({ path: "_example.mdx", body }),
+    [],
+    { extended: true },
+  );
+  assert.deepEqual(result.map((f) => f.code).sort(), [
+    "ED-L03",
+    "ED-L08",
+    "ED-L09",
+    "ED-L13",
+  ]);
+  assert.ok(result.every((f) => f.severity === "warning"));
+});
