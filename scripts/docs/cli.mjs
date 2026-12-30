@@ -63,7 +63,8 @@ function main(){
   const g=buildGraph(s.files,s.paths);
   if(o.cmd==="guard"||o.cmd==="evaluate"){
     const baseline=o.base?snapshot({ref:o.base,cmd:"baseline"}):null;
-    const baseGraph=baseline?{linkErrors:validateLinks(baseline.files,baseline.paths)}:null;
+    const baseGraph=baseline?buildGraph(baseline.files,baseline.paths):null;
+    if(baseGraph)baseGraph.linkErrors=validateLinks(baseline.files,baseline.paths);
     g.linkErrors=validateLinks(s.files,s.paths);
     const result=guard(s,g,baseline,baseGraph);
     const report=o.cmd==="evaluate"?evaluate(s,g,result):result;
