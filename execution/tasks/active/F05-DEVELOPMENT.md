@@ -310,3 +310,96 @@ Local exact density diagnostic IDs independently inspected for educational reten
 **Next:** official capture on exact fresh candidate; native missing receipt expected fail-closed until actual artifact independent CP08/09, scoped AR08 product/execution record review and exact source/product/PDF binding. Preserve early failed run and first-pass findings (two CP03/04 rework waves with actual evidence). Use one meaningful binding successor, repeat exact CI and verify new artifacts. Keep Draft #147, F05.02–09 and policy adoption HOLD until Architect/PO explicit expansion. No module-ready/full ER05/ER06, merge, publication or task closure.
 
 AR05 final CP07 fallback exact blob comparison: both entire frontmatter blocks byte-identical to sync, zero CR/trailing whitespace/space-before-tab/conflict marker lines, single final LF; actual `git diff --no-index --check` command outcome NOT_VERIFIED after cloud disconnected, full-file equivalent scan clean. No remote child write.
+
+### F05.01 R1 exact official first capture — CP08 and CP09 independent reviews
+
+- Exact feature `e51b90e509cb0f57fdc35b444a028d9adb503826`, fresh base4a70791d, tested merge `cee9121510050b39227fb07e30b1b0f476b5b2dd`, both exact tree `fdf44ed1edffbf44169e94444d8564d0364b11ac`, both native product `1ce4b99a503e24e12e6c1312608ab3201eceefb5639aebfdec2f1f23ab86da78` independently recomputed. Official [Website 52778208054](https://github.com/dnk22/tester-roadmap/actions/runs/52778208054) 5/7 FAIL (candidate and aggregate validate solely missing bound independent receipt; other five success including normal Draft exclusion), [Database 52778208261](https://github.com/dnk22/tester-roadmap/actions/runs/52778208261) 4/4 SUCCESS. First fail-closed capture preserved, no retroactive CI pass. Official [artifact 18251697670](https://github.com/dnk22/tester-roadmap/actions/runs/52778208054/artifacts/18251697670) attempt1 exact ZIP 3955554B SHA256 `75d5ec76371b707b6b4fc310fb0f2030813ed53fe0b3f56ad8f877842cbb2f6f`, native manifest SHA256 `06e8205f270ae0b5258ef13f7e9a9ef9b42fc2a5f8ee9e080f5a17aa83e6bf7e`, 28 unique CRC-clean / 27 references independently checked; both body `801716c11d2701c64ba147d74ef84aa96264f023fcc88208b5e1d8b31bf87cf6`. Independent AR07 verified exact scoped CP07 source→compiled artifact and unchanged seven shared/runtime contracts; official fresh16/16 disclosure states,2/2 first narrow keyboard; prior actual independent20/20+80/80 parity retained explicitly, not new live replay. Official 26 actual PNGs and 3 PDF pages visually inspected independently, four exact density IDs matched local and individually adjudicated. PDF resource70c39bb8…, actual SHA below. Separate AR06 reviewed actual 4 full lesson,16 revealed,2 focus,4 overview and all PDF pages; CP08 PASS98.50/100 with no material gap, reserved clinic probes taught support only, diagnostic NOT_SELECTED, no empirical learner score. AR08 separate preflight independent exact ZIP and 27/27 references, all1399 archive paths raw/tested identical, 1044 covered tree rows product exact; actual source/PDF and relevant render examined; verify independent final scoped review and successor CI separately. Actual model/effort unknown.
+- This single native receipt mechanically records actual separate nonauthor verdicts, official source/candidate/product/body/artifact, exact PDF and density evidence. It is not aggregate MACHINE_PASS until native verification on exact successor. Historical initial-pilot JSON remains inactive and unchanged. Do not introduce another active receipt or expand scope. New official exact CI, artifact reconciliation and scoped AR08 final audit pending; existing hold remains.
+
+```lesson-quality
+{
+  "unit": "foundation-f05-test-planning:vi",
+  "mode": "lesson",
+  "candidate": "e51b90e509cb0f57fdc35b444a028d9adb503826",
+  "product": "1ce4b99a503e24e12e6c1312608ab3201eceefb5639aebfdec2f1f23ab86da78",
+  "source": "166c75a3553206a9fa32b23a047725a244aa328875f6152ae0e569b6df463e80",
+  "summary": "6de70dda8bb81472179b2c0f37722d04f1073fac1802784b3163e645b87a3efa",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/test-planning/": "801716c11d2701c64ba147d74ef84aa96264f023fcc88208b5e1d8b31bf87cf6",
+    "/en/learn/foundation/managing-test-activities/test-planning/": "801716c11d2701c64ba147d74ef84aa96264f023fcc88208b5e1d8b31bf87cf6"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52778208054/artifacts/18251697670",
+  "pdf": {
+    "result": "PASS",
+    "pages": 3,
+    "sha256": "6533815ab8fcca3a2d2e2fbd099b3033a6deaea074c59bd42173a05863401b93",
+    "observation": "Actual official browser-downloaded VI/v1 57936B, 3 A4 pages independently rasterized/visually inspected by AR06/07. Same actual CP06 local page rasters, readable Vietnamese, no clipping; p1→2 Entry bullet and p2→3 paragraph split, p3 four substantive lines incl nonmember500k AC plus both exact source URL annotations CTFL #page=47 and CTAL-TM #page=14, not blank or references-only. Nonmaterial pagination/reading effort, no page quota."
+  },
+  "producers": [
+    "f05_r1_design_ar02",
+    "f05_r1_author_ar03",
+    "f05_r1_visual_ar04",
+    "f05_r1_implementation_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_r1_education_ar06",
+      "result": "PASS",
+      "observation": "Actual independent corrected design PASS100 after RETRY95 for missing explicit mandatory scope and prior answer risk. Official exact source/render reviewed all visible four plan groups, entry and exit branches, explicit three priority required checks/oracle, concealed O1/O2/O3, contextual tester classification. Build confirmation before run, no prior exact exit conclusion, all three reserved clinic probes distinct and taught. No material learning gap."
+    },
+    "CP-04": {
+      "reviewer": "f05_r1_education_ar06",
+      "result": "PASS",
+      "observation": "Actual independent corrected source PASS100 after RETRY95.5 for explicit planning assumption and decision authority; exact 3+3 substitutions, MDX/Summary rehashed and official manifest/body/PDF reconciled. Explicit expected cancellation fixture arrival/revisit schedule, 2/3 scoped excerpt, decision-maker within permitted rules and mandatory requirements, coauthor story/AC at both horizons. Four actual independent closed-feedback exercises, correct status/fee/criteria distinctions, no unauthorized scope or reference change."
+    },
+    "CP-05": {
+      "reviewer": "f05_r1_education_ar06",
+      "result": "PASS",
+      "observation": "Actual independent native design PASS100; CP06 exact local learning-fit PASS98.5. Official 4 full pages and 16 revealed +2 focus PNGs and three A4 Summary pages inspected; four scoped plan cards stack at narrow and 2x2 desktop, meaningful entry/run/exit branches and compact actual 3-row evidence table. All exact density cues adjudicated, no answer/quota/representation workaround, only minor reading effort/whitespace."
+    },
+    "CP-06": {
+      "reviewer": "f05_r1_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent local technical readiness PASS20/20 browser contexts,80/80 individual disclosure suites with actual 320/390/1440 VI/EN keyboard light/dark and noJS real taps at 320/390 (inherited effective dark both prefs), exact source/body/runtime contracts and Chromium version parity verified to official source/merge. Card/table no pan, semantic branches [2,0,2], focus unobscured, AX state, sibling isolation/reload. Actual official fresh 16/16 disclosure states and both 320 first keyboard PASS; no shared contract change, no new live replay claimed."
+    },
+    "CP-08": {
+      "reviewer": "f05_r1_education_ar06",
+      "result": "PASS",
+      "observation": "Actual official exact educational PASS98.50/100: flow24.75/25, accuracy20/20, representation19.25/20, depth15/15, examples/transfer10/10, Summary9.5/10. Independently viewed all 4 full lesson,16 separate revealed,2 320 focus and 3 actual PDF rasters/links plus 4 structural overview. O1 diagnose two omissions then rationale/whom; O2 distinct entry + mandatory 3-row exit decision and scoped 2 executed/1 pass/1 fail/1 blocked, no fake completion, risk authority; O3 release/iteration contributions + coauthor observable AC. All three reserved clinic probes taught support, distinct, no empirical score/answer reveal. Optional Fresh learner NOT_SELECTED. No material finding; minor reading effort/card whitespace/PDF continuations."
+    },
+    "CP-09": {
+      "reviewer": "f05_r1_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent exact official artifact technical PASS: ZIP28 unique CRC-clean/27 refs verified, actual all26 PNGs and three Summary pages visually read, both exact body/source/summary/product raw head and tested merge, 7 shared contracts match prior CP06; prior actual independent20/20 and80/80 relevant browser suites retained on verified parity. Official actual 4×4 disclosures and2×320 first keyboard PASS, normal site212HTML/25461 local links and F05 Draft exclusion including Pagefind, Draft four overview contexts, both VI and EN fallback. PDF SHA6533815…3 A4 with both actual URI annotations, nonblank p3, no clipping; no real-device/Safari/hosted assertion. Native unit FAIL only absent independent receipt; official first run 5/7 aggregate FAIL retained, DB4/4 PASS. This receipt enables new exact CI, not retroactive CI PASS."
+    }
+  },
+  "density": {
+    "a9a5866f3553f1daa9dd87ba0694f1a8628c6e3a73d70741f3ed92941731b38f": {
+      "reviewer": "f05_r1_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical and independent AR06 educational concurrence on exact official VI full 1440 light /390 dark crops and local320: L58 count488 includes intro and four clearly titled static cards, 2x2 desktop and single column narrow, full width288/358, no panning/clipping or hidden text, honest VI fallback on EN. Minor vertical effort/desktop whitespace not material.",
+      "rationale": "Retain distinct scope/risks, method plus timing/fixture dependencies, responsibilities/reporting and schedule/constraint/assumption/criteria. Extra compression removes approved core conditions; another chart duplicates grouping; no representation or density quota."
+    },
+    "a3304222eb51abef0e55c21193486af56be48b83ab0a6f1d37116393ec230e10": {
+      "reviewer": "f05_r1_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical and independent AR06 educational concurrence on exact official EN full 1440 light /390 dark crops and local320: L58 count488 includes intro and four clearly titled static cards, 2x2 desktop and single column narrow, full width288/358, no panning/clipping or hidden text, honest VI fallback on EN. Minor vertical effort/desktop whitespace not material.",
+      "rationale": "Retain distinct scope/risks, method plus timing/fixture dependencies, responsibilities/reporting and schedule/constraint/assumption/criteria. Extra compression removes approved core conditions; another chart duplicates grouping; no representation or density quota."
+    },
+    "22eb6f509f3982a31870f5004be9e53b004160e23970beb0bccea6ad9cf47225": {
+      "reviewer": "f05_r1_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical and AR06 educational exact VI official revealed interaction2 1440/390 images: L153 count280 inside default-closed native feedback; compact 3-row evidence and prompt visible before reveal, four legible spaced paragraphs, full width 358 narrow, no obstruction or horizontal pan.",
+      "rationale": "Retain because each paragraph answers distinct reasoning: observed status oracle, scoped 2/3 and completion, concrete report and remaining uncertainty, policy-limited authority and stop decision. Removing qualification risks reintroducing corrected R1-02; no duplicate preanswer."
+    },
+    "b542ce94fceb9502f3600b29df6a81a57dca5a095cdde4c99d26c7eaf7f0a187": {
+      "reviewer": "f05_r1_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical and AR06 educational exact EN official revealed interaction2 1440/390 images: L153 count280 inside default-closed native feedback; compact 3-row evidence and prompt visible before reveal, four legible spaced paragraphs, full width 358 narrow, no obstruction or horizontal pan.",
+      "rationale": "Retain because each paragraph answers distinct reasoning: observed status oracle, scoped 2/3 and completion, concrete report and remaining uncertainty, policy-limited authority and stop decision. Removing qualification risks reintroducing corrected R1-02; no duplicate preanswer."
+    }
+  }
+}
+```
+
+Actual AR07 canonical Summary vs extracted official PDF independently normalized 980/980 whitespace words exactly equal in order, both URL annotations. Local CP06 compact receipt survived8198B SHA256 `c729693dd46479d024c9326e00e15d677dd35ed799feb4d69f297c1dfe644269`; original raw witness JSON did not survive cloud interruption, prior actual hash/return and exact parity preserved. Separate fixture artifact18251693047 metadata observed, not archive-inspected; fixture job SUCCESS.
