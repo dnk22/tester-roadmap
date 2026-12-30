@@ -47,106 +47,140 @@ Bạn nhận một danh sách có ba dòng: kiểm số lượng, phí giao hàn
 
 ## Từ danh sách ca đến kế hoạch
 
-Một **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi) có thể cho bạn biết nên dùng giỏ nào và nhìn vào đâu để kiểm phí. Nhưng đọc riêng ca đó, bạn chưa biết vì sao nhóm chọn kiểm phí trong đợt này, ai chuẩn bị giỏ hay kết quả cần được lưu ở đâu.
+Một **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi) cho bạn biết dùng giỏ nào và nhìn vào đâu để kiểm phí. Đọc riêng ca đó, bạn vẫn chưa biết vì sao nhóm chọn kiểm phí trong đợt này, ai chuẩn bị giỏ hay kết quả cần được lưu ở đâu.
 
-**Test Planning** (việc xác định mục tiêu và tổ chức công việc kiểm thử) bắt đầu từ mục tiêu, yêu cầu đã rõ, rủi ro và điều kiện làm việc của nhóm. Từ đó nhóm chọn phần việc có thể thực hiện với người, dữ liệu và thời gian hiện có. **Test Plan** (kế hoạch ghi lại phạm vi, cách kiểm và điều kiện thực hiện) giúp mọi người thống nhất những lựa chọn ấy trước khi làm và có chỗ để xem lại khi tình hình thay đổi.
+**Test Planning** (việc xác định mục tiêu và tổ chức công việc kiểm thử) giúp nhóm cân nhắc yêu cầu, rủi ro và những gì mình có thể làm. **Test Plan** (kế hoạch ghi lại phạm vi, cách kiểm và điều kiện thực hiện) giữ lại các quyết định đó để mọi người cùng làm theo và cập nhật khi tình hình thay đổi.
+
+**Test Strategy** (định hướng chung để đạt mục tiêu kiểm thử) có thể yêu cầu ưu tiên rủi ro lớn. **Test Approach** (cách kiểm phù hợp với mục tiêu và bối cảnh) cụ thể hóa định hướng ấy, chẳng hạn chọn kiểm thủ công theo các quy tắc tính phí. Kế hoạch ghi cách kiểm đó, ai thực hiện và thực hiện khi nào. Không nhất thiết phải có ba tài liệu riêng; nếu dự án cần làm khác định hướng đã có, nhóm ghi lý do.
 
 ### Kế hoạch kiểm thử checkout của Project B
 
-Project B là cửa hàng giả lập dùng để học. Nhóm muốn kiểm bước đặt hàng (checkout) trước khi bàn giao. Bảng dưới là kế hoạch mẫu cho một tester trên môi trường TEST, tức môi trường dành cho kiểm thử. Nhóm dùng các quy tắc checkout đã thống nhất làm **Test Basis** (thông tin làm căn cứ để xác định cần kiểm thử gì).
+Project B là cửa hàng giả lập đã dùng ở chương Phân tích và thiết kế kiểm thử. Nhóm muốn kiểm bước đặt hàng (checkout) trước buổi bàn giao, trên TEST, tức môi trường dành cho kiểm thử. **Test Basis** (thông tin làm căn cứ để xác định cần kiểm thử những gì) ở đây là các quy tắc đặt hàng đã thống nhất.
 
-Trên màn hình hẹp, bạn có thể cuộn ngang bảng để đọc trọn nội dung.
+<ConceptGrid>
+<ConceptCard title="Kiểm gì?" variant="compact">
 
-<div class="lc-table-scroll lc-table-scroll--matrix lc-table-scroll--matrix-compact" role="region" aria-label="Kế hoạch kiểm thử checkout của Project B, có thể cuộn ngang" tabIndex="0">
+Kiểm số lượng nguyên, phí giao hàng, trạng thái đơn và thời gian hiện phí trong thiết lập tham chiếu. Ưu tiên nguy cơ tính sai phí và xử lý sai trạng thái; không kết nối nhà cung cấp thanh toán thật.
 
-| Quyết định                       | Kế hoạch mẫu trước khi chạy                                                                                                                                                                                                                    |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mục tiêu và yêu cầu dùng để kiểm | Kiểm xem checkout có xử lý đúng số lượng, phí và trạng thái đơn theo các quy tắc đã thống nhất không. Khi nhận bản TEST, ghi mã bản phần mềm sẽ chạy.                                                                                          |
-| Phạm vi                          | Kiểm số lượng nguyên, phí ở màn hình xem lại, trạng thái đơn trong mô hình và thời gian hiện phí trong điều kiện tham chiếu. Không kiểm kết nối với nhà cung cấp thanh toán thật.                                                              |
-| Cách kiểm                        | Chạy tay: thử số lượng 0, 10 và 11; so phí theo nhóm khách và ngưỡng tiền hàng; thử các đường đi của đơn. Đo thời gian hiện phí riêng với thiết lập nêu dưới bảng.                                                                             |
-| Nguồn lực và dữ liệu             | Một tester. Cần chuẩn bị bản TEST, giỏ và đơn giả lập phù hợp rồi xác nhận chúng trước khi chạy. **Fixture** (dữ liệu kiểm thử chuẩn bị sẵn) cho ca hủy là một đơn riêng ở trạng thái Chờ thanh toán.                                          |
-| Lịch và việc phụ thuộc           | Trước buổi bàn giao, xác nhận bản chạy và dữ liệu, chạy các ca đủ điều kiện, rồi dành thời gian kiểm lại những chỗ cần xác nhận và tổng hợp kết quả. Nếu dùng lại cùng đơn, thao tác nhận hàng phải chờ thanh toán giả lập.                    |
-| Rủi ro và phối hợp               | Sai phí hoặc sai trạng thái đơn là rủi ro ở sản phẩm. Thiếu đơn riêng có thể làm chậm việc kiểm. Tester hỏi người chuẩn bị dữ liệu và báo cho nhóm phần có thể chưa đánh giá được.                                                             |
-| Bắt đầu                          | Xác nhận đúng bản chạy, yêu cầu rõ và dữ liệu, môi trường phù hợp với nhóm ca sắp chạy. Nhóm cho phép chạy phần đã sẵn sàng nếu phần đó không phụ thuộc vào việc còn thiếu.                                                                    |
-| Hoàn tất và báo lại              | Chạy các ca ưu tiên đã thống nhất, trong đó có ca phí và ca hủy. Lưu kết quả vào “Bảng kết quả checkout trên bản TEST”. Xử lý vướng mắc theo quy ước của nhóm và báo rõ phần chưa đánh giá cùng rủi ro còn lại cho người phụ trách quyết định. |
+</ConceptCard>
+<ConceptCard title="Kiểm bằng cách nào?" variant="compact">
 
-</div>
+Thao tác thủ công trên TEST, so kết quả quan sát với quy tắc đặt hàng. Để kiểm nhận hàng trên cùng đơn, trước hết phải thanh toán giả lập để đơn sang Đã thanh toán. Để kiểm đơn chuyển sang Đã hủy, dùng một **Fixture** (dữ liệu kiểm thử chuẩn bị sẵn): đơn riêng còn Chờ thanh toán.
 
-Dòng **Phạm vi** cho bạn biết không cần kết nối cổng thanh toán thật, dù danh sách có chữ “thanh toán”. Dòng **Lịch và việc phụ thuộc** thì cho thấy vì sao không thể tùy ý đổi chỗ hai việc trên cùng đơn: thao tác thanh toán giả lập đưa đơn từ Chờ thanh toán sang Đã thanh toán; thao tác nhận hàng mới đưa đơn đó đến Hoàn tất. Để kiểm đường hủy, nhóm cần đơn khác còn Chờ thanh toán; thao tác hủy đưa đơn ấy đến Đã hủy. Với ba thao tác đó, nếu thực hiện ở trạng thái mà mô hình không cho phép, hệ thống mẫu phải từ chối và giữ nguyên trạng thái đơn.
+Đo thời gian hiện phí riêng: dùng giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng, chưa mở màn hình xem lại và chưa xác nhận đơn. Dùng dữ liệu, môi trường, phiên làm việc và cấu hình trình duyệt tham chiếu đã chốt, không tạo thêm tải. Từ lúc mở màn hình xem lại đến lúc thấy phí phải **không quá 2 giây** trong thiết lập này.
 
-Nhóm chọn 0, 10 và 11 vì quy tắc nhận số lượng nguyên từ 1 đến 10, gồm cả hai đầu: 10 được chấp nhận, 0 và 11 bị từ chối. Bài này không xét ô trống, chữ hay số lượng không nguyên.
+</ConceptCard>
+<ConceptCard title="Ai làm, cần gì?" variant="compact">
 
-Trong quy tắc phí giao hàng, tiền hàng trước phí là số nguyên không âm tính theo nghìn đồng. Thành viên **hoặc** khách có tiền hàng từ 500.000 đồng trở lên được miễn phí; các trường hợp còn lại trả 30.000 đồng. Phí phải hiện ở màn hình xem lại trước khi xác nhận đơn. Khi được miễn, số phí cộng vào tiền hàng là 0. Những ý tưởng như bấm gửi lặp hoặc mở lại dữ liệu cũ chỉ gợi hướng tìm hiểu; bài không đặt thêm quy tắc đúng sai cho chúng.
+Nhóm giao việc kiểm thử cho một tester không viết phần mã checkout để có thêm góc nhìn độc lập. Người phụ trách bản chạy cung cấp đúng phiên bản; người chuẩn bị dữ liệu cấp giỏ và đơn giả lập. Tester lưu mã bản chạy và kết quả vào “Bảng kết quả checkout trên bản TEST”, báo ngay cho người có thể gỡ vướng và cập nhật nhóm nếu lịch bị ảnh hưởng.
 
-Để xét **thời gian hiện phí**, nhóm dùng một giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng, chưa mở màn hình xem lại và chưa xác nhận đơn. Nhóm dùng dữ liệu, môi trường, phiên làm việc và cấu hình trình duyệt tham chiếu đã chốt, không tạo thêm tải. Tính từ lúc mở màn hình xem lại đến lúc nhìn thấy phí, kết quả mong đợi là **không quá 2 giây**, gồm cả đúng 2 giây. Đây là tiêu chí của tình huống tham chiếu, chưa phải số đo hay cam kết cho môi trường khác.
+</ConceptCard>
+<ConceptCard title="Khi nào bắt đầu và chốt?" variant="compact">
 
-Khi cần phân biệt ba thuật ngữ, **Test Strategy** (định hướng chung để đạt mục tiêu kiểm thử) giúp nhóm chọn **Test Approach** (cách kiểm phù hợp, chẳng hạn chọn loại kiểm thử và kỹ thuật). Kế hoạch đưa cách kiểm đó vào phạm vi, nguồn lực, lịch và điều kiện cụ thể. Không nhất thiết phải có ba tài liệu riêng. Nếu cần làm khác định hướng sẵn có, nhóm ghi vì sao. Chẳng hạn, khi không còn môi trường tham chiếu để đo thời gian hiện phí, nhóm phải xem lại phần việc và thống nhất cách xử lý; một số đo ở môi trường khác không tự thay thế được.
+Trước giờ bàn giao, trong thời gian và ngân sách đã dành cho một tester, chạy trước các ca phí và hủy, chừa thời gian kiểm lại và tổng hợp. Chỉ chạy khi đã xác nhận đúng bản, yêu cầu đủ rõ, môi trường và dữ liệu phù hợp. Nếu thiếu điều kiện, chỉ chạy phần độc lập đã sẵn sàng khi nhóm đồng ý.
+
+Kế hoạch giả định đơn riêng dùng để kiểm hủy sẽ có trước giờ bắt đầu. Nếu đơn chưa có lúc đó, nhóm cần xem lại lịch chạy ca hủy và phần việc có thể làm trong buổi.
+
+Theo dõi số ca ưu tiên đã chạy trên tổng số ca ưu tiên đã chọn. Để chốt hoàn tất, cần có bằng chứng đã chạy các ca ưu tiên bắt buộc, xử lý vướng mắc cản trở theo quy ước và báo phần chưa đánh giá cùng rủi ro còn lại cho người có quyền quyết định.
+
+</ConceptCard>
+</ConceptGrid>
+
+### Bạn sẽ hỏi gì về kế hoạch này?
+
+Bạn nhận được đoạn trích sau về buổi kiểm số lượng. Nhóm đã thống nhất nhận số nguyên từ 1 đến 10, gồm cả hai đầu.
+
+> Một tester mở trang đặt hàng trên TEST và thử nhập 0, 10 rồi 11. Người chuẩn bị dữ liệu cấp một giỏ giả lập. Tester ghi giá trị đã nhập, điều mong đợi và điều quan sát vào bảng kết quả cuối buổi.
+
+**Bạn muốn bổ sung hai thông tin nào về việc chuẩn bị và báo vướng? Với mỗi thông tin, nếu thiếu thì có thể gặp vấn đề gì và bạn cần hỏi ai?**
+
+<details>
+  <summary>Gợi ý rà soát bản nháp</summary>
+
+- **Cách xác nhận phiên bản trước khi chạy.** “Trên TEST” nói nơi kiểm, chưa cho biết bạn đang kiểm bản nào. Kế hoạch không cần có sẵn mã phiên bản, nhưng cần nêu cách xác nhận đúng bản với người cung cấp trước khi chạy và ghi mã vào kết quả. Nếu chạy nhầm, nhóm có thể dùng kết quả của bản cũ để đánh giá bản mới.
+- **Người nhận tin và lúc cần báo vướng.** Bảng cuối buổi là nơi lưu kết quả, không thay cho việc báo khi đang bị chặn. Chẳng hạn, nếu giỏ chưa có lúc cần chạy, hãy hỏi người chuẩn bị dữ liệu khi nào có thể cấp và báo người phụ trách buổi kiểm nếu việc chờ làm trễ lịch. Đợi đến cuối buổi mới báo thì nhóm ít thời gian để đổi cách làm.
+
+</details>
 
 ## Khi nào bắt đầu được, khi nào coi là xong?
 
-Xét việc **chạy nhóm ca checkout trên bản TEST đã thống nhất**. **Entry Criteria** (điều kiện cần có để bắt đầu việc kiểm thử đang xét) trả lời câu hỏi “Đã có những thứ cần để chạy chưa?”. Điều kiện có thể áp dụng cho cả buổi hoặc chỉ cho nhóm ca cần dữ liệu và thiết lập riêng. **Exit Criteria** (điều cần đạt để coi việc kiểm thử ấy là hoàn tất) trả lời câu hỏi khác: “Kết quả đang có cho thấy nhóm đã làm đủ phần đã thống nhất chưa?”. Mỗi hoạt động, cấp độ và mục tiêu kiểm thử có thể cần những điều kiện khác nhau.
+Xét việc chạy các ca checkout trên bản TEST đã thống nhất. **Entry Criteria** (điều kiện cần có để bắt đầu việc kiểm thử đang xét) có thể khác nhau giữa ca kiểm phí và ca hủy vì hai ca cần dữ liệu khác nhau. **Exit Criteria** (điều cần đạt để coi việc kiểm thử ấy là hoàn tất) được xét trên phần việc đã thống nhất, không phải chỉ trên một ca dễ chạy. Nhóm có thể dùng những điều kiện khác cho hoạt động hoặc mục tiêu khác.
 
-Chẳng hạn, nhóm có thể yêu cầu bản chạy vượt qua bước kiểm tra sơ bộ trước khi bắt đầu, hoặc đặt giới hạn về số lỗi còn mở làm một trong các điều kiện hoàn tất. Những điều kiện đó tùy vào thỏa thuận của từng nhóm.
+**Acceptance Criteria** (điều kiện tính năng cần đáp ứng để được chấp nhận) lại nói về sản phẩm. Chẳng hạn, người mua phải thấy phí ở màn hình xem lại trước khi xác nhận đơn. Trước khi chạy, nhóm cần có tiêu chí đủ rõ để so. Khi chạy, tester mới tìm được bằng chứng xem tính năng có đáp ứng tiêu chí ấy không.
 
-**Acceptance Criteria** (điều kiện tính năng cần đáp ứng để được chấp nhận) nói về hành vi của sản phẩm, chẳng hạn người mua thấy phí trước khi xác nhận. Nhóm có thể yêu cầu tiêu chí này đã rõ, được thống nhất và kiểm tra được trước khi chạy. Có tiêu chí để so chưa chứng minh tính năng đã đáp ứng nó, cũng chưa chứng minh công việc kiểm thử đã xong.
+1. **Trước khi chạy: đã đủ điều kiện chưa?**
+   - **Đủ:** Bắt đầu nhóm ca đã sẵn sàng.
+   - **Thiếu:** Hỏi người có thể gỡ vướng và kiểm tra lại điều kiện. Chỉ làm phần độc lập đã sẵn sàng nếu nhóm đã đồng ý.
+2. **Khi chạy: điều quan sát được có khớp với quy tắc không?** So **Actual Result** (kết quả quan sát được khi thực hiện kiểm thử) với **Expected Result** (kết quả mong đợi theo quy tắc). Một dòng chỉ ghi điều mong đợi chưa cho thấy ca đã chạy.
+3. **Khi chốt: đã đáp ứng điều kiện hoàn tất chưa?**
+   - **Đã đáp ứng:** Ghi nhận hoàn tất kiểm thử. Đó không phải là phê duyệt phát hành.
+   - **Chưa đáp ứng:** Tiếp tục phần còn thiếu nếu có thể. Nếu phải dừng, ghi rõ điều kiện chưa đạt và chuyển phần chưa kiểm cùng rủi ro cho người có quyền quyết định.
 
 ### Đến giờ bắt đầu
 
-Đã đến giờ bắt đầu buổi kiểm thử. Nhóm đã xác nhận đúng bản TEST và môi trường phù hợp đã sẵn sàng để kiểm cách tính phí và việc hiển thị phí trước khi xác nhận đơn. Giỏ hợp lệ có đủ dữ liệu tiền hàng và tư cách thành viên; các quy tắc cần dùng đã được làm rõ và thống nhất. Nhóm chưa có đơn riêng đang Chờ thanh toán để kiểm hủy.
+Đã đến giờ bắt đầu buổi kiểm thử. Nhóm đã xác nhận đúng bản TEST và môi trường phù hợp để kiểm cách tính phí và việc hiển thị phí trước khi xác nhận đơn. Giỏ hợp lệ có đủ dữ liệu tiền hàng và tư cách thành viên; các quy tắc cần dùng đã được thống nhất. Nhóm chưa có đơn riêng đang Chờ thanh toán để kiểm hủy.
 
 Câu hỏi dưới đây chỉ xét ca tính và hiển thị phí cùng ca hủy. Nhóm chưa xác nhận thiết lập tham chiếu để đo thời gian hiện phí.
 
-**Trong hai ca đang xét, theo kế hoạch trên, bạn có thể bắt đầu ca nào lúc này? Vì sao?** Nghĩ câu trả lời trước khi mở phần đối chiếu.
+**Trong hai ca đang xét, theo kế hoạch trên, bạn có thể bắt đầu ca nào lúc này? Vì sao?**
 
 <details>
-  <summary>Đối chiếu với kế hoạch</summary>
+  <summary>Đối chiếu lựa chọn khi bắt đầu</summary>
 
-Bạn có thể bắt đầu ca kiểm cách tính và hiển thị phí: bản chạy, môi trường, giỏ và các quy tắc cần dùng đều đã được xác nhận. Ca này không cần đơn dành cho việc kiểm hủy, và kế hoạch cho phép chạy phần độc lập đã sẵn sàng. Ca hủy phải chờ vì chưa có đơn riêng ở đúng trạng thái. Đến giờ bắt đầu không làm dữ liệu xuất hiện.
+Bạn có thể bắt đầu ca kiểm cách tính và hiển thị phí. Bản chạy, môi trường, giỏ và quy tắc đều đã được xác nhận. Ca phí không cần đơn dành cho ca hủy, và kế hoạch cho phép chạy phần độc lập đã sẵn sàng. Ca đo thời gian hiện phí vẫn cần xác nhận thiết lập riêng.
 
-Điều đó không có nghĩa là ca đo thời gian hiện phí cũng đã sẵn sàng; phải xác nhận riêng thiết lập tham chiếu của ca đo.
-
-Ở dòng ca hủy trong “Bảng kết quả checkout trên bản TEST”, bạn có thể ghi: “Chưa chạy vì thiếu đơn riêng ở trạng thái Chờ thanh toán”. Hỏi người chuẩn bị dữ liệu để có đơn phù hợp. Chưa quan sát thao tác hủy thì chưa thể kết luận phần mềm đã xử lý sai. Nếu đến cuối buổi ca hủy bắt buộc vẫn chưa chạy, nhóm vẫn chưa đạt điều kiện đã chạy đủ dù đã ghi lý do.
-
-Nếu một nhóm khác quy định phải có đủ dữ liệu của cả buổi mới được bắt đầu, lựa chọn sẽ khác. Khi đó, báo phần còn thiếu và cùng nhóm xem lại kế hoạch thay vì tự cho phép chạy một phần.
+Ở dòng ca hủy trong “Bảng kết quả checkout trên bản TEST”, ghi “Chưa chạy vì thiếu đơn riêng còn Chờ thanh toán” và hỏi người chuẩn bị dữ liệu. Chưa quan sát thao tác hủy thì chưa kết luận phần mềm xử lý sai.
 
 </details>
 
 ### Đọc kết quả để xét điều kiện hoàn tất
 
-Bây giờ xét một ví dụ riêng về cách đọc bảng kết quả. Với giỏ 499.000 đồng của khách không phải thành viên, ca phí yêu cầu mở màn hình xem lại trên bản TEST đã xác định, trước khi xác nhận đơn. **Expected Result** (kết quả mong đợi theo quy tắc) là nhìn thấy phí 30.000 đồng ngay tại bước đó, vì khách không thuộc diện miễn. Cùng một dòng của “Bảng kết quả checkout trên bản TEST” có thể ở hai dạng sau:
+Đến giờ phải dừng theo lịch. Bảng dưới là **trích đoạn kết quả giả lập**, gồm ba ca ưu tiên mà nhóm yêu cầu phải chạy. Để ghi nhận hoàn tất, nhóm cần bằng chứng đã chạy cả ba ca, xử lý vấn đề cản trở theo quy ước và báo phần chưa đánh giá cùng rủi ro còn lại.
 
-| Dòng ca phí có gì?                                                                                                              | Đọc được điều gì?                                                                                          |
-| ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Ghi ca dự kiến và phí mong đợi; ô quan sát và kết quả thực hiện để trống.                                                       | Bạn biết nhóm định kiểm gì, chưa có dấu hiệu ca đã được thực hiện.                                         |
-| Ghi mã bản đã chạy, tiền hàng, tư cách thành viên, phí nhìn thấy ở bước xem lại trước xác nhận và trạng thái sau khi đối chiếu. | Bạn có thể kiểm tra ca đã được thực hiện trong đúng tình huống chưa và kết quả có khớp với mong đợi không. |
+Quy tắc phí: **thành viên hoặc khách có tiền hàng từ 500.000 đồng trở lên** được miễn phí. Các trường hợp còn lại trả 30.000 đồng. Hai dòng phí ghi điều tester thấy ở màn hình xem lại trước khi xác nhận đơn, trên bản TEST đã xác nhận.
 
-Đây là hai cách điền giả định, không phải hai kết quả đã quan sát. Khi có **Actual Result** (kết quả quan sát được khi thực hiện kiểm thử), bạn mới so được với mức phí mong đợi. Một dòng có bằng chứng thực hiện giúp xét riêng ca đó, nhưng không đủ để chốt cả buổi.
+| Ca đã chọn                                | Điều ghi nhận                      |
+| ----------------------------------------- | ---------------------------------- |
+| TC04: Thành viên, 499.000 đồng            | Hiện phí 0 đồng.                   |
+| TC05: Không phải thành viên, 499.000 đồng | Hiện phí 0 đồng.                   |
+| TC09: Hủy đơn còn Chờ thanh toán          | Thiếu đơn riêng; chưa có quan sát. |
 
-Theo kế hoạch mẫu, mỗi ca ưu tiên đã thống nhất phải có bằng chứng thực hiện. Nhóm còn phải xử lý các vướng mắc cản trở theo quy ước và báo rõ phần chưa đánh giá, rủi ro còn lại. Ghi lý do vì sao một ca bắt buộc chưa chạy là thông tin cần thiết, nhưng không biến ca đó thành ca đã chạy. Ngược lại, “đã chạy đủ” không có nghĩa “tất cả đều đạt”: một lỗi có thể còn mở nếu quy ước xếp nó vào loại không cản trở việc hoàn tất và rủi ro đã được xem xét.
+**Ca nào đã chạy và ca nào đạt? Nhóm đã đủ điều kiện để ghi hoàn tất chưa? Bạn sẽ báo điều gì và cho ai?**
 
-Hết thời gian hoặc ngân sách có thể buộc nhóm dừng kiểm thử dù điều kiện hoàn tất chưa đạt. Tester nói rõ điều gì chưa được kiểm, rủi ro khi đi tiếp và việc kiểm thêm có thể làm rõ điều gì. Người có trách nhiệm quyết định mới có thể cân nhắc và chấp nhận rủi ro khi quy định cho phép. Quyết định đi tiếp không làm các kiểm tra còn thiếu trở thành đã thực hiện, không bỏ qua yêu cầu bắt buộc và không phải quyết định phát hành của riêng tester.
+<details>
+  <summary>Đối chiếu nhận định cuối buổi</summary>
+
+TC04 đã chạy và **Pass** (đạt): phí 0 đồng đúng với giỏ thành viên. TC05 cũng đã chạy nhưng **Fail** (không đạt): khách không phải thành viên và chưa tới ngưỡng miễn phí, nên đáng ra phải thấy 30.000 đồng. TC09 là **Blocked** (bị chặn trước khi chạy trong ví dụ này): thiếu đơn riêng nên chưa biết sản phẩm xử lý hủy ra sao.
+
+Trong trích đoạn này, 2/3 ca đã chạy, gồm một ca đạt và một ca không đạt. Dù lỗi phí sau đó được xử lý ra sao, nhóm vẫn chưa đạt điều kiện hoàn tất khi chưa có bằng chứng đã chạy ca hủy bắt buộc. “Đã chạy đủ” cũng không có nghĩa mọi ca đều đạt; việc còn lỗi có cản trở hoàn tất hay không tùy quy ước đã chốt.
+
+Ghi “Dừng theo lịch, chưa đạt điều kiện hoàn tất”. Báo lỗi tính thiếu phí và phần hủy chưa được kiểm cho người có quyền quyết định. Người đó cần biết nếu đi tiếp thì vẫn chưa rõ khách có hủy được đơn đang Chờ thanh toán hay không.
+
+Kế hoạch khác có thể quy định mốc thời gian hoặc ngân sách là một tiêu chí để kết thúc. Ở đây, lịch buộc nhóm dừng và báo điều kiện còn thiếu. Người có quyền quyết định có thể cân nhắc lùi thời điểm bàn giao để kiểm thêm hoặc chấp nhận rủi ro để đi tiếp, nhưng chỉ trong phạm vi quy định cho phép. Chấp nhận rủi ro không cho phép bỏ qua yêu cầu bắt buộc, không biến ca chưa chạy thành Pass và không thay cho phê duyệt phát hành.
+
+</details>
 
 ## Tester góp gì trước khi có kết quả?
 
-Nhiều thông tin trong kế hoạch đến từ việc tester trao đổi với nhóm từ sớm. Lấy cùng nhu cầu của Project B: người mua muốn thấy phí giao hàng trước khi quyết định xác nhận. Bạn sẽ góp ý khác nhau tùy nhóm đang bàn về cả đợt phát hành hay một phần việc trong vòng làm việc sắp tới.
+“Người mua muốn biết phí giao hàng để quyết định có đặt đơn hay không” là một **User Story** (mô tả ngắn điều người dùng cần và lý do). Câu ấy chưa nói phí phải hiện ngay ở giỏ hay ở màn hình xem lại. Tester có thể hỏi cần dùng giỏ nào, phải nhìn ở bước nào và mức phí nào là đúng. Khi trả lời được những câu đó, nhóm có cơ sở để kiểm tra yêu cầu. Đó là **Testability** (mức độ có thể kiểm thử được): ở đây, nhóm cần chuẩn bị được dữ liệu và quan sát được kết quả để so.
 
-**Tester góp gì với việc hiển thị phí?**
+Tester cùng người phụ trách nghiệp vụ và người phát triển làm rõ User Story rồi viết Acceptance Criteria, thay vì chờ nhận yêu cầu đã chốt. Khi bàn cả đợt phát hành, tester góp ý về phạm vi, rủi ro, cách kiểm, công kiểm thử và những việc cần có trước. Khi chuẩn bị một vòng làm việc, tester đi sâu vào phần đã chọn: làm rõ tiêu chí tính năng, chia việc kiểm thử, chuẩn bị dữ liệu và ước lượng từng việc. Rủi ro, tiêu chí và ước lượng có thể được bàn ở cả hai thời điểm; khác nhau ở phạm vi và mức chi tiết.
 
-<ConceptGrid>
-<ConceptCard title="Lập kế hoạch đợt phát hành" variant="compact">
+### Hai cuộc trao đổi về cùng một đợt
 
-Giúp làm rõ hành vi cần có trong cả đợt: thấy phí ở bước nào, có kiểm kết nối thanh toán thật không. Nêu rủi ro tính sai phí, nhu cầu về môi trường TEST và ước lượng công kiểm thử cho từng phần việc đang được cân nhắc.
+- **A.** Nhóm đang cân nhắc đưa cả quy tắc phí và luồng trạng thái đơn vào đợt bàn giao sắp tới. Nhóm chưa chốt phạm vi hay cách kiểm chung.
+- **B.** Nhóm đã chọn phần phí cho vòng làm việc tới. Nhóm đang bàn dùng giỏ hợp lệ của khách không phải thành viên, tiền hàng đúng 500.000 đồng.
 
-</ConceptCard>
+**Cuộc nào đang lập kế hoạch cho đợt phát hành, cuộc nào cho vòng làm việc? Nếu bạn là tester, hãy nêu một góp ý cho A và đề xuất một tiêu chí có thể kiểm được cho giỏ ở B.**
 
-<ConceptCard title="Lập kế hoạch vòng làm việc" variant="compact">
+<details>
+  <summary>Đối chiếu góp ý của tester</summary>
 
-Nếu nhóm chọn phần hiển thị phí, chia việc thành chuẩn bị giỏ, viết ca, chạy và ghi kết quả. Chọn giỏ của khách thành viên và khách không phải thành viên, với tiền hàng quanh ngưỡng 500.000 đồng. Hỏi ai chuẩn bị dữ liệu và thiết lập đo nếu phần việc có kiểm thời gian. Góp ý ước lượng theo từng việc cụ thể.
+**A là lập kế hoạch đợt phát hành.** Bạn có thể nêu nguy cơ tính sai phí hoặc xử lý sai trạng thái, ước lượng công kiểm hai phần và nói trước rằng luồng hủy cần đơn riêng. Nhóm dùng các thông tin đó để chọn phạm vi và cách kiểm trong cả đợt.
 
-</ConceptCard>
-</ConceptGrid>
+**B là lập kế hoạch vòng làm việc.** Cùng nhóm viết một tiêu chí cụ thể: “Với giỏ hợp lệ của khách không phải thành viên có tiền hàng đúng 500.000 đồng, khi mở màn hình xem lại trước khi xác nhận đơn, phí giao hàng phải hiện là 0 đồng.” Giỏ này đủ điều kiện miễn phí theo ngưỡng dù khách không phải thành viên. Từ tiêu chí đó, bạn có thể tách việc chuẩn bị giỏ, viết ca, chạy và ghi kết quả để cùng nhóm ước lượng.
 
-Bạn có thể nêu rủi ro và góp ý ước lượng ở cả hai thời điểm. Khác biệt nằm ở quyết định của nhóm: ở đợt phát hành, nhóm cân nhắc những phần nào nên làm và cần chuẩn bị gì ở quy mô rộng hơn. Khi một phần đã được chọn cho vòng làm việc, nhóm mới tách nhỏ để biết ai cần chuẩn bị gì và có thể kiểm ra sao.
+</details>
 
 <LearningBlock
   id="f05-01-takeaways"
@@ -155,8 +189,8 @@ Bạn có thể nêu rủi ro và góp ý ước lượng ở cả hai thời đ
   label="Nhớ để áp dụng"
 >
 
-- Một kế hoạch nối mục tiêu với phần việc khả thi: kiểm gì, không kiểm gì, cần chuẩn bị gì và sẽ dùng kết quả nào để đánh giá.
-- Có đủ điều kiện để bắt đầu, có bằng chứng đã kiểm và thấy tính năng làm đúng là ba nhận định khác nhau.
-- Tester giúp nhóm thấy rủi ro và việc cần chuẩn bị từ lúc chọn phạm vi phát hành đến khi chia nhỏ phần việc sắp làm.
+- Danh sách ca cho biết từng việc cần kiểm. Kế hoạch cho biết vì sao chọn những việc ấy và nhóm cần phối hợp thế nào để làm được.
+- Đủ điều kiện bắt đầu, ca có kết quả đạt và cả phần kiểm thử đã hoàn tất là ba kết luận khác nhau.
+- Tester giúp nhóm chọn việc có ích trên cả đợt phát hành và biến yêu cầu đã chọn thành việc có thể kiểm trong từng vòng làm việc.
 
 </LearningBlock>
