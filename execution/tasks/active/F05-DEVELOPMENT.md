@@ -151,3 +151,111 @@ AR07 independently verified exact formatted UI artifact f7e00bb…/product ae7e1
 Actual final local native gate JSON SHA256 `8d2b2fa4c3c58d2447b627ceb4f52f345a2a02ea8aefa39efa47aedc08789f1c`:4/4 lesson +2/2 actual320+4/4 minimal parent overview, zero route issues, VI/EN fallback/noindex, one real .01 link, lesson body digest both shells `edc19327c189a233bf9d39fb649a13f144ba4fcafcf044a101f6324d2e85939a` identical earlier keyboard/touch/print witness; six diagnostics (2 locales×474/258/268) OPEN; overall native FAIL only missing bound independent CP-QG07/08 evidence, not acceptance or waiver. Actual final format/lint0/PDF validation69/static build212 HTML25,461 links/images, normal excludes both Draft routes and Summary resource. Formatted unaffected lesson supplementary browser report SHA256 `b96fb8d352cf8743afae696a1526cc7054a095d0da0ec1a860bb898a8b8d5aff`:8/8 320/390/768/1024/1440,2/2 keyboard local pan/focus2px,2/2 actual noJS CDP touch max226/156, disclosure closed→open→closed/reload hidden, no outer overflow, cards stack mobile/side-by-side≥768; actual four 6-page A4 article PDFs VI light/EN dark noJS closed/open, closed p6 only draft Knowledge Check unavailable shell (no invented Quiz), answer/timing absent closed and present open, plan p2 and cards p5 legible. Distinct actual UI Summary final two A4 pages53,864B SHA256 `5240c58c34f571edc7c4ea5a6072da7b7f2cf14cf0a5b35573a780092a11677f`, producer visually inspected both pages, whole content/links/footer2/2, no blank tail/glyph loss, separate Node2 A4. Independent exact technical/educational verification and CI artifact binding still pending; no self-approval. No other F05 lesson, Quiz/Practice, public data or release.
 
 Actual **F05-CP08-R0-AR06** and **F05-CP09-R0-AR07** independent nonauthors dispatched concurrently after frozen local candidate, exact product/pair/local actual artifacts and all scoped receipts. AR06 actual three outcomes/voice/Summary and six exact diagnostics, optional Fresh-context diagnostic under current policy; AR07 actual scoped P2 closure, responsive/keyboard/touch/noJS/native PDF and exact body parity applicability. Final official exact CI artifact bindings required; current machine gate fail-closed awaiting required evidence. Root mechanical source transfer into content/f05 only, Draft PR for official evidence; no module-level Ready, no PO expansion, no automatic publication/merge. Actual models requested Sol Ultra, observed UNKNOWN. Preserve all prior material and formatting corrections and historical fail results.
+
+### Exact PR #147 independent educational/technical pilot evidence and native receipt
+
+Actual [Draft PR #147](https://github.com/dnk22/tester-roadmap/pull/147) source head `75dc896d631f01d60b4ff0fc9513b443e1b01fde` base adac9f963e72bdbcdaf0c4887d874675504fa842, tested merge `ee0a3721a697de41f5750bda029ba13e11347b93`, product31d61679…; root remote exact source blob readback all3 matched authorized local bytes, metadata-only record appended. Actual [first candidate CI 52737835486](https://github.com/dnk22/tester-roadmap/actions/runs/52737835486) scope, fixture, normal-site, content/PDF fixtures, website-regression SUCCESS; candidate/validate FAILURE because native missing independent binding (actual official JSON), no retroactive PASS. [Database CI 52737835369](https://github.com/dnk22/tester-roadmap/actions/runs/52737835369) verify0/11/12 SUCCESS, browser pending at this observation (reverify exact actual conclusion). Actual authorized [candidate artifact](https://github.com/dnk22/tester-roadmap/actions/runs/52737835486/artifacts/18236115225)3,604,768B SHA2560f1f7a1470b76cf4801ed9b0d900e9016ec00fd25c77b64c715ece8404d021c0, native manifest cfc5de90774219dc1deb44983dce5a5cd25c9413741288ea68eab0e87cb53d8f,16 unique CRC-clean entries/15 actual references. Exact source/summary/parent tested merge fetch and product hashes independently matched local, but all15 official PNG/PDF byte hashes differ from local due to CI rasterization/download (no pixel equality claim); exact two body hashes equal, visual parity independently inspected actual images, actual official browser PDF53,864B SHA256f5812346f7f1c46022f5fcc2df4fce37d483dcc86da72d9fb5a6de0fa8321d71,2 A4 pages. Artifact expiry2027-03-30T11:11:28Z. Local runtime workspace replacement occurred after some prior local evidence observations; no claim all earlier scratch files remain accessible. Actual historical hash/return evidence preserved here, official evidence separately authoritative.
+
+- **CP08 expert independent AR06 PASS99.10/100** contributions24.50/20/19.60/15/10/10. Actual local and official exact candidate independently reviewed, all three reserved clinic outcome mappings supported by actual teaching, not empirical score; actual four whole VI/EN desktop/mobile pages, four revealed states, both320 focus and both real A4 Summary pages visually inspected; exact first reference label shortened only, both URLs present, all core teaching preserved. No answer leakage, correct functional readiness/timing exclusion, missing-cancellation log, accountable risk decision. Native all six density exact IDs independently retained with concrete observation/rationale, no blanket waiver. Actual CP03/04/05 applicability and CP08 expert PASS, combined local+official independently readback receipt15,697 B SHA256 `d5c4e7246e40d667ccd4c3609e5319ec73398cbe4392318f7503fc5df7867615`. Optional Fresh-context learner NOT_SELECTED under pinned OPT03 (no distinct empirical question warranted; no fabricated learner/score/isolation). No material educational finding; limited mobile scroll/read effort.
+- **CP09 technical independent AR07 PASS pilot only**, actual official artifact all 14 images +2 PDF pages viewed and15/15 references checked, exact native source/body, no new component or shared contract, actual prior CP06 R1 independent P2 closure, CP07 technical implementation and CP09 final observations below. Actual local selective independent VI320-light keyboard named table max226px and native disclosure/reload hidden, EN noJS independent replay NOT_VERIFIED (first hit fixed header; corrected attempt lost exec transport); earlier actual producer noJS touch same body evidence reviewed, no own touch PASS claim. Official native guard exercised JS-disabled disclosure independently; no physical device/Safari/screen reader/Hosted assertions. Distinct local formatted supplemental article print metadata/hash/text extracted before workspace replacement; closed p6 inherited Draft Knowledge Check unavailable, not blank Summary or lesson defect; no claim full supplemental article raster visual inspection. Prior CP06 article prototype p5/6 actual visual separate. Actual Summary pagination P2 closed official two-page PDF, both actual pages raster-inspected and correct URL annotations, current exact density independently judged jointly. No unresolved material technical finding in authorized pilot. No full module QA/PO/deploy/publication claim.
+
+The following single native machine receipt mechanically assembles actual separate nonauthor decisions above, all source/product/render and official artifact bindings; no Mít-created verdict, no gate waiver. Re-run official CI on exact evidence-only successor, then verify exact actual candidate and artifact applicability; keep PR Draft, F05.02–09 HOLD. Independent pilot-level AR08 review/evidence reconciliation still required before asking PO for expansion; full module final review/ER06 not implied.
+
+```lesson-quality
+{
+  "unit": "foundation-f05-test-planning:vi",
+  "mode": "lesson",
+  "candidate": "75dc896d631f01d60b4ff0fc9513b443e1b01fde",
+  "product": "31d616792184293fba6d91e47fbf24563958fd8b8aa9ad06234e58a6a7d9aadb",
+  "source": "5e1bd551e93a6dc0ab215906b493135468c7b216cf7bb05f5bb42d2f1f094d3c",
+  "summary": "649bc62ac9c5f855bd5b2c21141f9cffc571a147ab8c903163c4311de49b5686",
+  "rendered": {
+    "/learn/foundation/managing-test-activities/test-planning/": "edc19327c189a233bf9d39fb649a13f144ba4fcafcf044a101f6324d2e85939a",
+    "/en/learn/foundation/managing-test-activities/test-planning/": "edc19327c189a233bf9d39fb649a13f144ba4fcafcf044a101f6324d2e85939a"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52737835486/artifacts/18236115225",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "f5812346f7f1c46022f5fcc2df4fce37d483dcc86da72d9fb5a6de0fa8321d71",
+    "observation": "Actual official browser-downloaded 53,864B A4 VI/v1, both pages independently rasterized and visually inspected by AR06/AR07; page1 hierarchy/core knowledge, page2 full worked two-column evidence table and both exact URL annotations, legible embedded Vietnamese font, header/footer1/2+2/2; within page bounds, no blank tail or missing content. Earlier P2 closed."
+  },
+  "producers": [
+    "f05_cp01_ar01",
+    "f05_cp03_ar02",
+    "f05_cp04_ar03",
+    "f05_cp05_ar04",
+    "f05_cp07_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "f05_cp02_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP03 R1 design PASS100 after R0 concealment finding correction; official exact source and actual full-page/reveal screenshots reviewed against frozen design. All O1–3 retained, visible annotated authentic plan, correct functional readiness and separate timing condition, clinic reserved transfer distinct. R1 revised native plan/cards independently educationally reverified; no material learner gap. Historical R0 RETRY preserved."
+    },
+    "CP-04": {
+      "reviewer": "f05_cp02_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP04 R1 authoring PASS100 after hidden condition correction; official exact source/summary reconciled to frozen local, scoped Prettier table spacing semantically identical, one exact reference-label shortening only with same URLs and teaching. Official source and actual whole render/2-page Summary inspected, no loss of approved outcomes, factual accuracy or learner-facing meaning."
+    },
+    "CP-05": {
+      "reviewer": "f05_cp02_ar06",
+      "result": "PASS",
+      "observation": "Actual independent CP05 design PASS100; CP06 R1 affected learning-fit PASS after 320-word-fragment issue, current official four full-page, four revealed, two 320 focus captures and both PDF pages independently reviewed by AR06. Visible semantic compact plan, no loss of payload, responsive horizon cards and concealed native action; acceptable accessible local panning tradeoff. All exact density locations reviewed independently, no material learning obstruction; no decorative/extra component."
+    },
+    "CP-06": {
+      "reviewer": "f05_pilot_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent CP06 R0 P2 RETRY then R1 binary technical PASS after localized native named scroll + existing ConceptCard comparison. Exact approved scoped source and official actual responsive render observed; narrow label splits corrected, no new CSS/runtime. Local prototype 10/10 keyboard/layout plus2/2 noJS touch witnessed, current official render no material clipping; source and body bindings exact."
+    },
+    "CP-08": {
+      "reviewer": "f05_cp02_ar06",
+      "result": "PASS",
+      "observation": "Actual official expert PASS99.10/100 contributions flow24.50/25, accuracy20/20, representation19.60/20, depth15/15, examples/transfer10/10, Summary10/10. Independently reviewed exact four full pages VI/EN, four revealed captures, both 320 focus and actual two PDF pages. All 3 reserved clinic probes supported (not learner score); correct functional readiness, timing excluded, missing-cancellation record and accountability, no answer exposure. Optional fresh learner NOT_SELECTED; no empirical score. Two minor reading/panning effort deductions, no unresolved material finding."
+    },
+    "CP-09": {
+      "reviewer": "f05_pilot_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent exact official technical PASS: ZIP16 unique CRC-clean/15 verified references, all14 PNGs and both actual A4 VI/v1 Summary pages independently visual-inspected, route/browser4/4+2/2 320 AX guard, Draft overview4/4 noindex/one lesson link, EN VI fallback/no fake assessment. Source three files and both body digests exact; prior local normal212 HTML no F05, official normal-site success. Independent actual isolated VI320-light keyboard named region pan40–226, Tab/Enter/Space/reload hidden, focus retained; prior same-body producer formatted 2 noJS touch pan226/156 reviewed, independent EN noJS touch replay NOT_VERIFIED after target/transport interruption. Official native guard exercises noJS independently of visual review; not real device/Safari/hosted. P2 Summary tail CLOSED, both links and page1/2+2/2 legible. Supplemental article prior same-body metadata/hashes/text (not full raster inspection), closed p6 inherited Draft Knowledge Check unavailable, distinct from Summary. No new material technical issue; official final aggregate CI pending."
+    }
+  },
+  "density": {
+    "225d381f720efdbc484a81d0c5fbe3747e47bb292dcd762ecad3f2eb9b4d9059": {
+      "reviewer": "f05_pilot_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical render and independent AR06 expert concurrence. L75 474: actual four official full pages show five spaced paragraphs after authentic plan; bold cues scope/dependency/OR/timing/strategy, 390px naturally wrapped no clipping or label fragmentation.",
+      "rationale": "Retain because each supplies distinct approved B01–B05 constraints/oracle and decision context. Removing or duplicating with another table/card weakens exact model; separated paragraphs are not an uninterrupted wall."
+    },
+    "de2ef7b74faf0bb74e6bf956e76172de8f941f1427c373f5620b20b49f243528": {
+      "reviewer": "f05_pilot_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical render and independent AR06 expert concurrence. L75 474: actual four official full pages show five spaced paragraphs after authentic plan; bold cues scope/dependency/OR/timing/strategy, 390px naturally wrapped no clipping or label fragmentation.",
+      "rationale": "Retain because each supplies distinct approved B01–B05 constraints/oracle and decision context. Removing or duplicating with another table/card weakens exact model; separated paragraphs are not an uninterrupted wall."
+    },
+    "abc5c910f3fc2b4cf83499f4a785266e5fb8b9ba5d09844bd0b6e0ef33ed27af": {
+      "reviewer": "f05_pilot_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical render and independent AR06 expert concurrence. L123 258: actual three spaced paragraphs anchored to complete visible worked two-row evidence comparison; legible desktop/mobile; distinct actual/planned, ordinary completion versus unrun/nonblocking issue, forced stop and risk decision.",
+      "rationale": "Retain distinct qualifications and accountable decision; reducing would conflate execution and acceptance or mislead about incomplete testing."
+    },
+    "45edce1f05915808042bcbc909f3d5ebd5c2f1d3bbbc5070438a87af528bcc98": {
+      "reviewer": "f05_pilot_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical render and independent AR06 expert concurrence. L123 258: actual three spaced paragraphs anchored to complete visible worked two-row evidence comparison; legible desktop/mobile; distinct actual/planned, ordinary completion versus unrun/nonblocking issue, forced stop and risk decision.",
+      "rationale": "Retain distinct qualifications and accountable decision; reducing would conflate execution and acceptance or mislead about incomplete testing."
+    },
+    "d901fbdc1e7e029a69a2dbea1fb33fd6a29c7cd133cdc18f7f9361bf3ed761c8": {
+      "reviewer": "f05_pilot_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical render and independent AR06 expert concurrence. L131 268: actual native count aggregates intro, bold prompt, two separate horizon cards and synthesis; cards stacked390 and aligned1440, both complete titles/body, no material wrapping.",
+      "rationale": "Retain representation because separate cards already break reading rhythm and preserve meaningful horizon comparison, not continuous prose or duplication."
+    },
+    "85f9e1d4c68757dd3ae70affbe09b07ec463aa6be2dc47d71f4a1c541c3e9694": {
+      "reviewer": "f05_pilot_baseline_ar07",
+      "result": "PASS",
+      "observation": "Actual independent technical render and independent AR06 expert concurrence. L131 268: actual native count aggregates intro, bold prompt, two separate horizon cards and synthesis; cards stacked390 and aligned1440, both complete titles/body, no material wrapping.",
+      "rationale": "Retain representation because separate cards already break reading rhythm and preserve meaningful horizon comparison, not continuous prose or duplication."
+    }
+  }
+}
+```
