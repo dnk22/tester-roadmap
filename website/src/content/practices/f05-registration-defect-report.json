@@ -2,9 +2,7 @@
   "id": "f05-registration-defect-report",
   "slug": "f05-registration-defect-report",
   "moduleId": "foundation-f05",
-  "lessonIds": [
-    "foundation-f05-defect-management"
-  ],
+  "lessonIds": ["foundation-f05-defect-management"],
   "title": "Tìm và báo lỗi đăng ký sự kiện chạy bộ",
   "description": "Tự kiểm thử biểu mẫu đăng ký giả lập, tái hiện một hành vi sai quy tắc và viết báo lỗi để người khác thử lại được.",
   "objectives": [
@@ -44,9 +42,7 @@
     "maximumAliasLength": 12,
     "minimumAge": 21,
     "maximumAge": 67,
-    "defects": [
-      "reject-upper-age"
-    ]
+    "defects": ["reject-upper-age"]
   },
   "assessmentMethod": "SELF_ASSESSMENT",
   "version": 1,
