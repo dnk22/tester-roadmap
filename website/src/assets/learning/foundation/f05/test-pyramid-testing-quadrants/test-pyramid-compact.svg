@@ -13,7 +13,7 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 <polygon class="mid" data-band="component-integration" points="87.9655,91 200.034,91 235.897,139 52.1034,139"/>
 <polygon class="base" data-band="component" points="52.1034,139 235.897,139 274,190 14,190"/>
 <path class="outline" d="M144 16 L274 190 H14 Z M87.9655 91 H200.034 M52.1034 139 H235.897"/>
-<text class="label" x="144" y="83" text-anchor="middle" font-size="14" font-weight="650">Xuyên suốt</text>
-<text class="label" x="144" y="129" text-anchor="middle" font-size="14" font-weight="650">Tích hợp thành phần</text>
+<text class="label" x="144" y="68" text-anchor="middle" font-size="13" font-weight="650"><tspan x="144" y="68">Xuyên</tspan> <tspan x="144" y="82">suốt</tspan></text>
+<text class="label" x="144" y="110" text-anchor="middle" font-size="14" font-weight="650"><tspan x="144" y="110">Tích hợp</tspan> <tspan x="144" y="127">thành phần</tspan></text>
 <text class="label" x="144" y="169.5" text-anchor="middle" font-size="14" font-weight="650">Thành phần</text>
 </svg>

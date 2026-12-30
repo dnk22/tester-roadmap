@@ -10,8 +10,7 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 </style>
 <rect class="paper" x="0.5" y="0.5" width="639" height="303" rx="12"/>
 <text class="ink" x="259.0" y="24" text-anchor="middle" font-size="17" font-weight="650">Mức ảnh hưởng (I)</text>
-<text class="ink" x="14" y="139" text-anchor="start" font-size="14" font-weight="650">Khả năng</text>
-<text class="ink" x="16" y="157" text-anchor="start" font-size="14" font-weight="650">xảy ra (L)</text>
+<text class="ink" x="40" y="126" text-anchor="middle" font-size="13" font-weight="650"><tspan x="40" y="126">Khả năng</tspan> <tspan x="40" y="143">xảy ra</tspan> <tspan x="40" y="160">(L)</tspan></text>
 <text class="ink" x="135.0" y="51" text-anchor="middle" font-size="16" font-weight="650">1</text>
 <text class="ink" x="197.0" y="51" text-anchor="middle" font-size="16" font-weight="650">2</text>
 <text class="ink" x="259.0" y="51" text-anchor="middle" font-size="16" font-weight="650">3</text>
