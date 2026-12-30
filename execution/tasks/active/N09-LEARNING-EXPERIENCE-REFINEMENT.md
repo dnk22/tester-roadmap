@@ -360,3 +360,331 @@ At 21:15 ICT on 2026-12-29, exact first final head 1b98c5d30b4155e39da910c123cba
 ## Independent ER05 R2 binding audit (actual frozen metadata correction)
 
 Independent n09_er05_ar08 ER05 **PASS** on exact frozen R2 60,457 UTF-8 B, SHA256 379d5331c8119595967e6a921622be345c29c4fa354df2392c0033115833a622; actual durable receipt 7,175 B SHA799b5316bca30a8da0ab918678fc97a48ea98681149de060a73ff9d0b51fb055. Actual whole prior prefix byte-equal except exactly four candidate fields replaced with original authenticated artifact sourceHead9efb9f9c..., plus historical binding diagnosis appended. Exact four corrected literal fences LF-separated18,287 B SHAaa6b4b5ab961f9a40f6290af15ece3261c4183e263c38647279926071777abca. Independent actual canonical verifyEvidenceFiles verified all136 original linked files; checkReceipt=[] before and after; matchesArtifact=false4/4 for old erroneous links, true4/4 for corrected links against actual failed-CI current rendered descriptors. Distinct n09_er06_ar07 independently replayed exact pinned matcher old false→new true. Prior ER05 R1 audit exercised checkReceipt but not subsequent linked matcher; this actual R2 audit closes that gap, preserves the first failed CI as history and does not claim its success. Mít appended only this independent outcome; no frozen prior field change, no product or gate change. New exact final CI and independent ER06 remain mandatory. No merge/publication.
+
+
+## Current N09 R0/R1 execution report — 2026-12-30 ICT (supersedes prior handoff; previous evidence historical)
+
+Parent N09-LEARNING-EXPERIENCE-REFINEMENT, existing Draft [PR #143](https://github.com/dnk22/tester-roadmap/pull/143), original approved v1.0 `4cf4c4ddd30449970d79bf88ecb952e021013901`, scoped [R0 approval](https://github.com/dnk22/tester-roadmap/blob/f88e63465f1fb99afc66532802de2b386778b140/execution/refinements/N09-LEARNING-EXPERIENCE-REFINEMENT.md) blob e86c0e88eb1529e4c9d7af795f2a5a4e7268c6b3. Base `a14d8a01929018be8405ed7887daedb7332ebb6b`, actual exact reviewed source `f29ada603ffb863d12a7cb3b646bf90ee210f85f`, tested merge `9872cbea098f6c11e2d28ce6f39ff1f037c967a2`, tree `40d68fcf706b76e326be08f5b60a52aadd482b67`, product `33f49110f0a18ee9b5eb047f97d6a71d3682953b98bca5beeb3e383caf4aaa2b`, no merge or publication authority. Current earlier PR handoff and machine receipts retained historical, not active proof for current product.
+
+### Agent Registry
+
+Eight unique actual separate launched child instances; peak exact concurrency telemetry UNKNOWN. Requested/configured GPT-6.2 Sol Ultra, actual runtime model/effort telemetry UNKNOWN for all; no fallback observed. Instances listed by actual assigned responsibility, not invented logical workers. All producer/technical/product children have returned at the current safe boundary. Independent execution-audit child prepared actual evidence and returned at safe wait for frozen report; renewed ER05/06 assignment will audit exact snapshot and final successor CI. Mít is orchestration-only and accountable Git/metadata writer, no substantive production or QA.
+
+| Instance | AR profile and permitted scope | Actual status/evidence |
+| --- | --- | --- |
+| n09_r0_baseline_ar07 | AR07 read-only independent technical baseline, actual isolated local browser, PDF, guard/fixture and final technical applicability; no source/remote writes | RF01 baseline and reconciled baseline PASS, actual R1 CP06/07/09 PASS, no material finding; final 18,292B receipt SHA d4513416e8f23aa1ad681aed4283f71226b09738392f498440a5bdef33a91720; returned safe |
+| n09_r0_integrator_ar05 | AR05 sole isolated source integration and producer self-check, no remote/metadata writes | Actual reconcile preflight and R0/R1 exact local source, build and tests; R0 8,693B SHA c619108559d614af009d67c8742d98033c90ccf6c577d26c8e4eb17f6cb08a5e; R1 6,893B SHA7729661ac6334c8cbc657b1a9c6b36a0b0c2072e780729133841be27259fe852; safe stop |
+| n09_r0_author_a | AR03 only Overview/.01/.02 + two Summaries isolated proposal | Actual 5 files, manifest 7,350B SHA ab9c1d0aaf1b625d7ba0c9a91a176cf7467627d49497cc899bfce3c4574d2b44; safe returned |
+| n09_r0_author_b | AR03 only .03/.04 and two Summaries proposal; resumed R1 two Summary-only correction | Actual R0 4 files, patch50,785B SHA469324410e6bc530507fcc7210b323748c88e50660094f589abad36b8b86f24a; R1 patch18,525B SHA86304f4a657fb4cead1d954d36b3fe7b1e219472ab7e41a718b67f67764918ed; returned safe |
+| n09_r0_review_a | AR06 distinct non-author A, pre-reveal rubric, exact source and actual render/PDF, current applicability | Actual CP04 R0 8,182B SHA0a7455446bcc8dc3c09db6a24b1463f1d212658f4d12be4b8c63926682a4db09; CP05/08 R0 13,840B SHA b305279d17b163e0203ec1e0afdd44826abc8dbc2a2ed6b5cb288dcc50f45eba; R1 applicability 8,379B SHA6b3810e2f02875f2b75ae4467b638595c90eae5ac17ece6276747f897ec14ef4; safe returned |
+| n09_r0_review_b | AR06 distinct non-author B, source, R1 two PDF Summary fixes, actual render, density and learner-support evaluation | Actual CP04 R0 11,366B SHA500931eb63a9a9ff7b37ca9b8cf9974efae26f6c83878cf0ff788070bab1beec, R1 6,915B SHA1a8edab4c4422acb3b292549ac188b9c2ee35e31a5e3ef2b91755c9046ada97a; final CP05/08 receipt 17,427B SHA4b40f633426fff55cbca99129da4b7b983e1d530e75781d1f0d0f607628482af; safe returned |
+| n09_r0_product_review | AR08 independent product only; no authoring or upstream knowledge/design | Actual final Product PASS exact current R1, receipt10,143B SHA5d72acd447606cc21c8f9fdb8325b80a9d2a7c564bdfcaf4165a4af4cc782252; no unresolved material product finding; handoff owner access conditional, safe returned |
+| n09_r0_execution_audit | Separate AR08 execution audit and later exact ER06 only; no product producer or reviewer | Actual native preflight 5,725B SHA0692f1e307f09f0ba8ae41540a9d14e3e133d96ed9e22bc2ce937316c7b6a7c0; exact official raw binding output7,635B SHA0bb6e0a714a9a21025b8d5bc5b65303f3534226e2eb4fefc753a8b542de9fe5b; no actual audit PASS yet; returned safe pending freeze |
+
+### Assignment Log
+
+Actual observed ICT windows; exact per-child launch/return telemetry not available at all granularities, no invented timestamps/token counts. 07:42–07:49 intake and actual four initial launches (baseline/integrator/A/B): verified latest dev and Draft amended PR, no competing worker; A/B preparation read-only until RF01 and claim. Two independent AR06 launched for rubric preparation. AR05 native merge verification and root normal expected-head branch FF to `bbb6b94023d0f43e5c638e2d701be44d3ae441e8` from actual f88e6346 + current dev (exact 15 original branch paths, previous N09 guard and fixture preserved); AR07 RF01 prior/reconciled before PASS, then authors released. 07:49–07:57 actual A/B proposals, distinct AR06 source reviews returned PASS, AR05 resumed with exactly those 9 files, native local e9c714a actual tree ae9ee6cca2ffafd8d3254a5b54676e44879e1506, root remote FF source `4661ecb37f63284328a0975264ca16d364f6f6e3`. 07:57–08:04 actual AR05 build/test, AR07 after browser/fixture/PDF, AR08 product independent preparation. AR07/AR08 identified and independently reproduced .03/.04 R0 actual 3-page PDFs with page3 references/footer only; no product verdict yet. Returned two Summary-only correction to actual AR03 B, then independent AR06 B CP04 R1 PASS, AR05 exact two-file application in separate scratch; root normal FF to exact current f29ada603. 08:04–08:15 actual R1 builds, AR07 technical and official binding proof, A resumed actual CP05/08 and exact R1 applicability, B resumed independent actual R1 CP05/08 and density. Separate AR08 execution-audit instance launched after actual source correction, native artifact and scope preflight only; independent AR08 product return at 08:16–08:17 after CP/technical proof, no final CI or MP owner-access verdict implied. No fresh learner launch; prior A/B raw returns and probe support were re-evaluated only.
+
+### Role Compliance
+
+Root performed actual Git object creation, expected-head FF, pinned approvals/ownership, branch/readiness coordination, evidence collection and metadata assembly; no substantive self-review/test verdict. AR03 only exact disjoint proposal files and self-check, AR05 only mechanical local integration of independently approved exact source and self-check; independent AR06 and AR07 read-only source/visual/test evidence, no protected runtime or remote writes. AR08 product distinct from all production/design and from separate ER05/06 execution-audit instance. No new research, shared engine, SVG, Quiz/Practice/Question Bank/CI or DB changes. Native compare verified 9 R0 and two R1 Summary-only changed paths, original Vocabulary merges exactly prior +20 and dev +18, prior approved guard and fixture exact unchanged across refinement. All 40 published questions/five configurations, existing four interactions, original outcomes/version 1/2/1/1, unchanged sole SVG, no standalone Practice. No shared architecture, no real requests, no Hosted/PROD, no direct dev mutation during R0, no merge/publication, no new task/PR, no F05 admission.
+
+### Workflow Compliance
+
+- RF01 independent baseline receipt11,660B SHA ec8ce789d7f24647ff864a70c46d7d28c268565a625c4f6b697e15fc5172e56f. Reconciled before receipt6,792B SHA b7455c7b4a3e8f865cc17e38c9b28cfb20c8a183bfd00191a89b0ec96d1ed97d. [Prior accepted preview](https://github.com/dnk22/tester-roadmap/actions/runs/52539754575/artifacts/18153935130), [fresh reconciled before](https://github.com/dnk22/tester-roadmap/actions/runs/52649011495/artifacts/18197194344). Exact before local212 HTML/25461 refs, 80 responsive contexts/42 anchors/8 nav/12 links. Stale f88e comparison Website52647599796 5/7, 8 N07/N08 stale references and 4 N09 product bindings, all48 actual browser PASS; reconciled bbb6 removed predecessors and only 4 expected missing review bindings.
+- CP03 historical 2026-12-29 R1 independent design PASS retained per unchanged v1.0 outcome/contract and current verified representation applicability, no full design restart. CP04 actual R0 Overview PASS, .01 99.50, .02 99.80, .03 99.60, .04 99.70. Actual R1 two Summary corrections .03 99.90/.04 99.70 with unchanged MDX and no semantic/answer drift. CP05 actual educational representation checks per lesson; A no density diagnostics; B 4 exact density decisions actual distinct purposeful native cards. CP08 actual expert final Overview orientation PASS, .01 99.45/.02 99.65/.03 99.65/.04 99.55. Prior 11 A + 9 B support groups verified, prior learner remains NOT_VERIFIED; score refers expert criteria only. Original published quiz/assessment and no standalone Practice unchanged; QP/PP reauthoring not applicable.
+- Actual AR05 R0 local 429/429 unit,56/56 docs, Astro550 files0 errors/0 warnings/16 hints,700 valid questions,68 Summary, Prettier9/9, 478 exclusion, exact guard zero errors/debt 125 IDs, build212 HTML/25,461 links. R1 53/53 affected test, full exact 637 path set, 635 unchanged byte-for-byte, only two Summary JSON resources changed; no source other than two approved Summary paths. R1 independent build exact same output comparison, actual 80/80 browser contexts,42 anchors,8 navigation,12 links,222 finite interactions,8 reset/reload,8 noJS,2 delayed hydration,4 native capstone keyboard,32 standard paper outputs,4 CODE keyboard scroll,14 direct guard controls (8 Status/Evidence-first and invalid Enter retention/Reset/Submit +6 controls,114 observations/1143 loopback), zero external writes/errors. R1 independently re-ran affected Summary UI/PDF, noJS/capstone/print checks; did not claim a complete R1 browser matrix rerun. CP06/07/09 independent PASS exact current product. Comparable visible VI words before→after Overview441→455,.01 1786→1787,.02 1543→1589,.03 1581→1625,.04 1491→1541; 64 stated estimated minutes unchanged, not observed learning time or word quota.
+- Current official [R1 Website run52651635988](https://github.com/dnk22/tester-roadmap/actions/runs/52651635988) initial 5/7 (candidate/validate expected missing actual bound independent review only, no other lesson issue), [Database run52651635912](https://github.com/dnk22/tester-roadmap/actions/runs/52651635912) 4/4 PASS, separate [synthetic fixture18200446509](https://github.com/dnk22/tester-roadmap/actions/runs/52651635988/artifacts/18200446509) 13,409,468B SHA55d46215c82114161bf544d6355f52da5dbf4da3c534d9639f7319aa3ad8f980 manifest b330b46490b2dad0a7c975a715543d864bc4d490782e14d7b7408bd9b477efd9,235 CRC/232 refs, all six targeted resetClean+submitDisabled checks, valid/squash-equivalent MACHINE_PASS and missing/stale/missing evidence bytes expected FAIL. Fixture separate from owner preview. Independent AR07 and AR08 actual current product proof: source/actual R1 official [Preview artifact18200595156](https://github.com/dnk22/tester-roadmap/actions/runs/52651635988/artifacts/18200595156), lesson-quality-1 attempt1, expiry 2027-03-30T01:06:29Z, 21,253,533B SHA de25cbb9c4eacc6c6eb8485fb3ba791a0cbc03ffd9c2ef2ecbe291fe2ad02e64, manifest359d96c0b5b81cdc20a39a6f3b52f546ddc578843e991fc3133c8befaeb64e0b,137 CRC/136 verified refs,16/16 actual official browser, correct native unit/route/PDF binding. Both VI/EN/desktop/mobile actual representative pages and changed states, 4 actual downloaded Summary PDFs 2 A4 each, 8 official raster+layout+text+URI equal actual independently inspected local UI. Actual R0 .03/.04 had p3 reference-only, R1 confirmed solved without losing facts or URLs. No claim initial aggregate green before the new current receipt. Exact final candidate CI/ER06 still required.
+- AR08 Product PASS independent exact R1, all 8 scope items and triggered R1 corrections observed; no material findings. Prior historical optional print/background/noJS and sticky overlay limitations disclosed; not universal accessibility guarantee.
+
+### Independence Audit
+
+Actual CP03 reviewer historical independent design retained, current CP04/CP05/CP08 AR06 A/B distinct from A/B authors and AR05; technical AR07 separate; AR08 final Product separate, ER05/06 separate. Reviewers read approved requirements, actual source, artifact, renders and PDFs. Actual CP08 scores expert criteria 0–100, not empirical score or learner PASS; prior learner raw returns preserved with disclosed post-dispatch hash, isolation and runtime UNKNOWN; no new learner or human claim. Model selection requested/configured Sol Ultra, no telemetry/fallback asserted. All artifact SHA, source/summary/render/PDF and exact current diagnostics bound below; previous learner and source receipt bodies retained historical. Root never reviewer.
+
+### Deviations
+
+1. Initial stale branch CI had 12 missing/mismatched review evidence units, no actual product failure indicated, preserved actual failed run and re-evidence plan. Corrected branch reconciliation fresh base and independent current artifact; no hidden waiver. R0 and R1 initial candidate machine result FAIL solely current independent review bindings absent. Actual final CI after frozen binding must be verified; do not label initial 5/7 as success.
+2. Actual PDF R0 .03/.04 near-empty reference-only page3 independently observed AR07 and AR08; bounded R1 author B two Summary files only, re-reviewed independently, exact UI/official tests current 2 A4 pages all four, all references and content preserved. Prior source/render evidence unaffected 635/637 exact compiled bytes. No guard/renderer/test weakening.
+3. Local cloud executor transient disconnected at AR05 launch, no ambiguous source write, reattached and actual full check completed. System Chromium wrapper missing binary on initial local run; recovered using exact existing seeded Chrome Headless Shell 160.0.8195.19/Playwright1.66; actual subsequent local results captured; no new dependency or external service. Inherited noJS dark-only and optional dark bg-on/arbitrary-scroll print issues remain disclosed, fresh-top standard print/PDF readable. No scope expansion/waiver.
+4. MP-01 actual internal Overview before/after and unchanged Quiz evidence checked independently; exact current candidate lesson-quality artifact includes four lessons, not changed Overview/Quiz (`overviews: []`). Existing internal synthetic quiz/baseline evidence retained, no owner-open assertion and no duplicate ZIP. MP-03: PO explicitly approved internal evidence for the changed N09 R0 Overview at 08:55 ICT on 2026-12-30 (reply to the 08:15 question, option 0: “Duyệt bằng chứng nội bộ Tổng quan R0”). Scope is only the missing owner-facing Overview capture; actual desktop/mobile internal captures and independent AR07/AR08 review remain the evidence, applicable to R1 via exact render parity. No owner access/opening claim for these captures, no broader quality-gate waiver, no merge/publication authority, and no Ready claim before ER05, exact CI and ER06.. Existing direct GitHub artifact accessible to connector and not expired; current PO access beyond previously authorized scope not assumed. No new CI job, storage, duplicate upload or automatic waiver.
+5. Prior learner NOT_VERIFIED remains as historical evidence with actual probe support; no retry/new score. Execution auditor resumed draft-only native binding/process preflight while MP WAIT; this is not ER05 PASS. Execution audit ER05/ER06 and exact final Website/Database CI not yet completed at freeze, independent reviewer must assess exact frozen report and eventual CI.
+
+## Current bound independent lesson-quality review evidence — exact R1 artifact (initial machine FAIL retained above)
+
+```lesson-quality
+{
+  "unit": "newbie-n09-build-deployment-release:vi",
+  "mode": "lesson",
+  "candidate": "f29ada603ffb863d12a7cb3b646bf90ee210f85f",
+  "product": "33f49110f0a18ee9b5eb047f97d6a71d3682953b98bca5beeb3e383caf4aaa2b",
+  "source": "000fdfc3311d23b6e85a282ba7e14d2f20eb99e595589ff5583ebf6bceb47bb9",
+  "summary": "3383c306717e9a2dc4983bba76e5261fcb82da4c98f3b42b8ce736cb0b6fa0ba",
+  "rendered": {
+    "/learn/newbie/software-environments-delivery/build-deployment-release/": "ad1e94e8e99e1d72146d6cd8ec27d2977993bd53f976269b80ba49c38712e53d",
+    "/en/learn/newbie/software-environments-delivery/build-deployment-release/": "ad1e94e8e99e1d72146d6cd8ec27d2977993bd53f976269b80ba49c38712e53d"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52651635988/artifacts/18200595156",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "325822e21970e336fdffffc67ee41219158faa72e260f1c4b5404db3e315a748",
+    "observation": "Actual official exact R1 UI PDF downloaded and all 2 A4 pages pixel/layout/text/linked URL equal independently downloaded VI/EN local UI; actual visual inspection by non-author AR07 and applicable AR06, no clipping or missing teaching. Earlier R0 reference-only third page for .03/.04 resolved by exact Summary-only R1; A unchanged."
+  },
+  "producers": [
+    "n09_rf02_ar02_b",
+    "n09_rf03_ar03_b",
+    "n09_rf04_ar04_b",
+    "n09_rf06_ar05",
+    "n09_r0_author_b",
+    "n09_r0_integrator_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "n09_rf02_ar06_b",
+      "result": "PASS",
+      "observation": "Actual independent approved R1 design 99.50; all located R0 findings resolved and exact original outcomes/representations/protected evidence preserved. Prior design evidence retained for unchanged outcomes and mechanisms; current independent R0 source/representation and technical applicability checks confirmed no new engine, component, outcome or phase restart. Current R0 brief explicitly scoped equivalent presentation."
+    },
+    "CP-04": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Exact R1 source/actual rendering and independent UI PDF on f29ada6; CP04 99.90; R0 MDX retained, two Summary-only corrections checked for all facts, references, neutral boundary. CP05 and CP08 current PASS, actual 2 A4 pages each, no material issue. Prior nine B probes teaching support verified, learner NOT_VERIFIED unchanged."
+    },
+    "CP-05": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Current exact R1 article identical R0; actual mobile and desktop visual learning-fit PASS. Specific density decisions recorded; actual seven independent evidence cards or two separate TEST-A/B comparison cards plus labeled build/runtime, no unbroken prose or scope waiver. New Summary pages visually inspected."
+    },
+    "CP-06": {
+      "reviewer": "n09_r0_baseline_ar07",
+      "result": "PASS",
+      "observation": "Exact independent R1 CP06/07/09 technical PASS, actual protected guard/fixture/SVG/Quiz/Practice/engine/DB/CI unchanged, R0→R1 635/637 compiled files byte-identical, only two Summary JSON files changed. 222 finite interactions, 80 contexts, 42 anchors, 8 noJS, 2 delay, 4 capstone keyboard and 14 shared guard controls PASS; R1 exact UI PDFs/print independently rerun."
+    },
+    "CP-08": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Independent current expert PASS 99.65/100 on exact actual R1 render and standalone Summary/PDF; nine B original probe support groups verified without learner rerun, prior learner remains NOT_VERIFIED; no learner/human score or unsupported inference. All required exact content/answer-boundary retained."
+    },
+    "CP-09": {
+      "reviewer": "n09_r0_baseline_ar07",
+      "result": "PASS",
+      "observation": "Exact R1 independent technical receipt: all four official UI PDFs 2 A4 pages same local independently downloaded pixels/layout/text/links, 16/16 official browser, all prior R0 exact interaction/viewport/anchor/noJS/print checks still applicable because HTML/JS and 635 other output files byte-identical; R1 changed Summary and native capstone/noJS/print retest PASS. Exact initial artifact lacked bound review evidence only; final CI separate. Previously documented optional print/noJS limitations retained."
+    }
+  },
+  "density": {
+    "c31b32087704207170fadafab645d51aac69fbb095aeb8104e8a12105317f358": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Actual 320 VI light/390 EN dark and 1440 VI dark: seven visibly bounded, purposeful evidence cards, distinct Biết được/Tìm tiếp fields, separate CI; each evidence relationship necessary for transfer, 335 aggregate spans native cards not uninterrupted prose. No generic waiver.",
+      "rationale": "Actual 320 VI light/390 EN dark and 1440 VI dark: seven visibly bounded, purposeful evidence cards, distinct Biết được/Tìm tiếp fields, separate CI; each evidence relationship necessary for transfer, 335 aggregate spans native cards not uninterrupted prose. No generic waiver."
+    },
+    "7918a778c9f5239574127ad700d5c2275438870f74b68890715aa1f0c76aa429": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Actual 320 VI light/390 EN dark and 1440 VI dark: seven visibly bounded, purposeful evidence cards, distinct Biết được/Tìm tiếp fields, separate CI; each evidence relationship necessary for transfer, 335 aggregate spans native cards not uninterrupted prose. No generic waiver.",
+      "rationale": "Actual 320 VI light/390 EN dark and 1440 VI dark: seven visibly bounded, purposeful evidence cards, distinct Biết được/Tìm tiếp fields, separate CI; each evidence relationship necessary for transfer, 335 aggregate spans native cards not uninterrupted prose. No generic waiver."
+    }
+  }
+}
+```
+
+```lesson-quality
+{
+  "unit": "newbie-n09-software-environments:vi",
+  "mode": "lesson",
+  "candidate": "f29ada603ffb863d12a7cb3b646bf90ee210f85f",
+  "product": "33f49110f0a18ee9b5eb047f97d6a71d3682953b98bca5beeb3e383caf4aaa2b",
+  "source": "090282b76a0faaf233fe84c38426bf2496bde2b0080180679f38d80e5033f461",
+  "summary": "4fdfa0eb5533862421a45f845a45ea9bc484622eda6a53828abebb5174f9f95b",
+  "rendered": {
+    "/learn/newbie/software-environments-delivery/software-environments/": "58939a9fd6c27095b640f577d8ef66002899686585a02defd0dbcf82436f37f8",
+    "/en/learn/newbie/software-environments-delivery/software-environments/": "58939a9fd6c27095b640f577d8ef66002899686585a02defd0dbcf82436f37f8"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52651635988/artifacts/18200595156",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "f219f735d529f324443a7601a6fa1eee4989a1880ba2755447dae366f8754d72",
+    "observation": "Actual official exact R1 UI PDF downloaded and all 2 A4 pages pixel/layout/text/linked URL equal independently downloaded VI/EN local UI; actual visual inspection by non-author AR07 and applicable AR06, no clipping or missing teaching. Earlier R0 reference-only third page for .03/.04 resolved by exact Summary-only R1; A unchanged."
+  },
+  "producers": [
+    "n09_rf02_ar02_a",
+    "n09_rf03_ar03_a",
+    "n09_rf04_ar04_a",
+    "n09_rf06_ar05",
+    "n09_r0_author_a",
+    "n09_r0_integrator_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "n09_rf02_ar06_a",
+      "result": "PASS",
+      "observation": "Actual independent approved R1 design 99.60; all located R0 findings resolved and exact original outcomes/representations/protected evidence preserved. Prior design evidence retained for unchanged outcomes and mechanisms; current independent R0 source/representation and technical applicability checks confirmed no new engine, component, outcome or phase restart. Current R0 brief explicitly scoped equivalent presentation."
+    },
+    "CP-04": {
+      "reviewer": "n09_r0_review_a",
+      "result": "PASS",
+      "observation": "Exact five A source files and current R1 applicability: CP04 99.50, actual R0 rendering/official UI PDFs and R1 all A exact source/resource/render and PDF pixel/layout equality, CP05/08 current PASS. Prior 11 A probe support verified, learner NOT_VERIFIED unchanged."
+    },
+    "CP-05": {
+      "reviewer": "n09_r0_review_a",
+      "result": "PASS",
+      "observation": "Actual article/Overview 320/390/1440 and relevant shell/interaction states inspected; exact R1 A source, rendered body, resource and PDF equivalent to actual R0, current CP05 learning-fit PASS; no density findings."
+    },
+    "CP-06": {
+      "reviewer": "n09_r0_baseline_ar07",
+      "result": "PASS",
+      "observation": "Exact independent R1 CP06/07/09 technical PASS, actual protected guard/fixture/SVG/Quiz/Practice/engine/DB/CI unchanged, R0→R1 635/637 compiled files byte-identical, only two Summary JSON files changed. 222 finite interactions, 80 contexts, 42 anchors, 8 noJS, 2 delay, 4 capstone keyboard and 14 shared guard controls PASS; R1 exact UI PDFs/print independently rerun."
+    },
+    "CP-08": {
+      "reviewer": "n09_r0_review_a",
+      "result": "PASS",
+      "observation": "Independent current expert PASS 99.45/100 on exact actual R1 render and standalone Summary/PDF; eleven A original probe support groups verified without learner rerun, prior learner remains NOT_VERIFIED; no learner/human score or unsupported inference. All required exact content/answer-boundary retained."
+    },
+    "CP-09": {
+      "reviewer": "n09_r0_baseline_ar07",
+      "result": "PASS",
+      "observation": "Exact R1 independent technical receipt: all four official UI PDFs 2 A4 pages same local independently downloaded pixels/layout/text/links, 16/16 official browser, all prior R0 exact interaction/viewport/anchor/noJS/print checks still applicable because HTML/JS and 635 other output files byte-identical; R1 changed Summary and native capstone/noJS/print retest PASS. Exact initial artifact lacked bound review evidence only; final CI separate. Previously documented optional print/noJS limitations retained."
+    }
+  },
+  "density": {}
+}
+```
+
+```lesson-quality
+{
+  "unit": "newbie-n09-source-version-control:vi",
+  "mode": "lesson",
+  "candidate": "f29ada603ffb863d12a7cb3b646bf90ee210f85f",
+  "product": "33f49110f0a18ee9b5eb047f97d6a71d3682953b98bca5beeb3e383caf4aaa2b",
+  "source": "4f66e26ba8ec42738c6b2e4067891e7937fccffd801c41b56553f8dd30884b0b",
+  "summary": "63e57eeb64d71b0de348678c906c5b0bf5987f15b4f7a61a3931608f220299d9",
+  "rendered": {
+    "/learn/newbie/software-environments-delivery/source-version-control/": "997d0f4829c8e0ff96826bee0b636b47ab0f71b67e94a241a0d7a74061c7882f",
+    "/en/learn/newbie/software-environments-delivery/source-version-control/": "997d0f4829c8e0ff96826bee0b636b47ab0f71b67e94a241a0d7a74061c7882f"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52651635988/artifacts/18200595156",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "19ece9043df6a30ade57952de448af6cd0fe550307f6dce5afe7050f1e679ec1",
+    "observation": "Actual official exact R1 UI PDF downloaded and all 2 A4 pages pixel/layout/text/linked URL equal independently downloaded VI/EN local UI; actual visual inspection by non-author AR07 and applicable AR06, no clipping or missing teaching. Earlier R0 reference-only third page for .03/.04 resolved by exact Summary-only R1; A unchanged."
+  },
+  "producers": [
+    "n09_rf02_ar02_a",
+    "n09_rf03_ar03_a",
+    "n09_rf04_ar04_a",
+    "n09_rf06_ar05",
+    "n09_r0_author_a",
+    "n09_r0_integrator_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "n09_rf02_ar06_a",
+      "result": "PASS",
+      "observation": "Actual independent approved R1 design 99.50; all located R0 findings resolved and exact original outcomes/representations/protected evidence preserved. Prior design evidence retained for unchanged outcomes and mechanisms; current independent R0 source/representation and technical applicability checks confirmed no new engine, component, outcome or phase restart. Current R0 brief explicitly scoped equivalent presentation."
+    },
+    "CP-04": {
+      "reviewer": "n09_r0_review_a",
+      "result": "PASS",
+      "observation": "Exact five A source files and current R1 applicability: CP04 99.80, actual R0 rendering/official UI PDFs and R1 all A exact source/resource/render and PDF pixel/layout equality, CP05/08 current PASS. Prior 11 A probe support verified, learner NOT_VERIFIED unchanged."
+    },
+    "CP-05": {
+      "reviewer": "n09_r0_review_a",
+      "result": "PASS",
+      "observation": "Actual article/Overview 320/390/1440 and relevant shell/interaction states inspected; exact R1 A source, rendered body, resource and PDF equivalent to actual R0, current CP05 learning-fit PASS; no density findings."
+    },
+    "CP-06": {
+      "reviewer": "n09_r0_baseline_ar07",
+      "result": "PASS",
+      "observation": "Exact independent R1 CP06/07/09 technical PASS, actual protected guard/fixture/SVG/Quiz/Practice/engine/DB/CI unchanged, R0→R1 635/637 compiled files byte-identical, only two Summary JSON files changed. 222 finite interactions, 80 contexts, 42 anchors, 8 noJS, 2 delay, 4 capstone keyboard and 14 shared guard controls PASS; R1 exact UI PDFs/print independently rerun."
+    },
+    "CP-08": {
+      "reviewer": "n09_r0_review_a",
+      "result": "PASS",
+      "observation": "Independent current expert PASS 99.65/100 on exact actual R1 render and standalone Summary/PDF; eleven A original probe support groups verified without learner rerun, prior learner remains NOT_VERIFIED; no learner/human score or unsupported inference. All required exact content/answer-boundary retained."
+    },
+    "CP-09": {
+      "reviewer": "n09_r0_baseline_ar07",
+      "result": "PASS",
+      "observation": "Exact R1 independent technical receipt: all four official UI PDFs 2 A4 pages same local independently downloaded pixels/layout/text/links, 16/16 official browser, all prior R0 exact interaction/viewport/anchor/noJS/print checks still applicable because HTML/JS and 635 other output files byte-identical; R1 changed Summary and native capstone/noJS/print retest PASS. Exact initial artifact lacked bound review evidence only; final CI separate. Previously documented optional print/noJS limitations retained."
+    }
+  },
+  "density": {}
+}
+```
+
+```lesson-quality
+{
+  "unit": "newbie-n09-system-state-observation:vi",
+  "mode": "lesson",
+  "candidate": "f29ada603ffb863d12a7cb3b646bf90ee210f85f",
+  "product": "33f49110f0a18ee9b5eb047f97d6a71d3682953b98bca5beeb3e383caf4aaa2b",
+  "source": "b56bd73e6800eac01f0f0e9eb31be1de648516fe09066b03bd71011964a9a5ec",
+  "summary": "71253e75529f9b52408a0f2678846c2f12d98c15460d747944c143e932be8ac6",
+  "rendered": {
+    "/learn/newbie/software-environments-delivery/system-state-observation/": "cc22746551a6258211e39e64722979114bc5714169af4ead41fc2c810832e7ff",
+    "/en/learn/newbie/software-environments-delivery/system-state-observation/": "cc22746551a6258211e39e64722979114bc5714169af4ead41fc2c810832e7ff"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52651635988/artifacts/18200595156",
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "sha256": "7254bb195a0bd96a10de829fc9c1857dfe4b377c1e82c19e99209dac3c4cf5ba",
+    "observation": "Actual official exact R1 UI PDF downloaded and all 2 A4 pages pixel/layout/text/linked URL equal independently downloaded VI/EN local UI; actual visual inspection by non-author AR07 and applicable AR06, no clipping or missing teaching. Earlier R0 reference-only third page for .03/.04 resolved by exact Summary-only R1; A unchanged."
+  },
+  "producers": [
+    "n09_rf02_ar02_b",
+    "n09_rf03_ar03_b",
+    "n09_rf04_ar04_b",
+    "n09_rf06_ar05",
+    "n09_r0_author_b",
+    "n09_r0_integrator_ar05"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "n09_rf02_ar06_b",
+      "result": "PASS",
+      "observation": "Actual independent approved R1 design 99.80; all located R0 findings resolved and exact original outcomes/representations/protected evidence preserved. Prior design evidence retained for unchanged outcomes and mechanisms; current independent R0 source/representation and technical applicability checks confirmed no new engine, component, outcome or phase restart. Current R0 brief explicitly scoped equivalent presentation."
+    },
+    "CP-04": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Exact R1 source/actual rendering and independent UI PDF on f29ada6; CP04 99.70; R0 MDX retained, two Summary-only corrections checked for all facts, references, neutral boundary. CP05 and CP08 current PASS, actual 2 A4 pages each, no material issue. Prior nine B probes teaching support verified, learner NOT_VERIFIED unchanged."
+    },
+    "CP-05": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Current exact R1 article identical R0; actual mobile and desktop visual learning-fit PASS. Specific density decisions recorded; actual seven independent evidence cards or two separate TEST-A/B comparison cards plus labeled build/runtime, no unbroken prose or scope waiver. New Summary pages visually inspected."
+    },
+    "CP-06": {
+      "reviewer": "n09_r0_baseline_ar07",
+      "result": "PASS",
+      "observation": "Exact independent R1 CP06/07/09 technical PASS, actual protected guard/fixture/SVG/Quiz/Practice/engine/DB/CI unchanged, R0→R1 635/637 compiled files byte-identical, only two Summary JSON files changed. 222 finite interactions, 80 contexts, 42 anchors, 8 noJS, 2 delay, 4 capstone keyboard and 14 shared guard controls PASS; R1 exact UI PDFs/print independently rerun."
+    },
+    "CP-08": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Independent current expert PASS 99.55/100 on exact actual R1 render and standalone Summary/PDF; nine B original probe support groups verified without learner rerun, prior learner remains NOT_VERIFIED; no learner/human score or unsupported inference. All required exact content/answer-boundary retained."
+    },
+    "CP-09": {
+      "reviewer": "n09_r0_baseline_ar07",
+      "result": "PASS",
+      "observation": "Exact R1 independent technical receipt: all four official UI PDFs 2 A4 pages same local independently downloaded pixels/layout/text/links, 16/16 official browser, all prior R0 exact interaction/viewport/anchor/noJS/print checks still applicable because HTML/JS and 635 other output files byte-identical; R1 changed Summary and native capstone/noJS/print retest PASS. Exact initial artifact lacked bound review evidence only; final CI separate. Previously documented optional print/noJS limitations retained."
+    }
+  },
+  "density": {
+    "3d14e509dd822dc0cf10f70d8f8073a60dc20aed8ebd031ae2f05a3c1da7196e": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Actual 320 light and 1440 dark: two distinct readable TEST-A/B cards and labeled Build-time/Runtime bullets, addresses/result, no causal overclaim; 305 aggregate spans distinct semantic units, not unbroken prose. Necessary for B04-02 transfer; no generic waiver.",
+      "rationale": "Actual 320 light and 1440 dark: two distinct readable TEST-A/B cards and labeled Build-time/Runtime bullets, addresses/result, no causal overclaim; 305 aggregate spans distinct semantic units, not unbroken prose. Necessary for B04-02 transfer; no generic waiver."
+    },
+    "6154d2971b92c040cdf5610708e180183deacdd47ce6e2c9bbbab4d3472d8a32": {
+      "reviewer": "n09_r0_review_b",
+      "result": "PASS",
+      "observation": "Actual 320 light and 1440 dark: two distinct readable TEST-A/B cards and labeled Build-time/Runtime bullets, addresses/result, no causal overclaim; 305 aggregate spans distinct semantic units, not unbroken prose. Necessary for B04-02 transfer; no generic waiver.",
+      "rationale": "Actual 320 light and 1440 dark: two distinct readable TEST-A/B cards and labeled Build-time/Runtime bullets, addresses/result, no causal overclaim; 305 aggregate spans distinct semantic units, not unbroken prose. Necessary for B04-02 transfer; no generic waiver."
+    }
+  }
+}
+```
