@@ -11,9 +11,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
   "kind": "router",
   "workflow": "QP",
   "requires": [
-    "VERIFICATION-LOOP",
     "QP-PRODUCTION-WORKFLOW",
-    "MA-PROTOCOL",
     "AR-FRAMEWORK",
     "KG",
     "AGENT-ROLES"
@@ -51,7 +49,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       "requires": [
         "QP-ASSESSMENT-DESIGN",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Workflow QP-01, Assessment Design input contract, approved CP knowledge/lesson sources",
       "assignment": "AR-01 / QP-01"
@@ -66,7 +65,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       "requires": [
         "QP-ASSESSMENT-DESIGN",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Assessment Design, QP-01 handoff, approved objectives and lesson",
       "assignment": "AR-02 / QP-02"
@@ -82,7 +82,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "QP-ASSESSMENT-DESIGN",
         "QP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Independent QP-01 review: derive expected knowledge and scope coverage from pinned approved objectives and taught CP before examining the Knowledge & Assessment Brief.",
       "assignment": "AR-06 / QP-01 independent knowledge and coverage review"
@@ -98,7 +99,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "QP-ASSESSMENT-DESIGN",
         "QP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Independent QP-02 review: baseline from approved objectives and taught CP; verify the Assessment Blueprint coverage, cognitive demand and overlap before authoring.",
       "assignment": "AR-06 / QP-02 independent blueprint review"
@@ -114,7 +116,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "QP-QUALITY",
         "QP-TECHNICAL-VALIDATION",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Question Quality, blueprint and actual canonical schema; Technical Validation version rules",
       "assignment": "AR-03 / QP-03"
@@ -130,7 +133,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "QP-EDUCATIONAL-QA",
         "QP-QUALITY",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Educational QA, Question Quality, blueprint, actual lesson and candidate bank",
       "assignment": "AR-06 / QP-04"
@@ -145,7 +149,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       "requires": [
         "QP-TECHNICAL-VALIDATION",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Technical Validation, candidate/diff and actual tests/schema",
       "assignment": "AR-07 / QP-05"
@@ -162,7 +167,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LEARNING-DESIGN-STANDARDS",
         "QP-EDUCATIONAL-QA",
         "QP-TECHNICAL-VALIDATION",
-        "EXECUTION-AUDIT"
+        "EXECUTION-AUDIT",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Workflow, applicable standards, actual integrated candidate and QA evidence",
       "assignment": "AR-08 / QP-06"
@@ -174,19 +180,22 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       "roles": [
         "MIT"
       ],
-      "requires": [],
+      "requires": [
+        "VERIFICATION-LOOP",
+        "MA-PROTOCOL"
+      ],
       "guidance": "Resolve actual parent approval, scope, inputs, dependencies, applicable stages and independent review; this is not execution permission.",
       "assignment": "MIT / PARENT"
     }
   ],
   "inputs": "Workflow QP-01–06 and ALIGN-R01–08; actual parent approval and current MA/AR/KG",
   "capabilities": [
-    {"id": "CAP-QP-01", "name": "Assessment knowledge inheritance", "requires": ["CAP-CP-HANDOFF"], "input": "Pinned verified CP and approved objectives", "output": "Assessment coverage and knowledge handoff", "gate": "Independent scope/knowledge gate; applicable OPT-01 checkpoint packaging per pinned QL", "route": {"workflow": "QP", "stage": "QP-01"}, "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "feedbackTo": ["CAP-CP-02", "CAP-CP-04"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-QP-02", "name": "Assessment design", "requires": ["CAP-QP-01"], "input": "Verified taught scope and coverage", "output": "Reviewed assessment blueprint", "gate": "Independent design gate; applicable OPT-01 checkpoint packaging per pinned QL", "route": {"workflow": "QP", "stage": "QP-02"}, "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-QP-03", "name": "Question authoring", "requires": ["CAP-QP-02"], "input": "Reviewed blueprint and canonical schema", "output": "Candidate bank with correct answers and feedback", "gate": "Independent bank gate", "route": {"workflow": "QP", "stage": "QP-03"}, "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-QP-04", "name": "Educational question QA", "requires": ["CAP-QP-03"], "input": "Actual bank and frozen probes", "output": "Independent educational findings and evidence", "gate": "QP-04", "route": {"workflow": "QP", "stage": "QP-04"}, "feedbackTo": ["CAP-QP-01", "CAP-QP-02", "CAP-QP-03"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-QP-05", "name": "Question technical validation", "requires": ["CAP-QP-03"], "input": "Exact bank and actual schema/version contracts", "output": "Independent technical validation evidence", "gate": "QP-05", "route": {"workflow": "QP", "stage": "QP-05"}, "feedbackTo": ["CAP-QP-03"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-QP-06", "name": "Question final review", "requires": ["CAP-QP-04", "CAP-QP-05"], "input": "Reviewed bank and QA evidence", "output": "Reviewed question bank handoff", "gate": "QP-06 independent review", "route": {"workflow": "QP", "stage": "QP-06"}, "coordinatedBy": "CAP-ORCHESTRATE"}
+    {"id": "CAP-QP-01","name": "Assessment knowledge inheritance","requires": ["CAP-CP-HANDOFF"],"input": "Pinned verified CP and approved objectives","output": "Assessment coverage and knowledge handoff","gate": "Independent scope/knowledge gate; applicable OPT-01 checkpoint packaging per pinned QL","route": {"workflow": "QP","stage": "QP-01"},"verifiedBy": ["CAP-EDUCATIONAL-VERIFY"],"feedbackTo": ["CAP-CP-02","CAP-CP-04"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-02","name": "Assessment design","requires": ["CAP-QP-01"],"input": "Verified taught scope and coverage","output": "Reviewed assessment blueprint","gate": "Independent design gate; applicable OPT-01 checkpoint packaging per pinned QL","route": {"workflow": "QP","stage": "QP-02"},"verifiedBy": ["CAP-EDUCATIONAL-VERIFY"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-03","name": "Question authoring","requires": ["CAP-QP-02"],"input": "Reviewed blueprint and canonical schema","output": "Candidate bank with correct answers and feedback","gate": "Independent bank gate","route": {"workflow": "QP","stage": "QP-03"},"verifiedBy": ["CAP-EDUCATIONAL-VERIFY"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-04","name": "Educational question QA","requires": ["CAP-QP-03"],"input": "Actual bank and frozen probes","output": "Independent educational findings and evidence","gate": "QP-04","route": {"workflow": "QP","stage": "QP-04"},"feedbackTo": ["CAP-QP-01","CAP-QP-02","CAP-QP-03"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-05","name": "Question technical validation","requires": ["CAP-QP-03"],"input": "Exact bank and actual schema/version contracts","output": "Independent technical validation evidence","gate": "QP-05","route": {"workflow": "QP","stage": "QP-05"},"feedbackTo": ["CAP-QP-03"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-QP-06","name": "Question final review","requires": ["CAP-QP-04","CAP-QP-05"],"input": "Reviewed bank and QA evidence","output": "Reviewed question bank handoff","gate": "QP-06 independent review","route": {"workflow": "QP","stage": "QP-06"},"coordinatedBy": "CAP-ORCHESTRATE"}
   ]
 }
 ```

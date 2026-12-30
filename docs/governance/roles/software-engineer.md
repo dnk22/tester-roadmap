@@ -7,14 +7,13 @@
   "kind": "role",
   "authority": [
     "AGENT-ROLES",
-    "AR-FRAMEWORK",
-    "MA-PROTOCOL"
+    "AR-FRAMEWORK"
   ]
 }
 ```
 <!-- /docs-graph -->
 
-Role profile; competency and permission must be verified. Follow [framework](README.md), [knowledge gap protocol](../knowledge-gap-resolution.md), [assignment contract](../assignment-contract.md) and MA-01–05. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
+Role profile; competency and permission must be verified. Follow [framework](README.md), [knowledge gap protocol](../knowledge-gap-resolution.md), [assignment contract](../assignment-contract.md) and the scoped MA-01–05 obligations in the assigned contract; Mít pins the full orchestration policy. Read additional MA rules when needed for the actual decision. Mít must specialize domain/context in assignment, verify competence/tool access and use safe fallback if unavailable.
 
 ## Required competency
 HTML/CSS/JS/TS, Markdown/MDX, Astro/Starlight/React, semantic design tokens, component-first and Astro-first, responsive/container queries, accessibility, static rendering/islands, test/build tooling. For BE/infra assignments require actual relevant stack and contract expertise, not assume FE competence transfers.

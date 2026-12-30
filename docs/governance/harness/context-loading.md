@@ -17,9 +17,11 @@ Mít's existing 30-minute intake; QA-PATROL is separate. Start with freshly veri
 | --- | --- |
 | L0 | Root AGENTS.md, this standard and verified current revision |
 | L1 | Read-only task projection, applicable CD operation/Feature First rules, actual worker/PR/CI state and PO priorities |
-| L2 | Exact selected task and dependencies/approval/record, governance, orchestration, Development Workflow and applicable execution-state rules |
+| L2 | Mít / parent and AR-08 execution audit: exact selected task and dependencies/approval/record, governance, orchestration, Development Workflow and applicable execution-state rules |
 | L3 | Assigned profile, assignment contract, knowledge-gap rules, role/stage graph route and actual relevant skills |
 | L4 | Actual source, research, tests, runtime, finding or historical evidence required for the decision |
+
+For newly admitted CP/QP/PP AR-01–07 assignments, Mít resolves L2 once and supplies the pinned scope, verified prerequisites, applicable gates/model/tool/permission decision and relevant L4 evidence through the Assignment Contract. Child mandatory context is L3/L4, including governance and role boundaries, not intake/claim, branch/merge, CI administration or lifecycle policy. Load the full applicable policy whenever it is necessary for the actual decision; AR-08 retains L2 and Execution Audit. Other workflow routes and explicit-node lookups retain existing conservative L2 behavior. This is routing, not a change to permissions or gates. Do not apply to tasks pinned to earlier policy without PO authorization.
 
 Management records are not Knowledge Graph nodes. Use `pnpm --dir website docs:tasks --ref FULL_SHA` to parse the canonical queue into nonterminal, non-draft rows; use `--task ID` for an exact dependency or selected record/status, including terminal dependencies. It is read-only, not selection authority. If unavailable, parse the same pinned queue safely and read the minimum applicable records. Never infer no dependencies or findings from missing context. Do not supply the full queue/history to children.
 

@@ -25,6 +25,7 @@ const output = join(root, "website/test-results/lesson-quality");
 const { values } = parseArgs({
   options: {
     base: { type: "string" },
+    task: { type: "string" },
     "calibrate-f01": { type: "boolean" },
   },
   strict: true,
@@ -217,7 +218,10 @@ try {
       if (!report.quizPreview) report.quizPreview = quizReport.quizPreview;
       else (report.additionalQuizPreviews ??= []).push(quizReport.quizPreview);
     }
-    const receipts = readReceipts(reader.records(base, candidate));
+    const receipts = readReceipts(
+      reader.records(base, candidate, values.task),
+      units.map(({ key }) => key),
+    );
     const getArtifact = artifactReader(process.env.GITHUB_TOKEN);
     for (const unit of units) {
       const inspected = report.units.find(({ key }) => key === unit.key);

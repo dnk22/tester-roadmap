@@ -114,7 +114,11 @@ export function resolve(graph, opts={}) {
     }
   };
   // Parent intake has its own fixed bootstrap. This plan is for L2/L3, not a replacement for L0/L1.
-  if(opts.task||opts.workflow||(opts.nodes||[]).length)for(const id of ["DEV-WORKFLOW","AGENT-ROLES","MA-PROTOCOL","ES-RULES"])walk(id,"HE-04 L2 action gate");
+  const scopedContentChild=["CP","QP","PP"].includes(opts.workflow)&&/^AR-0[1-7]$/.test(opts.role||"");
+  if(opts.task||opts.workflow||(opts.nodes||[]).length) {
+    const l2=scopedContentChild?["AGENT-ROLES"]:["DEV-WORKFLOW","AGENT-ROLES","MA-PROTOCOL","ES-RULES"];
+    for(const id of l2)walk(id,scopedContentChild?"HE-04 child authority":"HE-04 L2 action gate");
+  }
   if(opts.workflow){
     const router=graph.workflows.get(opts.workflow);invariant(router,"Unknown workflow: "+opts.workflow);
     walk(router.id,"workflow index");
@@ -137,6 +141,7 @@ export function resolve(graph, opts={}) {
   for(const x of conditional)unresolved.push(x.when+" — assess applicable source before action");
   const requiredPaths=new Set([...required.values()].map(x=>x.path));
   for(const e of graph.linkErrors)if(requiredPaths.has(e.path))unresolved.push(e.path+": "+e.message);
+  if(scopedContentChild)guidance.push("Mít reconciles L2 and supplies the pinned scoped assignment, permissions, applicable gates, model/tool decision and eligible handoff. Expand context for any substantive dependency or uncertainty; no gate waiver.");
   if(opts.role&&opts.role!=="MIT")guidance.push("Resolve actual applicable native skills, required task inputs and independent verification; no role competence inferred.");
   return {workflow:opts.workflow||null,stage:opts.stage||null,role:opts.role||null,task:opts.task||null,required:[...required.values()].sort((a,b)=>a.id.localeCompare(b.id,"en")),conditional,related:[...related.values()].filter(x=>!required.has(x.id)).sort((a,b)=>a.id.localeCompare(b.id,"en")),historical:sorted(historical),matched:uniq(matched),guidance:uniq(guidance),unresolved:uniq(unresolved),warnings:["Context routing only; verify HE-04 gates, approved revisions, actual inputs, applicable unenrolled documents, skills and evidence. Not execution authorization.",...(graph.linkErrors.some(e=>!requiredPaths.has(e.path))?["Unrelated relative-link findings exist; run docs:validate for full audit."]:[])]};
 }

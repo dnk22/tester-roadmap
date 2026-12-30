@@ -1,5 +1,6 @@
 // HE-05/GE-02: pure structural checks and advisory execution graph.
 import {isKnowledgePath} from "./graph.mjs";
+import {contextBudgets} from "./context-budget.mjs";
 const INDEX="execution/task-index.md";
 const PRE_REFACTOR_INDEX="docs/workflows/development/implementation-status.md";
 const TEMPLATE="docs/governance/harness/execution-graph.md";
@@ -129,12 +130,16 @@ export function guard(snapshot,graph,baseSnapshot,baseGraph){
   try{plan=readExecution(docs.get(TEMPLATE),graph);}catch(e){errors.push(e.message);}
   const oldLinks=new Set((baseGraph?.linkErrors||[]).map(e=>e.path+": "+e.message)),debt=[];
   for(const e of graph.linkErrors){const msg=e.path+": "+e.message;if(oldLinks.has(msg))debt.push(msg);else errors.push(msg);}
+  let contextBudget=null;
+  if(!graph.structuralErrors.length){
+    try{contextBudget=contextBudgets(graph,docs);errors.push(...contextBudget.errors);}catch(e){errors.push(e.message);}
+  }
   const stats={};if(rows)for(const r of rows.values())stats[r.status]=(stats[r.status]||0)+1;
-  return {errors:[...new Set(errors)].sort(compare),warnings:[...new Set(warnings)].sort(compare),existingLinkDebt:[...new Set(debt)].sort(compare),taskCount:rows?.size??null,statusCounts:stats,executionNodes:plan?.nodes.length??null};
+  return {errors:[...new Set(errors)].sort(compare),warnings:[...new Set(warnings)].sort(compare),existingLinkDebt:[...new Set(debt)].sort(compare),taskCount:rows?.size??null,statusCounts:stats,executionNodes:plan?.nodes.length??null,contextBudget};
 }
 export function evaluate(snapshot,graph,checked){
   const docs=new Map(snapshot.files.map(f=>[f.path,f.content]));
   const mandatory=bootstrapFiles(docs);
   const bytes=mandatory.map(path=>({path,bytes:new TextEncoder().encode(docs.get(path)).length}));
-  return {bootstrap:bytes,managementIndexBytes:new TextEncoder().encode(docs.get(INDEX)||"").length,bootstrapBytes:bytes.reduce((n,x)=>n+x.bytes,0),graphNodes:graph.nodes.size,taskCount:checked.taskCount,statusCounts:checked.statusCounts,executionNodes:checked.executionNodes,errors:checked.errors,warnings:checked.warnings,warning:"Static snapshot proxy, not actual agent reads, tokens, runtime or acceptance."};
+  return {bootstrap:bytes,managementIndexBytes:new TextEncoder().encode(docs.get(INDEX)||"").length,bootstrapBytes:bytes.reduce((n,x)=>n+x.bytes,0),graphNodes:graph.nodes.size,taskCount:checked.taskCount,statusCounts:checked.statusCounts,executionNodes:checked.executionNodes,contextBudget:checked.contextBudget,errors:checked.errors,warnings:checked.warnings,warning:"Static snapshot proxy, not actual agent reads, tokens, runtime or acceptance."};
 }

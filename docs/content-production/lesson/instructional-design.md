@@ -83,3 +83,7 @@ Apply the storyboard above: each substantive lesson has a realistic worked examp
 ## Design comprehension before authoring
 
 Review the storyboard for progression, unexplained terms, identifiers and dense instructions; restructure before writing without sacrificing necessary depth. Do not force a shared lesson outline. Resolve material capability uncertainty before storyboard approval; reserve final actual feasibility for CP-06.
+
+## CP-03 — Instructional Design (AR-02)
+
+Design comprehension before writing, using verified CP-02 research and CP-01 capability map. CP-03A: derive the representation/action need for each material KU before selecting a component; evaluate suitable forms, decide reuse/local asset/extend/propose per [Presentation](presentation.md#component-gap-decisions--cp-06), and resolve material gaps before CP-04 (Mít routes unknown contracts back to CP-01 for targeted verification; no unapproved build). CP-03B: finalize the existing Instructional Plan storyboard (mental model, payload, form/placement, complement, action/feedback, probe) using those decisions. Choice follows learning intent, not current inventory or heading template. AR-06 independently reviews outcomes, choices, alternatives and gaps before CP-04. A material unmet need blocks the affected work, not disjoint units.

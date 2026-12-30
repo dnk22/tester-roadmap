@@ -19,7 +19,7 @@ Read-only semantic knowledge/capability discovery and context routing, not execu
 | DG-R05 | Distinguish required, conditional, related, authority and immutable historical relations. |
 | DG-R06 | Deterministic read-only resolver; exact commit SHA for execution, explicit worktree mode for authoring validation. |
 | DG-R07 | A graph plan is not task authorization, status, competence, or verification evidence. |
-| DG-R08 | Preserve all existing applicable mandatory reads, task-specific exceptions, actual inputs, current policies and pinned approval evidence. If uncertain expand context or stop; do not infer inapplicability. |
+| DG-R08 | Preserve every applicable substantive rule, task-specific exception, actual input, current policy and pinned approval evidence. HE-04 assigns orchestration-only L2 reads to Mít and execution audit; scoped content children read the assigned role/stage, applicable standards and actual evidence. If uncertain expand context or stop; do not infer inapplicability. |
 | DG-R09 | Export plans/graphs to stdout; no automatic file writes, network, code execution from metadata or new dependencies. |
 | DG-R10 | Validate metadata, IDs, references and affected routes when changing documents; mandatory CI enforcement is separate HE-05. |
 

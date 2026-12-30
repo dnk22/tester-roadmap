@@ -12,7 +12,7 @@ test("pinned routing reads only knowledge and selected queue, full audit checks 
     const git=(...args)=>execFileSync("git",args,{cwd,encoding:"utf8",stdio:["ignore","pipe","pipe"]}).trim();
     const put=(p,text)=>{const path=join(cwd,p);mkdirSync(dirname(path),{recursive:true});writeFileSync(path,text);};
     git("init");
-    for(const name of ["cli.mjs","graph.mjs","harness.mjs","capabilities.mjs"]){
+    for(const name of ["cli.mjs","graph.mjs","harness.mjs","capabilities.mjs","context-budget.mjs"]){
       const path=join(cwd,"scripts/docs",name);mkdirSync(dirname(path),{recursive:true});
       copyFileSync(fileURLToPath(new URL(name,import.meta.url)),path);
     }
