@@ -10,23 +10,23 @@ version: 1
 
 ## Nhận diện đúng thành phần đang thử
 
-**Version** (nhãn phiên bản) như 1.4.0 có thể dùng cho nhiều bản dựng. **Build ID** (mã bản dựng) nhận diện lần dựng hoặc gói theo quy ước dự án; **Commit SHA** (mã nhận diện commit Git) giúp tìm đúng trạng thái mã nguồn. About có thể chỉ hiển thị bản web, hoặc không có mã bản dựng. Ghi đúng trường đã thấy; nếu thiếu, hỏi đầu mối có quyền về đúng thành phần và thời điểm thử.
+**Version** (nhãn phiên bản) như 1.4.0 có thể trùng giữa nhiều bản dựng. **Build ID** (mã bản dựng) nhận diện lần dựng/gói theo quy ước; **Commit SHA** (mã nhận diện commit Git) chỉ trạng thái mã nguồn. About có thể chỉ báo web hoặc thiếu Build ID; ghi điều đã thấy, hỏi đầu mối có quyền về thành phần và thời điểm thử.
 
-- **CART-27:** TEST `shop-qa.example`, 10:13 ICT (UTC+07), Chromium trên máy thử, tài khoản thử T-A17, Người mua.
-- **About:** **Frontend** (phần giao diện web) 1.4.0, web build 142. **Bản ghi triển khai:** web 142 từ `7cf142a`; lần triển khai bản ứng viên 143 từ `e7a019b` chưa hoàn tất lúc 10:11.
-- **Dịch vụ:** `cart-api-test.example` là địa chỉ mẫu được cấp. Chưa biết build API, cấu hình backend hay trạng thái dữ liệu phía sau.
+- **CART-27:** TEST `shop-qa.example`, 10:13 ICT (UTC+07), Chromium trên máy thử, T-A17/Người mua.
+- **About:** **Frontend** (phần giao diện web) 1.4.0, web build 142. Bản ghi triển khai: web 142 từ `7cf142a`; triển khai 143 từ `e7a019b` chưa hoàn tất lúc 10:11.
+- **Dịch vụ:** địa chỉ mẫu `cart-api-test.example`; chưa biết build API, cấu hình backend hay trạng thái dữ liệu.
 
 ## Cùng gói vẫn có thể chạy khác nhau
 
-**Base URL** là địa chỉ gốc giúp ứng dụng tìm dịch vụ. **Endpoint** là điểm nhận yêu cầu tại một địa chỉ của API dùng HTTP. Để nhận diện thao tác, đối chiếu địa chỉ và HTTP Method (phương thức HTTP). Tên máy chủ mẫu không cho biết thao tác cụ thể.
+**Base URL** là địa chỉ gốc giúp tìm dịch vụ. **Endpoint** là điểm nhận yêu cầu tại một địa chỉ của API dùng HTTP. Nhận diện thao tác cần địa chỉ và HTTP Method (phương thức HTTP), không chỉ tên máy chủ.
 
-**Build-time** (lúc dựng bản): nếu địa chỉ API đã được ghi sẵn trong gói, đổi giá trị cấu hình lúc chạy chưa chắc thay được địa chỉ đó. **Runtime** (lúc chạy): giá trị đọc khi ứng dụng khởi động hoặc khi mở trang có thể khác giữa hai nơi cùng dùng một gói. **Environment Variable** (biến môi trường) là một cách truyền thiết lập và có thể chứa bí mật; chỉ dùng thông tin đã che và được phép chia sẻ.
+**Build-time** (lúc dựng bản): địa chỉ API có thể được ghi sẵn vào gói, đổi giá trị lúc chạy chưa chắc thay được. **Runtime** (lúc chạy): cùng gói có thể đọc thiết lập khác nhau giữa hai nơi khi khởi động/mở trang. **Environment Variable** (biến môi trường) có thể truyền thiết lập và chứa bí mật; chỉ dùng bản trích đã che, được phép.
 
-**Ví dụ riêng:** TEST-A và TEST-B cùng dùng artifact 143 và dữ liệu giả giống nhau. Bản ghi A chỉ `rates-a.example` và màn hình hiện phí; B chỉ `rates-b.example` và màn hình báo dịch vụ không sẵn sàng. Đã biết địa chỉ được ghi và hành vi khác nhau; chưa biết nguyên nhân. Có thể nhờ đầu mối kiểm tra trạng thái sandbox hoặc lô dữ liệu; không tự gọi địa chỉ mẫu hay đổi cấu hình. Với **Feature Flag** (thiết lập điều khiển việc mở tính năng), việc không thấy nút chưa đủ để biết tính năng có được bật cho nhóm tài khoản đó hay không.
+**Ví dụ riêng:** TEST-A và TEST-B cùng artifact 143, cùng dữ liệu giả. Bản ghi A: `rates-a.example`, màn hình hiện phí. Bản ghi B: `rates-b.example`, màn hình báo dịch vụ không sẵn sàng. Địa chỉ và kết quả khác nhau, chưa rõ nguyên nhân. Hỏi đầu mối về sandbox/lô dữ liệu, không tự gọi địa chỉ mẫu hoặc đổi cấu hình. Với **Feature Flag** (thiết lập điều khiển việc mở tính năng), thiếu nút chưa đủ để biết cờ bật hay tắt cho nhóm tài khoản đó.
 
 ## Đọc log rồi ghép bằng chứng
 
-**Log** là bản ghi sự kiện. **Timestamp** (thời điểm ghi sự kiện) cần đọc cùng múi giờ: `Z` là UTC, ICT là UTC+07. INFO, WARN, ERROR là mức theo quy ước hệ thống, không tự cho biết nguyên nhân. **Request ID** (mã nhận diện yêu cầu) giúp tìm một yêu cầu; **Correlation ID** (mã liên kết sự kiện) giúp ghép các dòng khi nguồn ghi dùng cùng mã nhất quán. Mã kiểm tra không phải mã người dùng. Thiếu một dòng trong bản trích không chứng minh sự kiện không xảy ra.
+**Log** ghi sự kiện. **Timestamp** (thời điểm ghi sự kiện) cần đọc cùng múi giờ: `Z` là UTC, ICT là UTC+07. INFO/WARN/ERROR là mức theo quy ước hệ thống, không tự chỉ nguyên nhân. **Request ID** (mã nhận diện yêu cầu) nhận diện một yêu cầu; **Correlation ID** (mã liên kết sự kiện) nối các dòng khi nguồn ghi cùng mã nhất quán. Mã kiểm tra không phải mã người dùng; bản trích thiếu dòng không chứng minh sự kiện không xảy ra.
 
 ```text
 10:11:03+07:00 WARN  deploy-test candidate=143 outcome=incomplete
@@ -36,19 +36,19 @@ version: 1
 03:13:23Z      ERROR rates-sandbox upstream_unavailable check=CX-99
 ```
 
-**Đọc mẫu:** `outcome=incomplete` trong dòng WARN nói lượt triển khai chưa xong; dòng INFO kế tiếp cho biết bản web nào đang chạy. Không nên chỉ dựa vào mức WARN để giải thích kết quả. Khi đổi giờ, 08:00Z là 15:00 ICT.
+**Đọc mẫu:** `outcome=incomplete` nói triển khai chưa xong, không phải chỉ vì mức WARN; INFO tiếp theo ghi bản web đang chạy. Khi đổi giờ: 08:00Z là 15:00 ICT.
 
-**Tự đọc:** Chọn hai dòng nối thao tác đổi lượng với lần API nhận yêu cầu. Đổi hai thời điểm về cùng múi giờ, ghi chúng cách nhau bao lâu và giải thích vì sao ghép được. Trùng giờ chưa đủ để gắn một dòng ERROR có mã khác với lần thử. Việc API ghi nhận yêu cầu cũng chưa chứng minh xử lý thành công hay tổng giỏ đúng.
+**Tự đọc:** Chọn hai dòng nối thao tác đổi lượng với lần API nhận yêu cầu. Quy về một múi giờ, tính khoảng cách và nêu căn cứ ghép. Trùng giờ chưa đủ để gắn ERROR có mã khác với lần thử. API nhận yêu cầu chưa chứng minh xử lý thành công hay tổng giỏ đúng.
 
 ## Bàn giao điều đã thấy, điều chưa biết và bước tiếp theo
 
-**Dữ liệu luyện:** CART-27/AC2 dự kiến thử 143/`e7a019b`. Ban đầu A = 1 × 40.000 ₫, B = 1 × 25.000 ₫. Thêm một A, giỏ có A = 2, B = 1; tổng hiển thị 65.000 ₫, mong đợi 105.000 ₫. Dùng thẻ bối cảnh và đoạn log ở trên để tự viết:
+**Dữ liệu luyện:** CART-27/AC2 dự kiến thử 143/`e7a019b`. Ban đầu A = 1 × 40.000 ₫, B = 1 × 25.000 ₫. Thêm một A, giỏ thành A = 2, B = 1; hiển thị 65.000 ₫, mong đợi 105.000 ₫. Dùng bối cảnh và log, tự viết:
 
-1. Nêu môi trường và địa chỉ trang, thời gian kèm múi giờ, thiết bị/trình duyệt, tài khoản/vai trò, dữ liệu ban đầu gồm đơn giá, thao tác và hai số tổng.
-2. Tách bản đã quan sát khỏi bản chưa thử, thông tin API còn thiếu và căn cứ để nối các dòng log.
-3. Nêu đầu mối có quyền cần xác nhận gì về bản đang chạy và thông tin API còn thiếu, cùng thao tác và dữ liệu khi thử lại.
+1. Nơi/địa chỉ thử, thời gian/múi giờ, máy/trình duyệt, tài khoản/vai trò, dữ liệu ban đầu (cả đơn giá), thao tác và hai số tổng.
+2. Bản đã quan sát, bản chưa thử, thông tin API còn thiếu và căn cứ nối log.
+3. Đầu mối có quyền cần xác nhận điều gì về bản đang chạy và API? Dùng lại thao tác, dữ liệu nào khi đủ điều kiện?
 
-Dùng dữ liệu giả hoặc đã che. Không chia sẻ cookie, token, thông tin đăng nhập, bản ghi khách hàng hay cấu hình bí mật.
+Dùng dữ liệu giả hoặc đã che, không chia sẻ cookie, token, thông tin đăng nhập, dữ liệu khách hàng hay cấu hình bí mật.
 
 ## Tài liệu tham khảo
 
