@@ -25,6 +25,8 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | Defect | Khiếm khuyết trong sản phẩm công việc | Không khẳng định nguyên nhân chỉ dựa vào hiện tượng. |
 | Failure | Biểu hiện hệ thống không hoạt động như mong đợi khi thực thi | Không đồng nhất với lỗi trong mã. |
 | Root Cause | Nguyên nhân gốc dẫn tới vấn đề | Cần bằng chứng, không chỉ suy đoán. |
+| Severity | Mức độ ảnh hưởng của vấn đề đối với người dùng hoặc hệ thống | Nêu phạm vi và điều kiện ảnh hưởng; không tự quyết định thứ tự xử lý. |
+| Priority | Mức ưu tiên xử lý trong bối cảnh hiện tại | Dùng cả cho mục công việc, không chỉ vấn đề; có thể thay đổi theo thời điểm sử dụng, người bị ảnh hưởng hoặc cách làm tạm thời. Khác Severity. |
 | Confirmation Testing | Kiểm thử để xác nhận lỗi đã được sửa | Khác Regression Testing. |
 | Regression Testing | Kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi | Không chỉ kiểm lại lỗi ban đầu. |
 | Testware | Các sản phẩm công việc được tạo hoặc sử dụng trong kiểm thử | Nêu ví dụ theo ngữ cảnh. |

@@ -30,7 +30,12 @@ references:
     verifiedAt: "2026-12-19"
 ---
 
+import { ArrowRight } from "@lucide/astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
+import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -42,39 +47,317 @@ import LearningBlock from "../../../../../features/learning/content/LearningBloc
 
 ## Một nhu cầu chưa phải là một yêu cầu hoàn chỉnh
 
-**Vòng đời phát triển phần mềm (Software Development Life Cycle, SDLC)** là cách nhìn toàn bộ công việc từ khi có nhu cầu đến khi phần mềm được xây dựng, đưa vào dùng và duy trì. **Mô hình SDLC** là cách biểu diễn ở mức cao cách các hoạt động liên hệ, lặp lại hoặc được tổ chức. Bảng công việc của một nhóm là cách tổ chức thực tế, không phải định nghĩa của SDLC.
+Khách muốn biết phí giao hàng trước khi bấm **Đặt đơn**. Đó là nhu cầu. Muốn thiết kế và kiểm tra màn hình, nhóm phải nói rõ khách sẽ thấy gì khi đã chọn khu vực và khi chưa chọn. Yêu cầu thống nhất hành vi cần có; thiết kế mới quyết định hệ thống sẽ làm bằng cách nào.
 
-Giả sử khách bỏ giỏ vì chỉ biết phí giao hàng khi bấm đặt. Đây là tín hiệu về nhu cầu. Nhóm thống nhất một yêu cầu thử: “Sau khi khách chọn khu vực, giỏ hiện phí 25.000 ₫ cho khu A trước nút Đặt đơn. Nếu chưa chọn, hiện ‘Chọn khu vực để xem phí’, không hiện 0 ₫”. Giải pháp có thể được thiết kế nhiều cách; yêu cầu nói **điều khách cần thấy**, không tự quyết định **hệ thống phải lập trình ra sao**.
+**SDLC** (vòng đời phát triển phần mềm) bao quát công việc từ khi có nhu cầu đến lúc phần mềm được xây dựng, đưa vào sử dụng và duy trì. Mô hình SDLC mô tả cách các hoạt động liên hệ với nhau, không phải lịch làm việc cụ thể của một nhóm.
 
-## Đọc mục đích và thứ nhóm để lại
+<span id="đọc-mục-đích-và-thứ-nhóm-để-lại" aria-hidden="true" />
 
-**Một lượt đi của tính năng:** nhu cầu → yêu cầu → thiết kế → bản chạy → bằng chứng/dự kiến bàn giao → môi trường đích → vận hành. **Một lượt quay lại:** phản hồi khi dùng → hoạt động cần xem lại (ví dụ làm rõ yêu cầu hoặc sửa thiết kế). Đây không phải chuỗi bước bắt buộc; thiết kế và chuẩn bị kiểm thử có thể gối nhau, và kết quả kiểm thử có thể yêu cầu quay lại trước cả khi triển khai.
+## Mỗi hoạt động tạo ra kết quả gì?
 
-| Hoạt động           | Đầu vào quan trọng                                              | Đầu ra minh họa                                                                              |
-| ------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Làm rõ yêu cầu      | Vấn đề của khách, giới hạn giao hàng, quy tắc phí.              | Hành vi đã thống nhất: khi chưa chọn thì nhắc chọn, khi chọn A thì hiện 25.000 ₫.            |
-| Thiết kế            | Hành vi mong đợi và hệ thống đang có.                           | Mẫu màn hình và cách giỏ nhận phí từ dịch vụ tính phí.                                       |
-| Phát triển          | Thiết kế, quy tắc, những phần dùng lại.                         | Bản chạy minh họa G07 với phần thay đổi.                                                     |
-| Kiểm thử            | Yêu cầu phiên bản đã chốt, bản chạy hoặc tài liệu, dữ liệu thử. | Bằng chứng “chưa chọn khu vực vẫn hiện 0 ₫ trên G07”, có điều kiện và mốc kiểm tra.          |
-| Triển khai          | Bản được chọn và điều kiện đưa vào nơi sử dụng.                 | Phiên bản đã được đưa lên môi trường đích; chưa tự chứng minh tính năng đã mở cho mọi khách. |
-| Vận hành và bảo trì | Phản hồi, sự cố và nhu cầu mới sau khi sử dụng.                 | Ghi nhận khách ở vùng mới chưa thấy phí, xét thay đổi cho lần tiếp theo.                     |
+Khi đọc sơ đồ, hãy nhìn xem kết quả ở mỗi ô giúp nhóm làm tiếp việc gì. Mũi tên nối các hoạt động có dùng kết quả của nhau, không ấn định mốc thời gian.
 
-**Đầu ra** trong bảng là sản phẩm công việc dùng để nối các hoạt động, không phải lúc nào cũng là tài liệu dài. Một quyết định được ghi rõ, một mẫu màn hình hay một kết quả có thể tái đọc đã giúp người sau hiểu làm gì và dựa vào đâu. “Đã triển khai bản G07 vào nơi thử” khác “khách đã dùng được tính năng”, vì một lần triển khai có thể chỉ phục vụ kiểm tra hoặc cấu hình chưa mở tính năng. Chi tiết kỹ thuật build, môi trường và release thuộc N09.
+<Figure caption="Một lượt từ hành vi đã thống nhất đến phản hồi khi sử dụng.">
+  <div class="lc-flow" role="img" aria-label="Làm rõ yêu cầu để thống nhất hành vi. Nhóm dùng yêu cầu để thiết kế, rồi dùng thiết kế để phát triển bản chạy.">
+    <div><strong>Làm rõ yêu cầu</strong><span>Hành vi đã thống nhất</span></div>
+    <ArrowRight aria-hidden="true" />
+    <div><strong>Thiết kế</strong><span>Mẫu màn hình và cách hệ thống hoạt động</span></div>
+    <ArrowRight aria-hidden="true" />
+    <div><strong>Phát triển</strong><span>Bản chạy có phần thay đổi</span></div>
+  </div>
+
+<p>Bản chạy là đầu vào để quan sát hành vi thực tế:</p>
+
+  <div class="lc-flow" role="img" aria-label="Kiểm thử đối chiếu điều mong đợi với kết quả thực tế. Trong lượt minh họa này, nhóm triển khai bản được chọn vào môi trường đích. Khi phần mềm được dùng, nhóm vận hành, bảo trì và thu nhận phản hồi.">
+    <div><strong>Kiểm thử</strong><span>Kết quả đối chiếu mong đợi và thực tế</span></div>
+    <ArrowRight aria-hidden="true" />
+    <div><strong>Triển khai</strong><span>Bản được chọn trên môi trường đích</span></div>
+    <ArrowRight aria-hidden="true" />
+    <div><strong>Vận hành và bảo trì</strong><span>Phản hồi và việc cần xem lại</span></div>
+  </div>
+</Figure>
+
+**Khi cần quay lại:**
+
+<Figure caption="Phản hồi dẫn nhóm trở về phần công việc cần xem lại, không buộc nhóm làm lại mọi bước.">
+  <div class="lc-flow" role="img" aria-label="Từ kiểm thử quay về thiết kế hoặc yêu cầu khi kết quả thử làm lộ một giả định sai.">
+    <div>
+      <strong>Từ kiểm thử</strong>
+      <span>Kết quả thử làm lộ một giả định sai</span>
+    </div>
+    <ArrowRight aria-hidden="true" />
+    <div><strong>Xem lại thiết kế hoặc làm rõ yêu cầu</strong></div>
+  </div>
+
+  <div class="lc-flow" role="img" aria-label="Từ vận hành quay về phạm vi hoặc cách giải quyết khi việc sử dụng làm lộ nhu cầu mới.">
+    <div>
+      <strong>Từ vận hành</strong>
+      <span>Việc sử dụng làm lộ một nhu cầu mới</span>
+    </div>
+    <ArrowRight aria-hidden="true" />
+    <div><strong>Xem lại phạm vi hoặc cách giải quyết</strong></div>
+  </div>
+</Figure>
+
+Các việc có thể gối nhau, lặp lại hoặc diễn ra theo thứ tự khác. Chẳng hạn, người kiểm thử có thể chuẩn bị dữ liệu trong lúc nhóm đang thiết kế màn hình.
+
+### Từ ý tưởng đến bản chạy và những thay đổi tiếp theo
+
+- **Yêu cầu:** Khi khách chọn khu A, giỏ hàng hiện **25.000 ₫** trước nút **Đặt đơn**. Nếu khách chưa chọn khu vực, giỏ hiện **“Chọn khu vực để xem phí”**, không hiện 0 ₫.
+- **Thiết kế:** Nhóm đặt dòng phí trước nút **Đặt đơn** và để giỏ hàng lấy số tiền từ dịch vụ tính phí.
+- **Kết quả thử:** Nhóm làm bản giả lập **G07** để thử phần thay đổi. Khi để giỏ chưa chọn khu vực, người kiểm thử thấy **0 ₫** thay vì lời nhắc đã thống nhất.
+
+Đưa một bản lên môi trường đích, chẳng hạn môi trường thử, chưa có nghĩa là khách đã dùng được tính năng. Phản hồi từ vận hành rằng khu C chưa được phục vụ là thông tin để nhóm cân nhắc cho lần sau; nó không cho biết G07 đã được mở cho khách.
 
 ## Vì sao kiểm thử có thể bắt đầu trước khi có bản chạy?
 
-Trong lần đọc yêu cầu đầu, tester hỏi: “Nếu dịch vụ chưa trả phí thì 0 ₫ có nghĩa miễn phí hay chưa có kết quả?” Câu hỏi làm lộ thiếu sót mà không cần chạy chương trình. Khi có mẫu màn hình, tester có thể thảo luận vị trí dòng phí và chuẩn bị dữ liệu có/không có khu vực. Khi có G07, tester mới kiểm tra được điều thực sự hiển thị với dữ liệu G07. Lúc bàn giao, ghi bản nào được đưa vào đâu và bằng chứng thuộc bản nào; sau khi dùng, phản hồi từ khách giúp nhóm kiểm tra lại trên điều kiện tương ứng. Chuẩn bị điều kiện không phải là đã chạy thử.
+Người kiểm thử có thể giúp nhóm làm rõ kỳ vọng từ khi đọc yêu cầu, rồi mới dùng kỳ vọng đó để đối chiếu với bản chạy.
 
-Các hoạt động có thể diễn ra song song hoặc quay lại. Ví dụ tin nhắn “chưa phục vụ khu C” từ vận hành khiến nhóm làm rõ một quy tắc tiếp theo, không biến bản cũ chưa hỗ trợ C thành lỗi nếu C chưa thuộc phạm vi. Chốt câu hỏi ở đúng mốc: **bản nào, yêu cầu nào, dữ liệu nào, quan sát gì?** Đây là cách phân biệt một sai lệch với một yêu cầu thay đổi.
+<ConceptGrid>
+  <ConceptCard title="Trước khi có bản chạy" variant="compact" example="Dữ liệu chuẩn bị: giỏ chưa chọn khu vực; giỏ đã chọn A (chưa chạy thử).">
 
-### Đọc một lượt đi và một lượt quay lại
+Nếu chưa biết khu vực, liệu khách có hiểu nhầm 0 ₫ là miễn phí? Người kiểm thử có thể nêu câu hỏi này khi đọc yêu cầu, rồi xem trên bản mẫu liệu khách có thấy dòng phí trước khi bấm **Đặt đơn**.
 
-G07 hiển thị 0 ₫ khi chưa chọn khu vực. Quy tắc phiên bản hiện hành yêu cầu lời nhắc thay vì con số. Ghi “G07, giỏ chưa chọn khu vực: mong đợi lời nhắc, thực tế 0 ₫”. Không kết luận lỗi thuộc thiết kế hay dữ liệu. Sau đó nếu chủ sản phẩm quyết định mặc định chọn khu A cho lần kế tiếp thì đó là yêu cầu mới. Đối chiếu quyết định mới với màn hình, dữ liệu và những quan sát cũ liên quan, không sửa bằng chứng về G07 để nó “khớp” quyết định tương lai.
+  </ConceptCard>
+  <ConceptCard title="Khi đã có G07" variant="compact" example="Điều đã quan sát: G07, giỏ chưa chọn khu vực, màn hình hiện 0 ₫.">
+
+Sau khi chạy thử, người kiểm thử ghi lại bản nào đã được thử, trong điều kiện nào và màn hình hiện gì so với yêu cầu. Nhóm có thể dùng ghi nhận đó để tìm nguyên nhân thay vì đoán từ một con số.
+
+  </ConceptCard>
+</ConceptGrid>
+
+<span id="đọc-một-lượt-đi-và-một-lượt-quay-lại" aria-hidden="true" />
+
+### Ghi nhận này nói điều gì về bản đang xét?
+
+Cùng liên quan đến phí giao hàng, nhưng không phải ghi nhận nào cũng nói về một lỗi. Với mỗi tình huống, hãy xem yêu cầu nào đang áp dụng, ghi nhận thuộc bản nào và điều gì thực sự đã xảy ra.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "n07-requirement-change",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Đọc ba ghi nhận về phí giao hàng",
+      steps: [
+        {
+          id: "g07-no-area",
+          context: "Bạn có một ghi nhận kiểm thử trên bản chạy giả lập G07.",
+          records: [
+            {
+              label: "Yêu cầu áp dụng cho G07",
+              text: "Khi chưa chọn khu vực, hiện “Chọn khu vực để xem phí”, không hiện 0 ₫.",
+            },
+            {
+              label: "Điều đã thử",
+              text: "Bản G07; giỏ hàng chưa chọn khu vực.",
+            },
+            {
+              label: "Màn hình",
+              text: "Hiện 0 ₫.",
+            },
+          ],
+          prompt:
+            "Ghi nhận này thuộc trường hợp nào khi đối chiếu với yêu cầu của G07?",
+          options: [
+            {
+              id: "g07-deviation",
+              label: "Lệch yêu cầu của bản đang xét",
+              feedback:
+                "G07 hiện 0 ₫ khi chưa chọn khu vực, trái với yêu cầu hiện lời nhắc. Cần ghi lại sai lệch này; nguyên nhân chưa rõ.",
+            },
+            {
+              id: "g07-proposed-change",
+              label: "Đề xuất đổi yêu cầu",
+              feedback:
+                "Ghi nhận đối chiếu kết quả thử với quy tắc đang áp dụng cho G07, không đề nghị đổi yêu cầu.",
+            },
+            {
+              id: "g07-outside-scope",
+              label: "Phản hồi ngoài phạm vi đã chốt",
+              feedback:
+                "Yêu cầu G07 đã quy định hành vi khi chưa chọn khu vực, nên tình huống này nằm trong phạm vi.",
+            },
+            {
+              id: "g07-insufficient",
+              label: "Chưa đủ dữ kiện để phân loại",
+              feedback:
+                "Đã biết bản chạy, điều kiện thử, kết quả mong đợi và thực tế nên đủ để nhận ra sai lệch. Riêng ảnh 0 ₫ thì chưa đủ; nguyên nhân vẫn chưa rõ.",
+            },
+          ],
+        },
+        {
+          id: "future-default-a",
+          context:
+            "Nhóm đang xem lại cách khách chọn khu vực sau khi đã có G07.",
+          records: [
+            {
+              label: "Yêu cầu đang áp dụng cho G07",
+              text: "Khi chưa chọn khu vực, hiện “Chọn khu vực để xem phí”, không hiện 0 ₫.",
+            },
+            {
+              label: "Ghi nhận mới",
+              text: "Có người đề nghị mặc định chọn khu A cho bản tiếp theo; chưa áp dụng thay đổi này cho G07.",
+            },
+          ],
+          prompt:
+            "Đặt ghi nhận mới cạnh yêu cầu đang áp dụng, bạn sẽ phân loại thế nào?",
+          options: [
+            {
+              id: "future-outside-scope",
+              label: "Phản hồi ngoài phạm vi đã chốt",
+              feedback:
+                "Đề nghị chỉnh cách chọn khu vực đã có, không phải phản hồi về một khu vực ngoài phạm vi giao hàng ban đầu.",
+            },
+            {
+              id: "future-deviation",
+              label: "Lệch yêu cầu của bản đang xét",
+              feedback:
+                "G07 vẫn phải hiện lời nhắc khi khách chưa chọn khu vực. Đề nghị cho bản sau không chứng minh G07 làm sai.",
+            },
+            {
+              id: "future-proposed-change",
+              label: "Đề xuất đổi yêu cầu",
+              feedback:
+                "Mặc định chọn A là đề xuất đổi quy tắc; chỉ dùng quy tắc mới để đánh giá bản tương ứng khi đã thống nhất và có hiệu lực. Bằng chứng đã ghi của G07 vẫn giữ nguyên.",
+            },
+            {
+              id: "future-insufficient",
+              label: "Chưa đủ dữ kiện để phân loại",
+              feedback:
+                "Đủ dữ kiện để nhận ra đây là đề nghị cho bản sau, không phải yêu cầu hiện hành. Chưa biết bản sau có đáp ứng đề nghị đó không.",
+            },
+          ],
+        },
+        {
+          id: "area-c-signal",
+          context: "Nhóm nhận thêm thông tin từ vận hành về phạm vi giao hàng.",
+          records: [
+            {
+              label: "Phản hồi",
+              text: "Khu C chưa được phục vụ.",
+            },
+            {
+              label: "Phạm vi yêu cầu ban đầu",
+              text: "Khu C không thuộc phạm vi đã chốt.",
+            },
+            {
+              label: "Quyết định tiếp theo",
+              text: "Chưa có thông tin về quyết định mở rộng phạm vi.",
+            },
+          ],
+          prompt:
+            "Xét phạm vi đã chốt của yêu cầu ban đầu, bạn xếp phản hồi này vào trường hợp nào?",
+          options: [
+            {
+              id: "area-c-proposed-change",
+              label: "Đề xuất đổi yêu cầu",
+              feedback:
+                "Phản hồi có thể gợi ý mở rộng phạm vi, nhưng ghi nhận chưa cho thấy nhóm đã xác định một yêu cầu mới.",
+            },
+            {
+              id: "area-c-deviation",
+              label: "Lệch yêu cầu của bản đang xét",
+              feedback:
+                "Khu C không nằm trong yêu cầu ban đầu. Việc chưa phục vụ khu C không chứng minh bản cũ có lỗi.",
+            },
+            {
+              id: "area-c-insufficient",
+              label: "Chưa đủ dữ kiện để phân loại",
+              feedback:
+                "Phản hồi và phạm vi đã chốt đủ để biết khu C nằm ngoài yêu cầu ban đầu. Chưa biết lý do chưa phục vụ hoặc nhóm có quyết định mở rộng không.",
+            },
+            {
+              id: "area-c-outside-scope",
+              label: "Phản hồi ngoài phạm vi đã chốt",
+              feedback:
+                "Khu C nằm ngoài phạm vi đã chốt. Nhóm có thể dùng phản hồi này để cân nhắc mở rộng, nhưng phản hồi chưa chứng minh bản cũ có lỗi hay xác nhận một yêu cầu mới đã chốt.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+<details>
+<summary>Bản làm trên giấy</summary>
+
+Chọn một phương án cho mỗi tình huống trước khi xem phần đối chiếu.
+
+_Bản in:_ Nếu đã xác nhận đáp án ở bài tương tác, bấm **Đặt lại** trước khi chỉ in câu hỏi. Với bản tĩnh, đóng các mục **Tự đối chiếu bước** đang mở nếu chỉ in câu hỏi. Giữ **Đối chiếu ba câu** đóng, hoặc mở để in kèm lời giải. Cuộn lên đầu trang rồi in.
+
+1. Bạn có một ghi nhận kiểm thử trên bản chạy giả lập G07.
+
+   - **Yêu cầu áp dụng cho G07:** Khi chưa chọn khu vực, hiện “Chọn khu vực để xem phí”, không hiện 0 ₫.
+   - **Điều đã thử:** Bản G07; giỏ hàng chưa chọn khu vực.
+   - **Màn hình:** Hiện 0 ₫.
+
+   Ghi nhận này thuộc trường hợp nào khi đối chiếu với yêu cầu của G07?
+
+   - A. Lệch yêu cầu của bản đang xét
+   - B. Đề xuất đổi yêu cầu
+   - C. Phản hồi ngoài phạm vi đã chốt
+   - D. Chưa đủ dữ kiện để phân loại
+
+2. Nhóm đang xem lại cách khách chọn khu vực sau khi đã có G07.
+
+   - **Yêu cầu đang áp dụng cho G07:** Khi chưa chọn khu vực, hiện “Chọn khu vực để xem phí”, không hiện 0 ₫.
+   - **Ghi nhận mới:** Có người đề nghị mặc định chọn khu A cho bản tiếp theo; chưa áp dụng thay đổi này cho G07.
+
+   Đặt ghi nhận mới cạnh yêu cầu đang áp dụng, bạn sẽ phân loại thế nào?
+
+   - A. Phản hồi ngoài phạm vi đã chốt
+   - B. Lệch yêu cầu của bản đang xét
+   - C. Đề xuất đổi yêu cầu
+   - D. Chưa đủ dữ kiện để phân loại
+
+3. Nhóm nhận thêm thông tin từ vận hành về phạm vi giao hàng.
+
+   - **Phản hồi:** Khu C chưa được phục vụ.
+   - **Phạm vi yêu cầu ban đầu:** Khu C không thuộc phạm vi đã chốt.
+   - **Quyết định tiếp theo:** Chưa có thông tin về quyết định mở rộng phạm vi.
+
+   Xét phạm vi đã chốt của yêu cầu ban đầu, bạn xếp phản hồi này vào trường hợp nào?
+
+   - A. Đề xuất đổi yêu cầu
+   - B. Lệch yêu cầu của bản đang xét
+   - C. Chưa đủ dữ kiện để phân loại
+   - D. Phản hồi ngoài phạm vi đã chốt
+
+<details>
+<summary>Đối chiếu ba câu</summary>
+
+1. **Phương án phù hợp: A. Lệch yêu cầu của bản đang xét.**
+
+   - **A. Lệch yêu cầu của bản đang xét:** G07 hiện 0 ₫ khi chưa chọn khu vực, trái với yêu cầu hiện lời nhắc. Cần ghi lại sai lệch này; nguyên nhân chưa rõ.
+   - **B. Đề xuất đổi yêu cầu:** Ghi nhận đối chiếu kết quả thử với quy tắc đang áp dụng cho G07, không đề nghị đổi yêu cầu.
+   - **C. Phản hồi ngoài phạm vi đã chốt:** Yêu cầu G07 đã quy định hành vi khi chưa chọn khu vực, nên tình huống này nằm trong phạm vi.
+   - **D. Chưa đủ dữ kiện để phân loại:** Đã biết bản chạy, điều kiện thử, kết quả mong đợi và thực tế nên đủ để nhận ra sai lệch. Riêng ảnh 0 ₫ thì chưa đủ; nguyên nhân vẫn chưa rõ.
+
+2. **Phương án phù hợp: C. Đề xuất đổi yêu cầu.**
+
+   - **A. Phản hồi ngoài phạm vi đã chốt:** Đề nghị chỉnh cách chọn khu vực đã có, không phải phản hồi về một khu vực ngoài phạm vi giao hàng ban đầu.
+   - **B. Lệch yêu cầu của bản đang xét:** G07 vẫn phải hiện lời nhắc khi khách chưa chọn khu vực. Đề nghị cho bản sau không chứng minh G07 làm sai.
+   - **C. Đề xuất đổi yêu cầu:** Mặc định chọn A là đề xuất đổi quy tắc; chỉ dùng quy tắc mới để đánh giá bản tương ứng khi đã thống nhất và có hiệu lực. Bằng chứng đã ghi của G07 vẫn giữ nguyên.
+   - **D. Chưa đủ dữ kiện để phân loại:** Đủ dữ kiện để nhận ra đây là đề nghị cho bản sau, không phải yêu cầu hiện hành. Chưa biết bản sau có đáp ứng đề nghị đó không.
+
+3. **Phương án phù hợp: D. Phản hồi ngoài phạm vi đã chốt.**
+
+   - **A. Đề xuất đổi yêu cầu:** Phản hồi có thể gợi ý mở rộng phạm vi, nhưng ghi nhận chưa cho thấy nhóm đã xác định một yêu cầu mới.
+   - **B. Lệch yêu cầu của bản đang xét:** Khu C không nằm trong yêu cầu ban đầu. Việc chưa phục vụ khu C không chứng minh bản cũ có lỗi.
+   - **C. Chưa đủ dữ kiện để phân loại:** Phản hồi và phạm vi đã chốt đủ để biết khu C nằm ngoài yêu cầu ban đầu. Chưa biết lý do chưa phục vụ hoặc nhóm có quyết định mở rộng không.
+   - **D. Phản hồi ngoài phạm vi đã chốt:** Khu C nằm ngoài phạm vi đã chốt. Nhóm có thể dùng phản hồi này để cân nhắc mở rộng, nhưng phản hồi chưa chứng minh bản cũ có lỗi hay xác nhận một yêu cầu mới đã chốt.
+
+</details>
+</details>
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- SDLC là vòng đời và quan hệ giữa các hoạt động, không phải lịch cố định cho mọi dự án.
-- Nhu cầu, yêu cầu, thiết kế, bản chạy và bằng chứng là những đầu ra khác nhau.
-- Kiểm thử có thể bắt đầu từ yêu cầu; vận hành có thể cung cấp đầu vào cho thay đổi tiếp theo.
+- SDLC giúp bạn nhìn được các hoạt động liên hệ với nhau thế nào, không ấn định lịch làm việc.
+- Yêu cầu nói phần mềm cần làm gì; thiết kế và bản chạy cho thấy nhóm thực hiện ra sao; kết quả thử cho biết điều đã quan sát được trong một điều kiện cụ thể.
+- Đọc yêu cầu và chuẩn bị dữ liệu đã là việc người kiểm thử có thể làm sớm. Khi có bản chạy hoặc phản hồi từ vận hành, nhóm có thêm thông tin để quyết định xem lại điều gì.
+- Kết quả đã ghi vẫn thuộc bản chạy và yêu cầu có hiệu lực lúc thử. Một yêu cầu được đổi sau đó không làm thay đổi điều đã quan sát ở bản cũ.
 
 </LearningBlock>

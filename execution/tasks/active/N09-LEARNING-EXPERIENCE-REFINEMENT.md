@@ -1,5 +1,17 @@
 # N09-LEARNING-EXPERIENCE-REFINEMENT — Execution record
 
+## Current N09-REFINEMENT-R0 exclusive correction claim — 2026-12-30 ICT
+
+Existing #143 was actually withdrawn to Draft and PO/Architect added the [approved R0 brief](https://github.com/dnk22/tester-roadmap/blob/f88e63465f1fb99afc66532802de2b386778b140/execution/refinements/N09-LEARNING-EXPERIENCE-REFINEMENT.md), blob e86c0e88eb1529e4c9d7af795f2a5a4e7268c6b3, on actual head f88e63465f1fb99afc66532802de2b386778b140. Eight scoped edits only, original v1.0 approval unchanged. Verified fresh dev a14d8a01929018be8405ed7887daedb7332ebb6b, N07 and N08 terminal INTEGRATED, no overlapping or uncertain workers. Existing branch content/n09-learning-experience-refinement only, N09 canonical IN_REVIEW retained, no new task or PR, no merge/publish/Hosted/PROD authority. Branch backlogs safely reconciled with current dev via normal two-parent merge, preserving current index, N07/N08 products and terminal evidence, exact one approved historical N09 link from current dev, branch's prior N09 evidence. AR05 verified native three-way shared Vocabulary reconciliation: exactly +20 N09 and +18 intervening dev rows, no deletions; candidate vocabulary blob 074f2b7cb3281184e6693da9ae63e076c173662b, SHA256 8d427f035c6b8f824ea47a05c8514e20e49c4770f3e9b18564e0a45394e4d812, 23,007 bytes. Existing PO-authorized Quality Guard correction blob 7533f30ef7c44dcc0a09ba32da8fef510748a38f and regression fixture 581851b71fa18cf4f59b9b3cbedda23881173784 remain exactly unchanged; existing SVG ec8c7e9b3d48e7dc61bd0581b5ae931e416ed503 unchanged. Four prior machine records demoted to historical fence labels only; all JSON bodies and prior source/receipt evidence retained, current product/review bindings will be established anew.
+
+Independent n09_r0_baseline_ar07 RF01 baseline PASS for before evidence/source preservation only. Prior official [Preview artifact 18153935130](https://github.com/dnk22/tester-roadmap/actions/runs/52539754575/artifacts/18153935130) actually re-downloaded and independent 21,022,233 B SHA256 88c2359e25dceb48174f53a10e8b0876389efe650cb5319484b935ff2738c795, 137 CRC/136 refs, manifest SHA256 182b7ee578d9d4fdea05ff71ec17a80834f1cbdda79af2546efc611c2c5508aa, exact prior 4 MACHINE_PASS, 4 two-page A4 PDFs. Current stale comparison [Website CI 52647599796](https://github.com/dnk22/tester-roadmap/actions/runs/52647599796) failed 5/7 as actually observed, [DB 52647599819](https://github.com/dnk22/tester-roadmap/actions/runs/52647599819) PASS 4/4. Actual failed artifact [18198757054](https://github.com/dnk22/tester-roadmap/actions/runs/52647599796/artifacts/18198757054), 59,762,725 B SHA256 276214d169f6926f186d8d3d3fd949c30ef102c196b1aaec89e7d64700eedaff, 469 CRC/468 refs, manifest c71ef9fd17e8ef552c5ed84d24499f88a13e22dd52ad2769b7b64c4fb66f528b: 8 already-integrated N07/N08 stale baseline units lack active bound review and four N09 exact product binding differs, all 48 browser outcomes PASS, N09 four source/Summary/resource and eight VI/EN renders identical prior artifact, separate fixtures PASS actual 235 CRC/232 refs incl negative controls. Do not reuse this failed gate as PASS or claim new product acceptance. Fresh reconciled branch should exclude integrated predecessor units and rerun affected review bindings and all exact CI.
+
+Actual assignments launched as distinct children after fresh intake, configured GPT-6.2 Sol Ultra; actual model/effort telemetry UNKNOWN. Mít only coordinates/metadata/Git. n09_r0_author_a AR03 owns Overview/.01/.02 and two corresponding Summaries; n09_r0_author_b AR03 owns .03/.04 and corresponding two Summaries, no shared file writes. n09_r0_integrator_ar05 sole integration producer, technical feasibility/self-check; n09_r0_baseline_ar07 independent technical baseline and technical review, n09_r0_review_a and n09_r0_review_b distinct independent AR06 preparation/CP04/08 (not authors); final AR08 product and execution audit/ER06 separately assigned after exact candidate. Authors prepared read-only until actual claim and baseline PASS. Standard bounded representation/wording corrections; exact CART-27 and Git/log facts, no new engine, diagram, components or shared implementation changes, maintain protected outcomes/40 questions/five configs and prior learner NOT_VERIFIED with actual evidence limits. Revalidate changed scoped product/render/CP08/CP09/AR08/ER05/ER06 with exact current scope, four real UI PDFs, interaction and corrected retry regression, no new learner retry simply to obtain green. Preserve all earlier historical receipts and source evidence. Owner preview link-first, no duplicate ZIP; branch remains Draft until all applicable gates and exact CI PASS.
+
+## Historical prior dev Ready handoff — 2026-12-29 ICT (superseded by current R0)
+
+N09 v1.0 source and PO-authorized exact retry guard correction are complete for review on [PR #143](https://github.com/dnk22/tester-roadmap/pull/143). Exact reviewed source head [1a1efc28](https://github.com/dnk22/tester-roadmap/commit/1a1efc28cd08122316d720162f8554353fdb7287), tested merge ce1069c1112273878e6e6bb0df7eb3dc666df8d9, product bb8f6f93a187c6e6d3a6f9d53cfcd7c7eb37ea67238bd16ade631d2053f0a874. [Immutable detailed execution record](https://github.com/dnk22/tester-roadmap/blob/1a1efc28cd08122316d720162f8554353fdb7287/execution/tasks/active/N09-LEARNING-EXPERIENCE-REFINEMENT.md) contains actual source, scoped guard correction, CP03–09, Product, ER05 and initial-vs-corrected CI evidence. Corrected exact [Website CI 52539754575](https://github.com/dnk22/tester-roadmap/actions/runs/52539754575) 7/7 and [Database CI 52539754753](https://github.com/dnk22/tester-roadmap/actions/runs/52539754753) 4/4 PASS; 4/4 MACHINE_PASS, 16/16 actual browser, 20/20 interaction, 6/6 new guard fixture cases. Independent ER06 final PASS actual 9,060 B receipt SHA256 52a8012c28277bef6b27b946e96ab068d244d568f684338960a3ba9390b281cf. Final [official Preview artifact 18153935130](https://github.com/dnk22/tester-roadmap/actions/runs/52539754575/artifacts/18153935130), lesson-quality-1 attempt1, expires 2027-03-29 21:19:08 ICT, 21,022,233 B SHA256 88c2359e25dceb48174f53a10e8b0876389efe650cb5319484b935ff2738c795, 137 CRC-clean/all136 refs verified; 4 actual two-page A4 PDF. PO-approved actual before/after Overview and unchanged Quiz internal supplemental evidence present; owner link-first no duplicate ZIP. Actual CP08 independent expert PASS all five; real two synthetic fresh attempts, learner NOT_VERIFIED due independent delivery/isolation limitations (no human/learner score), model/effort UNKNOWN. Ready and no active/uncertain implementation writers; handoff for PO review only. **Not merged, not INTEGRATED, no publication, no Hosted/PROD, no F05 or separate Newbie final review admission.** This current handoff supersedes earlier resume/checkpoint text below, preserving all historical evidence.
+
 - Index: [Implementation Status](../../task-index.md#queue) (sole lifecycle status).
 - Approval: PO conversation 2026-12-29 ICT “Ok. Chốt N09 như vậy. Update git đi nhé” following detailed REF01–15 and sequential final Newbie module discussion. Exact [N09 Learning Experience Refinement v1.0](https://github.com/dnk22/tester-roadmap/blob/4cf4c4ddd30449970d79bf88ecb952e021013901/curriculum/newbie/n09-learning-experience-refinement.md) integrated `4cf4c4ddd30449970d79bf88ecb952e021013901`, blob `d535fd420f1d4f737bfb8fa0e0ab38fea244cfb9`; [PR #139](https://github.com/dnk22/tester-roadmap/pull/139) head `d1d9535e7774f77caf5d3f1578d1edea85f68537`, sole added blueprint, exact content verified. [PR Website CI 52447632982](https://github.com/dnk22/tester-roadmap/actions/runs/52447632982) and [postmerge Website CI 52447793462](https://github.com/dnk22/tester-roadmap/actions/runs/52447793462) 7/7 PASS each; docs-only, no lesson acceptance asserted. [Original blueprint](https://github.com/dnk22/tester-roadmap/blob/4cf4c4ddd30449970d79bf88ecb952e021013901/curriculum/newbie/n09-software-environments-delivery.md) remains canonical. Reviewed source and protected hashes unchanged.
 - Dependencies: N09-DEVELOPMENT and N09-DEV-PUBLICATION INTEGRATED. N08-LEARNING-EXPERIENCE-REFINEMENT **verified IN_REVIEW OR INTEGRATED** per approved sequential continuation v1.0 §6. When IN_REVIEW require actual final Ready non-draft PR exact head all required CI green, independent applicable CP/QL/MP/ER audit PASS and evidence preserved, no live/uncertain N08 workers/writers or conflicting claim. At admission N07 IN_PROGRESS, N08 APPROVED waiting for N07; no N08/N09 claim inferred. If N08 INTEGRATED verify terminal record. Reconcile earlier N07 handoff, preserve predecessors for PO, no concurrent writes, separate fresh dev branch/worktree never stacked. Subsequent corrections serialize at safe checkpoints and rebind affected evidence. No automatic merge/publication.
@@ -21,7 +33,7 @@ N08 verified exact Ready non-draft #142, canonical IN_REVIEW and independent fin
 | Checkpoint | Input revision | Output revision | Actual result | Evidence | Remaining gate / next action |
 | --- | --- | --- | --- | --- | --- |
 | N09 specification | `f3321ed1f78d5ac7305f2263c7a34c6ce6fefc2d` | `4cf4c4ddd30449970d79bf88ecb952e021013901` | PO-approved integrated docs-only brief; exact PR and postmerge Website CI 7/7 each | #139 and both runs above | Conditional predecessor handoff, exclusive claim |
-| N08 dependency | PO approval 2026-12-29 ICT | v1.0 §6 | N08 canonical APPROVED awaiting N07 IN_PROGRESS; no completion claimed | [N08 record](N08-LEARNING-EXPERIENCE-REFINEMENT.md) | Verified final Ready evidence/safe stop or terminal INTEGRATED |
+| N08 dependency | PO approval 2026-12-29 ICT | v1.0 §6 | N08 canonical APPROVED awaiting N07 IN_PROGRESS; no completion claimed | [N08 record](https://github.com/dnk22/tester-roadmap/blob/4cf4c4ddd30449970d79bf88ecb952e021013901/execution/tasks/active/N08-LEARNING-EXPERIENCE-REFINEMENT.md) | Verified final Ready evidence/safe stop or terminal INTEGRATED |
 
 
 ## Actual exclusive claim — 2026-12-29 18:42 ICT
@@ -80,7 +92,7 @@ Independent n09_final_ar08 PRODUCT PASS exact local R2 e8670a79ebf5a95c7f98dcf47
 
 ## Active exact four-unit machine receipts
 
-```lesson-quality
+```historical-lesson-quality
 {
   "unit": "newbie-n09-build-deployment-release:vi",
   "mode": "lesson",
@@ -141,7 +153,7 @@ Independent n09_final_ar08 PRODUCT PASS exact local R2 e8670a79ebf5a95c7f98dcf47
 }
 ```
 
-```lesson-quality
+```historical-lesson-quality
 {
   "unit": "newbie-n09-software-environments:vi",
   "mode": "lesson",
@@ -202,7 +214,7 @@ Independent n09_final_ar08 PRODUCT PASS exact local R2 e8670a79ebf5a95c7f98dcf47
 }
 ```
 
-```lesson-quality
+```historical-lesson-quality
 {
   "unit": "newbie-n09-source-version-control:vi",
   "mode": "lesson",
@@ -263,7 +275,7 @@ Independent n09_final_ar08 PRODUCT PASS exact local R2 e8670a79ebf5a95c7f98dcf47
 }
 ```
 
-```lesson-quality
+```historical-lesson-quality
 {
   "unit": "newbie-n09-system-state-observation:vi",
   "mode": "lesson",

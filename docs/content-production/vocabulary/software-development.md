@@ -81,17 +81,35 @@ Use [Vocabulary lifecycle](README.md) and LANG-03. Glosses are editorial startin
 | Waterfall | Mô hình phát triển tuần tự | Không mặc định mọi dự án áp dụng giống nhau. |
 | V-model | Mô hình thể hiện quan hệ giữa phát triển và kiểm thử | Không áp đặt mọi mức test chạy theo một thứ tự. |
 | Agile | Cách tiếp cận phát triển linh hoạt, thích nghi | Không đồng nhất với Scrum. |
+| Iterative | Phát triển theo các vòng, quay lại xem xét và cải tiến phần đã có | Cùng một thay đổi có thể vừa cải tiến phần đã có, vừa bổ sung khả năng dùng được. |
+| Incremental | Phát triển bằng cách bổ sung từng phần có thể dùng được so với trước | Một việc nội bộ đã xong không tự chứng minh có thêm khả năng dùng được. Dùng được không đồng nghĩa đã phát hành. |
 | Scrum | Khung làm việc để phát triển sản phẩm phức tạp | Không đồng nhất với Agile nói chung. |
+| Sprint | Khoảng thời gian làm việc có độ dài cố định, tối đa một tháng, trong Scrum | Bao gồm các sự kiện và công việc của Sprint, không chỉ thời gian lập trình. |
+| Product Backlog | Danh sách có thứ tự về những việc cần làm để cải thiện sản phẩm | Được cập nhật khi có thông tin mới; không giới hạn trong một Sprint. |
+| Product Goal | Mục tiêu dài hạn về trạng thái sản phẩm mà nhóm Scrum hướng tới | Là cam kết của Product Backlog, không phải danh sách các mục việc. |
+| Sprint Backlog | Kế hoạch cho Sprint gồm Sprint Goal, các mục đã chọn từ Product Backlog và cách thực hiện | Developers cập nhật kế hoạch khi có thông tin mới; đây không chỉ là danh sách các mục việc. |
+| Sprint Goal | Mục tiêu duy nhất của một Sprint, định hướng cách nhóm chọn và điều chỉnh công việc | Là cam kết của Sprint Backlog; đóng hết các mục việc không tự chứng minh mục tiêu đã đạt. |
+| Increment | Phần kết quả tích hợp, dùng được và hoạt động cùng những phần đã có | Phải đáp ứng Definition of Done; dùng được không có nghĩa đã phát hành. |
+| Definition of Done (DoD) | Chuẩn chất lượng dùng chung mà kết quả tích hợp phải đáp ứng để được coi là hoàn thành | Là cam kết của Increment; khác Acceptance Criteria cho một yêu cầu cụ thể. |
 | Kanban | Phương pháp quản lý và cải thiện dòng công việc | Không đồng nhất với Scrum. |
+| WIP (Work in Progress) | Các việc đã bắt đầu nhưng chưa kết thúc theo định nghĩa của luồng đang xét | Việc đã bắt đầu vẫn tính khi bị chặn giữa luồng; giới hạn WIP chỉ áp dụng trong phạm vi đã định, không mặc định theo từng cột. |
 | BA (Business Analyst) | Người phân tích nghiệp vụ và nhu cầu | Không gọi mọi business representative là BA. |
 | PO (Product Owner) | Người đảm nhiệm trách nhiệm về giá trị sản phẩm trong ngữ cảnh vai trò này | Không đánh đồng với PM. |
 | PM (Project Manager) | Người quản lý dự án | Abbreviation có thể khác trong ngữ cảnh, xác minh khi dùng. |
+| Product Manager | Người tìm hiểu nhu cầu và định hướng sản phẩm | Chữ PM có thể chỉ Product Manager hoặc Project Manager; không đồng nhất với Product Owner. |
 | Developer | Người phát triển phần mềm | Trong câu thường dùng tiếng Việt tự nhiên. |
 | Tester | Người kiểm thử | Trong câu thường dùng tiếng Việt tự nhiên. |
 | DevOps | Cách tiếp cận cộng tác và cải tiến giữa phát triển, vận hành | Không chỉ là một chức danh. |
 | User Story | Mô tả nhu cầu người dùng và giá trị họ muốn nhận | Không đồng nhất với toàn bộ đặc tả. |
 | Acceptance Criteria | Điều kiện cần đáp ứng để chấp nhận công việc | Có thể là căn cứ cho kiểm thử; không tự đồng nhất với Test Case. |
 | Requirements | Các nhu cầu, điều kiện hoặc khả năng hệ thống cần đáp ứng | Giữ chính xác phạm vi/ngữ cảnh. |
+| Business Rule | Quy tắc nghiệp vụ cần tuân theo | Có thể giới hạn hành vi; không tự quy định mọi chi tiết triển khai hoặc câu chữ thông báo. |
+| Work Item | Mục công việc được ghi lại để theo dõi | Có thể là việc cần làm, nhu cầu hoặc vấn đề; không mặc định mọi mục là Bug. Xem [Severity và Priority](core-testing.md) khi đánh giá vấn đề. |
+| Ticket / Issue | Phiếu theo dõi công việc (tên gọi tùy công cụ) | Trong ngữ cảnh Work Item, không mặc định là lỗi. |
+| Backlog | Danh sách các việc có thể cần làm, được sắp theo cách của nhóm | Không đồng nhất với việc đã chọn; không mặc định là Product Backlog hoặc Sprint Backlog của Scrum. |
+| Reporter | Người ghi nhận vấn đề hoặc đưa việc vào hệ thống theo dõi | Có thể là cùng người với Assignee. |
+| Assignee | Người hoặc đầu mối được giao phụ trách một mục công việc | Phân công không chỉ ra nguyên nhân gây lỗi. |
+| Blocker | Vướng mắc khiến phần việc dự định hiện chưa thể tiếp tục | Nêu đúng phần bị chặn và điều kiện còn thiếu; quan hệ Dependency vẫn còn khi điều kiện đã được đáp ứng và không còn chặn bước đó. |
 | DEV | Môi trường phát triển | Tên và chức năng tùy dự án. |
 | TEST | Môi trường kiểm thử | Tên và chức năng tùy dự án. |
 | UAT | Kiểm thử chấp nhận của người dùng; có thể chỉ môi trường phục vụ hoạt động này | Không đồng nhất hoạt động với môi trường. |

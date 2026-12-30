@@ -32,8 +32,8 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
-import waterfallUrl from "../../../../../assets/learning/newbie/n07/waterfall-milestones.svg?url";
-import vModelUrl from "../../../../../assets/learning/newbie/n07/v-model-evidence.svg?url";
+import waterfallUrl from "../../../../../assets/learning/newbie/n07/waterfall-milestones.svg?url&no-inline";
+import vModelUrl from "../../../../../assets/learning/newbie/n07/v-model-evidence.svg?url&no-inline";
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -45,58 +45,70 @@ import vModelUrl from "../../../../../assets/learning/newbie/n07/v-model-evidenc
 
 ## Kế hoạch theo mốc có ích khi nào?
 
-**Waterfall** là cách mô tả tuần tự: các chặng lớn như yêu cầu, thiết kế, hiện thực và kiểm thử thường được lập kế hoạch để một đầu ra được dùng làm đầu vào cho chặng sau. Thí dụ đội làm báo cáo tháng cần thống nhất định dạng và thời điểm chốt trước khi xây màn xuất báo cáo. Một mốc ký nhận giúp mọi người biết đang dựa vào bộ quy tắc nào và theo dõi thay đổi.
+Nhóm làm báo cáo tháng cần thống nhất định dạng và thời điểm chốt kỳ trước khi thiết kế màn hình xuất báo cáo. **Waterfall** là mô hình phát triển tuần tự: nhóm tổ chức công việc theo các chặng chính và dùng kết quả ở một chặng làm căn cứ cho chặng tiếp theo.
 
 <Figure
   image={{
     src: waterfallUrl,
-    width: 640,
-    height: 400,
-    alt: "Bốn mốc đi từ chốt yêu cầu đến thiết kế, bản chạy và bằng chứng. Một đường phản hồi quay về thiết kế là ví dụ về thay đổi có kiểm soát.",
+    width: 672,
+    height: 567,
+    alt: "Yêu cầu đã chốt về định dạng và thời điểm chốt kỳ dẫn tới thiết kế, bản chạy và kết quả kiểm tra để bàn giao. Nét đứt từ kiểm tra quay về thiết kế khi phản hồi ảnh hưởng tới thiết kế.",
   }}
-  caption="Waterfall minh họa thứ tự của các chặng chính. Đường phản hồi cho thấy có thể quay lại khi đầu ra hoặc giả định cần sửa."
+  caption="Một mốc bàn giao cho nhóm biết đã thống nhất điều gì để làm tiếp. Nét đứt chỉ một đường quay lại khi cần sửa."
 />
 
-Mô hình này không có nghĩa mọi dự án cấm phản hồi, cấm quay lại hay không cho tester đọc tài liệu trước. Bài viết gốc của Royce mô tả rủi ro nếu học được các vấn đề quan trọng quá muộn, đồng thời nêu cách bổ sung phản hồi và giảm rủi ro. Bản vẽ tuần tự dùng để học không phải bằng chứng về quy trình thực tế của một công ty.
+Khi yêu cầu tương đối ổn định, mốc bàn giao giúp người nhận biết bản nào của yêu cầu hay thiết kế đang được dùng. Ví dụ, nếu thời điểm chốt kỳ thay đổi sau khi nhóm đã có bản chạy, cả phần thiết kế, chương trình và tiêu chí kiểm tra có thể phải xem lại.
 
-| Điều kiện                                                | Lợi ích hoặc chi phí có thể gặp                                                                                                   |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Quy tắc tương đối ổn định, phía nhận đầu ra cần mốc rõ.  | Dễ chỉ ra phiên bản tài liệu, mốc bàn giao và kỳ vọng tại từng điểm.                                                              |
-| Khó biết trước người dùng cần gì, thay đổi thường xuyên. | Một quyết định đổi muộn có thể ảnh hưởng nhiều đầu ra đã dựa vào nó. Cần xem lại phạm vi và kế hoạch thay vì coi thay đổi bị cấm. |
-| Chỉ đánh giá sản phẩm chạy được rất muộn.                | Phát hiện chênh lệch giữa thiết kế và sử dụng thực tế muộn, tốn công sửa hơn. Đọc/chất vấn yêu cầu sớm giảm một phần rủi ro.      |
+Winston W. Royce viết về cách phát triển các hệ thống phần mềm lớn. Ông nêu rủi ro khi nhóm phát hiện vấn đề quan trọng quá muộn và minh họa cách dùng phản hồi để quay lại phần cần sửa. Làm việc theo mốc không có nghĩa là cấm quay lại. Đọc yêu cầu sớm vẫn giúp nhóm nhận ra giả định cần làm rõ trước khi viết chương trình.
 
-## Đọc hai nhánh của V-Model
+<span id="đọc-hai-nhánh-của-v-model" aria-hidden="true" />
 
-**V-Model** nhấn mạnh sự tương ứng giữa những gì nhóm định nghĩa và bằng chứng dùng để kiểm tra. Hình dung nhánh trái đi từ ý định rộng tới quyết định chi tiết, đáy là hiện thực; nhánh phải tập hợp bằng chứng từ phần đã hiện thực cho tới hành vi người dùng cần. Đường ngang trong bản vẽ dùng để hỏi **kiểm tra này dựa trên đầu ra nào?**, không phải buộc diễn ra cùng ngày.
+## Mỗi phần phát triển được kiểm tra như thế nào?
+
+**V-model** làm nổi bật mối liên hệ giữa điều nhóm xác định và cách kiểm tra điều đó. Nhánh trái đi từ yêu cầu đến thiết kế và quy tắc chi tiết. Đáy là phần hiện thực trong chương trình; nhánh phải đi từ việc kiểm tra chi tiết lên kết quả người dùng cần.
 
 <Figure
   image={{
     src: vModelUrl,
-    width: 640,
-    height: 466,
-    alt: "Nhánh trái từ yêu cầu chọn chi nhánh đến thiết kế gửi mã vùng và quy tắc lọc kỳ; nhánh phải đi từ kiểm tra lọc đến luồng và kết quả báo cáo; hiện thực nằm ở đáy.",
+    width: 672,
+    height: 630,
+    alt: "Chữ V nối ba cặp: yêu cầu theo chi nhánh với báo cáo đúng của Bắc, thiết kế truyền mã chi nhánh với mã Bắc đến đúng phần nhận, và quy tắc lọc kỳ với các dòng thuộc kỳ đã chọn. Hiện thực nằm ở đáy.",
   }}
-  caption="V-Model minh họa cặp đầu ra và câu hỏi kiểm tra. Đọc các cặp theo chiều ngang, không xem hình chữ V là lịch làm việc."
+  caption="Đọc ngang để biết mỗi kết quả kiểm tra dựa trên đầu ra nào. Các đường nét đứt thể hiện mối tương ứng, không biểu thị lịch làm việc hay ấn định cấp độ kiểm thử."
 />
 
-| Đầu ra ở phía định nghĩa                                              | Câu hỏi để lên kế hoạch bằng chứng                                                  |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Nhu cầu và yêu cầu báo cáo: chi nhánh đã chọn phải xuất đúng dữ liệu. | Người dùng có nhận được báo cáo đáp ứng đúng phạm vi đã thống nhất không?           |
-| Thiết kế phối hợp giữa màn chọn chi nhánh và phần tạo báo cáo.        | Khi người dùng chọn Bắc, các phần phối hợp có giữ đúng giá trị Bắc qua luồng không? |
-| Quy tắc chi tiết chọn những dòng thuộc kỳ báo cáo.                    | Phần lọc có thực hiện đúng quy tắc chọn kỳ đã nêu không?                            |
+- **Yêu cầu về phạm vi báo cáo:** khi người dùng chọn Bắc, kiểm tra báo cáo trả về có đúng dữ liệu của chi nhánh Bắc không.
+- **Thiết kế truyền mã chi nhánh:** kiểm tra mã của chi nhánh Bắc có đến đúng phần nhận trong hệ thống không.
+- **Quy tắc lọc kỳ báo cáo:** đối chiếu các dòng xuất ra với kỳ đã chọn.
 
-Các cặp trên là ví dụ về **mục đích bằng chứng**, không phải danh mục bắt buộc các cấp độ kiểm thử; các cấp độ và kỹ thuật thuộc phần Foundation. Chuẩn bị điểm kiểm tra yêu cầu từ sớm khác với thực thi thao tác trên chương trình chưa tồn tại. Có thể chuẩn bị trước câu hỏi, dữ liệu và tiêu chí; bản chạy đến sau mới cho số liệu quan sát thật.
+Nhận được đúng báo cáo Bắc trả lời câu hỏi về kết quả người dùng thấy. Nếu bạn muốn biết mã Bắc thực sự đi qua đâu, cần kiểm tra ở phần nhận mã; riêng báo cáo đúng chưa cho biết đường đi của mã. Nhóm có thể chuẩn bị các câu hỏi và dữ liệu như vậy ngay khi đọc yêu cầu hay thiết kế, dù có dùng V-model hay không. Chỉ khi có phần chương trình chạy được mới quan sát được kết quả thực tế trên phần đó.
 
 ## Khi báo cáo đổi sau khi nhóm đã làm một phần
 
-Yêu cầu R1 ghi chỉ xuất chi nhánh hiện chọn. R2 thêm tùy chọn xuất mọi chi nhánh mà người dùng có quyền. Cách xử lý không phải bỏ hết R1 hay ghi “Waterfall không cho đổi”. Lập danh sách phần bị ảnh hưởng: thiết kế tùy chọn, dữ liệu thử, điều kiện quyền và kiểm tra xem lựa chọn chi nhánh hiện tại vẫn đúng. Giữ kỳ vọng R1 cho bằng chứng cũ; kiểm tra bản mới dựa theo R2 khi R2 có hiệu lực. Không tự đưa R2 vào một ca đang đối chiếu bản R1 nếu chưa xác nhận phạm vi.
+Giả sử nhóm bổ sung một cách xuất báo cáo. Điều được phép xem vẫn phụ thuộc vào quyền truy cập dữ liệu của từng người dùng.
 
-**Chọn cách đọc theo mục đích:** Khi hỏi “mốc nào xác nhận tài liệu được dùng tiếp?”, đọc khía cạnh tuần tự. Khi hỏi “bằng chứng này dựa vào yêu cầu/thiết kế nào?”, đọc khía cạnh tương ứng trong V-Model. Một dự án có thể dùng mốc bàn giao rõ đồng thời chuẩn bị bằng chứng sớm; hai cách nhìn không làm cho bản thử tự động đạt chất lượng.
+- **R1:** báo cáo chỉ xuất dữ liệu của chi nhánh đã chọn, chẳng hạn Bắc.
+- **R2:** giữ lựa chọn từng chi nhánh và thêm tùy chọn xuất dữ liệu của tất cả chi nhánh **mà người dùng có quyền xem**. R2 chỉ là căn cứ kiểm tra cho bản mà yêu cầu này đã có hiệu lực.
+
+Thay đổi chạm tới lựa chọn trên màn hình, dữ liệu báo cáo và phạm vi người dùng được xem. Khi cần xác định bản thiết kế nào được dùng tiếp, hãy nhìn vào các mốc bàn giao. Khi cần chọn bằng chứng để kiểm tra một thay đổi, hãy nhìn vào điều mà từng yêu cầu hay thiết kế đòi hỏi. Nhóm có thể dùng cả hai cách nhìn để chuẩn bị, rồi kiểm tra thực tế trên bản chạy.
+
+Bạn đã ghi kết quả khi chọn Bắc trên bản áp dụng R1. Khi R2 có hiệu lực, bạn sẽ kiểm tra gì với tùy chọn mới, thử lại gì với lựa chọn cũ và lưu kết quả R1 thế nào?
+
+_Bản in:_ Giữ **Đối chiếu cách chọn bằng chứng** đóng để chỉ in câu hỏi; mở mục này để in kèm lời giải. Cuộn lên đầu trang rồi in.
+
+<details>
+<summary>Đối chiếu cách chọn bằng chứng</summary>
+
+- Với tùy chọn mới, dùng dữ liệu của các chi nhánh và quyền đã biết của người thử để đối chiếu báo cáo. Báo cáo cần có dữ liệu của các chi nhánh được phép và không được lẫn dữ liệu của chi nhánh ngoài quyền.
+- Trên bản áp dụng R2, chọn riêng Bắc để kiểm tra báo cáo vẫn trả về đúng dữ liệu của Bắc.
+- Giữ kết quả cũ dưới nhãn R1. Kết quả đó cho biết điều đã quan sát theo yêu cầu R1, không thay cho một lần kiểm tra trên bản áp dụng R2.
+
+</details>
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Waterfall đặt trọng tâm vào tổ chức tuần tự và các mốc bàn giao; thay đổi vẫn có thể được xử lý.
-- V-Model nhấn mạnh liên hệ giữa mục tiêu/đầu ra phát triển và bằng chứng kiểm tra.
-- Chuẩn bị tiêu chí sớm không có nghĩa đã chạy kiểm thử; giữ đúng phiên bản khi yêu cầu đổi.
+- Waterfall làm rõ kết quả bàn giao giữa các chặng. Phản hồi có thể khiến nhóm quay lại sửa phần bị ảnh hưởng.
+- V-model cho thấy mỗi yêu cầu hay quyết định thiết kế cần loại bằng chứng nào. Lên kế hoạch sớm không có nghĩa là đã chạy kiểm thử.
+- Khi yêu cầu thay đổi, bản cũ vẫn được hiểu theo quy tắc lúc nó được thử. Muốn biết bản mới có làm đúng không, hãy thử trên chính bản đó.
 
 </LearningBlock>
