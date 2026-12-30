@@ -36,6 +36,30 @@ function nodeText(node) {
   return (node.children ?? []).map(nodeText).join("");
 }
 
+// The real MDX parser can place inline JSX inside Markdown paragraph
+// wrappers (notably an inline <summary> inside a flow <details>).
+function disclosureSummary(node) {
+  for (const child of node.children ?? []) {
+    if (child.name === "summary") return nodeText(child);
+    if (child.type === "paragraph") {
+      const nested = disclosureSummary(child);
+      if (nested) return nested;
+    }
+  }
+  return "";
+}
+
+function trailingDisclosure(node) {
+  if (node?.name === "details") return node;
+  if (node?.type !== "paragraph") return null;
+  const children = (node.children ?? []).filter(
+    (child) => child.type !== "text" || child.value.trim(),
+  );
+  return children.length === 1 && children[0].name === "details"
+    ? children[0]
+    : null;
+}
+
 export function lintEditorial(tree, terms = []) {
   const findings = [];
   function report(code, severity, node, excerpt) {
@@ -87,15 +111,13 @@ export function lintEditorial(tree, terms = []) {
     for (let i = 0; i < siblings.length; i++) {
       const prior = siblings[i - 1];
       const current = siblings[i];
-      if (prior?.name === "details") {
-        const visible = nodeText(current);
-        const next = nodeText(siblings[i + 1] ?? { type: "text", value: "" });
-        const summary = nodeText(
-          (prior.children ?? []).find((child) => child.name === "summary") ?? {
-            type: "text",
-            value: "",
-          },
-        );
+      const disclosure = trailingDisclosure(prior);
+      if (disclosure) {
+        const visible = nodeText(current).trimStart();
+        const next = nodeText(
+          siblings[i + 1] ?? { type: "text", value: "" },
+        ).trimStart();
+        const summary = disclosureSummary(disclosure).replace(/\s+/gu, " ");
         if (
           answer.test(visible) &&
           /(?:đáp án|lời giải|tự trả lời)/iu.test(summary)
