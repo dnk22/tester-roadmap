@@ -1,0 +1,346 @@
+[
+  {
+    "question": {
+      "id": "f05-01-q01",
+      "lessonId": "foundation-f05-test-planning",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm sắp bàn giao bản đồ tra cứu đèn đường bị hỏng. Mỗi Test Case đã ghi dữ liệu mẫu, các bước thao tác và kết quả mong đợi. Ngoài danh sách đó, thông tin nào cần được thống nhất ở mức kế hoạch kiểm thử của cả đợt?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Các mã vị trí cụ thể sẽ nhập khi thực hiện từng Test Case."
+        },
+        {
+          "id": "b",
+          "content": "Phạm vi cần kiểm, người chuẩn bị dữ liệu và lịch thực hiện."
+        },
+        {
+          "id": "c",
+          "content": "Thao tác mở bản đồ và chọn vị trí trong một Test Case."
+        },
+        {
+          "id": "d",
+          "content": "Kết quả mong đợi trên bản đồ với từng mã vị trí mẫu."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Danh sách Test Case giúp mỗi người biết cần thao tác ra sao và đối chiếu với điều gì. Kế hoạch giúp cả nhóm chọn phạm vi, phối hợp nguồn lực và sắp xếp lịch. Mã vị trí, thao tác và kết quả mong đợi vẫn là những thông tin hữu ích, nhưng chúng mô tả từng ca, chưa giải quyết các quyết định chung của đợt kiểm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.1.1: Mục đích của kế hoạch kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=48",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-01-q02",
+      "lessonId": "foundation-f05-test-planning",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trong đợt kiểm chức năng quét tài liệu, kế hoạch đã có phạm vi, môi trường TEST và nơi ghi kết quả. Bộ phận quản lý máy quét giữ lịch thiết bị dùng chung với nhóm khác. Người điều phối buổi kiểm có thể đổi lịch công việc nếu xảy ra xung đột. Nhóm chưa có thỏa thuận về lượt dùng máy hay cách báo vướng. Nên bổ sung những nội dung nào vào kế hoạch để hạn chế việc bị chặn và kịp điều chỉnh lịch? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chốt khung giờ với bộ phận quản lý máy; giao họ xác nhận máy sẵn sàng trước buổi kiểm."
+        },
+        {
+          "id": "b",
+          "content": "Chốt khung giờ trong nhóm tester; giao tester kiểm tra máy có trống khi đến giờ chạy."
+        },
+        {
+          "id": "c",
+          "content": "Gửi thông tin vướng mắc cho người điều phối ngay khi việc chờ máy có thể ảnh hưởng lịch."
+        },
+        {
+          "id": "d",
+          "content": "Gửi thông tin vướng mắc cho người tổng hợp kết quả vào cuối buổi, khi đã biết khoảng thời gian mất đi."
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Vì bộ phận quản lý máy giữ lịch dùng chung, nhóm cần chốt giờ với họ và xác nhận thiết bị sẵn sàng trước khi chạy. Chọn giờ trong nội bộ tester rồi đến kiểm tra máy trống hay không chưa tránh được xung đột với nhóm khác. Khi có nguy cơ trễ, báo người có thể đổi lịch ngay để nhóm còn thời gian điều chỉnh. Ghi thông tin cuối buổi cho người tổng hợp vẫn hữu ích, nhưng không thay cho việc báo vướng kịp thời.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.1.1: Nội dung kế hoạch kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=48",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-01-q03",
+      "lessonId": "foundation-f05-test-planning",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đã thống nhất chỉ kiểm chức năng nhắc lịch thu gom rác trong ứng dụng trên TEST. Giữa đợt, có đề nghị bổ sung kiểm thông báo SMS giả lập; chưa ai xác nhận thay đổi phạm vi. Tester nên làm gì trước khi đưa các ca SMS vào lịch?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ nguyên lịch và tự thêm các ca SMS vào danh sách vì chúng cùng mục tiêu nghiệp vụ."
+        },
+        {
+          "id": "b",
+          "content": "Giữ phạm vi cũ cho tới cuối đợt, rồi mới báo rằng phần SMS chưa có trong kế hoạch."
+        },
+        {
+          "id": "c",
+          "content": "Bỏ một nhóm ca trong ứng dụng để dành chỗ cho SMS, rồi chỉ báo nếu không đủ thời gian."
+        },
+        {
+          "id": "d",
+          "content": "Trao đổi với nhóm về phạm vi mới, công kiểm dự kiến, dữ liệu cần có và rủi ro nếu đổi lịch."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Khi có đề nghị mở rộng phạm vi, nhóm cần xem lại mục tiêu, cách kiểm, công sức, điều kiện và ảnh hưởng đến phần việc đã chốt. Tester góp thông tin để nhóm quyết định và cập nhật kế hoạch. Không nên tự thêm hoặc thay thế ca, cũng không nên đợi hết đợt mới nói với người có thể quyết định thay đổi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.1.1: Kế hoạch kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=48",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-01-q04",
+      "lessonId": "foundation-f05-test-planning",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong buổi Release Planning cho cổng thông tin nhân viên của thành phố, nhóm chưa chốt chức năng nào sẽ có trong đợt phát hành. Đóng góp nào phù hợp nhất với tester ở thời điểm này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nêu chức năng có rủi ro đáng chú ý, điều kiện cần chuẩn bị và công kiểm dự kiến để nhóm chọn phạm vi."
+        },
+        {
+          "id": "b",
+          "content": "Chờ chốt phạm vi rồi mới xem xét rủi ro và báo công kiểm sau khi các Test Case đã được viết."
+        },
+        {
+          "id": "c",
+          "content": "Đưa ra thứ tự triển khai và quyết định chức năng nào được phát hành dựa trên độ khó kiểm thử."
+        },
+        {
+          "id": "d",
+          "content": "Cam kết ngày hoàn tất kiểm thử dựa trên lịch phát triển, rồi để nhóm xác định điều kiện kiểm sau."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ở Release Planning (lập kế hoạch cho cả đợt phát hành), tester cung cấp góc nhìn về rủi ro, công sức và điều kiện kiểm thử để cả nhóm chọn phạm vi và cách làm khả thi. Chờ quyết định xong mới góp ý sẽ mất cơ hội cân nhắc sớm. Tester góp phần vào quyết định, không tự quyết định phát hành hoặc cam kết lịch khi chưa có cơ sở.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.1.2: Tester tham gia lập kế hoạch",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=48",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-01-q05",
+      "lessonId": "foundation-f05-test-planning",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đã chọn tính năng hiển thị lời đọc của hướng dẫn âm thanh trong bảo tàng cho vòng làm việc tới. Yêu cầu mới chỉ ghi “khách xem được lời đọc khi cần”. Các thao tác và dữ liệu kiểm thử còn chưa rõ. Tester có thể đóng góp gì trong Iteration Planning?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Viết ngay các ca theo vị trí lời đọc do tester tự chọn rồi dùng chúng làm yêu cầu cho nhóm."
+        },
+        {
+          "id": "b",
+          "content": "Ước lượng công chạy các ca trước, còn dữ liệu và hành vi mong đợi sẽ xác định sau khi có bản chạy."
+        },
+        {
+          "id": "c",
+          "content": "Cùng người phụ trách nghiệp vụ và người phát triển làm rõ lúc nào lời đọc phải hiện, rồi dự kiến dữ liệu và công kiểm."
+        },
+        {
+          "id": "d",
+          "content": "Quay lại chốt lại phạm vi của cả đợt phát hành thay vì bàn kỹ tính năng đã được chọn."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Trong Iteration Planning (lập kế hoạch vòng làm việc), tester đi vào chi tiết phần việc đã chọn. Làm rõ hành vi có thể quan sát, dữ liệu cần thiết và công kiểm cùng cả nhóm giúp tính năng dễ kiểm hơn. Viết tiêu chí một mình hoặc ước lượng khi chưa làm rõ điều kiện dễ tạo giả định sai. Không cần làm lại toàn bộ quyết định của đợt phát hành để bàn việc này.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.1.2: Tester tham gia lập kế hoạch",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=48",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-01-q06",
+      "lessonId": "foundation-f05-test-planning",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm kiểm chức năng hiển thị nhãn địa danh trên bản đồ nội bộ. Ba điều đã thống nhất: (1) xác nhận đúng bản TEST và có bộ địa danh mẫu trước khi chạy; (2) chỉ ghi hoàn tất kiểm thử khi đã chạy các ca bắt buộc và báo phần chưa đánh giá; (3) với địa danh mẫu hợp lệ, nhãn hiển thị phải khớp tên trong dữ liệu. Phân loại nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "(1) Exit Criteria; (2) Entry Criteria; (3) Acceptance Criteria."
+        },
+        {
+          "id": "b",
+          "content": "(1) Entry Criteria; (2) Exit Criteria; (3) Acceptance Criteria."
+        },
+        {
+          "id": "c",
+          "content": "(1) Acceptance Criteria; (2) Exit Criteria; (3) Entry Criteria."
+        },
+        {
+          "id": "d",
+          "content": "(1) Entry Criteria; (2) Acceptance Criteria; (3) Exit Criteria."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Entry Criteria là điều kiện để bắt đầu hoạt động kiểm thử, nên ứng với (1). Exit Criteria là điều kiện để coi hoạt động đã hoàn tất, ứng với (2). Acceptance Criteria là điều kiện tính năng cần đáp ứng để được chấp nhận, ứng với hành vi của nhãn ở (3). Ba loại điều kiện giúp nhóm trả lời ba câu hỏi khác nhau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.1.3: Điều kiện bắt đầu và hoàn tất kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=49",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-01-q07",
+      "lessonId": "foundation-f05-test-planning",
+      "type": "SINGLE_CHOICE",
+      "content": "Đã đến giờ kiểm chức năng xuất PDF trong hệ thống nội bộ. Bản TEST, yêu cầu, dữ liệu mẫu và tài khoản xem mẫu tài liệu đều đã sẵn sàng. Để kiểm quyền chỉnh sửa, nhóm còn thiếu tài khoản có vai trò riêng. Kế hoạch cho phép chạy các ca độc lập đã đủ điều kiện khi một nhóm ca khác bị chặn. Tester nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hoãn cả hai nhóm ca cho đến khi có thêm tài khoản riêng để kiểm chỉnh sửa."
+        },
+        {
+          "id": "b",
+          "content": "Chạy các ca xem mẫu, rồi ghi nhóm chỉnh sửa là không đạt vì chưa có tài khoản."
+        },
+        {
+          "id": "c",
+          "content": "Dùng tài khoản xem mẫu thay cho tài khoản có quyền chỉnh sửa để chạy cả hai nhóm ca."
+        },
+        {
+          "id": "d",
+          "content": "Chạy các ca xem mẫu, ghi nhóm chỉnh sửa chưa chạy và nhờ cấp đúng tài khoản."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Nhóm xem mẫu đã đủ điều kiện và độc lập với nhóm chỉnh sửa, nên có thể chạy theo thỏa thuận. Thiếu tài khoản dành cho vai trò chỉnh sửa là vướng mắc chuẩn bị, chưa phải kết quả tính năng sai. Cần cấp đúng dữ liệu truy cập trước khi đánh giá hành vi của vai trò đó.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.1.3: Điều kiện bắt đầu kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=49",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-01-q08",
+      "lessonId": "foundation-f05-test-planning",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm kiểm chức năng gia hạn sách qua thiết bị đọc thẻ giả lập. Kế hoạch yêu cầu phải có bằng chứng đã kiểm tình huống gia hạn bị từ chối khi không đủ điều kiện thì mới ghi hoàn tất. Đến giờ phải dừng, các ca khác đều đạt nhưng chưa có quan sát ở tình huống bắt buộc đó. Hiện chưa có quyết định đổi yêu cầu. Tester nên báo gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dừng theo lịch, chưa đạt điều kiện hoàn tất; báo tình huống chưa kiểm và rủi ro cho người có quyền quyết định."
+        },
+        {
+          "id": "b",
+          "content": "Ghi hoàn tất theo lịch vì các ca đã chạy đều đạt; đưa tình huống còn thiếu vào lần kiểm sau."
+        },
+        {
+          "id": "c",
+          "content": "Ghi tình huống bắt buộc là Fail vì chưa có kết quả, rồi báo cần sửa lỗi từ chối gia hạn."
+        },
+        {
+          "id": "d",
+          "content": "Ghi chưa hoàn tất nhưng tự duyệt phát hành vì chưa có bằng chứng sản phẩm xử lý sai."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hết thời gian không đồng nghĩa với đạt điều kiện hoàn tất đã chốt. Ca chưa quan sát không phải Pass hay Fail; chưa biết hệ thống có từ chối gia hạn đúng quy tắc hay không. Tester nêu phần chưa kiểm và bằng chứng thực tế. Người có thẩm quyền có thể cân nhắc bước tiếp theo trong phạm vi quy định cho phép, không mặc nhiên bỏ qua yêu cầu bắt buộc hoặc coi việc chấp nhận rủi ro là phê duyệt phát hành.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.1.3: Điều kiện hoàn tất kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=49",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "question": {
+      "id": "f05-03-q01",
+      "lessonId": "foundation-f05-test-effort-estimation",
+      "type": "SINGLE_CHOICE",
+      "content": "Đợt trước, nhóm kiểm chức năng xem lịch sử sửa chữa đã dùng 27 giờ công kiểm thử và 72 giờ công phát triển. Đợt mới của cùng chức năng dự kiến cần 56 giờ công phát triển. Hai đợt tương đồng về phạm vi, độ phức tạp và cách ghi nhận công việc. Ước lượng nào hợp lý nhất khi áp dụng tỷ lệ của đợt trước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Khoảng 15,27 giờ công kiểm thử, với tỷ lệ công kiểm trên tổng công hai phần việc."
+        },
+        {
+          "id": "b",
+          "content": "21 giờ công kiểm thử, nếu các yếu tố tương đồng vẫn được giữ nguyên."
+        },
+        {
+          "id": "c",
+          "content": "27 giờ công kiểm thử, vì độ phức tạp của hai đợt tương đương."
+        },
+        {
+          "id": "d",
+          "content": "Khoảng 149,33 giờ công kiểm thử, nếu lấy cùng tỷ lệ phát triển trên kiểm thử."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Tỷ lệ công kiểm thử trên công phát triển là 27/72 = 0,375 giờ công kiểm cho mỗi giờ công phát triển. Nhân 56 giờ công với 0,375 được 21 giờ công kiểm thử. Chia cho tổng công hai phần hoặc đảo chiều tỷ lệ sẽ trả lời một câu hỏi khác. Kết quả phụ thuộc vào điều kiện tương đồng, không phải một hạn giao đã chốt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ước lượng công việc kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-effort-estimation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-03-q02",
+      "lessonId": "foundation-f05-test-effort-estimation",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong đợt kiểm trình xem tệp kết quả của kho mã nguồn, tester đo được 77 phút thực thi cho 7 ca đại diện. Còn 9 ca có độ phức tạp tương đương. Giả sử tốc độ thực thi tiếp tục như đã đo. Nên báo con số nào cho công chạy phần còn lại?",
+      "options": [
+        {
+          "id": "a",
+          "content": "176 phút thực thi, gồm phần đã chạy và phần còn lại."
+        },
+        {
+          "id": "b",
+          "content": "77 phút thực thi, dùng tổng thời gian của mẫu đã đo."
+        },
+        {
+          "id": "c",
+          "content": "11 phút thực thi, dùng thời gian trung bình của một ca."
+        },
+        {
+          "id": "d",
+          "content": "99 phút thực thi, chưa gồm công chuẩn bị hoặc điều tra lỗi."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Tốc độ trung bình của mẫu là 77 ÷ 7 = 11 phút/ca. Với 9 ca còn lại, 11 × 9 = 99 phút thực thi. 176 phút sẽ gồm cả phần đã chạy; 77 phút thuộc mẫu đã đo, còn 11 phút chỉ là mức trung bình cho một ca. Cần ước lượng riêng phần chuẩn bị hoặc xử lý sự cố nếu muốn dự đoán tổng công.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ước lượng công việc kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-effort-estimation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-03-q03",
+      "lessonId": "foundation-f05-test-effort-estimation",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm ước lượng cùng một phần việc kiểm khả năng tiếp cận tài liệu giấy phép theo ba điều kiện. Thuận lợi (O) là 5 giờ công, khả dĩ nhất (M) là 11 giờ công và bất lợi (P) là 29 giờ công. Theo mô hình Three-point Estimation có trọng số đã học, cặp ước lượng E và độ lệch chuẩn ước tính SD nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "E = 13 giờ công; SD = 4 giờ công."
+        },
+        {
+          "id": "b",
+          "content": "E = 15 giờ công; SD = 4 giờ công."
+        },
+        {
+          "id": "c",
+          "content": "E = 13 giờ công; SD = 8 giờ công."
+        },
+        {
+          "id": "d",
+          "content": "E = 15 giờ công; SD = 8 giờ công."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "E = (5 + 4 × 11 + 29) ÷ 6 = 13 giờ công. SD = (29 − 5) ÷ 6 = 4 giờ công theo mô hình đang dùng. Lấy trung bình ba số sẽ cho 15, khác mô hình có trọng số; SD cũng không chia độ chênh hai đầu cho 3. Đây là ước lượng lượng công và độ bất định, không cam kết thời gian theo lịch.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ước lượng công việc kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-effort-estimation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-03-q04",
+      "lessonId": "foundation-f05-test-effort-estimation",
+      "type": "SINGLE_CHOICE",
+      "content": "Các đợt kiểm xuất báo cáo trước đây đều tái sử dụng bộ dữ liệu thử đã có. Tỷ lệ công kiểm trên công phát triển được ghi lại từ các đợt đó. Trong đợt mới, tester còn phải tạo bộ dữ liệu mới từ đầu và chưa có số liệu lịch sử cho việc này. Nhóm muốn ước lượng toàn bộ công kiểm thử. Cách làm nào hợp lý nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Áp tỷ lệ cũ cho toàn bộ công phát triển mới, rồi dùng kết quả làm tổng công kiểm thử."
+        },
+        {
+          "id": "b",
+          "content": "Bỏ qua tỷ lệ cũ và lấy thời gian dự kiến viết mã làm tổng công kiểm thử."
+        },
+        {
+          "id": "c",
+          "content": "Áp tỷ lệ cũ cho phần vẫn tương đồng; tìm căn cứ để ước lượng riêng công tạo dữ liệu."
+        },
+        {
+          "id": "d",
+          "content": "Áp tỷ lệ cũ cho phạm vi cũ; không tính công tạo dữ liệu vì đó là việc chuẩn bị."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Tỷ lệ cũ không bao gồm việc tạo bộ dữ liệu mới. Có thể giữ nó cho những phần vẫn tương đồng sau khi so lại phạm vi, đồng thời lập một ước lượng riêng cho việc tạo dữ liệu bằng thông tin phù hợp (ví dụ nhận định của người có kinh nghiệm). Công chuẩn bị vẫn thuộc tổng công kiểm thử; không tự đồng nhất công phát triển với công kiểm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ước lượng công việc kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-effort-estimation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-03-q05",
+      "lessonId": "foundation-f05-test-effort-estimation",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong đợt kiểm trình chỉnh sửa bản chép lời âm thanh, 6 ca thông thường mất 84 phút thực thi đã đo. Còn 5 ca tương đương và 3 ca khác cần thiết lập phức tạp hơn hẳn. Chưa có số liệu đại diện cho nhóm 3 ca này. Dự kiến thời gian thực thi còn lại nào có căn cứ tốt nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "70 phút cho 5 ca thông thường; cần ước lượng riêng 3 ca có thiết lập khác."
+        },
+        {
+          "id": "b",
+          "content": "112 phút cho cả 8 ca, vì dùng tốc độ trung bình đã đo trong đợt hiện tại."
+        },
+        {
+          "id": "c",
+          "content": "154 phút cho 5 ca thông thường, gồm cả thời gian của những ca đã chạy."
+        },
+        {
+          "id": "d",
+          "content": "70 phút cho tất cả ca còn lại, vì các ca thiết lập phức tạp chưa được đo."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Mẫu thường có tốc độ 84 ÷ 6 = 14 phút/ca. Năm ca tương đương còn lại cần dự kiến 5 × 14 = 70 phút thực thi. Con số 112 giả sử cả 3 ca còn lại có cùng tốc độ, nhưng đề bài không cho căn cứ đó. Chưa thể chốt tổng: lấy số đo đại diện hoặc ước lượng riêng nhóm thiết lập phức tạp.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Ước lượng công việc kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-effort-estimation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-03-q06",
+      "lessonId": "foundation-f05-test-effort-estimation",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm chuẩn bị kiểm cách hiển thị phông chữ trên thiết bị mới. Bản tổng hợp ngày 6/3 về công kiểm và công phát triển của đợt trước chỉ gồm máy tính bàn, không có thiết bị tương đương. Ngày 12/3, nhóm đã đo thời gian thực thi của một số ca đại diện ngay trong đợt này; các ca còn lại ở cùng điều kiện và độ phức tạp. Chỉ có hai nguồn dữ liệu trên. Chọn kỹ thuật nào để dự đoán công chạy phần còn lại?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ratio-based Estimation, dựa vào bản 6/3 dù đối tượng kiểm đã khác."
+        },
+        {
+          "id": "b",
+          "content": "Wideband Delphi, dựa vào việc các số đo ở hai thời điểm không giống nhau."
+        },
+        {
+          "id": "c",
+          "content": "Three-point Estimation, coi hai ngày tổng hợp là các điều kiện ước lượng."
+        },
+        {
+          "id": "d",
+          "content": "Extrapolation, dựa vào số đo đại diện ngày 12/3 của chính đợt này."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Số đo ngày 12/3 phù hợp với các ca còn lại trong cùng đợt và có điều kiện tương đương, nên có thể dùng Extrapolation. Tỷ lệ lịch sử chưa đại diện cho công việc mới. Hai ngày ghi số liệu cũng không tạo thành các ý kiến độc lập hay ba ước lượng của cùng một việc theo ba điều kiện.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ước lượng công việc kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-effort-estimation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-03-q07",
+      "lessonId": "foundation-f05-test-effort-estimation",
+      "type": "SINGLE_CHOICE",
+      "content": "Từng thành viên đã ước lượng độc lập công kiểm nhãn trên bản đồ. Khi thu kết quả, nhóm thấy một số người tính cả việc làm sạch dữ liệu bằng tay, còn những người khác cho rằng dữ liệu đã sạch. Theo Wideband Delphi, bước xử lý tiếp theo nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tính trung bình các ước lượng vừa nhận rồi dùng kết quả để xếp lịch."
+        },
+        {
+          "id": "b",
+          "content": "Làm rõ phần công tính khác nhau, chốt phạm vi rồi mỗi người ước lượng lại độc lập."
+        },
+        {
+          "id": "c",
+          "content": "Biểu quyết chọn một ước lượng, sau đó dùng con số có nhiều phiếu nhất."
+        },
+        {
+          "id": "d",
+          "content": "Yêu cầu mọi người đổi sang thẻ số tính bằng giờ công rồi chọn số được dùng nhiều nhất."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Những ước lượng đang nói về các phạm vi khác nhau. Nhóm cần tìm và thống nhất giả định trước, sau đó mỗi người ước lượng lại độc lập; có thể lặp nếu còn chênh lệch lớn. Lấy trung bình hoặc biểu quyết sẽ che mất bất đồng về phạm vi. Planning Poker dùng thẻ số nhưng đơn vị hay thang đo do nhóm thống nhất, không mặc định là giờ công.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ước lượng công việc kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-effort-estimation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-03-q08",
+      "lessonId": "foundation-f05-test-effort-estimation",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm dự kiến cần 18 giờ công để kiểm bản xem trước bảng tin ở một xã. Hai tester có thể tham gia nhưng đều phải đợi một bản xem trước dùng chung; chưa biết bản đó sẵn sàng khi nào. Chưa có lịch phân chia từng việc. Nên báo điều gì cho người phụ trách?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chín giờ kể từ bây giờ sẽ hoàn tất vì có hai tester cùng tham gia."
+        },
+        {
+          "id": "b",
+          "content": "Kể từ khi bản xem trước sẵn sàng, hẹn hoàn tất sau chín giờ, vì hai tester sẽ chia đôi 18 giờ công."
+        },
+        {
+          "id": "c",
+          "content": "Báo 18 giờ công dự kiến; chưa hẹn giờ bàn giao khi chưa biết thời điểm bắt đầu và cách phân việc."
+        },
+        {
+          "id": "d",
+          "content": "Nên đổi 18 giờ công thành 18 giờ theo lịch rồi cộng thời gian chờ khi có thông tin."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Giờ công nói về lượng việc. Để xác định thời gian theo lịch, cần biết thời điểm đủ điều kiện bắt đầu, việc nào có thể làm đồng thời, việc nào phải chờ và cách bố trí người. Hai tester không bảo đảm thời gian bằng một nửa, kể cả sau khi có bản dùng chung. 18 giờ công cũng chưa phải 18 giờ theo lịch.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ước lượng công việc kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-effort-estimation/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "question": {
+      "id": "f05-05-q01",
+      "lessonId": "foundation-f05-test-pyramid-testing-quadrants",
+      "type": "SINGLE_CHOICE",
+      "content": "Một ứng dụng vẽ đồ thị chất lượng không khí có ba ca: A kiểm riêng phép chuyển giá trị đo sang đơn vị hiển thị; B kiểm trao đổi giá trị giữa phần đọc số đo và phần vẽ biểu đồ; C kiểm cả luồng người dùng chọn một trạm, mở và đọc biểu đồ. Nhận xét nào phù hợp với Test Pyramid?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A nằm gần đỉnh nhất vì có điều kiện đầu vào chi tiết; C nằm gần đáy vì dễ quan sát."
+        },
+        {
+          "id": "b",
+          "content": "A ở đáy, B ở giữa, C ở trên; ca hẹp thường chạy nhanh, ít phụ thuộc; số ca thường nhiều hơn."
+        },
+        {
+          "id": "c",
+          "content": "B và C ở đáy vì đều dùng dữ liệu; A ở trên vì kiểm riêng phép chuyển đổi."
+        },
+        {
+          "id": "d",
+          "content": "A, B và C ở cùng một lớp vì đều kiểm tính năng biểu đồ."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "A kiểm riêng logic nhỏ, B xét trao đổi giữa các thành phần, C đi xuyên suốt luồng sử dụng. Đó là phạm vi tăng dần từ đáy lên đỉnh. Ca nhỏ thường ít phụ thuộc và nhanh hơn, nhưng còn tùy cách xây hệ thống; tên tính năng hoặc độ dễ quan sát không quyết định lớp.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Test Pyramid và Testing Quadrants",
+          "url": "/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-05-q02",
+      "lessonId": "foundation-f05-test-pyramid-testing-quadrants",
+      "type": "SINGLE_CHOICE",
+      "content": "Một trình đọc sách có quy tắc: ở chế độ chữ 150%, phần tính cỡ chữ phải đổi cỡ gốc 16 thành cỡ 24. Nhóm hiện chỉ kiểm luồng mở sách, đổi cỡ chữ rồi trở lại trang đọc. Để kiểm kỹ hơn mà vẫn giữ giá trị của ca xuyên suốt, nên bổ sung gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chạy lại luồng xuyên suốt với cùng cấu hình; xem số lượt chạy tăng như bằng chứng đã kiểm riêng quy tắc."
+        },
+        {
+          "id": "b",
+          "content": "Kiểm riêng phần tính cỡ chữ; nếu ra 24 thì bỏ luồng xuyên suốt vì đã kiểm cả tính năng."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm riêng phần mở sách; nếu mở được thì kết luận thao tác đổi cỡ chữ đã hoạt động."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm riêng phép tính 16 ở mức 150%, mong đợi 24; giữ ca xuyên suốt để kiểm cỡ chữ đã áp dụng."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Ca riêng với đầu vào 16 và 150% giúp kiểm logic tính giá trị 24. Nó không cho biết cỡ chữ đã được truyền tới trang đọc, nên vẫn cần kiểm xuyên suốt cho tình huống ấy. Lặp cùng cấu hình không bổ sung cách khoanh vùng, và chỉ mở sách không kiểm quy tắc tính cỡ chữ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Test Pyramid và Testing Quadrants",
+          "url": "/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-05-q03",
+      "lessonId": "foundation-f05-test-pyramid-testing-quadrants",
+      "type": "SINGLE_CHOICE",
+      "content": "Một bảng chỉ dẫn điện tử trong tòa nhà chỉ thể hiện đầy đủ kết quả sau khi ghép với phần cứng thật. Một số quy tắc định dạng nội dung có thể kiểm riêng bằng cách ít tốn công hơn. Nhóm nên phân bổ công kiểm thế nào theo tinh thần Test Pyramid?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chuyển hầu hết công sang kiểm xuyên suốt vì chỉ khi ghép phần cứng mới thấy sản phẩm cuối."
+        },
+        {
+          "id": "b",
+          "content": "Giữ nguyên tỷ lệ số ca giữa ba lớp đã áp dụng ở ứng dụng trước, dù kiến trúc và chi phí khác."
+        },
+        {
+          "id": "c",
+          "content": "Kiểm riêng quy tắc định dạng khi phù hợp; giữ ca qua thiết bị để kiểm hành vi cuối."
+        },
+        {
+          "id": "d",
+          "content": "Chọn toàn bộ ca định dạng riêng vì dễ tự động hóa; dùng chúng làm bằng chứng cho hành vi trên bảng thật."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Các ca nhỏ đem lại thông tin về logic định dạng với chi phí phù hợp. Một số mục tiêu chỉ có thể kiểm qua đường ghép phần cứng nên vẫn cần ca rộng hơn. Test Pyramid hỗ trợ phân bổ công theo mục tiêu, kiến trúc và mức độ tách biệt; không đặt tỷ lệ bắt buộc và không cho phép suy ra hành vi trên thiết bị từ kết quả kiểm định dạng riêng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Test Pyramid và Testing Quadrants",
+          "url": "/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-05-q04",
+      "lessonId": "foundation-f05-test-pyramid-testing-quadrants",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên cùng màn hình biên tập bản chép lời, hoạt động A dùng ví dụ để nhóm thống nhất người đọc phải nhìn thấy người nói ở đâu. Hoạt động B cho người dùng đại diện sử dụng một bản gần như đã hoàn thiện để đánh giá họ có tìm ra tên người nói không. Theo Testing Quadrants, cách phân loại nào phù hợp với cả góc nhìn lẫn mục đích?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A thuộc Q2 vì giúp nhóm thống nhất cách đọc; B thuộc Q3 vì đánh giá trải nghiệm đọc."
+        },
+        {
+          "id": "b",
+          "content": "A thuộc Q1 vì ví dụ giúp phát triển; B thuộc Q4 vì đã có sản phẩm để thử."
+        },
+        {
+          "id": "c",
+          "content": "A và B đều thuộc Q2 vì hướng tới nhu cầu đọc cùng một thông tin."
+        },
+        {
+          "id": "d",
+          "content": "A và B đều thuộc Q3 vì dùng cùng màn hình có thông tin người nói."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "A chú trọng hành vi người đọc mong muốn và dùng ví dụ để giúp nhóm xây đúng: góc nhìn nghiệp vụ, hỗ trợ nhóm (Q2). B cũng hướng vào việc người dùng đọc nhưng nhằm đánh giá trải nghiệm sản phẩm, nên thuộc nghiệp vụ, đánh giá sản phẩm (Q3). Cùng màn hình không làm hai mục đích giống nhau.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Test Pyramid và Testing Quadrants",
+          "url": "/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-05-q05",
+      "lessonId": "foundation-f05-test-pyramid-testing-quadrants",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm dùng cùng công cụ kiểm phần mềm vẽ ảnh cho hai hoạt động. A kiểm riêng logic chuyển đổi màu với dữ liệu đã biết để phản hồi sớm cho người phát triển. B đo thời gian vẽ ảnh của bản đang xét, so với ngưỡng đã thống nhất trong cùng điều kiện, để đánh giá tốc độ sản phẩm. Phân loại nào hợp lý?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A thuộc Q2 vì có dữ liệu mong đợi; B thuộc Q3 vì người dùng chờ ảnh hiển thị."
+        },
+        {
+          "id": "b",
+          "content": "A và B đều thuộc Q4 vì cùng dùng công cụ để kiểm phần kỹ thuật."
+        },
+        {
+          "id": "c",
+          "content": "A và B đều thuộc Q1 vì có thể tự động chạy bằng công cụ."
+        },
+        {
+          "id": "d",
+          "content": "A thuộc Q1 vì phản hồi về logic kỹ thuật; B thuộc Q4 vì đánh giá tốc độ."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Cả hai đều có góc nhìn kỹ thuật. A giúp nhóm phát triển kiểm logic thành phần và sửa sai sớm (Q1). B dùng số đo để đánh giá đặc tính về thời gian phản hồi của sản phẩm đối với ngưỡng đã chốt (Q4). Mục đích chứ không phải công cụ hay việc tự động hóa phân biệt hai hoạt động.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Test Pyramid và Testing Quadrants",
+          "url": "/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-05-q06",
+      "lessonId": "foundation-f05-test-pyramid-testing-quadrants",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi phát triển tính năng thông báo cho nhân viên, hoạt động A dùng ví dụ người nhận phải thấy đúng nội dung để cùng nhóm thống nhất tiêu chí chấp nhận. Hoạt động B kiểm riêng logic định dạng thông điệp theo các đầu vào đã định để phát hiện sai sót sớm khi xây thành phần. Cả hai nhằm cung cấp phản hồi cho nhóm. Theo Testing Quadrants, chọn nhận định đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "A và B cùng Q2 vì đều dùng tiêu chí và kết quả mong đợi."
+        },
+        {
+          "id": "b",
+          "content": "A thuộc Q2 vì làm rõ hành vi người nhận cần; B thuộc Q1 vì phản hồi logic thành phần."
+        },
+        {
+          "id": "c",
+          "content": "A thuộc Q3 vì nhắc đến người nhận; B thuộc Q4 vì xét định dạng thông điệp."
+        },
+        {
+          "id": "d",
+          "content": "A và B cùng Q1 vì cả hai đều hỗ trợ việc phát triển trước khi bàn giao."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Hai hoạt động cùng hỗ trợ nhóm nhưng khác góc nhìn. A xác định hành vi người nhận cần, thuộc nghiệp vụ (Q2); B tập trung kiểm logic của thành phần trong quá trình xây dựng, thuộc kỹ thuật (Q1). Nhắc tới tiêu chí, người nhận hoặc thời điểm thực hiện chưa đủ để chọn ô.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Test Pyramid và Testing Quadrants",
+          "url": "/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-05-q07",
+      "lessonId": "foundation-f05-test-pyramid-testing-quadrants",
+      "type": "SINGLE_CHOICE",
+      "content": "Với bảng dự báo thời tiết, nhóm sớm tổ chức một buổi thử bản chạy. Công cụ tự động ghi lại thời gian và đường đi trên giao diện khi người dùng đại diện tự tìm dự báo ngày mai. Mục tiêu là đánh giá họ tìm có dễ và hiểu được thông tin không, không phải dùng ví dụ để thống nhất yêu cầu. Hoạt động thuộc ô nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Q1, vì tiến hành sớm và có công cụ tự động ghi lại dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Q2, vì yêu cầu tìm thông tin dự báo xuất phát từ nhu cầu sử dụng."
+        },
+        {
+          "id": "c",
+          "content": "Q3, vì đang đánh giá trải nghiệm người dùng trên bản chạy."
+        },
+        {
+          "id": "d",
+          "content": "Q4, vì thu số liệu thời gian và đường đi qua giao diện."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Hoạt động nhìn từ nhu cầu sử dụng và đánh giá sản phẩm qua cách người dùng tìm, hiểu dự báo: góc nhìn nghiệp vụ, mục đích đánh giá sản phẩm (Q3). Việc tổ chức sớm, dùng công cụ ghi dữ liệu hoặc có số đo thời gian không đổi mục đích thành kiểm logic kỹ thuật hay đánh giá hiệu năng kỹ thuật.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Test Pyramid và Testing Quadrants",
+          "url": "/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-05-q08",
+      "lessonId": "foundation-f05-test-pyramid-testing-quadrants",
+      "type": "SINGLE_CHOICE",
+      "content": "Một kho ấn phẩm trực tuyến có hai hoạt động. A dùng ca xuyên suốt tìm ấn phẩm, mở bản số rồi tải tệp làm ví dụ khi nhóm chốt hành vi cần xây. B chạy riêng thành phần lập chỉ mục và đo thời gian xử lý bộ dữ liệu đã chốt để đánh giá tốc độ của nó theo ngưỡng thống nhất. Cách dùng hai mô hình nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A ở lớp xuyên suốt và Q2; B ở lớp thành phần và Q4."
+        },
+        {
+          "id": "b",
+          "content": "A ở lớp xuyên suốt và Q3; B ở lớp thành phần và Q1."
+        },
+        {
+          "id": "c",
+          "content": "A ở lớp thành phần và Q2; B ở lớp xuyên suốt và Q4."
+        },
+        {
+          "id": "d",
+          "content": "A ở lớp tích hợp thành phần và Q1; B ở lớp thành phần và Q2."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Test Pyramid phân theo phạm vi: A đi từ tìm đến tải, nên là ca xuyên suốt; B chỉ xét một thành phần. Testing Quadrants lại phân bằng góc nhìn và mục đích: A hướng đến hành vi nghiệp vụ để hỗ trợ nhóm thống nhất cách xây (Q2), còn B đánh giá đặc tính kỹ thuật ở phạm vi đã xác định (Q4). Một lớp của hình tháp không tự quyết định ô tương ứng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Test Pyramid và Testing Quadrants",
+          "url": "/learn/foundation/managing-test-activities/test-pyramid-testing-quadrants/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
