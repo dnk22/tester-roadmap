@@ -1,0 +1,150 @@
+// Deterministic editorial diagnostics over the same parsed MDX as lesson QA.
+// Only explicit internal marker leakage and clearly exposed answer markers block.
+const internal = /\b(?:REF[-_ ]?\d+|CP-0\d|AR-0\d|TODO|FIXME|INTERNAL)\b/iu;
+const escaped = (value) => value.replace(/[.*+?^$\{\}()|[\]\\]/gu, "\\$&");
+const skipped = new Set([
+  "code",
+  "inlineCode",
+  "mdxjsEsm",
+  "definition",
+  "link",
+  "linkReference",
+  "image",
+  "imageReference",
+]);
+const answer = /^(?:Đáp án|Lời giải)\s*:/iu;
+const compare = /Đối chiếu sau khi tự trả lời/iu;
+
+export function preferredTerms(markdown) {
+  return markdown
+    .flatMap((content) =>
+      [...content.matchAll(/^\|\s*([^|]+?)\s*\|/gmu)].map((m) =>
+        m[1].trim().replace(/\s+\([^)]*\)$/u, ""),
+      ),
+    )
+    .filter(
+      (term) =>
+        /^[A-Za-z][A-Za-z -]+$/u.test(term) &&
+        (term.includes(" ") || term === "Port") &&
+        !["Preferred term", "Topic owner"].includes(term),
+    );
+}
+
+function nodeText(node) {
+  if (skipped.has(node.type)) return "";
+  if (node.type === "text") return node.value;
+  return (node.children ?? []).map(nodeText).join("");
+}
+
+export function lintEditorial(tree, terms = []) {
+  const findings = [];
+  function report(code, severity, node, excerpt) {
+    findings.push({
+      code,
+      severity,
+      line: node.position?.start?.line ?? null,
+      excerpt: excerpt.trim(),
+    });
+  }
+  function inspect(node) {
+    if (skipped.has(node.type)) return;
+    if (
+      ["mdxFlowExpression", "mdxTextExpression", "html"].includes(node.type)
+    ) {
+      const value = node.value ?? "";
+      // Do not inspect ordinary JS expression contents, example code or imported props.
+      const comment = /^(?:\s*\/\*[\s\S]*\*\/\s*|\s*<!--[\s\S]*-->\s*)$/u.test(
+        value,
+      );
+      if (comment)
+        report(
+          "ED-L01",
+          internal.test(value) ? "error" : "warning",
+          node,
+          value,
+        );
+      return;
+    }
+    if (node.type === "text") {
+      const value = node.value;
+      if (/\b(?:TODO|FIXME)\b/u.test(value))
+        report("ED-L01", "warning", node, value);
+      for (const match of value.matchAll(/\([^()\n]+\)\s+\([^()\n]+\)/gu))
+        report("ED-L02", "warning", node, match[0]);
+      for (const term of terms) {
+        const pattern = new RegExp("\\b" + escaped(term) + "\\b", "giu");
+        for (const match of value.matchAll(pattern))
+          if (match[0] !== term)
+            report("ED-L04", "warning", node, match[0] + " → " + term);
+      }
+      // Numbers are contextual (ports, identifiers, test data, years). Never auto-fix.
+      for (const match of value.matchAll(
+        /(?<!\w)(?<!\d[.,])\d{5,}(?!\w|[.,]\d)/gu,
+      ))
+        report("ED-L04", "warning", node, match[0]);
+    }
+    const siblings = node.children ?? [];
+    for (let i = 0; i < siblings.length; i++) {
+      const prior = siblings[i - 1];
+      const current = siblings[i];
+      if (prior?.name === "details") {
+        const visible = nodeText(current);
+        const next = nodeText(siblings[i + 1] ?? { type: "text", value: "" });
+        const summary = nodeText(
+          (prior.children ?? []).find((child) => child.name === "summary") ?? {
+            type: "text",
+            value: "",
+          },
+        );
+        if (
+          answer.test(visible) &&
+          /(?:đáp án|lời giải|tự trả lời)/iu.test(summary)
+        )
+          report("ED-L03", "error", current, visible);
+        else if (compare.test(visible))
+          report(
+            "ED-L03",
+            answer.test(next) ? "error" : "warning",
+            current,
+            visible,
+          );
+      }
+      inspect(current);
+    }
+  }
+  inspect(tree);
+  return findings;
+}
+
+// Compare occurrences, not line numbers. Previously known identical diagnostics
+// are not made new failures by unrelated edits or a move.
+export function introducedFindings(before, after) {
+  const key = (f) => JSON.stringify([f.code, f.severity, f.excerpt]);
+  const counts = new Map();
+  for (const f of before) counts.set(key(f), (counts.get(key(f)) ?? 0) + 1);
+  return after.filter((f) => {
+    const n = counts.get(key(f)) ?? 0;
+    if (n) counts.set(key(f), n - 1);
+    return !n;
+  });
+}
+
+export function changedLessonPairs(nulDiff, root) {
+  const fields = nulDiff.split("\0");
+  const pairs = [];
+  const eligible = (p) => p?.startsWith(root) && /(?:^|\/)_.*\.mdx$/u.test(p);
+  for (let i = 0; i < fields.length && fields[i]; ) {
+    const status = fields[i++];
+    const old = fields[i++];
+    const rename = status.startsWith("R");
+    const copy = status.startsWith("C");
+    const current = rename || copy ? fields[i++] : old;
+    if (status.startsWith("D") || !eligible(current)) continue;
+    pairs.push({
+      path: current,
+      previous:
+        (rename || status.startsWith("M")) && eligible(old) ? old : null,
+    });
+  }
+  return pairs;
+}

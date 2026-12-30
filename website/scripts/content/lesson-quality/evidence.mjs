@@ -4,29 +4,7 @@ const REVIEW_STAGES = ["CP-03", "CP-04", "CP-05", "CP-06", "CP-08", "CP-09"];
 const SHA = /^[a-f0-9]{40}$/u;
 const NONEMPTY = (value) => typeof value === "string" && value.trim() !== "";
 
-export function readReceipts(records) {
-  const result = new Map();
-  for (const { path, text } of records) {
-    for (const [, raw] of text.matchAll(
-      /^`{3}lesson-quality[ \t]*\r?\n([\s\S]*?)^\s*`{3}[ \t]*$/gmu,
-    )) {
-      let receipt;
-      try {
-        receipt = JSON.parse(raw);
-      } catch (error) {
-        throw new Error(
-          `${path}: invalid lesson-quality evidence JSON: ${error.message}`,
-        );
-      }
-      if (!receipt || !NONEMPTY(receipt.unit) || result.has(receipt.unit))
-        throw new Error(
-          `${path}: missing or duplicate lesson-quality evidence identity ${receipt?.unit ?? ""}.`,
-        );
-      result.set(receipt.unit, { ...receipt, path });
-    }
-  }
-  return result;
-}
+export { readReceipts } from "./task-records.mjs";
 
 export function checkReceipt(unit, fingerprint, render, receipt, reader, _ref) {
   if (!receipt)

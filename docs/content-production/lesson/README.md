@@ -1,6 +1,6 @@
 # Lesson production — CP
 
-Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Documentation Graph; read applicable [shared authoring](../shared-authoring-standards.md), applicable groups in [Learning Vocabulary](../vocabulary/README.md), [learning design](../learning-design-standards.md), [Governance](../../governance/README.md), Product Engineering and actual dependencies. Each CP route/assignment must pin and load the [CP Quick Guide](../../../.agents/skills/testerlab-content-authoring/SKILL.md#cp-quick-guide) at the applicable pinned policy revision (active tasks retain their policy per workflow transition; resolver: `--skill testerlab-content-authoring`); Mít verifies this at intake. AR-06 locks outcome probes and verifies actual teaching at CP-08; never delegates. Mít separately launches the [Fresh-context Learner](educational-qa.md#blind-learner-assignment--cp-08-only), a scoped exception to ordinary context loading. Independent gates follow QL; no substantive Mít review.
+Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Documentation Graph; read applicable [shared authoring](../shared-authoring-standards.md), applicable groups in [Learning Vocabulary](../vocabulary/README.md), [learning design](../learning-design-standards.md), [Governance](../../governance/README.md), Product Engineering and actual dependencies. Each CP route/assignment must pin and load the [CP Quick Guide](../../../.agents/skills/testerlab-content-authoring/SKILL.md#cp-quick-guide) at the applicable pinned policy revision (active tasks retain their policy per workflow transition; resolver: `--skill testerlab-content-authoring`); Mít verifies this at intake. AR-06 locks outcome probes and verifies actual teaching at CP-08; never delegates. If AR-06 selects an optional diagnostic, Mít separately launches the [Fresh-context Learner](educational-qa.md#blind-learner-assignment--cp-08-only), a scoped exception to ordinary context loading. Independent gates follow QL; no substantive Mít review.
 
 ## Read by assignment
 
@@ -161,7 +161,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LEARNING-DESIGN-STANDARDS",
         "VERIFICATION-LOOP"
       ],
-      "guidance": "AR-06 locks probes/key; Mít dispatches Fresh-context Learner with render/probes only; AR-06 compares response, independently traces support and reviews Summary/MDX/PDF, feedback, transfer and QP/PP alignment",
+      "guidance": "AR-06 pins outcome criteria, optionally requests a scoped learner diagnostic; independently traces exact render support and reviews Summary/MDX/PDF, feedback, transfer and QP/PP alignment",
       "assignment": "AR-06 / CP-08"
     },
     {

@@ -101,6 +101,17 @@ jobs:
           cache-dependency-path: website/pnpm-lock.yaml
       - if: needs.scope.outputs.scope == 'full'
         run: pnpm install --frozen-lockfile
+      - name: Editorial lesson lint
+        if: needs.scope.outputs.scope == 'full'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            pnpm lesson:lint --base "$BASE_SHA"
+          else
+            pnpm lesson:lint
+          fi
       - if: needs.scope.outputs.scope == 'full'
         run: pnpm check
       - name: Check formatting (show corrections on failure)

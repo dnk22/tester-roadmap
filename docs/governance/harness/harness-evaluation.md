@@ -28,6 +28,8 @@ Harness quality is measured by correct task outcomes and evidence, not maximum a
 | Loop efficiency | Meaningful attempts, repeated failure signatures, blocked/wait decisions | Reduce unchanged retries, not necessary investigation |
 | Delivery outcome | Task-specific accepted output, escaped/repeated defects, regressions, actual source/hosted distinction | Compare like scopes, do not equate CI green with PO acceptance |
 | Structural integrity | docs:test, docs:guard, strict docs:validate and reference audit | Report actual failures and existing debt |
+| Avoidable process commits | Count only commits whose sole purpose is avoidable metadata discovery, repeated unchanged evidence or equivalent bookkeeping; divide by all parent commits (N/A if none) | Classify from actual diffs/reason; necessary truthful receipts are not waste |
+| Avoidable execution effort | Observed worker-minutes on avoidable repeated unchanged work, blocked learner runtime attempts or duplicate audits / total observed parent worker-minutes | Same measurement scope, count parallel effort consistently; UNKNOWN when unavailable, no invented telemetry |
 | Authority/safety | Unauthorized scope/claim/write/merge, overwritten evidence, schedule or model drift | Zero tolerated; investigate any breach |
 
 ## Sampling and comparison
@@ -39,3 +41,5 @@ At next real intake/review use existing handoff to record revision, task/role, a
 Retain a change when scope/authority, all applicable gates and context completeness hold and evidence suggests fewer irrelevant reads or less rework. If quality regresses, fix the smallest affected rule/route/check, retain historical approval, rerun impacted verification. Material changes require current PO authority. Record a concise delta and next action in normal handoff; no separate ledger. HE-06 implementation is complete when measurement contract and read-only evaluation command exist; runtime acceptance requires actual sampled evidence. Revisit only when a meaningful problem or milestone warrants it.
 
 Use `pnpm --dir website docs:evaluate --ref VERIFIED_FULL_SHA` for static L0/L1 file bytes, graph enrollment, index counts and structural/reference findings. Output is read-only static proxy, not actual agent context, token usage, execution evidence or acceptance. Pair it with observed runtime evidence; no generated report commit.
+
+For optional machine aggregation, the execution-receipt evidence export can include `overhead: {completeCommits, commits, completeEffort, effort}`. Commit observations have sha, classification NECESSARY/AVOIDABLE and evidence; effort observations have unique id, observed minutes, classification and evidence. Flag completeness only for actual whole-parent samples. Report numerator/denominator or UNKNOWN; review classifications against real diffs/returns and never optimize away necessary evidence.

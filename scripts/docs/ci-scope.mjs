@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { appendFileSync } from "node:fs";
 
 const sha = /^[a-f0-9]{40}$/u;
-const docsHarness = /^scripts\/docs\/(?:cli|graph|harness)(?:\.test)?\.mjs$/u;
+const docsHarness = /^scripts\/docs\/(?:cli|graph|harness|capabilities|context-budget|execution-receipt)(?:\.test)?\.mjs$/u;
 const docsOnly = p => /^(?:(?:docs|curriculum|execution)\/[^\n]+\.md|\.agents\/skills\/[^\n]+\.md|AGENTS\.md|README\.md|CHANGELOG\.md)$/u.test(p) || docsHarness.test(p);
 export function fullWebsite(paths) {
   return !Array.isArray(paths) || !paths.length || paths.some(p => typeof p !== "string" || !docsOnly(p));

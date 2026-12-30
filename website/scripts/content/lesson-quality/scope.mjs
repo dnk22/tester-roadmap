@@ -8,6 +8,8 @@ import { parseFragment } from "parse5";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
+import { taskRecords } from "./task-records.mjs";
+import { productPaths } from "./product-paths.mjs";
 
 const markdown = unified().use(remarkParse).use(remarkGfm);
 // Resolve the locked compiler through the Astro remark renderer that owns
@@ -21,21 +23,8 @@ const { createProcessor } = await import(
 const mdx = createProcessor({ format: "mdx", remarkPlugins: [remarkGfm] });
 const lessonRoot = "website/src/content/docs/learn/";
 const summaryRoot = "website/src/content/summaries/";
-export const productPaths = [
-  "website/src",
-  "website/public",
-  "website/astro.config.mjs",
-  "website/.node-version",
-  "website/pnpm-workspace.yaml",
-  "website/tsconfig.json",
-  "website/package.json",
-  "website/pnpm-lock.yaml",
-  "website/scripts",
-  "website/tests",
-  ".github/workflows/website-ci.yml",
-  "question-bank",
-];
-const taskRoot = "execution/tasks/active";
+export { productPaths } from "./product-paths.mjs";
+
 export const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 export const unitKey = (id, locale) => `${id}:${locale}`;
 
@@ -46,7 +35,7 @@ export function gitReader(cwd) {
       encoding: "utf8",
       maxBuffer: 8 * 1024 ** 2,
     });
-  return {
+  const reader = {
     git,
     isAncestor: (base, ref) => {
       try {
@@ -83,25 +72,9 @@ export function gitReader(cwd) {
         .filter(Boolean),
     product: (ref) =>
       sha256(git("ls-tree", "-r", "-z", ref, "--", ...productPaths)),
-    records: (base, ref) => {
-      const changed = new Set(
-        git(
-          "diff",
-          "--no-renames",
-          "--name-only",
-          "-z",
-          base,
-          ref,
-          "--",
-          taskRoot,
-        ).split("\0"),
-      );
-      return git("ls-tree", "-r", "--name-only", "-z", ref, "--", taskRoot)
-        .split("\0")
-        .filter((path) => path.endsWith(".md") && changed.has(path))
-        .map((path) => ({ path, text: git("show", `${ref}:${path}`) }));
-    },
+    records: (base, ref, taskId) => taskRecords(reader, base, ref, taskId),
   };
+  return reader;
 }
 
 export function readLesson(path, source) {
@@ -273,6 +246,11 @@ function coverageModelSources(lesson, element, imports) {
   );
 }
 
+export function parseLessonBody(lesson) {
+  const parser = lesson.path.endsWith(".mdx") ? mdx : markdown;
+  return parser.parse(lesson.body);
+}
+
 function authoredAssetSources(lesson) {
   const urls = new Set();
   const definitions = new Map();
@@ -297,9 +275,8 @@ function authoredAssetSources(lesson) {
     // Comments and fenced/inline examples are not rendered children.
     node.children?.forEach((child) => visit(child, node));
   }
-  const parser = lesson.path.endsWith(".mdx") ? mdx : markdown;
   try {
-    visit(parser.parse(lesson.body));
+    visit(parseLessonBody(lesson));
   } catch (cause) {
     throw new Error(
       `Cannot parse authored asset dependencies in ${lesson.path}.`,
