@@ -1,5 +1,21 @@
 /* TesterLab tokens mapped into Starlight's public CSS variables. */
 :root {
+  --tl-light-accent: #c2410c;
+  --tl-light-accent-hover: #9a3412;
+  --tl-light-accent-surface-subtle: #fbf4f0;
+  --tl-light-accent-surface-selected: #f9e8de;
+  --tl-light-accent-foreground: #fff;
+  --tl-light-bg: #fff;
+  --tl-light-sidebar: #f8fafc;
+  --tl-light-surface: #f1f5f9;
+  --tl-light-text: #1e293b;
+  --tl-light-muted: #596a80;
+  --tl-light-border: #e2e8f0;
+  --tl-light-success: #15803d;
+  --tl-light-error: #b91c1c;
+  --tl-light-warning: #a16207;
+  --tl-light-info: #2563eb;
+  --tl-light-neutral: #64748b;
   --tl-accent: #fb923c;
   --tl-accent-hover: #fdba74;
   --tl-accent-surface-subtle: #28201c;
@@ -82,20 +98,20 @@
   --sl-sidebar-width: var(--tl-sidebar-width);
 }
 :root[data-theme="light"] {
-  --tl-accent: #c2410c;
-  --tl-accent-hover: #9a3412;
-  --tl-accent-surface-subtle: #fbf4f0;
-  --tl-accent-surface-selected: #f9e8de;
-  --tl-accent-foreground: #fff;
-  --tl-bg: #fff;
-  --tl-sidebar: #f8fafc;
-  --tl-surface: #f1f5f9;
-  --tl-text: #1e293b;
-  --tl-muted: #596a80;
-  --tl-border: #e2e8f0;
-  --tl-success: #15803d;
-  --tl-error: #b91c1c;
-  --tl-warning: #a16207;
-  --tl-info: #2563eb;
-  --tl-neutral: #64748b;
+  --tl-accent: var(--tl-light-accent);
+  --tl-accent-hover: var(--tl-light-accent-hover);
+  --tl-accent-surface-subtle: var(--tl-light-accent-surface-subtle);
+  --tl-accent-surface-selected: var(--tl-light-accent-surface-selected);
+  --tl-accent-foreground: var(--tl-light-accent-foreground);
+  --tl-bg: var(--tl-light-bg);
+  --tl-sidebar: var(--tl-light-sidebar);
+  --tl-surface: var(--tl-light-surface);
+  --tl-text: var(--tl-light-text);
+  --tl-muted: var(--tl-light-muted);
+  --tl-border: var(--tl-light-border);
+  --tl-success: var(--tl-light-success);
+  --tl-error: var(--tl-light-error);
+  --tl-warning: var(--tl-light-warning);
+  --tl-info: var(--tl-light-info);
+  --tl-neutral: var(--tl-light-neutral);
 }
