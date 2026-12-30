@@ -57,4 +57,6 @@ test("optional observed runtime metrics never estimate missing or partial sample
   const malformed=measureRuntime({...input,assignments:[{id:"a",status:"COMPLETED",usage:{...usage,cachedInputTokens:200}}]},candidate);
   assert.equal(malformed.tokenTotals,"UNKNOWN");assert.equal(malformed.warnings.length,1);
   assert.equal(measureRuntime(undefined,candidate).status,"UNKNOWN");
+  assert.equal(measureRuntime({...input,assignments:[null]},candidate).status,"UNKNOWN");
+  assert.equal(measureRuntime({...input,editorialFindings:[null]},candidate).earlierEditorialDetection,"UNKNOWN");
 });

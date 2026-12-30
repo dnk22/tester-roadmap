@@ -23,6 +23,7 @@ test("context budget counts deduplicated required files, reports conditional clo
   const comparison=compareContextBudgets(growth,baseline);
   assert.ok(comparison.routes[0].delta>0);
   assert.equal(comparison.warnings.length,1);
+  assert.match(compareContextBudgets({routes:[]},baseline).warnings[0],/Removed context route/);
   assert.throws(()=>contextBudgets(graph,new Map()),/missing source/);
 
 });

@@ -66,6 +66,6 @@ export function compareContextBudgets(current,base){
       added:r.requiredIds.filter(id=>!old.requiredIds.includes(id)),removed:r.requiredIds.filter(id=>!old.requiredIds.includes(id)),
       allAdded:r.allApplicableIds.filter(id=>!old.allApplicableIds.includes(id)),allRemoved:r.allApplicableIds.filter(id=>!r.allApplicableIds.includes(id))};
   });
-  return {routes,removed:[...previous.keys()],warnings:routes.filter(r=>r.status==="NEW"||r.delta>0||r.allDelta>0).map(r=>
-    r.status==="NEW"?"New context route: "+r.route:"Context growth: "+r.route+" required "+r.delta+", all-conditional "+r.allDelta+" words; examine changed docs/applicability.")};
+  return {routes,removed:[...previous.keys()],warnings:[...Array.from(previous.keys(),r=>"Removed context route: "+r+"; verify scope and authority."),...routes.filter(r=>r.status==="NEW"||r.delta>0||r.allDelta>0).map(r=>
+    r.status==="NEW"?"New context route: "+r.route:"Context growth: "+r.route+" required "+r.delta+", all-conditional "+r.allDelta+" words; examine changed docs/applicability.")]};
 }

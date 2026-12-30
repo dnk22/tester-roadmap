@@ -122,6 +122,7 @@ export function measureRuntime(input,candidate){
   if(!input)return unknown;
   if(input.candidate!==candidate)return {...unknown,warnings:["Runtime evidence candidate mismatch"]};
   const warnings=[],rows=Array.isArray(input.assignments)?input.assignments:[];
+  if(rows.some(a=>!a||typeof a!=="object"||Array.isArray(a)))return {...unknown,warnings:["Malformed runtime assignment observation"]};
   const actual=rows.filter(a=>!["PLANNED","NOT_RUN"].includes(a.status));
   const distinct=actual.every(a=>nonempty(a.id)&&workerStatuses.has(a.status)&&a.status!=="UNCERTAIN")&&new Set(actual.map(a=>a.id)).size===actual.length;
   const assignments=actual.map(a=>{
@@ -140,7 +141,7 @@ export function measureRuntime(input,candidate){
   const m=input.milestones,claimToMergeMinutes=m&&exactTime(m.claimAt)&&exactTime(m.mergedAt)&&Date.parse(m.mergedAt)>=Date.parse(m.claimAt)&&nonempty(m.evidence)?
     {minutes:(Date.parse(m.mergedAt)-Date.parse(m.claimAt))/60000,evidence:m.evidence}:"UNKNOWN";
   const findings=input.editorialFindings;
-  const verifiedSample=input.completeEditorialFindings===true&&Array.isArray(findings)&&findings.every(x=>nonempty(x.id)&&["LINTER","AR06"].includes(x.firstDetectedBy)&&nonempty(x.evidence))&&new Set(findings.map(x=>x.id)).size===findings.length;
+  const verifiedSample=input.completeEditorialFindings===true&&Array.isArray(findings)&&findings.every(x=>x&&typeof x==="object"&&nonempty(x.id)&&["LINTER","AR06"].includes(x.firstDetectedBy)&&nonempty(x.evidence))&&new Set(findings.map(x=>x.id)).size===findings.length;
   const caught=verifiedSample?findings.filter(x=>x.firstDetectedBy==="LINTER").length:0;
   const earlierEditorialDetection=verifiedSample?{firstCaughtByLinter:caught,total:findings.length,ratio:findings.length?caught/findings.length:null}:"UNKNOWN";
   return {status:assignments.some(a=>a.usage!=="UNKNOWN")||workerMinutes!=="UNKNOWN"||claimToMergeMinutes!=="UNKNOWN"||earlierEditorialDetection!=="UNKNOWN"?"SUPPLIED_OBSERVATIONS_NOT_VERIFIED":"UNKNOWN",

@@ -280,7 +280,7 @@ export function changedLessonPairs(nulDiff, root) {
   const fields = nulDiff.split("\0");
   const pairs = [];
   const eligible = (p) => p?.startsWith(root) && /(?:^|\/)_.*\.mdx$/u.test(p);
-  for (let i = 0; i < fields.length && fields[i]; ) {
+  for (let i = 0; i < fields.length && fields[i];) {
     const status = fields[i++];
     const old = fields[i++];
     const rename = status.startsWith("R");
