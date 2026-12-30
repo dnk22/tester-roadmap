@@ -14,13 +14,13 @@ version: 1
 
 **Risk Matrix** (ma trận để tra mức rủi ro) dưới đây dùng thang 1–5, từ thấp đến cao, cho khả năng xảy ra (L) và mức ảnh hưởng nếu xảy ra (I). Điểm L × I được phân nhóm **T = Thấp (1–7), V = Vừa (8–14), C = Cao (15–25)**. Đây là quy ước minh họa, không phải tỷ lệ phần trăm hay **Severity** (mức độ ảnh hưởng của vấn đề đã ghi nhận).
 
-| Hàng L / Cột I | 1 | 2 | 3 | 4 | 5 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1 T | 2 T | 3 T | 4 T | 5 T |
-| 2 | 2 T | 4 T | 6 T | 8 V | 10 V |
-| 3 | 3 T | 6 T | 9 V | 12 V | 15 C |
-| 4 | 4 T | 8 V | 12 V | 16 C | 20 C |
-| 5 | 5 T | 10 V | 15 C | 20 C | 25 C |
+| Hàng L / Cột I |   1 |    2 |    3 |    4 |    5 |
+| -------------- | --: | ---: | ---: | ---: | ---: |
+| 1              | 1 T |  2 T |  3 T |  4 T |  5 T |
+| 2              | 2 T |  4 T |  6 T |  8 V | 10 V |
+| 3              | 3 T |  6 T |  9 V | 12 V | 15 C |
+| 4              | 4 T |  8 V | 12 V | 16 C | 20 C |
+| 5              | 5 T | 10 V | 15 C | 20 C | 25 C |
 
 Ở cửa hàng giả lập Project B, bốn rủi ro sản phẩm là tính sai phí (L=4, I=5, 20 C), chấp nhận số lượng không hợp lệ (L=3, I=4, 12 V), cho phép chuyển trạng thái sai (L=3, I=5, 15 C) và hiện phí chậm (L=2, I=3, 6 T). Nguy cơ thiếu đơn riêng để kiểm hủy cũng ở ô L=3, I=4 nhưng là rủi ro dự án: cần chuẩn bị dữ liệu, không phải sửa một lỗi đã tìm thấy.
 
@@ -30,11 +30,11 @@ version: 1
 
 Quy tắc phí ở Project B: thành viên hoặc khách có tiền hàng từ 500.000 đồng trở lên được miễn phí; các trường hợp còn lại trả 30.000 đồng.
 
-| Ca dự kiến | Thành viên | Tiền hàng | Phí mong đợi |
-| --- | --- | ---: | ---: |
-| TC05 | Không | 499.000 đồng | 30.000 đồng |
-| TC06 | Không | 500.000 đồng | 0 đồng |
-| TC04 | Có | 499.000 đồng | 0 đồng |
+| Ca dự kiến | Thành viên |    Tiền hàng | Phí mong đợi |
+| ---------- | ---------- | -----------: | -----------: |
+| TC05       | Không      | 499.000 đồng |  30.000 đồng |
+| TC06       | Không      | 500.000 đồng |       0 đồng |
+| TC04       | Có         | 499.000 đồng |       0 đồng |
 
 So TC05 với TC06 để kiểm tác động của ngưỡng tiền hàng, rồi so TC05 với TC04 để kiểm tác động của tư cách thành viên khi tiền hàng không đổi. Ba ca chạm tới 3/4 tổ hợp khả thi trong bảng quy tắc đầy đủ; còn thiếu giỏ thành viên có tiền hàng từ 500.000 đồng. Đây là phần dự kiến bao phủ, không phải bằng chứng các ca đã chạy hoặc rủi ro đã hết.
 

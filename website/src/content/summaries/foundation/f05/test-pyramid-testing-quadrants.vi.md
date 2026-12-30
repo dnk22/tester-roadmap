@@ -14,11 +14,11 @@ version: 1
 
 Ví dụ: ở cửa hàng giả lập Project B, thành viên hoặc khách có tiền hàng từ 500.000 đồng được miễn phí; các trường hợp còn lại trả 30.000 đồng.
 
-| Lớp | Kiểm gì? |
-| --- | --- |
-| Đáy: thành phần | Chạy riêng phần tính phí với khách thành viên, tiền hàng 499.000 đồng; mong đợi phí 0 đồng. |
-| Giữa: tích hợp thành phần | Kiểm phần giỏ gửi đúng thông tin khách không phải thành viên và tiền hàng 500.000 đồng, rồi phần tính phí trả 0 đồng. |
-| Đỉnh: xuyên suốt | **End-to-End** (E2E, kiểm từ đầu đến cuối một luồng): thêm số lượng hợp lệ, xem lại, xác nhận và thấy đơn Chờ thanh toán. Không dùng nhà cung cấp thanh toán thật. |
+| Lớp                       | Kiểm gì?                                                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Đáy: thành phần           | Chạy riêng phần tính phí với khách thành viên, tiền hàng 499.000 đồng; mong đợi phí 0 đồng.                                                                        |
+| Giữa: tích hợp thành phần | Kiểm phần giỏ gửi đúng thông tin khách không phải thành viên và tiền hàng 500.000 đồng, rồi phần tính phí trả 0 đồng.                                              |
+| Đỉnh: xuyên suốt          | **End-to-End** (E2E, kiểm từ đầu đến cuối một luồng): thêm số lượng hợp lệ, xem lại, xác nhận và thấy đơn Chờ thanh toán. Không dùng nhà cung cấp thanh toán thật. |
 
 Ca ở đáy không cho biết các phần có trao đổi đúng hay người mua có đi hết luồng. Một ca xuyên suốt chỉ cho biết chuyện gì xảy ra trong một tình huống; không kiểm được mọi tổ hợp phí và thường khó khoanh vùng khi có lỗi. Hai cách kiểm bổ sung cho nhau.
 
@@ -26,10 +26,10 @@ Ca ở đáy không cho biết các phần có trao đổi đúng hay người m
 
 **Testing Quadrants** (mô hình bốn ô để phân loại hoạt động theo góc nhìn và mục đích) đặt góc nhìn **nghiệp vụ** hoặc **kỹ thuật** cạnh mục đích **hỗ trợ nhóm xây đúng** hoặc **đánh giá sản phẩm so với mong đợi**.
 
-| Góc nhìn | Hỗ trợ nhóm | Đánh giá sản phẩm |
-| --- | --- | --- |
-| Nghiệp vụ | **Q2:** Dùng ví dụ để thống nhất phí phải hiện trước khi người mua xác nhận. | **Q3:** Quan sát người mua tìm và hiểu phí trên màn hình xem lại. |
-| Kỹ thuật | **Q1:** Kiểm riêng logic tính phí để phản hồi sớm cho người phát triển. | **Q4:** Đo thời gian hiện phí, đối chiếu ngưỡng không quá 2 giây trong thiết lập giả lập đã thống nhất. |
+| Góc nhìn  | Hỗ trợ nhóm                                                                  | Đánh giá sản phẩm                                                                                       |
+| --------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Nghiệp vụ | **Q2:** Dùng ví dụ để thống nhất phí phải hiện trước khi người mua xác nhận. | **Q3:** Quan sát người mua tìm và hiểu phí trên màn hình xem lại.                                       |
+| Kỹ thuật  | **Q1:** Kiểm riêng logic tính phí để phản hồi sớm cho người phát triển.      | **Q4:** Đo thời gian hiện phí, đối chiếu ngưỡng không quá 2 giây trong thiết lập giả lập đã thống nhất. |
 
 Cùng màn hình xem lại, Q2 giúp nhóm thống nhất hành vi cần xây, Q3 đánh giá trải nghiệm khi dùng. Các ô không phải bốn bước theo thứ tự, không quy định ai kiểm hoặc buộc chọn thủ công hay tự động. Muốn phân loại, hãy xác định **điều đang được kiểm và mục đích chính** của hoạt động đó.
 

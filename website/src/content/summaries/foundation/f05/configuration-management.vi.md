@@ -18,12 +18,12 @@ version: 1
 
 Project B là cửa hàng giả lập. Bảng sau mô tả hồ sơ của TC05; B02 v2 là nhãn phiên bản tài liệu minh họa, không đổi quy tắc phí.
 
-| Mục | Hồ sơ TC05 |
-| --- | --- |
-| Quy tắc | B02 v2: thành viên hoặc tiền hàng từ 500.000 đồng trở lên được miễn phí; còn lại trả 30.000 đồng. |
-| Bản và điều kiện | Checkout trên TEST, build 1.4.2. Chưa có giá trị cờ tính năng và chi tiết cấu hình. |
-| Ca và dữ liệu | TC05: giỏ hợp lệ, khách không phải thành viên, tiền hàng 499.000 đồng. Mở màn hình xem lại trước khi xác nhận đơn. |
-| Quan sát giả lập | Dòng TC05: hiện phí 0 đồng thay vì 30.000 đồng, ghi Fail (không đạt). |
+| Mục              | Hồ sơ TC05                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Quy tắc          | B02 v2: thành viên hoặc tiền hàng từ 500.000 đồng trở lên được miễn phí; còn lại trả 30.000 đồng.                  |
+| Bản và điều kiện | Checkout trên TEST, build 1.4.2. Chưa có giá trị cờ tính năng và chi tiết cấu hình.                                |
+| Ca và dữ liệu    | TC05: giỏ hợp lệ, khách không phải thành viên, tiền hàng 499.000 đồng. Mở màn hình xem lại trước khi xác nhận đơn. |
+| Quan sát giả lập | Dòng TC05: hiện phí 0 đồng thay vì 30.000 đồng, ghi Fail (không đạt).                                              |
 
 **Traceability** (khả năng lần theo mối liên hệ giữa các sản phẩm công việc) giúp đọc ngược từ kết quả tới quy tắc và điều kiện đã dùng, hoặc đọc xuôi từ một thay đổi tới các ca, kết quả có thể bị ảnh hưởng. Lần được về hồ sơ chưa chắc đã đủ dữ liệu để tái hiện.
 
