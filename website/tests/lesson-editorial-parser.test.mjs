@@ -72,3 +72,34 @@ test("shadow diagnostics use real GFM/MDX paragraph, table, heading and disclosu
   ]);
   assert.ok(result.every((f) => f.severity === "warning"));
 });
+
+// Single calibration run on this draft PR; removed after corpus evidence is retrieved.
+test("temporary whole corpus editorial shadow calibration", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const cli = fileURLToPath(
+    new URL(
+      "../scripts/content/lesson-quality/editorial-cli.mjs",
+      import.meta.url,
+    ),
+  );
+  const audit = JSON.parse(
+    execFileSync(process.execPath, [cli, "--audit"], {
+      encoding: "utf8",
+      maxBuffer: 32 * 1024 * 1024,
+    }),
+  );
+  console.log(
+    "EDITORIAL_CALIBRATION_META " +
+      JSON.stringify({
+        candidate: audit.candidate,
+        scannedLessons: audit.scannedLessons,
+        byRule: audit.byRule,
+        config: audit.config,
+      }),
+  );
+  for (const finding of audit.findings) {
+    console.log("EDITORIAL_CALIBRATION_ROW " + JSON.stringify(finding));
+  }
+  assert.ok(audit.scannedLessons > 0);
+});
