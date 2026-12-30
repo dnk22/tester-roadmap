@@ -21,7 +21,7 @@ N08 verified exact Ready non-draft #142, canonical IN_REVIEW and independent fin
 | Checkpoint | Input revision | Output revision | Actual result | Evidence | Remaining gate / next action |
 | --- | --- | --- | --- | --- | --- |
 | N09 specification | `f3321ed1f78d5ac7305f2263c7a34c6ce6fefc2d` | `4cf4c4ddd30449970d79bf88ecb952e021013901` | PO-approved integrated docs-only brief; exact PR and postmerge Website CI 7/7 each | #139 and both runs above | Conditional predecessor handoff, exclusive claim |
-| N08 dependency | PO approval 2026-12-29 ICT | v1.0 §6 | N08 canonical APPROVED awaiting N07 IN_PROGRESS; no completion claimed | [N08 record](N08-LEARNING-EXPERIENCE-REFINEMENT.md) | Verified final Ready evidence/safe stop or terminal INTEGRATED |
+| N08 dependency | PO approval 2026-12-29 ICT | v1.0 §6 | N08 canonical APPROVED awaiting N07 IN_PROGRESS; no completion claimed | [N08 record](https://github.com/dnk22/tester-roadmap/blob/4cf4c4ddd30449970d79bf88ecb952e021013901/execution/tasks/active/N08-LEARNING-EXPERIENCE-REFINEMENT.md) | Verified final Ready evidence/safe stop or terminal INTEGRATED |
 
 
 ## Actual exclusive claim — 2026-12-29 18:42 ICT
