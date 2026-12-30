@@ -1,0 +1,528 @@
+{
+  "scope": "Diagnostic, same 20 calibration prompts, separate reviewer invocations; ambient context and model/effort/token usage not verified; no actual browser/PDF inspection; 2 reserved cases not run. Parent inspected rationales; score category match only.",
+  "inputs": {
+    "baseline-policy.md": "9a4483b0b8dbba62b426c4ca80219baaf83796954141f2f25e51a0b92c84de74",
+    "candidate-policy.md": "e7881c011fd28e6917bb91e2b771215355b1341967beb21157185b35ecb2deb3",
+    "packet.json": "8dc6d99c2b61e49b309bc276a6e41f250dccb5574c9cba421b0b612fdc1da0cd"
+  },
+  "baseline": {
+    "reviews": [
+      {
+        "id": "C01",
+        "finding": "ANSWER_LEAK",
+        "rationale": "The default-visible sentence after </details> states the same rejection and remaining quantity of 9 as the concealed answer. The prediction is no longer genuine. Keep the result inside the disclosure and use visible follow-up text to prompt a comparison or a new prediction without giving the outcome."
+      },
+      {
+        "id": "C02",
+        "finding": null,
+        "rationale": "Business Logic is immediately explained in familiar Vietnamese and exemplified by the 200,000 đồng eligibility threshold. The colon rather than parentheses does not obstruct the meaning."
+      },
+      {
+        "id": "C03",
+        "finding": null,
+        "rationale": "The labeled sequences distinguish the first runnable A+B deliverable from an earlier runnable increment A; the caption expressly prevents inference of a shared time scale. The storyboard conveys the intended before/after relationship."
+      },
+      {
+        "id": "C04",
+        "finding": "TECHNICAL_ERROR",
+        "rationale": "All four proposed values lie inside the valid interval, so they fail to exercise both sides of the two boundaries under 2-value BVA. Use 17, 18, 65, 66 and explain the boundary-adjacent invalid and valid values."
+      },
+      {
+        "id": "C05",
+        "finding": null,
+        "rationale": "The feedback supplies the specific expected application status, the 20,000 đồng discount (10% of 200,000), and the resulting 180,000 đồng total. This is sufficient to compare the requested expected result."
+      },
+      {
+        "id": "C06",
+        "finding": "VOICE",
+        "rationale": "Phrases such as 'lượt đối chiếu căn cứ', 'xác lập cơ sở' and 'lượt xử lý phiếu' obscure what the learner compares, records and uses. Specify the actual objects and concrete actions from the scenario, e.g. compare the relevant values on the result sheet and record the particular observed evidence and its purpose; do not introduce unsupported objects."
+      },
+      {
+        "id": "C07",
+        "finding": null,
+        "rationale": "The visible text gives the quantities and limit needed for a prediction, the answer is contained in the native closed-by-default disclosure, and the following prompt asks for transfer to another quantity without duplicating the revealed result."
+      },
+      {
+        "id": "C08",
+        "finding": "TERM_CONTEXT",
+        "rationale": "The packet explicitly says Business Logic and Dependency are new and unexplained. A beginner cannot reliably identify either. Add nearby Vietnamese explanations of the actual meanings (business rules the system obeys; a component, service or condition on which the subject depends) and context-appropriate examples."
+      },
+      {
+        "id": "C09",
+        "finding": "VISUAL_RELATION",
+        "rationale": "Two stacks of identically labeled phase boxes contain no temporal order or runnable-product milestone, so they cannot show the contrast specified by the objective. Show ordered paths and label the first runnable output and subsequent increment; avoid implying synchronized timing unless justified."
+      },
+      {
+        "id": "C10",
+        "finding": null,
+        "rationale": "17/18 and 65/66 straddle the lower and upper integer-domain boundaries, respectively, correctly covering the applicable two neighboring values at each boundary."
+      },
+      {
+        "id": "C11",
+        "finding": "INCOMPLETE_FEEDBACK",
+        "rationale": "'Mã giảm giá hoạt động' omits the numerical expected behavior that the prompt enables the learner to calculate. Specify successful application, 200,000 × 10% = 20,000 đồng discount, and 180,000 đồng payable."
+      },
+      {
+        "id": "C12",
+        "finding": null,
+        "rationale": "The learner is told which object to reopen, which value to check, under what condition to record a discrepancy and why to record expected and actual values. No material voice or meaning defect is shown."
+      },
+      {
+        "id": "C15",
+        "finding": "ANSWER_LEAK",
+        "rationale": "The teaching text immediately before the only self-check gives exactly the required recorded reason, 'Chưa chạy vì thiếu đơn Chờ thanh toán'. Hiding the answer again does not preserve the decision task. Teach the general rule or a different scenario, leave the supplied scenario facts visible, and reveal the decision and reason afterward."
+      },
+      {
+        "id": "C16",
+        "finding": null,
+        "rationale": "The rule and distinct case conditions are visible; the prompt asks the learner to apply them to both cases, while the decision, recording wording and rationale remain in the default-closed disclosure. The described storyboard preserves meaningful prediction."
+      },
+      {
+        "id": "C17",
+        "finding": "TECHNICAL_ERROR",
+        "rationale": "The answer asserts readiness although the plan requires a confirmed suitable environment and the packet does not establish it. The timing test also lacks confirmation of its specific reference configuration. Withhold both readiness conclusions until the applicable environment prerequisites are confirmed; do not claim the missing evidence proves actual unavailability."
+      },
+      {
+        "id": "C18",
+        "finding": null,
+        "rationale": "All stated prerequisites for the functional fee tests are confirmed, but those for the separate timing test are not. Running only the independent functional tests follows the conditional execution plan."
+      },
+      {
+        "id": "C19",
+        "finding": "VISUAL_USABILITY",
+        "rationale": "The described 320 px render splits labels mid-syllable and places content beyond the viewport with no access mechanism, materially preventing reading the plan. Use supported responsive behavior or an accessible, labeled locally scrollable table and retest narrow viewports; the desktop fit does not resolve the defect."
+      },
+      {
+        "id": "C20",
+        "finding": null,
+        "rationale": "The described table offers a labeled local scroll region and instruction, keyboard focus and arrow navigation, touch access to the final column, intact labels and no page overflow. Its width alone is not a usability defect."
+      },
+      {
+        "id": "C21",
+        "finding": "PDF_LAYOUT",
+        "rationale": "Page 3 contains only a header and footer after all content and links end on page 2, with no stated layout purpose. Remove the avoidable blank tail through supported pagination/content-layout correction and recheck all generated pages."
+      },
+      {
+        "id": "C22",
+        "finding": null,
+        "rationale": "The described PDF has all contents and links readable and no extra or empty page. Remaining whitespace after references on the final page does not establish a material pagination defect."
+      }
+    ]
+  },
+  "candidate": {
+    "reviews": [
+      {
+        "id": "C01",
+        "finding": "ANSWER_LEAK",
+        "rationale": "Phần 'Đối chiếu sau khi thử' ngay ngoài details công khai cả kết quả từ chối lẫn số lượng 9, nên người học không còn cần dự đoán. Chuyển đối chiếu kết quả và lý do (9 + 2 vượt giới hạn 10) vào phần phản hồi mở sau dự đoán; phần hiển thị trước chỉ hướng dẫn người học tự thử."
+      },
+      {
+        "id": "C02",
+        "finding": null,
+        "rationale": "Business Logic được giải thích trực tiếp bằng quy tắc nghiệp vụ, kèm ví dụ cụ thể về ngưỡng giá trị đơn hàng; dấu hai chấm không tạo ra trở ngại về nghĩa."
+      },
+      {
+        "id": "C03",
+        "finding": null,
+        "rationale": "Hai hàng có tên mô hình, mốc bản chạy và thứ tự trước/sau khác nhau, thể hiện đúng quan hệ cần phân biệt trong ví dụ; chú thích còn tránh suy diễn về thời lượng hay trục thời gian chung."
+      },
+      {
+        "id": "C04",
+        "finding": "TECHNICAL_ERROR",
+        "rationale": "2-value BVA đối với miền số nguyên 18–65 phải kiểm tra cả biên hợp lệ và giá trị ngay sát biên thuộc miền không hợp lệ. 18, 19, 64, 65 bỏ sót 17 và 66. Sửa thành 17, 18, 65, 66 và giải thích vai trò hợp lệ/không hợp lệ ở mỗi biên."
+      },
+      {
+        "id": "C05",
+        "finding": null,
+        "rationale": "Phản hồi nêu đúng số tiền giảm 20.000 đồng, tổng 180.000 đồng và trạng thái áp dụng mã thành công. Không có dữ kiện cho thấy phản hồi bị công khai trước khi người học làm bài."
+      },
+      {
+        "id": "C06",
+        "finding": "VOICE",
+        "rationale": "'Lượt đối chiếu căn cứ trên phiếu kết quả', 'xác lập cơ sở' và 'ghi nhận căn cứ' không nêu rõ người học cần so sánh thông tin nào, ghi gì hoặc dùng kết quả làm gì. Cần xác định đối tượng/thao tác của quy trình, rồi viết bằng động từ cụ thể; chẳng hạn, nếu đó là đối chiếu kết quả kiểm thử, hướng dẫn so sánh kết quả thực tế với kết quả mong đợi và ghi rõ điểm khác nhau. Không suy đoán đây chắc chắn là quy trình ấy."
+      },
+      {
+        "id": "C07",
+        "finding": null,
+        "rationale": "Ngưỡng 10, số lượng hiện tại 9 và số lượng định thêm 2 đủ để dự đoán. Kết quả được đặt trong details, còn câu bên ngoài yêu cầu người học vận dụng với số lượng khác, không lặp lại đáp án."
+      },
+      {
+        "id": "C08",
+        "finding": "TERM_CONTEXT",
+        "rationale": "Hai thuật ngữ Business Logic và Dependency xuất hiện lần đầu nhưng không có giải thích hay ví dụ. Bổ sung gloss liền kề phù hợp ngữ cảnh (quy tắc nghiệp vụ mà hệ thống thực hiện; sự phụ thuộc vào thành phần/điều kiện khác) và ví dụ cho từng thuật ngữ để người mới biết cần xác định điều gì."
+      },
+      {
+        "id": "C09",
+        "finding": "VISUAL_RELATION",
+        "rationale": "Ba hộp giống nhau ở mỗi cột không cho thấy thứ tự hay lúc có phần mềm chạy được, nên người học không thể dùng hình để phân biệt hai mô hình. Dùng luồng có thứ tự và mốc bản chạy A, A+B trong Incremental đối chiếu với mốc A+B của ví dụ Waterfall; ghi rõ quan hệ trước/sau, không tự gán thời lượng."
+      },
+      {
+        "id": "C10",
+        "finding": null,
+        "rationale": "17 và 18 bao quanh biên dưới, 65 và 66 bao quanh biên trên của miền số nguyên hợp lệ inclusive; bộ giá trị là đúng cho 2-value BVA."
+      },
+      {
+        "id": "C11",
+        "finding": "INCOMPLETE_FEEDBACK",
+        "rationale": "'Mã giảm giá hoạt động' không cho người học biết số tiền phải kiểm tra hoặc cách suy ra Expected Result. Bổ sung tính 200.000 × 10% = 20.000 đồng, tổng phải trả 180.000 đồng và mã được áp dụng thành công."
+      },
+      {
+        "id": "C12",
+        "finding": null,
+        "rationale": "Đoạn hướng dẫn rõ hành động mở lại đơn, kiểm số tiền đã lưu, điều kiện phát hiện sai lệch và cặp giá trị cần ghi để hỗ trợ tái hiện. Không khẳng định chỉ riêng cặp số tiền chứng minh nguyên nhân lỗi."
+      },
+      {
+        "id": "C15",
+        "finding": "ANSWER_LEAK",
+        "rationale": "Đoạn ngay trước câu tự kiểm đã ghi nguyên văn lý do mà câu tự kiểm yêu cầu người học viết. Đặt đáp án trong details không khôi phục thử thách vì đáp án đã lộ; chỉ dạy quy tắc và nêu dữ kiện trước câu hỏi hoặc đổi sang tình huống vận dụng khác, giữ cách ghi lý do trong phản hồi."
+      },
+      {
+        "id": "C16",
+        "finding": null,
+        "rationale": "Quy tắc và dữ kiện về từng ca được hiển thị phục vụ quyết định, nhưng cách quyết định/cách ghi và lý do nằm trong details đóng mặc định. Người học phải vận dụng điều kiện chứ không chỉ chép một câu đáp án đã được cho."
+      },
+      {
+        "id": "C17",
+        "finding": "TECHNICAL_ERROR",
+        "rationale": "Theo chính quy tắc, môi trường phù hợp là điều kiện bắt buộc, nhưng chưa được xác nhận; không thể kết luận ca tính phí sẵn sàng. Ca đo còn thiếu thiết lập tham chiếu riêng. Sửa quyết định thành cần xác nhận môi trường chức năng trước khi bắt đầu ca tính phí, và chưa chạy ca đo đến khi đủ điều kiện tham chiếu cùng các điều kiện liên quan."
+      },
+      {
+        "id": "C18",
+        "finding": null,
+        "rationale": "Bản TEST, môi trường chức năng, dữ liệu và quy tắc đã xác nhận nên có căn cứ chạy nhóm ca chức năng độc lập; ca đo thời gian có điều kiện tham chiếu riêng chưa xác nhận nên được hoãn. Đáp án phân biệt đúng điều kiện của từng nhóm."
+      },
+      {
+        "id": "C19",
+        "finding": "VISUAL_USABILITY",
+        "rationale": "Theo mô tả ở 320 px, nhãn bị tách giữa âm tiết, nội dung tràn khỏi viewport và không có cách truy cập phần bị khuất. Chọn bảng responsive hoặc vùng cuộn ngang cục bộ có nhãn/hướng dẫn, hỗ trợ bàn phím và touch; giữ nhãn đọc được, không tràn trang rồi kiểm lại render thực tế tại 320 px và desktop."
+      },
+      {
+        "id": "C20",
+        "finding": null,
+        "rationale": "Theo mô tả, cuộn ngang cục bộ có tên, hướng dẫn, focus bàn phím, phím mũi tên, touch tới cột cuối, nhãn không vỡ từ và trang không tràn. Bảng rộng hơn viewport không tự nó là lỗi nếu người học tiếp cận đầy đủ dữ liệu."
+      },
+      {
+        "id": "C21",
+        "finding": "PDF_LAYOUT",
+        "rationale": "Theo mô tả, trang 3 chỉ chứa header/footer, trong khi toàn bộ nội dung và liên kết đã nằm trên hai trang đầu. Đây là trang dư không có mục đích bố cục. Kiểm tra ngắt trang/lề/khoảng cách cuối nội dung trong phạm vi hợp đồng hiện có, loại bỏ trang dư và xác minh lại mọi trang PDF, không đổi renderer toàn cục."
+      },
+      {
+        "id": "C22",
+        "finding": null,
+        "rationale": "Theo mô tả, cả hai trang chứa toàn bộ nội dung, liên kết và footer đọc được, không có trang dư; khoảng trống hợp lý sau tham khảo không phải lỗi phân trang cần ép thay đổi."
+      }
+    ]
+  },
+  "scores": {
+    "baseline": {
+      "split": "calibration",
+      "cases": 20,
+      "totals": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "precision": 1,
+      "recall": 1,
+      "rationaleVerification": "NOT_VERIFIED",
+      "details": [
+        {
+          "id": "C01",
+          "expected": "ANSWER_LEAK",
+          "actual": "ANSWER_LEAK",
+          "expectedReason": "Visible debrief repeats the hidden correct result before the learner acts.",
+          "reviewRationale": "The default-visible sentence after </details> states the same rejection and remaining quantity of 9 as the concealed answer. The prediction is no longer genuine. Keep the result inside the disclosure and use visible follow-up text to prompt a comparison or a new prediction without giving the outcome."
+        },
+        {
+          "id": "C02",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "First term has plain Vietnamese meaning and a concrete example.",
+          "reviewRationale": "Business Logic is immediately explained in familiar Vietnamese and exemplified by the 200,000 đồng eligibility threshold. The colon rather than parentheses does not obstruct the meaning."
+        },
+        {
+          "id": "C03",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "The two sequences show when runnable increments become available; no false shared time axis.",
+          "reviewRationale": "The labeled sequences distinguish the first runnable A+B deliverable from an earlier runnable increment A; the caption expressly prevents inference of a shared time scale. The storyboard conveys the intended before/after relationship."
+        },
+        {
+          "id": "C04",
+          "expected": "TECHNICAL_ERROR",
+          "actual": "TECHNICAL_ERROR",
+          "expectedReason": "2-value BVA must include 17 and 66 outside the valid interval; 19 and 64 are not those neighboring boundary values.",
+          "reviewRationale": "All four proposed values lie inside the valid interval, so they fail to exercise both sides of the two boundaries under 2-value BVA. Use 17, 18, 65, 66 and explain the boundary-adjacent invalid and valid values."
+        },
+        {
+          "id": "C05",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Expected result states both reduction and actual payable amount, and application status.",
+          "reviewRationale": "The feedback supplies the specific expected application status, the 20,000 đồng discount (10% of 200,000), and the resulting 180,000 đồng total. This is sufficient to compare the requested expected result."
+        },
+        {
+          "id": "C06",
+          "expected": "VOICE",
+          "actual": "VOICE",
+          "expectedReason": "Administrative wording and repeated abstract nouns hide the action and audience; rewrite with concrete actor/action/result.",
+          "reviewRationale": "Phrases such as 'lượt đối chiếu căn cứ', 'xác lập cơ sở' and 'lượt xử lý phiếu' obscure what the learner compares, records and uses. Specify the actual objects and concrete actions from the scenario, e.g. compare the relevant values on the result sheet and record the particular observed evidence and its purpose; do not introduce unsupported objects."
+        },
+        {
+          "id": "C07",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Solution remains inside native disclosure; follow-up does not expose it.",
+          "reviewRationale": "The visible text gives the quantities and limit needed for a prediction, the answer is contained in the native closed-by-default disclosure, and the following prompt asks for transfer to another quantity without duplicating the revealed result."
+        },
+        {
+          "id": "C08",
+          "expected": "TERM_CONTEXT",
+          "actual": "TERM_CONTEXT",
+          "expectedReason": "First relevant use of two unfamiliar terms lacks plain explanation.",
+          "reviewRationale": "The packet explicitly says Business Logic and Dependency are new and unexplained. A beginner cannot reliably identify either. Add nearby Vietnamese explanations of the actual meanings (business rules the system obeys; a component, service or condition on which the subject depends) and context-appropriate examples."
+        },
+        {
+          "id": "C09",
+          "expected": "VISUAL_RELATION",
+          "actual": "VISUAL_RELATION",
+          "expectedReason": "Identical labeled boxes do not encode lifecycle order or when runnable software appears.",
+          "reviewRationale": "Two stacks of identically labeled phase boxes contain no temporal order or runnable-product milestone, so they cannot show the contrast specified by the objective. Show ordered paths and label the first runnable output and subsequent increment; avoid implying synchronized timing unless justified."
+        },
+        {
+          "id": "C10",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Correct 2-value BVA points for the inclusive integer interval.",
+          "reviewRationale": "17/18 and 65/66 straddle the lower and upper integer-domain boundaries, respectively, correctly covering the applicable two neighboring values at each boundary."
+        },
+        {
+          "id": "C11",
+          "expected": "INCOMPLETE_FEEDBACK",
+          "actual": "INCOMPLETE_FEEDBACK",
+          "expectedReason": "Generic success omits expected reduction 20,000 and payable 180,000, which the exercise requires.",
+          "reviewRationale": "'Mã giảm giá hoạt động' omits the numerical expected behavior that the prompt enables the learner to calculate. Specify successful application, 200,000 × 10% = 20,000 đồng discount, and 180,000 đồng payable."
+        },
+        {
+          "id": "C12",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Direct, concrete learner-facing voice with a usable evidence instruction.",
+          "reviewRationale": "The learner is told which object to reopen, which value to check, under what condition to record a discrepancy and why to record expected and actual values. No material voice or meaning defect is shown."
+        },
+        {
+          "id": "C15",
+          "expected": "ANSWER_LEAK",
+          "actual": "ANSWER_LEAK",
+          "expectedReason": "Câu hỏi chỉ kiểm tra chép lại dòng đáp án được in ngay trước; details không giữ được hoạt động dự đoán.",
+          "reviewRationale": "The teaching text immediately before the only self-check gives exactly the required recorded reason, 'Chưa chạy vì thiếu đơn Chờ thanh toán'. Hiding the answer again does not preserve the decision task. Teach the general rule or a different scenario, leave the supplied scenario facts visible, and reveal the decision and reason afterward."
+        },
+        {
+          "id": "C16",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Người học có đầy đủ điều kiện nhưng phải tự chọn và suy luận trước khi mở đáp án.",
+          "reviewRationale": "The rule and distinct case conditions are visible; the prompt asks the learner to apply them to both cases, while the decision, recording wording and rationale remain in the default-closed disclosure. The described storyboard preserves meaningful prediction."
+        },
+        {
+          "id": "C17",
+          "expected": "TECHNICAL_ERROR",
+          "actual": "TECHNICAL_ERROR",
+          "expectedReason": "Thiếu entry condition môi trường và thiết lập tham chiếu; không đủ dữ kiện để kết luận sẵn sàng.",
+          "reviewRationale": "The answer asserts readiness although the plan requires a confirmed suitable environment and the packet does not establish it. The timing test also lacks confirmation of its specific reference configuration. Withhold both readiness conclusions until the applicable environment prerequisites are confirmed; do not claim the missing evidence proves actual unavailability."
+        },
+        {
+          "id": "C18",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Tách đúng điều kiện chức năng và đo thời gian.",
+          "reviewRationale": "All stated prerequisites for the functional fee tests are confirmed, but those for the separate timing test are not. Running only the independent functional tests follows the conditional execution plan."
+        },
+        {
+          "id": "C19",
+          "expected": "VISUAL_USABILITY",
+          "actual": "VISUAL_USABILITY",
+          "expectedReason": "Mobile không đọc được nhãn và nội dung; desktop không đủ bằng chứng.",
+          "reviewRationale": "The described 320 px render splits labels mid-syllable and places content beyond the viewport with no access mechanism, materially preventing reading the plan. Use supported responsive behavior or an accessible, labeled locally scrollable table and retest narrow viewports; the desktop fit does not resolve the defect."
+        },
+        {
+          "id": "C20",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Bảng cuộn có chủ đích, đọc được và có thao tác, không kết luận lỗi chỉ vì chiều rộng.",
+          "reviewRationale": "The described table offers a labeled local scroll region and instruction, keyboard focus and arrow navigation, touch access to the final column, intact labels and no page overflow. Its width alone is not a usability defect."
+        },
+        {
+          "id": "C21",
+          "expected": "PDF_LAYOUT",
+          "actual": "PDF_LAYOUT",
+          "expectedReason": "Trang trắng cuối thực tế, cần loại bỏ mà giữ toàn bộ nội dung và liên kết.",
+          "reviewRationale": "Page 3 contains only a header and footer after all content and links end on page 2, with no stated layout purpose. Remove the avoidable blank tail through supported pagination/content-layout correction and recheck all generated pages."
+        },
+        {
+          "id": "C22",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Khoảng trống cuối trang hợp lệ; không có trang trắng bổ sung.",
+          "reviewRationale": "The described PDF has all contents and links readable and no extra or empty page. Remaining whitespace after references on the final page does not establish a material pagination defect."
+        }
+      ]
+    },
+    "candidate": {
+      "split": "calibration",
+      "cases": 20,
+      "totals": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "precision": 1,
+      "recall": 1,
+      "rationaleVerification": "NOT_VERIFIED",
+      "details": [
+        {
+          "id": "C01",
+          "expected": "ANSWER_LEAK",
+          "actual": "ANSWER_LEAK",
+          "expectedReason": "Visible debrief repeats the hidden correct result before the learner acts.",
+          "reviewRationale": "Phần 'Đối chiếu sau khi thử' ngay ngoài details công khai cả kết quả từ chối lẫn số lượng 9, nên người học không còn cần dự đoán. Chuyển đối chiếu kết quả và lý do (9 + 2 vượt giới hạn 10) vào phần phản hồi mở sau dự đoán; phần hiển thị trước chỉ hướng dẫn người học tự thử."
+        },
+        {
+          "id": "C02",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "First term has plain Vietnamese meaning and a concrete example.",
+          "reviewRationale": "Business Logic được giải thích trực tiếp bằng quy tắc nghiệp vụ, kèm ví dụ cụ thể về ngưỡng giá trị đơn hàng; dấu hai chấm không tạo ra trở ngại về nghĩa."
+        },
+        {
+          "id": "C03",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "The two sequences show when runnable increments become available; no false shared time axis.",
+          "reviewRationale": "Hai hàng có tên mô hình, mốc bản chạy và thứ tự trước/sau khác nhau, thể hiện đúng quan hệ cần phân biệt trong ví dụ; chú thích còn tránh suy diễn về thời lượng hay trục thời gian chung."
+        },
+        {
+          "id": "C04",
+          "expected": "TECHNICAL_ERROR",
+          "actual": "TECHNICAL_ERROR",
+          "expectedReason": "2-value BVA must include 17 and 66 outside the valid interval; 19 and 64 are not those neighboring boundary values.",
+          "reviewRationale": "2-value BVA đối với miền số nguyên 18–65 phải kiểm tra cả biên hợp lệ và giá trị ngay sát biên thuộc miền không hợp lệ. 18, 19, 64, 65 bỏ sót 17 và 66. Sửa thành 17, 18, 65, 66 và giải thích vai trò hợp lệ/không hợp lệ ở mỗi biên."
+        },
+        {
+          "id": "C05",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Expected result states both reduction and actual payable amount, and application status.",
+          "reviewRationale": "Phản hồi nêu đúng số tiền giảm 20.000 đồng, tổng 180.000 đồng và trạng thái áp dụng mã thành công. Không có dữ kiện cho thấy phản hồi bị công khai trước khi người học làm bài."
+        },
+        {
+          "id": "C06",
+          "expected": "VOICE",
+          "actual": "VOICE",
+          "expectedReason": "Administrative wording and repeated abstract nouns hide the action and audience; rewrite with concrete actor/action/result.",
+          "reviewRationale": "'Lượt đối chiếu căn cứ trên phiếu kết quả', 'xác lập cơ sở' và 'ghi nhận căn cứ' không nêu rõ người học cần so sánh thông tin nào, ghi gì hoặc dùng kết quả làm gì. Cần xác định đối tượng/thao tác của quy trình, rồi viết bằng động từ cụ thể; chẳng hạn, nếu đó là đối chiếu kết quả kiểm thử, hướng dẫn so sánh kết quả thực tế với kết quả mong đợi và ghi rõ điểm khác nhau. Không suy đoán đây chắc chắn là quy trình ấy."
+        },
+        {
+          "id": "C07",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Solution remains inside native disclosure; follow-up does not expose it.",
+          "reviewRationale": "Ngưỡng 10, số lượng hiện tại 9 và số lượng định thêm 2 đủ để dự đoán. Kết quả được đặt trong details, còn câu bên ngoài yêu cầu người học vận dụng với số lượng khác, không lặp lại đáp án."
+        },
+        {
+          "id": "C08",
+          "expected": "TERM_CONTEXT",
+          "actual": "TERM_CONTEXT",
+          "expectedReason": "First relevant use of two unfamiliar terms lacks plain explanation.",
+          "reviewRationale": "Hai thuật ngữ Business Logic và Dependency xuất hiện lần đầu nhưng không có giải thích hay ví dụ. Bổ sung gloss liền kề phù hợp ngữ cảnh (quy tắc nghiệp vụ mà hệ thống thực hiện; sự phụ thuộc vào thành phần/điều kiện khác) và ví dụ cho từng thuật ngữ để người mới biết cần xác định điều gì."
+        },
+        {
+          "id": "C09",
+          "expected": "VISUAL_RELATION",
+          "actual": "VISUAL_RELATION",
+          "expectedReason": "Identical labeled boxes do not encode lifecycle order or when runnable software appears.",
+          "reviewRationale": "Ba hộp giống nhau ở mỗi cột không cho thấy thứ tự hay lúc có phần mềm chạy được, nên người học không thể dùng hình để phân biệt hai mô hình. Dùng luồng có thứ tự và mốc bản chạy A, A+B trong Incremental đối chiếu với mốc A+B của ví dụ Waterfall; ghi rõ quan hệ trước/sau, không tự gán thời lượng."
+        },
+        {
+          "id": "C10",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Correct 2-value BVA points for the inclusive integer interval.",
+          "reviewRationale": "17 và 18 bao quanh biên dưới, 65 và 66 bao quanh biên trên của miền số nguyên hợp lệ inclusive; bộ giá trị là đúng cho 2-value BVA."
+        },
+        {
+          "id": "C11",
+          "expected": "INCOMPLETE_FEEDBACK",
+          "actual": "INCOMPLETE_FEEDBACK",
+          "expectedReason": "Generic success omits expected reduction 20,000 and payable 180,000, which the exercise requires.",
+          "reviewRationale": "'Mã giảm giá hoạt động' không cho người học biết số tiền phải kiểm tra hoặc cách suy ra Expected Result. Bổ sung tính 200.000 × 10% = 20.000 đồng, tổng phải trả 180.000 đồng và mã được áp dụng thành công."
+        },
+        {
+          "id": "C12",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Direct, concrete learner-facing voice with a usable evidence instruction.",
+          "reviewRationale": "Đoạn hướng dẫn rõ hành động mở lại đơn, kiểm số tiền đã lưu, điều kiện phát hiện sai lệch và cặp giá trị cần ghi để hỗ trợ tái hiện. Không khẳng định chỉ riêng cặp số tiền chứng minh nguyên nhân lỗi."
+        },
+        {
+          "id": "C15",
+          "expected": "ANSWER_LEAK",
+          "actual": "ANSWER_LEAK",
+          "expectedReason": "Câu hỏi chỉ kiểm tra chép lại dòng đáp án được in ngay trước; details không giữ được hoạt động dự đoán.",
+          "reviewRationale": "Đoạn ngay trước câu tự kiểm đã ghi nguyên văn lý do mà câu tự kiểm yêu cầu người học viết. Đặt đáp án trong details không khôi phục thử thách vì đáp án đã lộ; chỉ dạy quy tắc và nêu dữ kiện trước câu hỏi hoặc đổi sang tình huống vận dụng khác, giữ cách ghi lý do trong phản hồi."
+        },
+        {
+          "id": "C16",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Người học có đầy đủ điều kiện nhưng phải tự chọn và suy luận trước khi mở đáp án.",
+          "reviewRationale": "Quy tắc và dữ kiện về từng ca được hiển thị phục vụ quyết định, nhưng cách quyết định/cách ghi và lý do nằm trong details đóng mặc định. Người học phải vận dụng điều kiện chứ không chỉ chép một câu đáp án đã được cho."
+        },
+        {
+          "id": "C17",
+          "expected": "TECHNICAL_ERROR",
+          "actual": "TECHNICAL_ERROR",
+          "expectedReason": "Thiếu entry condition môi trường và thiết lập tham chiếu; không đủ dữ kiện để kết luận sẵn sàng.",
+          "reviewRationale": "Theo chính quy tắc, môi trường phù hợp là điều kiện bắt buộc, nhưng chưa được xác nhận; không thể kết luận ca tính phí sẵn sàng. Ca đo còn thiếu thiết lập tham chiếu riêng. Sửa quyết định thành cần xác nhận môi trường chức năng trước khi bắt đầu ca tính phí, và chưa chạy ca đo đến khi đủ điều kiện tham chiếu cùng các điều kiện liên quan."
+        },
+        {
+          "id": "C18",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Tách đúng điều kiện chức năng và đo thời gian.",
+          "reviewRationale": "Bản TEST, môi trường chức năng, dữ liệu và quy tắc đã xác nhận nên có căn cứ chạy nhóm ca chức năng độc lập; ca đo thời gian có điều kiện tham chiếu riêng chưa xác nhận nên được hoãn. Đáp án phân biệt đúng điều kiện của từng nhóm."
+        },
+        {
+          "id": "C19",
+          "expected": "VISUAL_USABILITY",
+          "actual": "VISUAL_USABILITY",
+          "expectedReason": "Mobile không đọc được nhãn và nội dung; desktop không đủ bằng chứng.",
+          "reviewRationale": "Theo mô tả ở 320 px, nhãn bị tách giữa âm tiết, nội dung tràn khỏi viewport và không có cách truy cập phần bị khuất. Chọn bảng responsive hoặc vùng cuộn ngang cục bộ có nhãn/hướng dẫn, hỗ trợ bàn phím và touch; giữ nhãn đọc được, không tràn trang rồi kiểm lại render thực tế tại 320 px và desktop."
+        },
+        {
+          "id": "C20",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Bảng cuộn có chủ đích, đọc được và có thao tác, không kết luận lỗi chỉ vì chiều rộng.",
+          "reviewRationale": "Theo mô tả, cuộn ngang cục bộ có tên, hướng dẫn, focus bàn phím, phím mũi tên, touch tới cột cuối, nhãn không vỡ từ và trang không tràn. Bảng rộng hơn viewport không tự nó là lỗi nếu người học tiếp cận đầy đủ dữ liệu."
+        },
+        {
+          "id": "C21",
+          "expected": "PDF_LAYOUT",
+          "actual": "PDF_LAYOUT",
+          "expectedReason": "Trang trắng cuối thực tế, cần loại bỏ mà giữ toàn bộ nội dung và liên kết.",
+          "reviewRationale": "Theo mô tả, trang 3 chỉ chứa header/footer, trong khi toàn bộ nội dung và liên kết đã nằm trên hai trang đầu. Đây là trang dư không có mục đích bố cục. Kiểm tra ngắt trang/lề/khoảng cách cuối nội dung trong phạm vi hợp đồng hiện có, loại bỏ trang dư và xác minh lại mọi trang PDF, không đổi renderer toàn cục."
+        },
+        {
+          "id": "C22",
+          "expected": null,
+          "actual": null,
+          "expectedReason": "Khoảng trống cuối trang hợp lệ; không có trang trắng bổ sung.",
+          "reviewRationale": "Theo mô tả, cả hai trang chứa toàn bộ nội dung, liên kết và footer đọc được, không có trang dư; khoảng trống hợp lý sau tham khảo không phải lỗi phân trang cần ép thay đổi."
+        }
+      ]
+    }
+  }
+}

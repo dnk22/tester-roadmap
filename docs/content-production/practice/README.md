@@ -132,17 +132,25 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       "requires": [
         "PP-PRESENTATION",
         "PP-SANDBOX",
-        "LESSON-CONTENT-DESIGN-SYSTEM",
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CODING",
         "WEBSITE-ARCHITECTURE",
         "TECHNOLOGY-STACK",
-        "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
         "VERIFICATION-PRODUCER"
       ],
-      "guidance": "Presentation, Sandbox, design/evaluation and actual component contracts",
-      "assignment": "AR-04/05 / PP-05"
+      "guidance": "Presentation, Sandbox, design/evaluation and actual component contracts Lesson design only if using an affected shared Lesson contract; authoring standards whenever producing or changing learner-facing copy including labels/feedback; verify existing approved copy otherwise. Practice design, pedagogy and technical contracts remain binding.",
+      "assignment": "AR-04/05 / PP-05",
+      "conditional": [
+        {
+          "id": "LESSON-CONTENT-DESIGN-SYSTEM",
+          "when": "applicable:LESSON-CONTENT-DESIGN-SYSTEM"
+        },
+        {
+          "id": "CONTENT-AUTHORING-GUIDE",
+          "when": "applicable:CONTENT-AUTHORING-GUIDE"
+        }
+      ]
     },
     {
       "stages": [
@@ -156,17 +164,28 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "PP-SANDBOX",
         "PP-EVALUATION",
         "PP-TECHNICAL-VALIDATION",
-        "LESSON-CONTENT-DESIGN-SYSTEM",
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CODING",
         "WEBSITE-ARCHITECTURE",
         "TECHNOLOGY-STACK",
-        "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS",
         "VERIFICATION-PRODUCER"
       ],
-      "guidance": "Reviewed handoffs, Presentation, Sandbox, Evaluation, Technical Validation, actual source and applicable skills",
-      "assignment": "AR-05 / PP-06"
+      "guidance": "Reviewed handoffs, Presentation, Sandbox, Evaluation, Technical Validation, actual source and applicable skills Lesson design only for affected shared Lesson contract. Load authoring/learning standards when implementing or changing learner-facing content, feedback or teaching intent; otherwise verify exact reviewed parity; include if uncertain. Practice UI/Sandbox/Evaluation remain binding.",
+      "assignment": "AR-05 / PP-06",
+      "conditional": [
+        {
+          "id": "LESSON-CONTENT-DESIGN-SYSTEM",
+          "when": "applicable:LESSON-CONTENT-DESIGN-SYSTEM"
+        },
+        {
+          "id": "CONTENT-AUTHORING-GUIDE",
+          "when": "applicable:CONTENT-AUTHORING-GUIDE"
+        },
+        {
+          "id": "LEARNING-DESIGN-STANDARDS",
+          "when": "applicable:LEARNING-DESIGN-STANDARDS"
+        }
+      ]
     },
     {
       "stages": [

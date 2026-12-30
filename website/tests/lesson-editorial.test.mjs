@@ -126,11 +126,11 @@ test("shadow thresholds warn only above the limit and default CI is unchanged", 
     [],
   );
   assert.deepEqual(
-    codes(tree({ type: "tableCell", children: [text(words(31))] })),
+    codes(tree({ type: "tableCell", children: [text(words(46))] })),
     ["ED-L08"],
   );
   assert.deepEqual(
-    codes(tree({ type: "tableCell", children: [text(words(30))] })),
+    codes(tree({ type: "tableCell", children: [text(words(45))] })),
     [],
   );
 });
@@ -158,7 +158,7 @@ test("long bold-term gloss, repeated full sentence and legitimate short gloss", 
     codes(
       tree({
         type: "paragraph",
-        children: [bold, text(" (" + words(13) + ").")],
+        children: [bold, text(" (" + words(25) + ").")],
       }),
     ),
     ["ED-L09"],
@@ -240,4 +240,34 @@ test("new debrief marker after disclosure is shadow warning, not another blockin
   assert.deepEqual(codes(root), ["ED-L03"]);
   assert.equal(shadow(root)[0].severity, "warning");
   assert.deepEqual(introducedFindings(shadow(root), shadow(root)), []);
+});
+
+test("calibration preserves necessary table cues, inline code and first-use gloss", () => {
+  const cue = "Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.";
+  assert.deepEqual(codes(tree(paragraph(cue), paragraph(cue))), []);
+  const term = { type: "strong", children: [text("Equivalence Partitioning")] };
+  assert.deepEqual(
+    codes(
+      tree({
+        type: "paragraph",
+        children: [
+          term,
+          text(
+            " (EP, chia dữ liệu thành các nhóm dự kiến có cùng cách xử lý, rồi chọn giá trị thử đại diện).",
+          ),
+        ],
+      }),
+    ),
+    [],
+  );
+  const line = {
+    type: "paragraph",
+    children: [
+      text("Bạn kiểm tra mã "),
+      { type: "inlineCode", value: "em bạn TODO 50000" },
+      text(". "),
+      text("Bạn quan sát phản hồi."),
+    ],
+  };
+  assert.deepEqual(codes(tree(line)), []);
 });

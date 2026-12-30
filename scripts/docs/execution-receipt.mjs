@@ -108,10 +108,45 @@ export function collectReceipt({task,ref,ci,evidence},git){
     schema:"testerlab-execution-receipt-v1",taskId:task,candidate:ref,tree,product,taskRecord:{path,blob:recordBlob,sha256:hash(text)},
     commitTimestamp:git("show","-s","--format=%cI",ref).trim(),
     ci:normalizeCI(ci,ref),evidence:checkEvidence(evidence,ref),
-    runtimeModel:"UNKNOWN",workerDuration:"UNKNOWN",overhead:measureOverhead(evidence?.overhead),
+    runtimeModel:"UNKNOWN",workerDuration:"UNKNOWN",overhead:measureOverhead(evidence?.overhead),runtime:measureRuntime(evidence,ref),
     warning:"Read-only mechanical receipt, supplied evidence is not independently verified; no gate/acceptance authority.",
   };
 }
+// Telemetry is advisory. It is not evidence of independence or a prerequisite to PASS.
+const actualCount=x=>Number.isSafeInteger(x)&&x>=0;
+const exactTime=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/u.test(x)&&Number.isFinite(Date.parse(x));
+const usageValid=x=>x&&actualCount(x.inputTokens)&&actualCount(x.outputTokens)&&
+  (x.cachedInputTokens===undefined||actualCount(x.cachedInputTokens)&&x.cachedInputTokens<=x.inputTokens)&&nonempty(x.source)&&nonempty(x.evidence);
+export function measureRuntime(input,candidate){
+  const unknown={status:"UNKNOWN",assignments:[],tokenTotals:"UNKNOWN",workerMinutes:"UNKNOWN",claimToMergeMinutes:"UNKNOWN",earlierEditorialDetection:"UNKNOWN",warnings:[]};
+  if(!input)return unknown;
+  if(input.candidate!==candidate)return {...unknown,warnings:["Runtime evidence candidate mismatch"]};
+  const warnings=[],rows=Array.isArray(input.assignments)?input.assignments:[];
+  const actual=rows.filter(a=>!["PLANNED","NOT_RUN"].includes(a.status));
+  const distinct=actual.every(a=>nonempty(a.id)&&workerStatuses.has(a.status)&&a.status!=="UNCERTAIN")&&new Set(actual.map(a=>a.id)).size===actual.length;
+  const assignments=actual.map(a=>{
+    if(a.usage!==undefined&&!usageValid(a.usage))warnings.push("Invalid runtime usage for "+(a.id??"UNKNOWN"));
+    return {id:a.id,usage:usageValid(a.usage)?{...a.usage,cachedInputTokens:a.usage.cachedInputTokens??"UNKNOWN"}:"UNKNOWN"};
+  });
+  const complete=distinct&&actual.length>0&&input.completeUsage===true&&actual.every(a=>usageValid(a.usage));
+  const tokenTotals=complete?{
+    instances:actual.length,
+    inputTokens:actual.reduce((n,a)=>n+a.usage.inputTokens,0),
+    outputTokens:actual.reduce((n,a)=>n+a.usage.outputTokens,0),
+    cachedInputTokens:actual.every(a=>actualCount(a.usage.cachedInputTokens))?actual.reduce((n,a)=>n+a.usage.cachedInputTokens,0):"UNKNOWN"
+  }:"UNKNOWN";
+  const workerMinutes=distinct&&actual.length&&input.completeTiming===true&&actual.every(a=>exactTime(a.launch)&&exactTime(a.returned)&&Date.parse(a.returned)>=Date.parse(a.launch)&&nonempty(a.evidence))?
+    {instances:actual.length,minutes:actual.reduce((n,a)=>n+Date.parse(a.returned)-Date.parse(a.launch),0)/60000}:"UNKNOWN";
+  const m=input.milestones,claimToMergeMinutes=m&&exactTime(m.claimAt)&&exactTime(m.mergedAt)&&Date.parse(m.mergedAt)>=Date.parse(m.claimAt)&&nonempty(m.evidence)?
+    {minutes:(Date.parse(m.mergedAt)-Date.parse(m.claimAt))/60000,evidence:m.evidence}:"UNKNOWN";
+  const findings=input.editorialFindings;
+  const verifiedSample=input.completeEditorialFindings===true&&Array.isArray(findings)&&findings.every(x=>nonempty(x.id)&&["LINTER","AR06"].includes(x.firstDetectedBy)&&nonempty(x.evidence))&&new Set(findings.map(x=>x.id)).size===findings.length;
+  const caught=verifiedSample?findings.filter(x=>x.firstDetectedBy==="LINTER").length:0;
+  const earlierEditorialDetection=verifiedSample?{firstCaughtByLinter:caught,total:findings.length,ratio:findings.length?caught/findings.length:null}:"UNKNOWN";
+  return {status:assignments.some(a=>a.usage!=="UNKNOWN")||workerMinutes!=="UNKNOWN"||claimToMergeMinutes!=="UNKNOWN"||earlierEditorialDetection!=="UNKNOWN"?"SUPPLIED_OBSERVATIONS_NOT_VERIFIED":"UNKNOWN",
+    assignments,tokenTotals,workerMinutes,claimToMergeMinutes,earlierEditorialDetection,warnings};
+}
+
 // Only calculate ratios over explicitly complete observed samples. Necessary
 // evidence, review and real corrections must be classified productive.
 export function measureOverhead(input){

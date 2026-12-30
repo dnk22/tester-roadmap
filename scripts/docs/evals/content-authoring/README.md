@@ -21,12 +21,14 @@ Editorial shadow calibration is separate: `pnpm --dir website lesson:lint --audi
 | Shadow code | Starting heuristic (not a quota) |
 | --- | --- |
 | ED-L03 | New debrief marker “Đối chiếu sau khi thử” immediately after a disclosure |
-| ED-L05 / ED-L07 / ED-L08 | Over 90 paragraph, 45 sentence, 30 table-cell lexical units respectively |
+| ED-L05 / ED-L07 / ED-L08 | Over 90 paragraph, 45 sentence, 45 table-cell lexical units respectively |
 | ED-L06 | Combined specified terms at least 12 hits and 2.5% of paragraph lexical units across a lesson |
-| ED-L09 | Bold term followed immediately by parenthetical gloss over 12 lexical units |
-| ED-L10 | Repeated normalized full sentence of at least 8 units |
+| ED-L09 | Bold term followed immediately by parenthetical gloss over 24 lexical units |
+| ED-L10 | Repeated normalized full sentence of at least 8 units, excluding recognized accessibility scroll cues and protected inline-code placeholders |
 | ED-L11 | Matches common print-instruction openings in lesson prose |
 | ED-L12 | Possible list marker embedded in heading text (not a valid separate list) |
 | ED-L13 | Both forms of address occur in lesson paragraphs |
 
-All new checks are warnings; ED-L03's existing definite errors remain unchanged. Counts use Unicode letters/digits, not linguistic Vietnamese word segmentation or tokens; sentence boundaries use Intl.Segmenter. Quotes, names, legitimate technical discussion, lists with punctuation and special numbers can cause false positives. Code and non-prose AST elements remain excluded; visual meaning, technically correct complete feedback, introductions and natural voice remain reviewer judgments. Keep warnings off default CI until actual corpus labels and pilot feedback justify them.
+All new checks are warnings; ED-L03's existing definite errors remain unchanged. Counts use Unicode letters/digits, not linguistic Vietnamese word segmentation or tokens; sentence boundaries use Intl.Segmenter. Quotes, names, legitimate technical discussion, lists with punctuation and special numbers can cause false positives. Fenced code and non-prose AST elements remain excluded; a neutral inline-code placeholder preserves sentence boundaries without exposing protected code to shadow word-frequency diagnostics, and visible link labels are counted; visual meaning, technically correct complete feedback, introductions and natural voice remain reviewer judgments. Keep warnings off default CI until actual corpus labels and pilot feedback justify them.
+
+F05.01 additions C15–C22 are adapted from [pilot record / candidate](https://github.com/dnk22/tester-roadmap/blob/764a320b66b6c6affc4b856a1f56f718e9164cc6/execution/tasks/active/F05-DEVELOPMENT.md#L75) (answer leakage, missing entry prerequisite, observed 320px label fracture, blank PDF tail). Visual/PDF controls are stated observations, not live screenshots or evidence of a browser replay. Keep the holdout unused for this calibration. See optimization-evidence.md for exact sampled comparison, warning labels and limitations.

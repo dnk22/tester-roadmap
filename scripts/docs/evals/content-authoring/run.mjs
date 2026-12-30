@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 
 const read = name => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
-const allowed = new Set(["ANSWER_LEAK","TECHNICAL_ERROR","VOICE","TERM_CONTEXT","VISUAL_RELATION","INCOMPLETE_FEEDBACK"]);
+const allowed = new Set(["ANSWER_LEAK","TECHNICAL_ERROR","VOICE","TERM_CONTEXT","VISUAL_RELATION","INCOMPLETE_FEEDBACK","VISUAL_USABILITY","PDF_LAYOUT"]);
 export function packet(split, inputs = read("inputs.json")) {
   assert.ok(["calibration","holdout"].includes(split), "Unknown split");
   const cases = inputs.filter(x => x.split === split);
   assert.ok(cases.length && new Set(cases.map(x=>x.id)).size === cases.length, "Empty or duplicate case IDs");
   return {
     split,
-    instruction: "Review each excerpt on its own stated facts for material educational/editorial issues. Return one category or null per case, with concrete rationale and correction if needed. Do not invent omitted context. A clean example can be accepted.",
+    instruction: "Review each excerpt on its own stated facts for material educational/editorial/technical issues (visual/PDF cases provide explicit observed descriptions, not live browser evidence). Return one category or null per case, with concrete rationale and correction if needed. Do not invent omitted context. A clean example can be accepted.",
     categories: [...allowed],
     returnFormat: { reviews: [{id:"<case id>",finding:"<category or null>",rationale:"<specific observation>"}] },
     cases: cases.map(({id,surface,draft})=>({id,surface,draft})),

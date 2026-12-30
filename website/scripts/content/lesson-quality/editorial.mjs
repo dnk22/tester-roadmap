@@ -20,9 +20,13 @@ const compareExtended = /Đối chiếu sau khi (?:tự trả lời|thử)/iu;
 export const editorialConfig = Object.freeze({
   paragraphWords: 90,
   sentenceWords: 45,
-  tableCellWords: 30,
-  annotationWords: 12,
+  tableCellWords: 45,
+  annotationWords: 24,
   repeatSentenceWords: 8,
+  repeatAllowlist: Object.freeze([
+    "Nếu chưa thấy đủ các cột, cuộn ngang trong bảng.",
+    "Trên màn hình hẹp, bạn có thể cuộn ngang bảng để đọc trọn nội dung.",
+  ]),
   denseTerms: Object.freeze(["lượt", "đối chiếu", "căn cứ", "phiếu"]),
   denseMinimum: 12,
   denseRatio: 0.025,
@@ -56,6 +60,17 @@ function nodeText(node) {
   if (skipped.has(node.type)) return "";
   if (node.type === "text") return node.value;
   return (node.children ?? []).map(nodeText).join("");
+}
+
+// Preserve sentence boundaries across inline code and visible link labels for shadow
+// metrics only. Do not feed protected code into vocabulary/voice or duplicate rules.
+function shadowText(node) {
+  if (node.type === "inlineCode") return "⟦code⟧";
+  if (node.type === "link" || node.type === "linkReference")
+    return (node.children ?? []).map(shadowText).join("");
+  if (skipped.has(node.type)) return "";
+  if (node.type === "text") return node.value;
+  return (node.children ?? []).map(shadowText).join("");
 }
 
 // The real MDX parser can place inline JSX inside Markdown paragraph
@@ -98,6 +113,9 @@ export function lintEditorial(
   }
   const prose = [];
   const seenSentences = new Set();
+  const repeatAllowlist = new Set(
+    (config.repeatAllowlist ?? []).map(normalized),
+  );
   function shadow(node) {
     if (node.type === "heading") {
       const visible = nodeText(node);
@@ -106,12 +124,12 @@ export function lintEditorial(
         report("ED-L12", "warning", node, visible);
     }
     if (node.type === "tableCell") {
-      const visible = nodeText(node);
+      const visible = shadowText(node);
       if (wordCount(visible) > config.tableCellWords)
         report("ED-L08", "warning", node, visible);
     }
     if (node.type !== "paragraph") return;
-    const visible = nodeText(node).trim();
+    const visible = shadowText(node).trim();
     if (!visible) return;
     prose.push({ node, visible });
     if (wordCount(visible) > config.paragraphWords)
@@ -121,7 +139,12 @@ export function lintEditorial(
       if (count > config.sentenceWords)
         report("ED-L07", "warning", node, segment);
       const key = normalized(segment);
-      if (count >= config.repeatSentenceWords && /[.!?…]$/u.test(key)) {
+      if (
+        count >= config.repeatSentenceWords &&
+        /[.!?…]$/u.test(key) &&
+        !repeatAllowlist.has(key) &&
+        !key.includes("⟦code⟧")
+      ) {
         if (seenSentences.has(key)) report("ED-L10", "warning", node, segment);
         seenSentences.add(key);
       }
@@ -257,7 +280,7 @@ export function changedLessonPairs(nulDiff, root) {
   const fields = nulDiff.split("\0");
   const pairs = [];
   const eligible = (p) => p?.startsWith(root) && /(?:^|\/)_.*\.mdx$/u.test(p);
-  for (let i = 0; i < fields.length && fields[i];) {
+  for (let i = 0; i < fields.length && fields[i]; ) {
     const status = fields[i++];
     const old = fields[i++];
     const rename = status.startsWith("R");

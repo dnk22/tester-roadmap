@@ -1,6 +1,6 @@
 # Lesson production — CP
 
-Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Documentation Graph; read applicable [shared authoring](../shared-authoring-standards.md), applicable groups in [Learning Vocabulary](../vocabulary/README.md), [learning design](../learning-design-standards.md), [Governance](../../governance/README.md), Product Engineering and actual dependencies. Each CP route/assignment must pin and load the [CP Quick Guide](../../../.agents/skills/testerlab-content-authoring/SKILL.md#cp-quick-guide) at the applicable pinned policy revision (active tasks retain their policy per workflow transition; resolver: `--skill testerlab-content-authoring`); Mít verifies this at intake. AR-06 locks outcome probes and verifies actual teaching at CP-08; never delegates. If AR-06 selects an optional diagnostic, Mít separately launches the [Fresh-context Learner](educational-qa.md#blind-learner-assignment--cp-08-only), a scoped exception to ordinary context loading. Independent gates follow QL; no substantive Mít review.
+Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Documentation Graph; read applicable [shared authoring](../shared-authoring-standards.md), applicable groups in [Learning Vocabulary](../vocabulary/README.md), [learning design](../learning-design-standards.md), [Governance](../../governance/README.md), Product Engineering and actual dependencies. Mít and CP AR-01–07 assignments must pin and load the [CP Quick Guide](../../../.agents/skills/testerlab-content-authoring/SKILL.md#cp-quick-guide) at the applicable pinned policy revision (active tasks retain their policy per workflow transition; resolver: `--skill testerlab-content-authoring`); Mít verifies this at intake. AR-08 uses canonical teaching and audit standards; Quick Guide is available when it helps review. AR-06 locks outcome probes and verifies actual teaching at CP-08; never delegates. If AR-06 selects an optional diagnostic, Mít separately launches the [Fresh-context Learner](educational-qa.md#blind-learner-assignment--cp-08-only), a scoped exception to ordinary context loading. Independent gates follow QL; no substantive Mít review.
 
 ## Read by assignment
 
@@ -14,10 +14,13 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
     "CP-CONTENT-PRODUCTION-WORKFLOW",
     "AR-FRAMEWORK",
     "KG",
-    "AGENT-ROLES",
-    "SKILL-TESTERLAB-CONTENT-AUTHORING"
+    "AGENT-ROLES"
   ],
   "conditional": [
+    {
+      "id": "SKILL-TESTERLAB-CONTENT-AUTHORING",
+      "when": "applicable:SKILL-TESTERLAB-CONTENT-AUTHORING"
+    },
     {
       "id": "LESSON-ARCHITECTURE",
       "when": "applicable:LESSON-ARCHITECTURE"
@@ -66,7 +69,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-PRESENTATION",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-PRODUCER"
+        "VERIFICATION-PRODUCER",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Knowledge Research, actual objectives, verified source/gallery capability map and limits in existing Playbook; relevant Instructional Design and Presentation rules",
       "assignment": "AR-01 / CP-01–02"
@@ -82,7 +86,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-INSTRUCTIONAL-DESIGN",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-PRODUCER"
+        "VERIFICATION-PRODUCER",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Instructional Design, CP-01 capability map and CP-02 handoff; CP-03A learning needs/gap decisions (applicable CP-R08 section only when needed), CP-03B KU storyboard, outcomes, examples/actions",
       "assignment": "AR-02 / CP-03"
@@ -99,7 +104,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-INSTRUCTIONAL-DESIGN",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-PRODUCER"
+        "VERIFICATION-PRODUCER",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Knowledge Summary & References, Instructional Design, research and reviewed plan",
       "assignment": "AR-03 / CP-04"
@@ -116,13 +122,22 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-PRESENTATION",
         "CP-INSTRUCTIONAL-DESIGN",
         "LESSON-CONTENT-DESIGN-SYSTEM",
-        "PRACTICE-UI-DESIGN-SYSTEM",
-        "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-PRODUCER"
+        "VERIFICATION-PRODUCER",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
-      "guidance": "Presentation, Instructional Design, reviewed Summary and KU plan, actual static design assets, interaction specification and confirmation of CP-03 gap decisions; AR-05 assists CP-06 as needed",
-      "assignment": "AR-04 / CP-05–06"
+      "guidance": "Presentation, Instructional Design, reviewed Summary and KU plan, actual static design assets, interaction specification and confirmation of CP-03 gap decisions; AR-05 assists CP-06 as needed Read authoring standards whenever creating or changing captions, labels, prompts, feedback or other learner-facing copy; confirm existing wording parity otherwise. Practice UI only when its contract is affected. Design rules remain required.",
+      "assignment": "AR-04 / CP-05–06",
+      "conditional": [
+        {
+          "id": "PRACTICE-UI-DESIGN-SYSTEM",
+          "when": "applicable:PRACTICE-UI-DESIGN-SYSTEM"
+        },
+        {
+          "id": "CONTENT-AUTHORING-GUIDE",
+          "when": "applicable:CONTENT-AUTHORING-GUIDE"
+        }
+      ]
     },
     {
       "stages": [
@@ -133,20 +148,38 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       ],
       "requires": [
         "CP-PRESENTATION",
-        "CP-INSTRUCTIONAL-DESIGN",
-        "CP-KNOWLEDGE-SUMMARY",
         "CP-TECHNICAL-VALIDATION",
         "LESSON-CONTENT-DESIGN-SYSTEM",
-        "PRACTICE-UI-DESIGN-SYSTEM",
         "CODING",
         "WEBSITE-ARCHITECTURE",
         "TECHNOLOGY-STACK",
-        "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-PRODUCER"
+        "VERIFICATION-PRODUCER",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
-      "guidance": "Presentation, Instructional Design, Summary & References, Technical Validation, actual source and reviewed handoffs; AR-03 assists as needed",
-      "assignment": "AR-05 / CP-07"
+      "guidance": "Presentation, Instructional Design, Summary & References, Technical Validation, actual source and reviewed handoffs; AR-03 assists as needed For unchanged reviewed handoff mechanics, verify exact teaching parity; load authoring and learning standards before changing or judging learner-facing words, examples, feedback, or meaning. Load the instructional/summary standards before revising or evaluating those decisions; if parity uncertain include them. Practice UI only for an affected Practice surface/contract. Record applicable decisions; no weaker gate.",
+      "assignment": "AR-05 / CP-07",
+      "conditional": [
+        {
+          "id": "PRACTICE-UI-DESIGN-SYSTEM",
+          "when": "applicable:PRACTICE-UI-DESIGN-SYSTEM"
+        },
+        {
+          "id": "CONTENT-AUTHORING-GUIDE",
+          "when": "applicable:CONTENT-AUTHORING-GUIDE"
+        },
+        {
+          "id": "LEARNING-DESIGN-STANDARDS",
+          "when": "applicable:LEARNING-DESIGN-STANDARDS"
+        },
+        {
+          "id": "CP-INSTRUCTIONAL-DESIGN",
+          "when": "applicable:CP-INSTRUCTIONAL-DESIGN"
+        },
+        {
+          "id": "CP-KNOWLEDGE-SUMMARY",
+          "when": "applicable:CP-KNOWLEDGE-SUMMARY"
+        }
+      ]
     },
     {
       "stages": [
@@ -159,7 +192,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-LOOP"
+        "VERIFICATION-LOOP",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "AR-06 pins outcome criteria, optionally requests a scoped learner diagnostic; independently traces exact render support and reviews Summary/MDX/PDF, feedback, transfer and QP/PP alignment",
       "assignment": "AR-06 / CP-08"
@@ -177,7 +211,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-LOOP"
+        "VERIFICATION-LOOP",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Technical Validation, actual exact-candidate full render, interaction and fallback, scoped tests, PDF and MP evidence",
       "assignment": "AR-07 / CP-09"
@@ -197,7 +232,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LEARNING-DESIGN-STANDARDS",
         "VERIFICATION-LOOP"
       ],
-      "guidance": "Applicable standards, actual integrated source/render/PDF and interaction evidence, QA and Execution Report audit",
+      "guidance": "Applicable standards, actual integrated source/render/PDF and interaction evidence, QA and Execution Report audit Use the full canonical learning, technical and audit rules; include the quick-guide skill when assessing its application or when relevant to teaching review; not a substitute for required standards.",
       "assignment": "AR-08 / final review"
     },
     {
@@ -209,18 +244,33 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       ],
       "requires": [
         "CP-PRESENTATION",
-        "CP-INSTRUCTIONAL-DESIGN",
         "LESSON-CONTENT-DESIGN-SYSTEM",
-        "PRACTICE-UI-DESIGN-SYSTEM",
         "CODING",
         "WEBSITE-ARCHITECTURE",
         "TECHNOLOGY-STACK",
-        "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-PRODUCER"
+        "VERIFICATION-PRODUCER",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
-      "guidance": "Assist AR-04 with actual reviewed Summary and component contracts when assigned.",
-      "assignment": "AR-05 / CP-06"
+      "guidance": "Assist AR-04 with actual reviewed Summary and component contracts when assigned. For unchanged reviewed handoff mechanics, verify exact teaching parity; load authoring and learning standards before changing or judging learner-facing words, examples, feedback, or meaning. Load the instructional/summary standards before revising or evaluating those decisions; if parity uncertain include them. Practice UI only for an affected Practice surface/contract. Record applicable decisions; no weaker gate.",
+      "assignment": "AR-05 / CP-06",
+      "conditional": [
+        {
+          "id": "PRACTICE-UI-DESIGN-SYSTEM",
+          "when": "applicable:PRACTICE-UI-DESIGN-SYSTEM"
+        },
+        {
+          "id": "CONTENT-AUTHORING-GUIDE",
+          "when": "applicable:CONTENT-AUTHORING-GUIDE"
+        },
+        {
+          "id": "LEARNING-DESIGN-STANDARDS",
+          "when": "applicable:LEARNING-DESIGN-STANDARDS"
+        },
+        {
+          "id": "CP-INSTRUCTIONAL-DESIGN",
+          "when": "applicable:CP-INSTRUCTIONAL-DESIGN"
+        }
+      ]
     },
     {
       "stages": [
@@ -238,7 +288,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-PRODUCER"
+        "VERIFICATION-PRODUCER",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Assist AR-05 when assigned; respect content-only permissions and actual handoffs.",
       "assignment": "AR-03 / CP-07"
@@ -255,7 +306,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-LOOP"
+        "VERIFICATION-LOOP",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Verify actual research against pinned outcomes/source criteria and authoritative evidence.",
       "assignment": "AR-06 / CP-02 independent gate"
@@ -272,7 +324,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-LOOP"
+        "VERIFICATION-LOOP",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Use pinned outcomes/criteria; independently check progression, examples, representation alternatives, material gap resolution and embedded action.",
       "assignment": "AR-06 / CP-03 independent gate"
@@ -290,7 +343,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-LOOP"
+        "VERIFICATION-LOOP",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Review the actual teaching draft, worked example, density and standalone Summary.",
       "assignment": "AR-06 / CP-04 independent gate"
@@ -310,7 +364,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-LOOP"
+        "VERIFICATION-LOOP",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Independently review KU learning fit and actual selected visual assets, separate from technical feasibility.",
       "assignment": "AR-06 / CP-05–06 independent learning-fit gate"
@@ -330,7 +385,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CONTENT-AUTHORING-GUIDE",
         "LEARNING-DESIGN-STANDARDS",
-        "VERIFICATION-LOOP"
+        "VERIFICATION-LOOP",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Verify actual component, accessibility/fallback and technical fit; compare implementation/render to pinned design.",
       "assignment": "AR-07 / CP-06–07 independent technical gate"
@@ -344,7 +400,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       ],
       "requires": [
         "VERIFICATION-LOOP",
-        "MA-PROTOCOL"
+        "MA-PROTOCOL",
+        "SKILL-TESTERLAB-CONTENT-AUTHORING"
       ],
       "guidance": "Resolve actual parent approval, scope, inputs, dependencies, applicable stages and independent review; this is not execution permission. Read the linked specialist stage contracts for actual planned packages and unresolved decisions; not every stage is a mandatory intake read.",
       "assignment": "MIT / PARENT"

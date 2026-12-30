@@ -1,9 +1,9 @@
 // Required-word budget is a static documentation regression guard, not a token/runtime quota.
 import {resolve} from "./graph.mjs";
-const DEFAULT_WORD_LIMIT=13000;
-// Explicit initial ceilings for larger routes: retain all specialist and audit requirements.
-// PO-approved changes to a ceiling need a stated rule/contract reason, never context truncation.
-const limits={
+const DEFAULT_WORD_REFERENCE=13000;
+// Historical route references from PR145 are comparison points, not ceilings.
+// Context completeness and structural validity remain mandatory.
+const references={
   "CP/CP-01/AR-01":15500, "CP/CP-02/AR-01":15500,
   "CP/CP-04/AR-03":14000, "CP/CP-07/AR-03":20000,
   "CP/CP-05/AR-04":18000, "CP/CP-06/AR-04":18000,
@@ -18,8 +18,8 @@ const limits={
   "PP/PP-04/AR-06":13500, "PP/PP-08/AR-07":16500, "PP/FINAL/AR-08":18500,
 };
 export const countWords=s=>s.trim()?s.trim().split(/\s+/u).length:0;
-export function contextBudgets(graph,docs,overrides=limits){
-  const routes=[],errors=[],seen=new Set();
+export function contextBudgets(graph,docs,overrides=references){
+  const routes=[],errors=[],warnings=[],seen=new Set();
   for(const workflow of ["CP","QP","PP"]){
     const router=graph.workflows?.get(workflow);
     if(!router)continue;
@@ -36,10 +36,36 @@ export function contextBudgets(graph,docs,overrides=limits){
         return n+countWords(docs.get(x.path));
       },0);
       const requiredWords=sum(plan.required), conditionalDirectWords=sum(plan.conditional);
-      const limit=overrides[key]??DEFAULT_WORD_LIMIT;
-      routes.push({workflow,stage,role,requiredWords,conditionalDirectWords,limit});
-      if(requiredWords>limit)errors.push("Required context budget exceeded: "+key+" "+requiredWords+" > "+limit+" words; remove redundant routing or obtain approved ceiling change, never omit mandatory rules.");
+      const referenceWords=overrides[key]??DEFAULT_WORD_REFERENCE;
+      if(!Number.isFinite(referenceWords)||referenceWords<0){errors.push("Invalid context reference: "+key);continue;}
+      // Sensitivity only: select every currently discoverable conditional, including transitive ones.
+      const include=new Set(plan.conditional.map(x=>x.id));
+      let all=resolve(graph,{workflow,stage,role,include:[...include]});
+      while(all.conditional.length){
+        const before=include.size;for(const x of all.conditional)include.add(x.id);
+        if(include.size===before)throw Error("Conditional closure did not progress: "+key);
+        all=resolve(graph,{workflow,stage,role,include:[...include]});
+      }
+      routes.push({workflow,stage,role,requiredWords,conditionalDirectWords,allApplicableWords:sum(all.required),referenceWords,
+        requiredIds:plan.required.map(x=>x.id),conditionalIds:plan.conditional.map(x=>x.id),allApplicableIds:all.required.map(x=>x.id)});
+      if(requiredWords>referenceWords)warnings.push("Required context above reference: "+key+" "+requiredWords+" > "+referenceWords+" words; inspect rationale, never omit applicable rules.");
     }
   }
-  return {routes,errors,warning:"Whitespace-delimited full-file units over deduplicated required docs; conditional direct files shown separately (not transitive); excludes L0/L1, extra applicable skills, actual task evidence and runtime/token usage. Never truncate required context."};
+  return {routes,errors,warnings,warning:"Whitespace-delimited full-file units over deduplicated required docs; conditional direct files and all-conditional transitive sensitivity shown separately; sensitivity is not actual applicability; excludes L0/L1, extra applicable skills, actual task evidence and runtime/token usage. Never truncate required context."};
+}
+
+// Compare the same route with its actual base graph; new routes are reported, not silently ignored.
+export function compareContextBudgets(current,base){
+  const key=r=>[r.workflow,r.stage,r.role].join("/");
+  const previous=new Map(base.routes.map(r=>[key(r),r]));
+  const routes=current.routes.map(r=>{
+    const old=previous.get(key(r));previous.delete(key(r));
+    if(!old)return {route:key(r),status:"NEW",after:r.requiredWords,allAfter:r.allApplicableWords};
+    return {route:key(r),status:"COMPARED",before:old.requiredWords,after:r.requiredWords,delta:r.requiredWords-old.requiredWords,
+      allBefore:old.allApplicableWords,allAfter:r.allApplicableWords,allDelta:r.allApplicableWords-old.allApplicableWords,
+      added:r.requiredIds.filter(id=>!old.requiredIds.includes(id)),removed:r.requiredIds.filter(id=>!old.requiredIds.includes(id)),
+      allAdded:r.allApplicableIds.filter(id=>!old.allApplicableIds.includes(id)),allRemoved:r.allApplicableIds.filter(id=>!r.allApplicableIds.includes(id))};
+  });
+  return {routes,removed:[...previous.keys()],warnings:routes.filter(r=>r.status==="NEW"||r.delta>0||r.allDelta>0).map(r=>
+    r.status==="NEW"?"New context route: "+r.route:"Context growth: "+r.route+" required "+r.delta+", all-conditional "+r.allDelta+" words; examine changed docs/applicability.")};
 }

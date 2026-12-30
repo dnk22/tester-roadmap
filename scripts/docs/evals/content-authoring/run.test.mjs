@@ -8,7 +8,7 @@ test("packet exposes neither key nor other split; committed corpus validates",()
   const p=packet("calibration",inputs);
   assert.deepEqual(p.cases.map(x=>x.id),["a","b"]);
   assert.ok(!JSON.stringify(p).includes("expectedReason"));
-  assert.equal(packet("calibration").cases.length,12);
+  assert.equal(packet("calibration").cases.length,20);
   assert.equal(packet("holdout").cases.length,2);
 });
 test("score counts wrong category as both missed issue and false allegation",()=>{

@@ -130,3 +130,40 @@ test("content child routes scope L2 and assign producer vs reviewer loop without
   const explicit=resolve(g,{workflow:"CP",stage:"CP-04",role:"AR-03",nodes:["MA-PROTOCOL"]});
   assert.ok(explicit.required.some(x=>x.id==="MA-PROTOCOL"),"explicit applicable context remains loadable");
 });
+
+test("route-scoped conditional standards require explicit applicability and preserve static prefix",()=>{
+  const router=doc("CP-INDEX",{kind:"router",workflow:"CP",routes:[
+    {stages:["CP-05"],roles:["AR-04"],requires:["A"],conditional:[{id:"B",when:"applicable:B"}],assignment:"visual",guidance:"include B if changed copy"},
+    {stages:["CP-06"],roles:["AR-05"],requires:["A"],assignment:"mechanical",guidance:"exact source"}]});
+  const g=buildGraph([...base,doc("AR-04",{kind:"role"}),doc("AR-05",{kind:"role"}),doc("A"),doc("B"),router]);
+  assert.deepEqual(g.structuralErrors,[]);
+  let p=resolve(g,{workflow:"CP",stage:"CP-05",role:"AR-04"});
+  assert.equal(p.conditional[0].id,"B");assert.ok(p.unresolved.some(x=>x.startsWith("applicable:B")));
+  const incl=resolve(g,{workflow:"CP",stage:"CP-05",role:"AR-04",include:["B"]});
+  assert.ok(incl.required.some(x=>x.id==="B"));assert.deepEqual(incl.conditional,[]);
+  assert.deepEqual(resolve(g,{workflow:"CP",stage:"CP-05",role:"AR-04",exclude:["B"]}).conditional,[]);
+  const other=resolve(g,{workflow:"CP",stage:"CP-06",role:"AR-05"});
+  assert.deepEqual(other.conditional,[]);assert.ok(!other.required.some(x=>x.id==="B"));
+  assert.deepEqual(p.required.slice(0,4).map(x=>x.id),other.required.slice(0,4).map(x=>x.id));
+  assert.ok(exportGraph(g).edges.some(x=>x.type==="conditional-route"&&x.to==="B"));
+  const broken=doc("CP-INDEX",{kind:"router",workflow:"CP",routes:[{stages:["CP-05"],roles:["AR-04"],requires:[],conditional:[{id:"ABSENT",when:"applicable:ABSENT"}],assignment:"bad",guidance:"bad"}]});
+  assert.ok(buildGraph([...base,doc("AR-04",{kind:"role"}),broken]).structuralErrors.some(x=>x.includes("ABSENT")));
+});
+
+test("scoped CP and PP implementation route retains required contracts and loads material dependencies",()=>{
+  const g=currentAssignmentGraph();
+  for(const [workflow,stage,role,required,conditional] of [
+    ["CP","CP-05","AR-04",["CP-PRESENTATION","CP-INSTRUCTIONAL-DESIGN","LESSON-CONTENT-DESIGN-SYSTEM"],["CONTENT-AUTHORING-GUIDE","PRACTICE-UI-DESIGN-SYSTEM"]],
+    ["CP","CP-07","AR-05",["CP-PRESENTATION","CP-TECHNICAL-VALIDATION","WEBSITE-ARCHITECTURE","CODING"],["CONTENT-AUTHORING-GUIDE","CP-INSTRUCTIONAL-DESIGN","CP-KNOWLEDGE-SUMMARY","LEARNING-DESIGN-STANDARDS"]],
+    ["PP","PP-06","AR-05",["PP-SANDBOX","PP-EVALUATION","PP-TECHNICAL-VALIDATION","PRACTICE-UI-DESIGN-SYSTEM"],["CONTENT-AUTHORING-GUIDE","LEARNING-DESIGN-STANDARDS","LESSON-CONTENT-DESIGN-SYSTEM"]]
+  ]){
+    const p=resolve(g,{workflow,stage,role});
+    required.forEach(id=>assert.ok(p.required.some(x=>x.id===id),id));
+    conditional.forEach(id=>assert.ok(p.conditional.some(x=>x.id===id),id));
+    const expanded=resolve(g,{workflow,stage,role,include:conditional});
+    conditional.forEach(id=>assert.ok(expanded.required.some(x=>x.id===id),id));
+  }
+  const final=resolve(g,{workflow:"CP",stage:"FINAL",role:"AR-08"});
+  for(const id of ["EXECUTION-AUDIT","MA-PROTOCOL","ES-RULES","CP-EDUCATIONAL-QA","CP-TECHNICAL-VALIDATION","CONTENT-AUTHORING-GUIDE","VERIFICATION-LOOP"])assert.ok(final.required.some(x=>x.id===id),id);
+  assert.ok(final.conditional.some(x=>x.id==="SKILL-TESTERLAB-CONTENT-AUTHORING"));
+});

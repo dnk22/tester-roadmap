@@ -1,6 +1,6 @@
 // HE-05/GE-02: pure structural checks and advisory execution graph.
 import {isKnowledgePath} from "./graph.mjs";
-import {contextBudgets} from "./context-budget.mjs";
+import {contextBudgets,compareContextBudgets} from "./context-budget.mjs";
 const INDEX="execution/task-index.md";
 const PRE_REFACTOR_INDEX="docs/workflows/development/implementation-status.md";
 const TEMPLATE="docs/governance/harness/execution-graph.md";
@@ -132,7 +132,14 @@ export function guard(snapshot,graph,baseSnapshot,baseGraph){
   for(const e of graph.linkErrors){const msg=e.path+": "+e.message;if(oldLinks.has(msg))debt.push(msg);else errors.push(msg);}
   let contextBudget=null;
   if(!graph.structuralErrors.length){
-    try{contextBudget=contextBudgets(graph,docs);errors.push(...contextBudget.errors);}catch(e){errors.push(e.message);}
+    try{
+      contextBudget=contextBudgets(graph,docs);errors.push(...contextBudget.errors);warnings.push(...contextBudget.warnings);
+      if(baseSnapshot&&baseGraph&&!baseGraph.structuralErrors.length){
+        const baseline=contextBudgets(baseGraph,new Map(baseSnapshot.files.map(f=>[f.path,f.content])));
+        contextBudget.comparison=compareContextBudgets(contextBudget,baseline);
+        warnings.push(...contextBudget.comparison.warnings);
+      }
+    }catch(e){errors.push(e.message);}
   }
   const stats={};if(rows)for(const r of rows.values())stats[r.status]=(stats[r.status]||0)+1;
   return {errors:[...new Set(errors)].sort(compare),warnings:[...new Set(warnings)].sort(compare),existingLinkDebt:[...new Set(debt)].sort(compare),taskCount:rows?.size??null,statusCounts:stats,executionNodes:plan?.nodes.length??null,contextBudget};

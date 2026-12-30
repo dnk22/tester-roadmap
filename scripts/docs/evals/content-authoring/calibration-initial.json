@@ -1,0 +1,1472 @@
+{
+  "source": {
+    "candidate": "562188b5d61fcd5990c3295531495ff4da3288a6",
+    "scannedLessons": 68,
+    "byRule": {
+      "ED-L04": {
+        "findings": 47,
+        "files": 12
+      },
+      "ED-L08": {
+        "findings": 38,
+        "files": 13
+      },
+      "ED-L05": {
+        "findings": 76,
+        "files": 39
+      },
+      "ED-L09": {
+        "findings": 59,
+        "files": 22
+      },
+      "ED-L07": {
+        "findings": 14,
+        "files": 13
+      },
+      "ED-L10": {
+        "findings": 8,
+        "files": 4
+      },
+      "ED-L06": {
+        "findings": 2,
+        "files": 2
+      }
+    },
+    "config": {
+      "paragraphWords": 90,
+      "sentenceWords": 45,
+      "tableCellWords": 30,
+      "annotationWords": 12,
+      "repeatSentenceWords": 8,
+      "denseTerms": [
+        "lượt",
+        "đối chiếu",
+        "căn cứ",
+        "phiếu"
+      ],
+      "denseMinimum": 12,
+      "denseRatio": 0.025
+    }
+  },
+  "run": "https://github.com/dnk22/tester-roadmap/actions/runs/52761219223",
+  "method": "Assistant excerpt triage only; not human validated precision. Potential actionable means readability signal, not material failure. Uncertain excluded from classified denominator. Zero finds provide no precision evidence.",
+  "counts": {
+    "ED-L08": {
+      "FALSE_POSITIVE": 8,
+      "POTENTIAL_ACTIONABLE": 0,
+      "UNCERTAIN": 30,
+      "falsePositiveAmongLabelled": 1
+    },
+    "ED-L05": {
+      "FALSE_POSITIVE": 0,
+      "POTENTIAL_ACTIONABLE": 11,
+      "UNCERTAIN": 65,
+      "falsePositiveAmongLabelled": 0
+    },
+    "ED-L09": {
+      "FALSE_POSITIVE": 59,
+      "POTENTIAL_ACTIONABLE": 0,
+      "UNCERTAIN": 0,
+      "falsePositiveAmongLabelled": 1
+    },
+    "ED-L07": {
+      "FALSE_POSITIVE": 4,
+      "POTENTIAL_ACTIONABLE": 3,
+      "UNCERTAIN": 7,
+      "falsePositiveAmongLabelled": 0.5714285714285714
+    },
+    "ED-L10": {
+      "FALSE_POSITIVE": 4,
+      "POTENTIAL_ACTIONABLE": 0,
+      "UNCERTAIN": 4,
+      "falsePositiveAmongLabelled": 1
+    },
+    "ED-L06": {
+      "FALSE_POSITIVE": 0,
+      "POTENTIAL_ACTIONABLE": 0,
+      "UNCERTAIN": 2,
+      "falsePositiveAmongLabelled": null
+    }
+  },
+  "labels": [
+    {
+      "ordinal": 3,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_errors-defects-failures-debugging.mdx",
+      "line": 43,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 4,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_errors-defects-failures-debugging.mdx",
+      "line": 44,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 6,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_errors-defects-failures-debugging.mdx",
+      "line": 58,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 7,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_errors-defects-failures-debugging.mdx",
+      "line": 59,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 8,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_errors-defects-failures-debugging.mdx",
+      "line": 63,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 9,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_errors-defects-failures-debugging.mdx",
+      "line": 80,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 10,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_errors-defects-failures-debugging.mdx",
+      "line": 94,
+      "code": "ED-L08",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 12,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_errors-defects-failures-debugging.mdx",
+      "line": 95,
+      "code": "ED-L08",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 14,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_errors-defects-failures-debugging.mdx",
+      "line": 119,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 16,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_seven-principles-of-testing.mdx",
+      "line": 159,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 17,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_seven-principles-of-testing.mdx",
+      "line": 167,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 18,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_seven-principles-of-testing.mdx",
+      "line": 167,
+      "code": "ED-L07",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 19,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_software-quality-qa-qc.mdx",
+      "line": 58,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 20,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_software-quality-qa-qc.mdx",
+      "line": 60,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 21,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_software-quality-qa-qc.mdx",
+      "line": 68,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 22,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_software-quality-qa-qc.mdx",
+      "line": 69,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 23,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_software-quality-qa-qc.mdx",
+      "line": 72,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 24,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_software-quality-qa-qc.mdx",
+      "line": 87,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 25,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-process-activities.mdx",
+      "line": 20,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 28,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-process-activities.mdx",
+      "line": 60,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 30,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-process-activities.mdx",
+      "line": 100,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 31,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-process-activities.mdx",
+      "line": 145,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 32,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-process-activities.mdx",
+      "line": 146,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 33,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-process-activities.mdx",
+      "line": 158,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 34,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-process-activities.mdx",
+      "line": 160,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 35,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-roles-skills-independence.mdx",
+      "line": 20,
+      "code": "ED-L08",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 36,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-roles-skills-independence.mdx",
+      "line": 40,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 37,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-roles-skills-independence.mdx",
+      "line": 41,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 38,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-roles-skills-independence.mdx",
+      "line": 42,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 39,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-roles-skills-independence.mdx",
+      "line": 44,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 40,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-roles-skills-independence.mdx",
+      "line": 48,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 41,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-roles-skills-independence.mdx",
+      "line": 48,
+      "code": "ED-L07",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 42,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_test-roles-skills-independence.mdx",
+      "line": 105,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 47,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_testware-traceability.mdx",
+      "line": 36,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 49,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_testware-traceability.mdx",
+      "line": 42,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 51,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_testware-traceability.mdx",
+      "line": 93,
+      "code": "ED-L08",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 52,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_testware-traceability.mdx",
+      "line": 100,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 53,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_testware-traceability.mdx",
+      "line": 136,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 54,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_what-is-software-testing.mdx",
+      "line": 17,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 59,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_what-is-software-testing.mdx",
+      "line": 47,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 60,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_what-is-software-testing.mdx",
+      "line": 72,
+      "code": "ED-L08",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 61,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_what-is-software-testing.mdx",
+      "line": 74,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 62,
+      "path": "website/src/content/docs/learn/foundation/fundamentals-of-testing/_what-is-software-testing.mdx",
+      "line": 88,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 63,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 535,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 64,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 536,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 65,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 553,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 66,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 554,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 67,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 555,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 68,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 556,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 69,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 557,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 70,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 559,
+      "code": "ED-L07",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 71,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 628,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 72,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_effective-reviews-follow-up.mdx",
+      "line": 630,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 73,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_review-process-roles.mdx",
+      "line": 52,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 74,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_review-process-roles.mdx",
+      "line": 58,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 75,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_review-process-roles.mdx",
+      "line": 70,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 76,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_review-process-roles.mdx",
+      "line": 291,
+      "code": "ED-L07",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 81,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_review-types.mdx",
+      "line": 351,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 82,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_review-types.mdx",
+      "line": 361,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 83,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_static-testing-fundamentals.mdx",
+      "line": 53,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 84,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_static-testing-fundamentals.mdx",
+      "line": 157,
+      "code": "ED-L07",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 85,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_static-testing-fundamentals.mdx",
+      "line": 177,
+      "code": "ED-L07",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 86,
+      "path": "website/src/content/docs/learn/foundation/static-testing/_static-testing-fundamentals.mdx",
+      "line": 189,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 88,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_acceptance-test-driven-development.mdx",
+      "line": 108,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 89,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_acceptance-test-driven-development.mdx",
+      "line": 221,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 90,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_acceptance-test-driven-development.mdx",
+      "line": 398,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 91,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_acceptance-test-driven-development.mdx",
+      "line": 469,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 92,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_acceptance-test-driven-development.mdx",
+      "line": 470,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 93,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_boundary-value-analysis.mdx",
+      "line": 16,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 94,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_boundary-value-analysis.mdx",
+      "line": 58,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 95,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_boundary-value-analysis.mdx",
+      "line": 91,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 96,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_boundary-value-analysis.mdx",
+      "line": 92,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 97,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_boundary-value-analysis.mdx",
+      "line": 96,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 98,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_boundary-value-analysis.mdx",
+      "line": 98,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 99,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_collaborative-test-design.mdx",
+      "line": 33,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 100,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_collaborative-test-design.mdx",
+      "line": 132,
+      "code": "ED-L08",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 101,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_collaborative-test-design.mdx",
+      "line": 179,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 102,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_collaborative-test-design.mdx",
+      "line": 192,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 103,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_decision-table-testing.mdx",
+      "line": 8,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 104,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_decision-table-testing.mdx",
+      "line": 22,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 105,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_decision-table-testing.mdx",
+      "line": 134,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 106,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_decision-table-testing.mdx",
+      "line": 148,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 107,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_equivalence-partitioning.mdx",
+      "line": 13,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 108,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_equivalence-partitioning.mdx",
+      "line": 54,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 109,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_equivalence-partitioning.mdx",
+      "line": 74,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 110,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_equivalence-partitioning.mdx",
+      "line": 76,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 111,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_experience-based-testing.mdx",
+      "line": 94,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 112,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_experience-based-testing.mdx",
+      "line": 109,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 113,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_experience-based-testing.mdx",
+      "line": 115,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 114,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_experience-based-testing.mdx",
+      "line": 171,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 115,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_experience-based-testing.mdx",
+      "line": 173,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 116,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_experience-based-testing.mdx",
+      "line": 173,
+      "code": "ED-L07",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 117,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_experience-based-testing.mdx",
+      "line": 179,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 118,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_state-transition-testing.mdx",
+      "line": 13,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 119,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_state-transition-testing.mdx",
+      "line": 25,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 120,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_state-transition-testing.mdx",
+      "line": 27,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 121,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_state-transition-testing.mdx",
+      "line": 109,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 122,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_state-transition-testing.mdx",
+      "line": 175,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 123,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_state-transition-testing.mdx",
+      "line": 175,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 124,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_state-transition-testing.mdx",
+      "line": 235,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 125,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-analysis.mdx",
+      "line": 52,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 126,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-analysis.mdx",
+      "line": 173,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 127,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-analysis.mdx",
+      "line": 202,
+      "code": "ED-L10",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 128,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-analysis.mdx",
+      "line": 280,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 129,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-analysis.mdx",
+      "line": 280,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 130,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-analysis.mdx",
+      "line": 356,
+      "code": "ED-L10",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 131,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-analysis.mdx",
+      "line": 421,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 132,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-analysis.mdx",
+      "line": 443,
+      "code": "ED-L10",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 133,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-analysis.mdx",
+      "line": 444,
+      "code": "ED-L10",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 134,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-design-test-cases.mdx",
+      "line": 10,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 135,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-design-test-cases.mdx",
+      "line": 170,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 136,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-design-test-cases.mdx",
+      "line": 176,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 137,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-design-test-cases.mdx",
+      "line": 240,
+      "code": "ED-L10",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 138,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_test-design-test-cases.mdx",
+      "line": 281,
+      "code": "ED-L10",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 139,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 8,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 140,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 8,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 141,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 20,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 142,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 26,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 143,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 26,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 144,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 26,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 145,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 32,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 146,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 48,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 147,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 92,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 148,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 98,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 149,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 122,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 150,
+      "path": "website/src/content/docs/learn/foundation/test-analysis-design-fundamentals/_white-box-test-techniques.mdx",
+      "line": 143,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 157,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_confirmation-regression-smoke-sanity.mdx",
+      "line": 78,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 158,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_confirmation-regression-smoke-sanity.mdx",
+      "line": 93,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 159,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_confirmation-regression-smoke-sanity.mdx",
+      "line": 117,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 162,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_confirmation-regression-smoke-sanity.mdx",
+      "line": 133,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 164,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_maintenance-testing.mdx",
+      "line": 26,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 165,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_maintenance-testing.mdx",
+      "line": 96,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 166,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_maintenance-testing.mdx",
+      "line": 99,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 167,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_maintenance-testing.mdx",
+      "line": 109,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 168,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_maintenance-testing.mdx",
+      "line": 146,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 169,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_test-types-testing-scope.mdx",
+      "line": 98,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 170,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_testing-in-devops-continuous-delivery.mdx",
+      "line": 62,
+      "code": "ED-L07",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 171,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_testing-in-devops-continuous-delivery.mdx",
+      "line": 162,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 172,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_testing-in-devops-continuous-delivery.mdx",
+      "line": 10,
+      "code": "ED-L06",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 173,
+      "path": "website/src/content/docs/learn/foundation/testing-in-sdlc/_testing-in-the-sdlc.mdx",
+      "line": 136,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 174,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_cpu-ram-storage.mdx",
+      "line": 30,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 175,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_cpu-ram-storage.mdx",
+      "line": 31,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 176,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_cpu-ram-storage.mdx",
+      "line": 32,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 177,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_cpu-ram-storage.mdx",
+      "line": 76,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 178,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_cpu-ram-storage.mdx",
+      "line": 186,
+      "code": "ED-L08",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 179,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_cpu-ram-storage.mdx",
+      "line": 188,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 180,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_cpu-ram-storage.mdx",
+      "line": 230,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 181,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_operating-systems.mdx",
+      "line": 22,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 182,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_operating-systems.mdx",
+      "line": 76,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 183,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_operating-systems.mdx",
+      "line": 76,
+      "code": "ED-L07",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 184,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_operating-systems.mdx",
+      "line": 401,
+      "code": "ED-L08",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 185,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_operating-systems.mdx",
+      "line": 405,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 186,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_programs-processes-resources.mdx",
+      "line": 35,
+      "code": "ED-L07",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 187,
+      "path": "website/src/content/docs/learn/newbie/computer-os/_programs-processes-resources.mdx",
+      "line": 77,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 189,
+      "path": "website/src/content/docs/learn/newbie/data-fundamentals/_data-types-structures.mdx",
+      "line": 82,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 190,
+      "path": "website/src/content/docs/learn/newbie/data-fundamentals/_database-storage.mdx",
+      "line": 28,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 191,
+      "path": "website/src/content/docs/learn/newbie/identity-access-fundamentals/_authentication.mdx",
+      "line": 81,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 192,
+      "path": "website/src/content/docs/learn/newbie/identity-access-fundamentals/_authentication.mdx",
+      "line": 81,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 193,
+      "path": "website/src/content/docs/learn/newbie/identity-access-fundamentals/_authentication.mdx",
+      "line": 346,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 194,
+      "path": "website/src/content/docs/learn/newbie/identity-access-fundamentals/_authorization-access-control.mdx",
+      "line": 33,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 198,
+      "path": "website/src/content/docs/learn/newbie/identity-access-fundamentals/_session-cookie-token.mdx",
+      "line": 50,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 199,
+      "path": "website/src/content/docs/learn/newbie/identity-access-fundamentals/_session-cookie-token.mdx",
+      "line": 52,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 200,
+      "path": "website/src/content/docs/learn/newbie/identity-access-fundamentals/_session-cookie-token.mdx",
+      "line": 52,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 208,
+      "path": "website/src/content/docs/learn/newbie/internet-networking/_addresses-connection.mdx",
+      "line": 14,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 209,
+      "path": "website/src/content/docs/learn/newbie/internet-networking/_addresses-connection.mdx",
+      "line": 26,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 210,
+      "path": "website/src/content/docs/learn/newbie/internet-networking/_addresses-connection.mdx",
+      "line": 69,
+      "code": "ED-L07",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 211,
+      "path": "website/src/content/docs/learn/newbie/internet-networking/_connection-quality.mdx",
+      "line": 288,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 212,
+      "path": "website/src/content/docs/learn/newbie/internet-networking/_networks-internet.mdx",
+      "line": 24,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 213,
+      "path": "website/src/content/docs/learn/newbie/internet-networking/_networks-internet.mdx",
+      "line": 60,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 214,
+      "path": "website/src/content/docs/learn/newbie/internet-networking/_networks-internet.mdx",
+      "line": 195,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 215,
+      "path": "website/src/content/docs/learn/newbie/internet-networking/_networks-internet.mdx",
+      "line": 195,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 216,
+      "path": "website/src/content/docs/learn/newbie/internet-networking/_networks-internet.mdx",
+      "line": 197,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 217,
+      "path": "website/src/content/docs/learn/newbie/software-application-fundamentals/_application-components.mdx",
+      "line": 88,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 218,
+      "path": "website/src/content/docs/learn/newbie/software-application-fundamentals/_application-flow.mdx",
+      "line": 344,
+      "code": "ED-L10",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 219,
+      "path": "website/src/content/docs/learn/newbie/software-application-fundamentals/_software-applications.mdx",
+      "line": 82,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 220,
+      "path": "website/src/content/docs/learn/newbie/software-application-fundamentals/_software-applications.mdx",
+      "line": 10,
+      "code": "ED-L06",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 221,
+      "path": "website/src/content/docs/learn/newbie/software-application-fundamentals/_system-integration.mdx",
+      "line": 302,
+      "code": "ED-L08",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 222,
+      "path": "website/src/content/docs/learn/newbie/software-application-fundamentals/_system-integration.mdx",
+      "line": 305,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 223,
+      "path": "website/src/content/docs/learn/newbie/software-development-lifecycle/_scrum-kanban.mdx",
+      "line": 18,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 224,
+      "path": "website/src/content/docs/learn/newbie/software-development-lifecycle/_scrum-kanban.mdx",
+      "line": 58,
+      "code": "ED-L07",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 225,
+      "path": "website/src/content/docs/learn/newbie/software-development-lifecycle/_scrum-kanban.mdx",
+      "line": 60,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 226,
+      "path": "website/src/content/docs/learn/newbie/software-development-lifecycle/_traditional-development-models.mdx",
+      "line": 54,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 227,
+      "path": "website/src/content/docs/learn/newbie/software-development-organization/_project-roles.mdx",
+      "line": 41,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 230,
+      "path": "website/src/content/docs/learn/newbie/software-development-organization/_requirements-acceptance-criteria.mdx",
+      "line": 86,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 231,
+      "path": "website/src/content/docs/learn/newbie/software-development-organization/_requirements-acceptance-criteria.mdx",
+      "line": 96,
+      "code": "ED-L10",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 232,
+      "path": "website/src/content/docs/learn/newbie/software-development-organization/_team-collaboration.mdx",
+      "line": 121,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 233,
+      "path": "website/src/content/docs/learn/newbie/software-development-organization/_work-organization.mdx",
+      "line": 58,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 234,
+      "path": "website/src/content/docs/learn/newbie/software-environments-delivery/_build-deployment-release.mdx",
+      "line": 20,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 235,
+      "path": "website/src/content/docs/learn/newbie/software-environments-delivery/_software-environments.mdx",
+      "line": 37,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 236,
+      "path": "website/src/content/docs/learn/newbie/software-environments-delivery/_software-environments.mdx",
+      "line": 298,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 237,
+      "path": "website/src/content/docs/learn/newbie/software-environments-delivery/_source-version-control.mdx",
+      "line": 20,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 238,
+      "path": "website/src/content/docs/learn/newbie/software-environments-delivery/_source-version-control.mdx",
+      "line": 242,
+      "code": "ED-L05",
+      "verdict": "UNCERTAIN"
+    },
+    {
+      "ordinal": 239,
+      "path": "website/src/content/docs/learn/newbie/software-environments-delivery/_system-state-observation.mdx",
+      "line": 39,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 240,
+      "path": "website/src/content/docs/learn/newbie/software-environments-delivery/_system-state-observation.mdx",
+      "line": 69,
+      "code": "ED-L05",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    },
+    {
+      "ordinal": 241,
+      "path": "website/src/content/docs/learn/newbie/web-api-fundamentals/_api-communication.mdx",
+      "line": 22,
+      "code": "ED-L09",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 242,
+      "path": "website/src/content/docs/learn/newbie/web-api-fundamentals/_http-https.mdx",
+      "line": 60,
+      "code": "ED-L07",
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "ordinal": 243,
+      "path": "website/src/content/docs/learn/newbie/web-api-fundamentals/_web-api-observation.mdx",
+      "line": 265,
+      "code": "ED-L07",
+      "verdict": "POTENTIAL_ACTIONABLE"
+    }
+  ]
+}
