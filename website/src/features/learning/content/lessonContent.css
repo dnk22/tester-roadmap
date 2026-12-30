@@ -72,9 +72,14 @@
 .learning-content table :is(th, td) {
   padding: 0.75rem;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   vertical-align: top;
   border: 0;
+}
+.learning-content table :not(pre) > code {
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: nowrap;
 }
 .learning-content :is(thead th, tbody tr:not(:last-child) td) {
   border-bottom: 1px solid var(--tl-border);
@@ -90,11 +95,14 @@
   font-weight: 600;
 }
 .learning-content .lc-table-scroll--matrix table {
-  min-inline-size: 44rem;
-  table-layout: fixed;
+  min-inline-size: 32rem;
 }
 .learning-content .lc-table-scroll--matrix thead th:first-child {
   inline-size: 7.5rem;
+}
+.learning-content .lc-inline-icon {
+  display: inline-block;
+  vertical-align: -0.15em;
 }
 .learning-content .lc-table-scroll--matrix tbody th {
   border-radius: 0;
