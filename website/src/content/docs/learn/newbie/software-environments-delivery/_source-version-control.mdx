@@ -55,9 +55,9 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 
 ## Từ tệp đang sửa tới lịch sử nhóm dùng chung
 
-Hai người có thể cùng sửa một dự án. Nếu chỉ giữ thư mục tên “bản mới nhất”, người thứ ba khó biết hai thay đổi dựa trên cùng một mốc hay cần đọc bản nào để tìm phần sửa. **Mã nguồn (source code)** là đầu vào dùng để phát triển phần mềm. Dự án còn có thể chứa tệp cấu hình, kiểm tra tự động và tài liệu. **Version Control** (quản lý phiên bản) giữ các mốc thay đổi và quan hệ giữa chúng, để nhóm xem lại hoặc kết hợp công việc.
+Hai người có thể cùng sửa một dự án. Nếu chỉ giữ thư mục tên “bản mới nhất”, người thứ ba khó biết hai thay đổi có xuất phát từ cùng trạng thái mã nguồn không, hay nên đọc bản nào để tìm phần sửa. **Source Code** (mã nguồn) là đầu vào dùng để phát triển phần mềm. Dự án còn có thể chứa tệp cấu hình, kiểm tra tự động và tài liệu. **Version Control** (quản lý phiên bản) giữ lịch sử thay đổi và quan hệ giữa các lần ghi, để nhóm xem lại hoặc kết hợp công việc.
 
-**Git** là công cụ quản lý phiên bản. **Repository** (kho mã) lưu dữ liệu Git và lịch sử dự án. Mỗi người có thể có một kho cục bộ trên máy; đội dùng kho từ xa để chia sẻ các mốc. GitHub và GitLab là dịch vụ giúp lưu kho và phối hợp xem xét thay đổi. Bạn có thể dùng Git mà không dùng các dịch vụ này.
+**Git** là công cụ quản lý phiên bản. **Repository** (kho mã) lưu dữ liệu Git và lịch sử dự án. Mỗi người có thể có một kho cục bộ trên máy; đội dùng kho từ xa để chia sẻ lịch sử. GitHub và GitLab là dịch vụ giúp lưu kho và phối hợp xem xét thay đổi. Bạn có thể dùng Git mà không dùng các dịch vụ này.
 
 ### Tệp đã lưu chưa phải bản nhóm nhìn thấy
 
@@ -70,15 +70,15 @@ Hai người có thể cùng sửa một dự án. Nếu chỉ giữ thư mục 
 
 </Figure>
 
-Ví dụ, bạn lưu một đoạn mô tả rồi chọn phiên bản đó vào Staging Area. Sau đó bạn sửa câu cuối và lưu tiếp, nhưng không chọn lại. Commit ghi phiên bản đã chọn trước, không tự lấy lần lưu mới nhất. Ảnh chụp trong commit là trạng thái của nội dung được quản lý ở mốc đó, không chỉ là một danh sách các dòng vừa sửa. Xem [ba trạng thái trong Pro Git](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F) để đối chiếu các thuật ngữ.
+Ví dụ, bạn lưu một đoạn mô tả rồi chọn phiên bản đó vào Staging Area. Sau đó bạn sửa câu cuối và lưu tiếp, nhưng không chọn lại. Commit ghi phiên bản đã chọn trước, không tự lấy lần lưu mới nhất. Ảnh chụp trong commit là trạng thái của nội dung được quản lý tại lần ghi đó, không chỉ là một danh sách các dòng vừa sửa. Xem [ba trạng thái trong Pro Git](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F) để đối chiếu các thuật ngữ.
 
 Chiều ngược lại, **Pull** lấy thay đổi từ kho từ xa rồi tích hợp vào nhánh bạn đang làm theo cấu hình đã chọn. Thay đổi ở kho từ xa không tự xuất hiện trong tệp trên máy bạn. Và **Staging Area** chỉ giữ nội dung đã chọn trong Git; **môi trường Staging** mới là nơi một bản phần mềm có thể chạy để đội thử.
 
 ### Commit, nhánh và tag trả lời các câu khác nhau
 
-- **Commit:** “Mốc nào ghi trạng thái này?” Đọc mã và lời nhắn để tìm mốc trong kho và mục đích được mô tả. Chẳng hạn một commit có thể chỉ sửa tài liệu. Mã và lời nhắn không chứng minh phần mềm chạy đúng.
+- **Commit:** “Commit nào ghi lại trạng thái này?” Dùng mã commit để tìm lần ghi trong kho và đọc lời nhắn để biết thay đổi được mô tả. Chẳng hạn một commit có thể chỉ sửa tài liệu. Mã và lời nhắn không chứng minh phần mềm chạy đúng.
 - **Branch (nhánh):** “Tên nào đang trỏ đến đầu đường làm việc này?” Tên tham chiếu thường tiến theo các commit của nhánh. Các đội có thể đặt tên hoặc tổ chức nhánh khác nhau, không bắt buộc có `main`, `dev` hay một nhánh cho mỗi việc.
-- **Tag:** “Revision nào được đánh dấu?” Tag thường giữ nguyên ở mốc được chọn, không tự tiến khi nhánh thay đổi. Đây là dấu nhận diện trong lịch sử, không phải thông báo nơi nào đã đưa bản ra cho người dùng.
+- **Tag:** “Tag đánh dấu trạng thái mã nào?” Tag thường vẫn trỏ đến **Revision** (mốc trạng thái mã nguồn) đã chọn, không tự tiến cùng nhánh. Tag giúp nhận diện nguồn, không xác nhận bản nào đã đến tay người dùng.
 
 <span id="đọc-một-lịch-sử-giả-lập-của-lỗi-cart-27" aria-hidden="true" />
 
@@ -90,14 +90,14 @@ Trên nền tảng phối hợp, **Pull Request (PR)**, hay **Merge Request (MR)
 
 Người xem có thể bấm **Approve** (đồng ý với phần đã xem); **check** là kết quả một việc kiểm tra đã chạy. Hãy đọc riêng trạng thái của đề xuất: **Open** là còn mở; **Merged** cho biết đề xuất đã được hợp nhất vào nhánh đích.
 
-Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**squash**) hoặc đặt lại chuỗi commit trên nền khác (**rebase**). Không phải PR nào khi hợp nhất cũng tạo nút hai cha như trong hình.
+Ghi chú: Khi tích hợp bằng cách gộp commit (**squash**) hoặc đặt lại chuỗi commit trên nền khác (**rebase**), mã và quan hệ giữa các commit có thể khác. Không phải PR nào cũng tạo commit hai cha như hình dưới.
 
 <Figure
   image={{
     src: cartHistoryUrl,
     width: 480,
     height: 410,
-    alt: "Lịch sử CART-27 tách từ 7cf142a thành đường dev và đường fix/cart-total; hai đường nối tại e7a019b. Bản ghi ngay sau hình liệt kê các mốc, chiều mũi tên và tag.",
+    alt: "Lịch sử CART-27 tách từ 7cf142a thành đường dev và đường fix/cart-total; hai đường nối tại e7a019b. Bản ghi ngay sau hình liệt kê các commit, chiều mũi tên và tag.",
   }}
   caption="Mũi tên đi từ commit cha đến commit con. Hai mũi tên vào cùng một điểm cho biết commit đó có hai cha trong ví dụ."
 />
@@ -105,7 +105,7 @@ Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**s
 **Bản ghi lịch sử và tag:**
 
 - Đường `dev`: `7cf142a` → `e7a019b`. Ngay trước khi hợp nhất, `dev` còn ở `7cf142a`.
-- Đường `fix/cart-total`: từ cùng mốc `7cf142a` → `126ab4a` (“Sửa cách tính lại tổng phụ”) → `143c0de` (“Bổ sung kiểm tra cách tính tổng”) → `e7a019b`.
+- Đường `fix/cart-total`: từ cùng commit `7cf142a` → `126ab4a` (“Sửa cách tính lại tổng phụ”) → `143c0de` (“Bổ sung kiểm tra cách tính tổng”) → `e7a019b`.
 - Hai commit cha được ghi của `e7a019b`: `7cf142a` và `143c0de`.
 - **Tên tag:** `v1.4.0`. **Revision:** `7cf142a`. **Build liên kết trong mẫu:** 142.
 
@@ -135,8 +135,8 @@ Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**s
 
 **Đọc trên giấy:** Dùng các bản ghi trên để viết ba dòng:
 
-1. Hai mã mốc lần lượt ghi việc sửa tổng phụ và thêm kiểm tra.
-2. Nhánh nhận và mã mốc tích hợp của #41. Trạng thái của #42 và trường nào giúp bạn xác định?
+1. Commit nào ghi việc sửa cách tính tổng phụ? Commit nào ghi việc bổ sung kiểm tra?
+2. PR #41 đã được hợp nhất vào nhánh nào, tại commit nào? PR #42 đang ở trạng thái gì, và bạn đọc trường nào để biết?
 3. Tag `v1.4.0` đang đánh dấu revision nào? Bạn có thể biết gì về phần mềm chạy ở TEST từ tag đó, và cần đối chiếu thêm bản ghi nào?
 
 <InteractiveBlock
@@ -153,7 +153,7 @@ Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**s
           prompt:
             "Hai commit nào lần lượt ghi việc sửa tổng phụ và việc thêm kiểm tra?",
           context:
-            "Bạn đang xem hai mốc thay đổi nối tiếp trên nhánh fix/cart-total.",
+            "Bạn đang xem hai commit nối tiếp trên nhánh fix/cart-total.",
           records: [
             {
               label: "Lịch sử nhánh sửa",
@@ -165,13 +165,13 @@ Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**s
               id: "record-latest",
               label: "143c0de cho cả hai",
               feedback:
-                "143c0de là mốc thêm kiểm tra. Mốc sau không thay cho dấu vết của thay đổi trước: 126ab4a mô tả việc sửa cách tính tổng phụ.",
+                "143c0de là commit thêm kiểm tra. Muốn chỉ đúng phần sửa cách tính tổng phụ, hãy đọc lời nhắn ở commit trước đó: 126ab4a.",
             },
             {
               id: "record-split",
               label: "126ab4a; 143c0de",
               feedback:
-                "Đúng hai mốc: thông điệp 126ab4a mô tả việc sửa tổng phụ, còn 143c0de mô tả việc thêm kiểm tra. Thông điệp cho biết mục đích của thay đổi, chưa chứng minh phép tính đã đúng.",
+                "Đúng. Lời nhắn của 126ab4a mô tả việc sửa tổng phụ, còn lời nhắn của 143c0de mô tả việc thêm kiểm tra. Thông điệp cho biết mục đích của thay đổi, chưa chứng minh phép tính đã đúng.",
             },
             {
               id: "record-merge",
@@ -184,7 +184,7 @@ Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**s
         {
           id: "doc-pr",
           prompt:
-            "Bạn sẽ ghi nhánh nhận và mốc tích hợp của #41, cùng trạng thái của #42, thế nào?",
+            "Bạn sẽ ghi nhánh đích và commit hợp nhất của #41, cùng trạng thái của #42, thế nào?",
           context:
             "Bạn cần cập nhật tình trạng phiếu CART-27 và đề xuất đổi nhãn ưu đãi cho nhóm.",
           records: [
@@ -202,19 +202,19 @@ Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**s
               id: "state-source",
               label: "#41: fix/cart-total / e7a019b; #42: Open.",
               feedback:
-                "fix/cart-total là nhánh gửi thay đổi, không phải nhánh nhận. Hồ sơ #41 ghi nhánh đích dev, mốc tích hợp e7a019b. #42 vẫn Open.",
+                "fix/cart-total là nhánh gửi thay đổi, không phải nhánh nhận. Hồ sơ #41 ghi nhánh đích dev và commit hợp nhất e7a019b. #42 vẫn Open.",
             },
             {
               id: "state-tip",
               label: "#41: dev / 143c0de; #42: Open.",
               feedback:
-                "143c0de là mốc thêm kiểm tra trên nhánh nguồn. Để ghi mốc hợp nhất vào dev, hãy đọc trường Merge commit của #41: e7a019b. #42 vẫn Open.",
+                "143c0de là commit thêm kiểm tra trên nhánh nguồn. Muốn ghi commit hợp nhất vào dev, hãy đọc trường Merge commit của #41: e7a019b. #42 vẫn Open.",
             },
             {
               id: "state-check",
               label: "#41: dev / e7a019b; #42: Merged.",
               feedback:
-                "Check đạt cho biết kết quả của kiểm tra đã chạy. Trạng thái của #42 vẫn Open. Phần #41 bạn đọc đúng: nhánh nhận dev, mốc tích hợp e7a019b.",
+                "Check đạt cho biết kết quả của kiểm tra đã chạy. Trạng thái của #42 vẫn Open. Phần #41 bạn đọc đúng: nhánh đích dev, commit hợp nhất e7a019b.",
             },
             {
               id: "state-merge",
@@ -227,9 +227,9 @@ Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**s
         {
           id: "doc-running",
           prompt:
-            "Tag v1.4.0 đang đánh dấu mốc nào, và bạn cần bằng chứng nào để biết TEST thực sự nhận phần sửa?",
+            "Tag v1.4.0 đánh dấu revision nào, và bạn cần bằng chứng nào để biết TEST thực sự nhận phần sửa?",
           context:
-            "Bạn đã có hồ sơ mã nguồn. Hãy phân biệt mốc được đánh dấu với phần mềm đang chạy.",
+            "Bạn đã có hồ sơ mã nguồn. Hãy phân biệt bản mã được gắn tag với bản phần mềm đang chạy.",
           records: [
             {
               label: "Tag",
@@ -245,7 +245,7 @@ Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**s
               id: "use-tag",
               label: "Tag chỉ 7cf142a; đối chiếu nhãn 1.4.0 trên TEST là đủ.",
               feedback:
-                "Tag vẫn đánh dấu 7cf142a, revision của build 142 trong mẫu. Nhãn 1.4.0 trên About có thể giống ở nhiều build; nó không cho biết TEST đang phục vụ đầu ra nào.",
+                "Tag vẫn đánh dấu 7cf142a, revision của build 142 trong mẫu. Nhãn 1.4.0 trên About có thể giống ở nhiều build; nó không cho biết TEST đang chạy build nào.",
             },
             {
               id: "use-source",
@@ -271,18 +271,18 @@ Tùy cách tích hợp, nhóm có thể gộp thay đổi vào một commit (**s
 
 ## Khi nào có thể kiểm thử lại phần sửa?
 
-Một mốc làm rõ câu hỏi này có thể chưa trả lời câu hỏi kế tiếp:
+Bạn có thể thấy bản sửa trong lịch sử mã mà vẫn chưa thể thử lại. Hãy đọc từng loại thông tin để biết còn thiếu gì:
 
 - **Lịch sử mã:** Commit đã push có thể đọc được ở nhánh từ xa đã cập nhật. Muốn biết nhánh nhận đã có thay đổi chưa, hãy xem bản ghi tích hợp vào đúng nhánh, không chỉ việc nhánh gửi đã có commit.
 - **Đầu ra được tạo:** Một build có thể liên kết với revision mà nó dùng làm đầu vào. Có đầu ra không đồng nghĩa nơi thử đã chạy đầu ra đó.
 - **Nơi thử và hành vi:** Bản ghi triển khai đối chiếu với bản đang hoạt động giúp xác định bạn đang dùng bản nào. Chỉ sau khi thực hiện thao tác trên đúng bản và dữ liệu, bạn mới có kết quả kiểm thử lại (**retest**) của ca đó.
 
-**Chuyển sang đặt lịch:** PR đổi câu nhắc lịch từ `booking/reminder-copy` đã được một người duyệt và vẫn Open. Trong buổi họp, mọi người được xem bản mẫu giao diện với câu mới. Bạn có thể nói gì về việc nhánh đích đã nhận thay đổi? Cần xem gì trước khi khẳng định nơi thử Staging đã chạy bản có câu mới? Trạng thái PR và bản mẫu là thông tin về đề xuất; muốn xác nhận phần mềm đang phục vụ, hãy tìm bản dựng và bằng chứng tại nơi thử.
+**Chuyển sang đặt lịch:** PR đổi câu nhắc lịch từ `booking/reminder-copy` đã được một người duyệt và vẫn Open. Trong buổi họp, mọi người được xem bản mẫu giao diện với câu mới. Bạn có thể nói gì về việc nhánh đích đã nhận thay đổi? Cần xem gì trước khi khẳng định nơi thử Staging đã chạy bản có câu mới? Trạng thái PR và bản mẫu là thông tin về đề xuất; muốn biết Staging đang chạy bản nào, hãy tìm bản dựng và đối chiếu với thông tin tại nơi thử.
 
 <LearningBlock kind="takeaways" locale="vi">
 
 - Git quản lý lịch sử; GitHub/GitLab hỗ trợ lưu kho và phối hợp; commit, nhánh và tag khác nhau.
 - Đọc đủ nguồn, đích, trạng thái và phiếu liên kết của PR; duyệt không đồng nghĩa merge.
-- Merge vào nhánh chỉ khép một mốc của mã nguồn, cần build và triển khai để xác định bản đang chạy.
+- Merge xong nghĩa là thay đổi đã vào nhánh đích, chưa chắc đã lên TEST. Hãy nối bản dựng chứa thay đổi với bản thực sự đang chạy ở nơi thử.
 
 </LearningBlock>

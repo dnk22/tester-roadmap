@@ -51,16 +51,16 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 
 ## Phía sau địa chỉ bạn mở có gì?
 
-**Môi trường phần mềm (Environment)** là bối cảnh phần mềm chạy: bản ứng dụng, cấu hình, tài nguyên được cấp, dịch vụ kết nối, dữ liệu và quyền. Hai giao diện trông giống nhau vẫn có thể đang dùng hai bản hoặc hai bộ dữ liệu khác nhau.
+**Environment** (môi trường phần mềm) là bối cảnh phần mềm chạy: bản ứng dụng, cấu hình, tài nguyên được cấp, dịch vụ kết nối, dữ liệu và quyền. Hai giao diện trông giống nhau vẫn có thể đang dùng hai bản hoặc hai bộ dữ liệu khác nhau.
 
 <Figure caption="Các lớp trong một cửa hàng web mẫu. Đây là quan hệ giữa các phần mềm, không phải sơ đồ số máy chủ.">
 
-- **Giao diện web (Frontend)** → Trình duyệt dùng thiết lập của bản web để gửi yêu cầu qua **API**, giao diện để các phần mềm trao đổi.
+- **Frontend** (giao diện web) → Trình duyệt dùng thiết lập của bản web để gửi yêu cầu qua **API**, giao diện để các phần mềm trao đổi.
 - **API / dịch vụ** → Dịch vụ kiểm tra quyền của tài khoản và xử lý yêu cầu trên **dữ liệu** phù hợp. Nếu cần, dịch vụ còn gọi hệ thống bên ngoài, chẳng hạn dịch vụ thanh toán.
 
 </Figure>
 
-**URL** là địa chỉ truy cập. Hai địa chỉ có thể dẫn tới cùng dịch vụ; cùng một địa chỉ cũng có thể phục vụ bản mới sau khi đội đưa bản lên. Nhánh Git thì tổ chức lịch sử mã, không phải nơi phần mềm chạy. Nếu dự án nối nhánh `dev` với môi trường DEV, bạn vẫn cần xem quy định và bản ghi triển khai thực tế mới biết điều gì đã chạy ở đó.
+**URL** là địa chỉ truy cập. Hai địa chỉ có thể dẫn tới cùng dịch vụ; bản chạy ở cùng một địa chỉ cũng có thể đổi sau khi đội triển khai bản mới. Nhánh Git thì tổ chức lịch sử mã, không phải nơi phần mềm chạy. Nếu dự án nối nhánh `dev` với môi trường DEV, bạn vẫn cần xem quy định và bản ghi triển khai thực tế mới biết điều gì đã chạy ở đó.
 
 ### Tại sao tách, và tại sao kết quả vẫn có thể khác?
 
@@ -159,10 +159,10 @@ Mỗi thẻ ghi bốn thông tin để bạn so cùng một lớp giữa các n�
 
 <ConceptGrid>
 
-<ConceptCard title="Phiếu giao và mốc dữ liệu" variant="compact">
+<ConceptCard title="Phiếu giao và dữ liệu" variant="compact">
 
 - **Nơi được giao:** TEST, `shop-qa.example`, web 142. Tài khoản T-A17 (Người mua).
-- **Mốc dữ liệu TEST:** 08:45 TEST được làm mới. 09:00 nạp xong lô Q7.
+- **Dữ liệu TEST:** TEST được làm mới lúc 08:45; lô Q7 nạp xong lúc 09:00.
 
 </ConceptCard>
 
@@ -175,7 +175,7 @@ Mỗi thẻ ghi bốn thông tin để bạn so cùng một lớp giữa các n�
 
 </ConceptGrid>
 
-**Đọc trên giấy:** Khoanh nơi được giao, mốc Q7 và địa chỉ đã mở. Ghi điều bạn sẽ kiểm tra tiếp và điều vẫn chưa biết. Trên màn hình, bạn có thể đánh dấu căn cứ trong khung bên dưới rồi chọn cách xử lý.
+**Đọc trên giấy:** Khoanh nơi được giao, giờ nạp xong Q7 và địa chỉ đã mở. Ghi điều bạn sẽ kiểm tra tiếp và điều vẫn chưa biết. Trên màn hình, bạn có thể đánh dấu căn cứ trong khung bên dưới rồi chọn cách xử lý.
 
 <InteractiveBlock
   locale="vi"
@@ -196,7 +196,7 @@ Mỗi thẻ ghi bốn thông tin để bạn so cùng một lớp giữa các n�
           columns: [
             {
               id: "assigned",
-              label: "Phiếu giao và mốc dữ liệu",
+              label: "Phiếu giao và dữ liệu",
               clauses: [
                 {
                   id: "assigned-place",
@@ -212,7 +212,7 @@ Mỗi thẻ ghi bốn thông tin để bạn so cùng một lớp giữa các n�
                 },
                 {
                   id: "assigned-lot",
-                  label: "Mốc dữ liệu TEST",
+                  label: "Dữ liệu TEST",
                   text: "08:45 TEST được làm mới. 09:00 nạp xong lô Q7.",
                   regions: [
                     {
@@ -269,7 +269,7 @@ Mỗi thẻ ghi bốn thông tin để bạn so cùng một lớp giữa các n�
               id: "verify-assigned",
               label: "Đối chiếu nơi được giao, lô dữ liệu và tài khoản rồi thử",
               feedback:
-                "Đúng hướng. Hãy nối ba chi tiết: nơi ghi trong phiếu, mốc nạp lô dữ liệu và nơi bạn đã mở. Bạn sẽ thấy vì sao cần kiểm tra lại điều kiện thử.",
+                "Đúng hướng. Hãy nối ba chi tiết: nơi ghi trong phiếu, thời điểm nạp xong lô dữ liệu và nơi bạn đã mở. Bạn sẽ thấy vì sao cần kiểm tra lại điều kiện thử.",
               completeFeedback:
                 "Phiếu giao TEST tại shop-qa.example với lô Q7 nạp xong lúc 09:00; lần 09:05 lại ở DEV. Xác nhận build được giao, Q7 và quyền của T-A17 trên TEST rồi thử theo yêu cầu. Chưa có kết quả trên TEST và chưa biết nguyên nhân ở DEV. Chỉ khi điều kiện thử đã đúng mà kết quả vẫn khác yêu cầu đã thống nhất mới có căn cứ ghi sai lệch.",
             },
@@ -322,8 +322,8 @@ Nếu một lần dùng Safari trên điện thoại và lần kia dùng Chrome 
 ### Thẻ bối cảnh cho một lượt thử
 
 - **Ở đâu, khi nào:** môi trường được phép thử, URL, thời gian và múi giờ. Chưa biết thì ghi “chưa xác minh”.
-- **Đang chạy bản nào:** phiên bản và build web đang phục vụ; API và build API nếu có thông tin được phép xem; thiết lập hay nhóm được mở tính năng nếu có liên quan.
-- **Thử với gì:** lô và mốc nạp dữ liệu, mã tài khoản giả và vai trò, thiết bị, trình duyệt, kết quả thực tế. Ghi đủ để người khác so được; không ghi bí mật.
+- **Đang chạy bản nào:** phiên bản và build web bạn thấy; API và build API nếu có thông tin được phép xem; thiết lập hay nhóm được mở tính năng nếu có liên quan.
+- **Thử với gì:** lô và thời điểm nạp dữ liệu, mã tài khoản giả và vai trò, thiết bị, trình duyệt, kết quả thực tế. Ghi đủ để người khác so được; không ghi bí mật.
 
 Hãy tưởng tượng một ca khác: yêu cầu đã thống nhất rằng tài khoản thử đang hoạt động và được phép đăng nhập khi nhập thông tin hợp lệ. Nếu đã xác nhận đúng nơi và build được giao, lô dữ liệu, tài khoản và quyền, mà lần thử hợp lệ vẫn bị từ chối, bạn có căn cứ ghi kết quả thực tế khác mong đợi. Điều đó chưa chỉ ra nguyên nhân. Nếu tài khoản thử chưa được tạo, quyền chưa rõ hoặc bạn thử nhầm nơi, hãy làm rõ điều kiện trước khi đánh giá ca đăng nhập.
 

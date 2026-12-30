@@ -54,19 +54,23 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 
 ## Đọc đúng dấu nhận dạng trước khi so hành vi
 
-**Version** là nhãn phiên bản như 1.4.0. **Build ID** là mã lần dựng hoặc mã gói theo quy ước của dự án; nhiều build có thể dùng chung một nhãn. **Commit SHA** chỉ mốc mã nguồn dùng để đối chiếu, không cho biết cấu hình hay dữ liệu lúc chạy.
+Để đối chiếu hai lần thử, trước hết hãy xem mỗi mã đang nhận diện thứ gì:
 
-Một màn About có thể chỉ báo phiên bản của web, hoặc không hiển thị Build ID. Khi cần đối chiếu bản đang phục vụ, hãy xem bản ghi đúng môi trường, thành phần và thời điểm. Ghi chú phát hành không thay thế thông tin này.
+- **Version** (nhãn phiên bản) là tên như 1.4.0. Nhiều bản dựng có thể cùng mang nhãn đó.
+- **Build ID** (mã bản dựng) nhận diện một lần dựng hoặc gói theo quy ước của dự án.
+- **Commit SHA** (mã nhận diện commit Git) giúp tìm đúng trạng thái mã nguồn. Mã này không cho biết phần mềm dùng thiết lập hay dữ liệu nào khi chạy.
+
+Màn About có thể chỉ hiển thị thông tin của web và đôi khi không có Build ID. Nếu cần biết qua lần truy cập đó bạn gặp bản nào, hãy đối chiếu bản ghi đúng môi trường, thành phần và thời điểm; ghi chú phát hành không thay thế bản ghi này.
 
 ### Thẻ bối cảnh của lượt CART-27 tại TEST
 
 **Lần thử mẫu:** TEST `shop-qa.example`, 10:13 ICT (UTC+07), Chromium trên máy thử, tài khoản thử T-A17, vai trò Người mua.
 
-- **Màn About:** frontend Version **1.4.0**, web Build ID **142**.
-- **Bản ghi triển khai do đội cung cấp:** web đang phục vụ là **142** từ `7cf142a`. Bản ứng viên **143** từ `e7a019b`; lần triển khai đến TEST lúc 10:11 chưa hoàn tất.
+- **Màn About:** **Frontend** (phần giao diện web) hiển thị Version **1.4.0**, web Build ID **142**.
+- **Bản ghi triển khai do đội cung cấp:** web đang chạy bản **142** từ `7cf142a`. Lần triển khai bản ứng viên **143** từ `e7a019b` lên TEST lúc 10:11 chưa hoàn tất.
 - **Thông tin dịch vụ do đội cung cấp:** `cart-api-test.example` là địa chỉ mẫu. Chưa biết **build API**, **cấu hình backend** hay **trạng thái dữ liệu phía sau**.
 
-Ở đây, About cho biết số build web và bản ghi triển khai nối số build đó với revision. Nếu chỉ có nhãn 1.4.0, bạn có thể ghi lại nhãn đã thấy, nhưng chưa đủ để điền build web hay API. Phần chưa xác nhận nên để mở để người đọc không nhầm với phần đã quan sát.
+About cho biết mã bản dựng web; bản ghi triển khai nối mã đó với commit. Nếu chỉ thấy nhãn 1.4.0, hãy ghi nhãn đã thấy và nói rõ mã bản dựng chưa xác nhận. Thông tin về web không cho biết build API.
 
 ## Cùng gói, khác cấu hình
 
@@ -87,20 +91,20 @@ Một màn About có thể chỉ báo phiên bản của web, hoặc không hi�
   </ConceptCard>
 </ConceptGrid>
 
-Cùng gói, nhưng địa chỉ trong bản ghi và hành vi quan sát được khác nhau. Chưa biết địa chỉ, trạng thái dịch vụ hay dữ liệu mà dịch vụ dùng có giải thích sự khác biệt không. Có thể nhờ đầu mối kiểm tra trạng thái sandbox B hoặc lô dữ liệu được dùng, không cần gọi các địa chỉ minh họa hay đổi thiết lập để suy đoán.
+Bạn biết cả hai dùng cùng gói, bản ghi chỉ hai địa chỉ khác nhau và màn hình cho kết quả khác nhau. Chưa đủ căn cứ để quy sự khác biệt cho địa chỉ, trạng thái dịch vụ hay dữ liệu phía sau. Hãy hỏi đầu mối có quyền về trạng thái sandbox B hoặc lô dữ liệu được dùng, không tự gọi địa chỉ mẫu hay đổi thiết lập.
 
 **Khi nào phần mềm lấy thiết lập?**
 
-- **Lúc dựng bản (build-time):** địa chỉ có thể được chèn vào gói. Đổi một giá trị lúc chạy không nhất thiết thay được địa chỉ đã chèn.
-- **Lúc chạy (runtime):** phần mềm có thể đọc thiết lập khi khởi động hoặc khi mở trang. Cùng một gói vì thế có thể dùng thiết lập khác nhau giữa hai môi trường.
+- **Build-time** (lúc dựng bản): một ứng dụng web có thể ghi sẵn địa chỉ API vào gói. Đổi giá trị cấu hình lúc chạy chưa chắc làm thay đổi địa chỉ đã ghi trong gói.
+- **Runtime** (lúc chạy): ứng dụng có thể đọc một thiết lập khi khởi động hoặc khi bạn mở trang. Hai môi trường dùng cùng gói vẫn có thể đọc hai giá trị khác nhau.
 
-_Biến môi trường_ (environment variable) là một cách truyền thiết lập ở một trong hai thời điểm và có thể chứa bí mật. Người thử dùng bản trích đã được phép chia sẻ, không cần đọc giá trị bí mật. Với cờ tính năng cũng vậy: khi chưa có bằng chứng về phạm vi bật cờ, việc không thấy một nút chưa cho biết trạng thái cờ.
+**Environment Variable** (biến môi trường) là một cách truyền thiết lập ở một trong hai thời điểm trên. Giá trị có thể chứa bí mật; người thử chỉ dùng bản trích đã che và được phép chia sẻ. Với **Feature Flag** (thiết lập điều khiển việc mở tính năng), nút không xuất hiện chưa đủ để biết thiết lập đang bật hay tắt cho nhóm tài khoản đó.
 
 ## Log trả lời “có sự kiện nào”, không tự trả lời “ai gây lỗi”
 
-**Log** là bản ghi sự kiện. **Timestamp** là thời điểm ghi; khi so hai nguồn, phải đọc cả múi giờ. `Z` là UTC, còn ICT là UTC+07. Ví dụ 08:00:00Z tương ứng 15:00:00 ICT. Các mức INFO (thông tin), WARN (cảnh báo) và ERROR (lỗi) cho biết hệ thống phân loại sự kiện thế nào, không tự chỉ ra nguyên nhân.
+**Log** là bản ghi sự kiện. **Timestamp** (thời điểm ghi sự kiện) cần đọc cùng múi giờ khi đối chiếu hai nguồn. `Z` là UTC, còn ICT là UTC+07. Ví dụ 08:00:00Z tương ứng 15:00:00 ICT. Các mức INFO (thông tin), WARN (cảnh báo) và ERROR (lỗi) cho biết hệ thống phân loại sự kiện thế nào, không tự chỉ ra nguyên nhân.
 
-Log giao diện có thể ghi thao tác người dùng; log dịch vụ có thể ghi lúc nhận yêu cầu. **Request ID** nhận diện một yêu cầu. **Correlation ID** (mã tương quan) có thể nối các sự kiện của một lần xử lý nếu các thành phần truyền và ghi cùng mã nhất quán. Mã như CX-17 là mã kiểm tra trong ví dụ, không phải mã người dùng. Hai mốc gần nhau chưa đủ để ghép hai sự kiện; một bản trích thiếu dòng cũng không chứng minh sự kiện không xảy ra.
+Log giao diện có thể ghi thao tác người dùng; log dịch vụ có thể ghi lúc nhận yêu cầu. **Request ID** (mã nhận diện yêu cầu) giúp tìm một yêu cầu cụ thể. **Correlation ID** (mã liên kết sự kiện) giúp ghép các bản ghi khi các thành phần truyền và ghi mã nhất quán. Mã kiểm tra như CX-17 trong ví dụ không phải mã người dùng. Hai dòng gần nhau về thời gian chưa đủ để nối chúng; nếu bản trích thiếu một dòng, cũng không thể kết luận sự kiện không xảy ra.
 
 **Bản trích giả lập do đội cung cấp** (múi giờ theo từng dòng, tiếp nối lần thử CART-27):
 
@@ -112,11 +116,11 @@ Log giao diện có thể ghi thao tác người dùng; log dịch vụ có th�
 03:13:23Z      ERROR rates-sandbox upstream_unavailable check=CX-99
 ```
 
-**Đọc mẫu hai dòng triển khai:** dòng WARN lúc 10:11:03 nói lần đưa bản ứng viên chưa hoàn tất, nhờ trường `outcome`, không phải chỉ vì thấy chữ WARN. Dòng INFO lúc 10:12:00 ghi build đang phục vụ theo trường `active_web_build`. Hai dòng không ghi việc đã chuyển sang bản mới rồi quay lại.
+**Đọc mẫu hai dòng triển khai:** dòng WARN lúc 10:11:03 nói lần đưa bản ứng viên chưa hoàn tất, nhờ trường `outcome`, không phải chỉ vì thấy chữ WARN. Dòng INFO lúc 10:12:00 cho biết bản web nào đang chạy, nhờ trường `active_web_build`. Hai dòng không ghi việc đã chuyển sang bản mới rồi quay lại.
 
 **Tự làm trên bản trích**
 
-1. Chọn hai dòng nối thao tác đổi số lượng với lần API nhận yêu cầu. Đổi hai mốc về cùng múi giờ rồi ghi khoảng cách; nêu bằng chứng giúp bạn ghép hai dòng.
+1. Chọn hai dòng nối thao tác đổi số lượng với lần API nhận yêu cầu. Đưa hai thời điểm về cùng múi giờ, ghi chúng cách nhau bao lâu và nêu vì sao bạn ghép hai dòng.
 2. Bản trích nói được gì về thao tác và tổng giỏ? Chỉ ra một kết luận mà đoạn log chưa đủ để hỗ trợ.
 
 <InteractiveBlock
@@ -134,7 +138,7 @@ Log giao diện có thể ghi thao tác người dùng; log dịch vụ có th�
           prompt:
             "Chọn hai dòng thực sự nối thao tác đổi số lượng với lần API nhận yêu cầu.",
           context:
-            "So thành phần, mốc và mã kiểm tra. Hai dòng cùng giây có thể thuộc hai lần khác nhau.",
+            "So thành phần, thời điểm và mã kiểm tra. Hai dòng cùng giây vẫn có thể ghi hai sự kiện khác nhau.",
           columns: [
             {
               id: "deployment-web",
@@ -168,7 +172,7 @@ Log giao diện có thể ghi thao tác người dùng; log dịch vụ có th�
                         "10:12:00+07:00 INFO  deploy-test active_web_build=142",
                       ],
                       feedback:
-                        "Dòng này cho biết bản web đang hoạt động tại mốc 10:12. Nó không ghi lần API nhận yêu cầu.",
+                        "Dòng này cho biết bản web đang chạy lúc 10:12, không ghi lần API nhận yêu cầu.",
                     },
                   ],
                 },
@@ -222,7 +226,7 @@ Log giao diện có thể ghi thao tác người dùng; log dịch vụ có th�
                         "03:13:23Z      ERROR rates-sandbox upstream_unavailable check=CX-99",
                       ],
                       feedback:
-                        "Dòng này ghi dịch vụ phí không sẵn sàng, với mã kiểm tra của chính nó. Cần so mã trước khi gắn nó với một thao tác.",
+                        "Dòng này ghi dịch vụ phí không sẵn sàng. Hãy so mã kiểm tra trước khi gắn lỗi đó với thao tác đổi số lượng.",
                     },
                   ],
                 },
@@ -234,25 +238,25 @@ Log giao diện có thể ghi thao tác người dùng; log dịch vụ có th�
               selections: ["r-cart-ui", "r-cart-api"],
               label: "Một cặp dòng giao diện và dịch vụ",
               feedback:
-                "Cả hai đều có CX-17; 03:13:23Z là 10:13:23 ICT, sau dòng UI khoảng một giây. Bản trích nối sự kiện thao tác với lần nhận yêu cầu, không xác nhận tổng đúng.",
+                "Cả hai đều ghi CX-17; 03:13:23Z là 10:13:23 ICT, đúng một giây sau dòng giao diện. Mã khớp giúp nối thao tác với lần API nhận yêu cầu, nhưng chưa cho biết xử lý có thành công hay tổng giỏ có đúng.",
             },
             {
               selections: ["r-cart-ui", "r-rates"],
               label: "Một cặp dòng giao diện và dịch vụ",
               feedback:
-                "Sau khi đổi về ICT, dòng dịch vụ phí gần mốc thao tác đổi lượng. Nhưng thao tác ghi CX-17 còn lỗi sandbox ghi CX-99; gần nhau về thời điểm chưa đủ để ghép.",
+                "Đổi về ICT thì hai sự kiện chỉ cách nhau một giây. Tuy vậy, thao tác ghi CX-17 còn lỗi sandbox ghi CX-99. Chưa có bằng chứng nối lỗi đó với lần thử.",
             },
             {
               selections: ["r-cart-api", "r-rates"],
               label: "Một cặp dòng dịch vụ",
               feedback:
-                "Cả hai dòng dịch vụ ghi 03:13:23Z, nhưng lần API nhận yêu cầu ghi CX-17 và lỗi sandbox ghi CX-99. Cùng một giây không chứng minh hai dòng thuộc cùng yêu cầu.",
+                "Hai dòng cùng ghi 03:13:23Z. Lần API nhận yêu cầu có mã CX-17, còn lỗi sandbox có mã CX-99. Cùng thời điểm không đủ để nối lỗi với yêu cầu.",
             },
             {
               selections: ["r-deploy-active", "r-cart-ui"],
               label: "Một cặp dòng triển khai và giao diện",
               feedback:
-                "Hai dòng chỉ giúp đối chiếu web 142 tại các mốc khác nhau, chưa nối được yêu cầu đến API.",
+                "Hai dòng chỉ giúp đối chiếu web 142 ở hai thời điểm, chưa nối được thao tác với yêu cầu ở API.",
             },
           ],
           unrelatedFeedback:
@@ -303,7 +307,7 @@ Log giao diện có thể ghi thao tác người dùng; log dịch vụ có th�
               id: "sandbox-caused-total",
               label: "Sandbox làm sai tổng vì ERROR cùng giây.",
               feedback:
-                "ERROR có mã CX-99, khác CX-17 của lần thử. Không có căn cứ từ dòng này để nói sandbox làm sai tổng.",
+                "Dòng ERROR có mã CX-99. Chưa có bằng chứng nối lỗi này với lần thử CX-17, nên chưa thể quy tổng sai cho sandbox.",
             },
             {
               id: "no-error-means-pass",
@@ -342,15 +346,13 @@ Sau khi viết xong, mở phần đối chiếu để kiểm tra xem đồng đ�
 <details>
 <summary>Đối chiếu ba dòng bàn giao</summary>
 
-> **Quan sát:** TEST, 10:13 ICT, Chromium, T-A17/Người mua, giỏ A = 1 và B = 1; sau khi tăng A, tổng vẫn 65.000 ₫ thay vì 105.000 ₫.
+> **Quan sát:** CART-27/AC2 ở TEST `shop-qa.example`, 10:13 ICT (UTC+07), Chromium trên máy thử, T-A17 (Người mua). Giỏ ban đầu A = 1 × 40.000 ₫ và B = 1 × 25.000 ₫. Thêm một A, giỏ thành A = 2, B = 1; tổng hiển thị 65.000 ₫, mong đợi 105.000 ₫.
 >
-> **Giới hạn:** About và bản ghi triển khai đều chỉ web 142, chưa có bằng chứng thử web 143 hay biết build API; ERROR CX-99 không thuộc lượt CX-17.
+> **Giới hạn:** About ghi 1.4.0/web 142; bản ghi triển khai xác nhận 142 từ `7cf142a`. Lần đưa 143 từ `e7a019b` lên TEST lúc 10:11 chưa hoàn tất; lần này chưa thử 143. Chưa biết build API, cấu hình backend hay trạng thái dữ liệu. Log có thao tác và lần API nhận yêu cầu cùng mã CX-17, nhưng chưa xác nhận xử lý thành công. Dòng ERROR có mã CX-99; chưa có bằng chứng nối lỗi này với lần thử CX-17.
 >
-> **Tiếp theo:** Nhờ đầu mối xác nhận TEST thực sự phục vụ 143 và thông tin build API có thể chia sẻ, rồi thử lại cùng dữ liệu.
+> **Tiếp theo:** Nhờ đầu mối có quyền xác nhận TEST đang chạy 143 từ `e7a019b` đã hợp nhất và cung cấp thông tin build API được phép chia sẻ. Khi đủ điều kiện, thử lại cùng thao tác và dữ liệu.
 
-**Tự kiểm trước khi gửi:** Dòng 1 cần có nơi thử, mốc và múi giờ, trình duyệt, vai trò/dữ liệu ban đầu, thao tác và hai số tổng; nếu thiếu, đọc lại đề và bảng dữ liệu. Dòng 2 phải tách CX-17 khỏi CX-99 và nói rõ build API chưa biết; nếu đã viết “sandbox gây lỗi”, sửa thành một câu hỏi về bằng chứng còn thiếu. Dòng 3 cần nói chờ đầu mối xác nhận build 143 đang phục vụ ở TEST rồi thử cùng dữ liệu; không viết “thử thêm lần nữa” khi môi trường chưa đổi. Sau khi đối chiếu, thử viết lại ba dòng theo cách ngắn hơn để đồng đội đọc được ngay.
-
-Mẫu viết gọn chưa chép thiết bị, địa chỉ trang và đơn giá. Khi người nhận chưa đọc đề, đối chiếu các trường ấy trong thẻ bối cảnh và bảng dữ liệu để bổ sung phần họ cần.
+**Tự kiểm trước khi gửi:** Đồng đội có thể tìm lại lần thử từ địa chỉ, thời gian kèm múi giờ, máy/trình duyệt, tài khoản/vai trò và dữ liệu gồm cả đơn giá không? Báo cáo đã tách kết quả khỏi điều chưa biết, và nói rõ ai xác nhận gì trước khi thử lại chưa? Sau khi đối chiếu, thử viết ngắn hơn mà không mất các trường đó.
 
 </details>
 
@@ -358,8 +360,8 @@ Khi bàn giao lần thử thực tế, chỉ giữ dữ liệu giả hoặc đã
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Nhãn phiên bản, mã build và revision nhận diện các thứ khác nhau. Chỉ ghi bản của thành phần nào khi có bằng chứng về chính thành phần đó.
+- Nhãn phiên bản, mã bản dựng và mã commit không thay thế nhau. Bằng chứng về bản web không cho biết bản của API.
 - Cùng gói vẫn có thể chạy với thiết lập, dịch vụ và dữ liệu khác. Hành vi khác nhau là quan sát, chưa phải lời giải thích.
-- Khi đọc log, so thời điểm, thành phần và mã tương quan. Bàn giao theo ba phần: đã thấy gì, còn thiếu gì và cần xác nhận gì.
+- Đối chiếu thời điểm, thành phần và mã liên kết trước khi nối các dòng log. Khi bàn giao, tách điều đã thấy, điều chưa biết và bước tiếp theo.
 
 </LearningBlock>

@@ -14,7 +14,7 @@ difficulty: "beginner"
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
 
-Đội báo phần sửa tổng phụ đã được hợp nhất vào mã nguồn và các kiểm tra tự động báo đạt. Bạn mở TEST, lặp lại thao tác và giỏ vẫn hiện tổng cũ. Hai điều này có thể cùng đúng. Dấu xanh cho biết kết quả của những kiểm tra đã chạy; nó không cho biết TEST đang phục vụ bản dựng nào.
+Đội báo bản sửa cách tính tổng phụ đã vào nhánh đích và các kiểm tra tự động đều đạt. Thế nhưng khi bạn thử lại trên TEST, giỏ vẫn hiện tổng cũ. Hai kết quả ấy có thể cùng đúng: dấu xanh cho biết các kiểm tra đã chạy cho kết quả đạt, chứ không xác nhận bản nào đang chạy trên TEST.
 
 <LearningBlock kind="objectives" locale="vi">
 
@@ -29,13 +29,13 @@ import Figure from "../../../../../features/learning/content/Figure.astro";
 
 ## Từ mã nguồn đến bản phần mềm đang chạy
 
-<Figure caption="Các mốc giúp bạn nối thông tin về một thay đổi. Việc kiểm tra có thể diễn ra ở nhiều mốc.">
+<Figure caption="Đọc mỗi bản ghi để trả lời một câu hỏi. Việc kiểm tra có thể diễn ra ở nhiều thời điểm.">
 
-- **Phiếu công việc (Work Item):** Phiếu CART-27 mô tả chuyện gì? Phiếu giúp tìm thay đổi liên quan trong mã nguồn.
-- **Mốc mã nguồn (revision):** Thay đổi đã vào đâu? Mã của mốc giúp nhận ra nguồn dùng để tạo bản phần mềm.
-- **Bản dựng và đầu ra được lưu (artifact):** Bản nào được tạo từ nguồn đó? Mã bản giúp đối chiếu với thông tin triển khai.
-- **Môi trường và bản đang chạy:** TEST thực tế đang phục vụ bản nào? Kết quả kiểm thử cần gắn với bản mà bạn đã dùng.
-- **Quan sát và xác minh:** Bạn thấy gì khi thử trên bản đó, với dữ liệu và tài khoản nào? Nếu chưa rõ, quay lại hồ sơ để tìm thông tin còn thiếu.
+- **Work Item** (phiếu công việc): CART-27 ghi vấn đề gì? Dùng mã phiếu để tìm thay đổi liên quan trong lịch sử mã nguồn.
+- **Revision** (mốc trạng thái mã nguồn): Thay đổi đã vào nhánh nào? Đọc lịch sử để nhận diện phần mã dùng khi tạo bản phần mềm.
+- **Artifact** (đầu ra được lưu): Bản dựng nào được tạo từ phần mã đó? Tìm mã bản dựng trong thông tin đi kèm đầu ra, rồi so với hồ sơ triển khai.
+- **Môi trường và bản đang chạy:** Trên TEST đang chạy bản nào? Đối chiếu hồ sơ triển khai với thông tin tại chính nơi bạn thử.
+- **Quan sát và xác minh:** Bạn thấy gì, với dữ liệu và tài khoản nào? Gắn kết quả với bản đã thử; nếu thiếu thông tin, ghi rõ cần xác minh gì tiếp.
 
 </Figure>
 

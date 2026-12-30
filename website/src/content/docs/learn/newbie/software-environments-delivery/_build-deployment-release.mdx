@@ -53,30 +53,75 @@ import InteractiveBlock from "../../../../../features/learning/interactive/Inter
 
 ## Từ mã của nhóm đến phần mềm có thể chuyển tới nơi chạy
 
-Thay đổi đã vào nhánh chung. Muốn thử thay đổi đó, bạn cần trả lời thêm hai câu: gói nào chứa nó, và môi trường thử đang phục vụ gói nào?
+Thay đổi đã vào nhánh chung, nhưng để thử được nó, bạn cần biết gói nào chứa thay đổi và bản nào thực sự đang chạy ở nơi thử.
 
 **Build** (dựng bản) tạo đầu ra từ mã nguồn và những thiết lập cần thiết. Một dự án web có thể gom tệp và xử lý tài nguyên; dự án khác có thể biên dịch rồi đóng gói. Không phải phần mềm nào cũng cần từng bước này. **Artifact** là đầu ra được nhận diện và lưu lại để dùng sau. Gói do Build tạo ra là _build artifact_; nếu đội chọn chính gói ấy làm đầu vào triển khai thì đó cũng là _deployment artifact_, không cần một gói thứ hai.
 
 **Deployment** (triển khai) đưa gói đã chọn và thiết lập cần thiết tới nơi chạy. **Release** (phát hành) đưa phiên bản hoặc tính năng tới nhóm người dùng dự kiến. Hai việc có thể diễn ra cùng lúc, nhưng triển khai xong vẫn có thể chờ mở tính năng.
 
-Trong [Twelve-Factor App](https://12factor.net/build-release-run), _release_ được dùng theo một nghĩa khác: bản dựng ghép với cấu hình, sẵn để chạy. Bản ghi theo nghĩa đó không nói nhóm người dùng nào đã thấy tính năng.
+Ghi chú khi đọc [Twelve-Factor App](https://12factor.net/build-release-run): _release_ ở đó là bản dựng ghép với cấu hình, sẵn chạy, không phải phạm vi người dùng đã nhận tính năng.
 
 ### Theo dấu các trạng thái, không học thuộc thứ tự nút bấm
 
-Mỗi dòng dưới đây chỉ một chỗ để tra bằng chứng. Đây không phải thứ tự bắt buộc của mọi dự án.
+Bạn đang cầm bản ghi nào? Dùng các thẻ để xem bản ghi đó trả lời được gì và nên tìm tiếp ở đâu, không phải để suy ra thứ tự các bước trong mọi dự án.
 
-- **Mã đã hợp nhất → mốc nguồn.** Bản ghi hợp nhất cho biết thay đổi đã vào nhánh nào và ở revision (mốc mã nguồn) nào. Nó chưa cho biết đã có gói.
-- **Mốc nguồn → gói.** Thông tin đi kèm gói nối mã gói với revision và đầu vào đã dùng để dựng. Có gói chưa cho biết gói đang chạy ở đâu.
-- **Gói → đích triển khai.** Bản ghi Deployment chỉ gói được chọn và môi trường đích. Kết quả thành công chưa chắc là bản đến lượt người dùng cụ thể nếu có nhiều thành phần, hướng truy cập hoặc nhóm triển khai.
-- **Đích → bản đang phục vụ.** Xác nhận bản thực tế theo thành phần, nơi truy cập và thời điểm thử. Bằng chứng đó không cho biết người đang thử được mở tính năng nào.
-- **Bản đang phục vụ → phạm vi phát hành.** Đọc phiên bản hoặc tính năng được mở cho nhóm nào, từ lúc nào. Phạm vi phát hành không chứng minh hành vi đúng.
-- **Điều kiện thử → kết quả retest.** Khi bản, quyền và dữ liệu đã phù hợp, lần thử lại mới cho biết hành vi trong điều kiện đó.
+<ConceptGrid>
+  <ConceptCard title="Bản ghi hợp nhất" variant="compact">
 
-**Ví dụ:** Một lần chạy lưu gói ứng dụng có mã revision và một báo cáo kiểm tra kiểu dữ liệu. Gói có thể được chọn để triển khai; báo cáo cho biết phần nào đã được kiểm tra và cũng có thể được lưu như [artifact của lần chạy](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts). Nếu không có bản ghi môi trường đích, hai đầu ra này không cho biết gói đang phục vụ ở đâu.
+**Biết được:** Thay đổi vào nhánh đích tại **Revision** (mốc trạng thái mã nguồn) nào.
+
+**Tìm tiếp:** Thông tin gói có ghi đúng revision đó không?
+
+  </ConceptCard>
+  <ConceptCard title="Thông tin đi kèm gói" variant="compact">
+
+**Biết được:** Mã gói, revision và đầu vào đã dùng để dựng.
+
+**Tìm tiếp:** Gói được chọn cho lần triển khai nào, đến đâu?
+
+  </ConceptCard>
+  <ConceptCard title="Bản ghi triển khai" variant="compact">
+
+**Biết được:** Gói, môi trường đích và kết quả lượt triển khai.
+
+**Tìm tiếp:** Lượt truy cập cần thử thực sự gặp build nào? Các thành phần, đường truy cập hoặc nhóm khác nhau có thể gặp build khác.
+
+  </ConceptCard>
+  <ConceptCard title="Bằng chứng tại nơi chạy" variant="compact">
+
+**Biết được:** Build đang chạy ở đúng thành phần, nơi truy cập và thời điểm quan sát.
+
+**Tìm tiếp:** Tính năng đã mở cho nhóm nào, từ khi nào?
+
+  </ConceptCard>
+  <ConceptCard title="Phạm vi phát hành" variant="compact">
+
+**Biết được:** Phiên bản hoặc tính năng được mở cho ai và từ lúc nào.
+
+**Tìm tiếp:** Kết quả dùng tính năng trong điều kiện cần kiểm tra là gì?
+
+  </ConceptCard>
+  <ConceptCard title="Kết quả thử lại" variant="compact">
+
+**Biết được:** Hành vi của đúng bản với quyền, dữ liệu và thao tác đã dùng.
+
+**Tìm tiếp:** Nếu cần kết luận cho điều kiện khác, phải có kết quả thử ở điều kiện đó.
+
+  </ConceptCard>
+  <ConceptCard title="Kết quả CI" variant="compact">
+
+**Biết được:** Kiểm tra nào thực sự đã chạy và kết quả của chúng.
+
+**Tìm tiếp:** Bằng chứng triển khai và quan sát thực tế, nếu câu hỏi là bản nào đang chạy hoặc hành vi ra sao.
+
+  </ConceptCard>
+</ConceptGrid>
+
+Ví dụ, gói ứng dụng gắn với revision và báo cáo kiểm tra kiểu dữ liệu đều có thể được lưu là [artifact của lần chạy](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts). Gói có thể được chọn để triển khai, còn báo cáo chỉ cho biết phạm vi và kết quả kiểm tra.
 
 ### Kiểm tra tự động và quyết định đưa bản lên PROD
 
-**Pipeline** là cách tổ chức công việc dựng bản, kiểm tra và chuyển bản, thường tự động hóa một phần. Kiểm tra kiểu có thể chạy trước khi đóng gói; _smoke test_ (kiểm tra nhanh luồng chính) có thể chạy sau khi đưa gói vào môi trường thử. Các việc có thể chạy song song hoặc bắt đầu theo điều kiện khác nhau. Dấu xanh cho biết những kiểm tra đã chạy đạt, không thay cho kết quả kiểm thử bên ngoài phạm vi đó.
+**Pipeline** là cách tổ chức công việc dựng bản, kiểm tra và chuyển bản, thường tự động hóa một phần. Kiểm tra kiểu có thể chạy trước khi đóng gói; _smoke test_ (kiểm tra nhanh luồng chính) có thể chạy sau khi đưa gói vào môi trường thử. Các việc có thể chạy song song hoặc bắt đầu theo điều kiện khác nhau. Dấu xanh nghĩa là các kiểm tra đã chạy đã đạt; kiểm tra chưa chạy không nằm trong kết luận đó.
 
 **CI** (continuous integration, tích hợp liên tục) đưa các thay đổi nhỏ vào chung thường xuyên và dùng kiểm tra tự động để phát hiện vấn đề sớm. Với **CD**, câu hỏi phân biệt hai cách làm là: sau khi bản đủ điều kiện, ai hoặc điều gì quyết định bước lên PROD?
 
@@ -107,7 +152,7 @@ Hai đội có thể cùng tự động dựng, kiểm tra và chuyển bản v�
 
 **Tự trả lời từ bản ghi**
 
-1. Đến 10:11, gói của build nào đã có, TEST ghi build nào đang hoạt động? Bạn dựa vào những mốc nào? Bản ghi có đủ để nói đã quay về bản trước không?
+1. Đến 10:11, gói của build nào đã có, TEST ghi build nào đang hoạt động? Bản ghi ở thời điểm nào cho bạn biết điều đó? Bản ghi có đủ để nói đã quay về bản trước không?
 2. Đến 10:13, bạn ghi nhận được gì về lần thử và tình trạng kiểm tra bản sửa? Trước khi thử lại, cần nhờ ai xác nhận thông tin nào, và bạn dùng lại hay đổi điều kiện dữ liệu để hai lần có thể so sánh?
 
 Với môi trường do đội quản lý, người thử nhờ đầu mối có quyền xác nhận thông tin cần thiết, không tự khởi chạy triển khai.
@@ -119,7 +164,7 @@ Với môi trường do đội quản lý, người thử nhờ đầu mối có
     engineKey: "artifact-inspector",
     engineVersion: 1,
     config: {
-      title: "Đọc hai mốc trước khi ghi kết luận",
+      title: "Đọc hai thời điểm trước khi ghi kết luận",
       steps: [
         {
           id: "deployment-status",
@@ -171,9 +216,9 @@ Với môi trường do đội quản lý, người thử nhờ đầu mối có
           choices: [
             {
               id: "a-candidate-and-active",
-              label: "143 có gói; TEST vẫn phục vụ 142.",
+              label: "143 đã có gói; trên TEST vẫn chạy 142.",
               feedback:
-                "Cần nối hai bản ghi: gói ở mốc dựng và bản đang hoạt động ở TEST.",
+                "Cần nối hai bản ghi: gói đã dựng và bản đang chạy trên TEST.",
               completeFeedback:
                 "Hồ sơ 10:06 nối gói 143 với e7a019b; lúc 10:11 lượt triển khai chưa hoàn tất, TEST còn web 142. Có gói không có nghĩa đang chạy gói đó.",
             },
@@ -181,7 +226,7 @@ Với môi trường do đội quản lý, người thử nhờ đầu mối có
               id: "a-checks-prove-active",
               label: "143 đang chạy ở TEST vì gói đã qua kiểm tra.",
               feedback:
-                "Kết quả kiểm tra của build chưa cho biết TEST phục vụ bản nào. Tìm thêm bản ghi đích.",
+                "Kết quả kiểm tra của build chưa cho biết bản nào đang chạy trên TEST. Xem thêm bản ghi ở môi trường đích.",
               completeFeedback:
                 "Hai bản ghi cho thấy gói 143 được dựng và các kiểm tra đã nêu đạt, nhưng 10:11 vẫn ghi TEST active 142. CI/checks không thay cho bằng chứng bản đang chạy.",
             },
@@ -191,7 +236,7 @@ Với môi trường do đội quản lý, người thử nhờ đầu mối có
               feedback:
                 "Muốn nói đã rollback, cần biết 143 từng chạy và có lần quay về bản trước. Đối chiếu bản ghi lúc 10:11.",
               completeFeedback:
-                "Hồ sơ chỉ nói triển khai 143 chưa hoàn tất, active vẫn 142. Không có bằng chứng 143 từng phục vụ rồi quay về 142.",
+                "Hồ sơ chỉ nói triển khai 143 chưa hoàn tất, active vẫn 142. Không có bằng chứng 143 từng chạy ở TEST rồi TEST quay về 142.",
             },
           ],
         },
@@ -260,11 +305,11 @@ Với môi trường do đội quản lý, người thử nhờ đầu mối có
             {
               id: "b-confirm-then-retest",
               label:
-                "Ghi nhận lần thử, hỏi đầu mối xác nhận bản đang phục vụ và thông tin build cần biết, rồi thử lại cùng dữ liệu.",
+                "Ghi nhận lần thử, hỏi đầu mối xác nhận bản đang chạy và thông tin build còn thiếu, rồi thử lại cùng dữ liệu.",
               feedback:
                 "Để câu hỏi có thể xử lý được, chỉ rõ build/revision cần kiểm tra và build bạn nhìn thấy.",
               completeFeedback:
-                "Ghi lượt quan sát ở 142. Nhờ đầu mối có quyền xác nhận TEST thực sự phục vụ 143 từ e7a019b và cho biết thông tin build API được phép chia sẻ; khi đủ điều kiện, thử lại cùng dữ liệu.",
+                "Ghi kết quả đã thấy trên 142. Nhờ đầu mối có quyền xác nhận TEST đang chạy 143 từ e7a019b và cung cấp thông tin build API được phép chia sẻ. Khi đủ điều kiện, thử lại cùng dữ liệu.",
             },
           ],
         },
@@ -275,12 +320,12 @@ Với môi trường do đội quản lý, người thử nhờ đầu mối có
 
 ## Có trong bản không có nghĩa ai cũng thấy
 
-Ở một ví dụ khác, Build **207** của ứng dụng đặt lịch đã triển khai ở **Staging** và chứa mã nhắc hẹn. _Feature flag_ (cờ tính năng) quy định ai được dùng tính năng: ở đây chỉ mở cho nhóm thử có vai trò **Lễ tân**. Khi mở dần theo nhóm (_rollout_), cùng một bản có thể cho hai trải nghiệm:
+Ứng dụng đặt lịch là ví dụ riêng: Build **207** đã triển khai ở **Staging** và chứa mã nhắc hẹn. **Feature Flag** (thiết lập điều khiển việc mở tính năng) ở đây chỉ mở tính năng cho nhóm thử có vai trò **Lễ tân**. Khi mở dần theo nhóm (_rollout_), cùng một bản có thể cho hai trải nghiệm:
 
 - **Nhóm thử Lễ tân:** nằm trong phạm vi được mở. Muốn biết nút có hoạt động đúng, vẫn cần một lần thử.
 - **Nhóm khác:** không thấy nút nhắc hẹn có thể là đúng phạm vi, không phải lỗi chỉ vì nút vắng mặt.
 
-**Release Notes** (ghi chú phát hành) mô tả phạm vi dự kiến hoặc đã công bố, không chứng minh trang đang phục vụ build nào hay tính năng hoạt động đúng. Khi chưa rõ, hỏi người phụ trách về nhóm và mốc áp dụng, thay vì đổi quyền để thử.
+**Release Notes** (ghi chú phát hành) mô tả phạm vi dự kiến hoặc đã công bố, không cho biết trang đang chạy build nào hay tính năng có hoạt động đúng không. Khi chưa rõ, hỏi người phụ trách về nhóm và thời điểm áp dụng thay vì đổi quyền để thử.
 
 **Tự suy nghĩ:** Trong một lần thử khác, Release Notes có ghi tính năng nhắc hẹn, tài khoản đang dùng không thấy nút và bạn chưa biết tài khoản thuộc nhóm nào. Từ những thông tin này, bạn kết luận được điều gì và cần hỏi thêm điều gì?
 
@@ -292,8 +337,8 @@ Với môi trường do đội quản lý, người thử nhờ đầu mối có
 
 <LearningBlock kind="takeaways" locale="vi">
 
-- Gói đã dựng, bản đang phục vụ và tính năng đã mở trả lời ba câu khác nhau: có gì để đưa đi, lần thử gặp bản nào và ai được dùng tính năng.
+- Gói đã dựng, bản đang chạy và phạm vi mở tính năng trả lời ba câu khác nhau: có gì để triển khai, lần thử gặp bản nào và ai được dùng tính năng.
 - Kết quả CI chỉ nói về các kiểm tra đã chạy. Kết quả thử lại chỉ nói về bản và điều kiện thực sự được thử.
-- Nhãn phiên bản có thể trùng giữa các bản dựng. Mã build và bằng chứng đúng thành phần, đúng môi trường, đúng mốc giúp phân biệt.
+- Nhãn phiên bản có thể trùng giữa các bản dựng. Mã build và bằng chứng đúng thành phần, đúng môi trường, đúng thời điểm giúp phân biệt.
 
 </LearningBlock>

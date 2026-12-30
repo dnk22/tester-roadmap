@@ -10,7 +10,9 @@ version: 1
 
 ## Nơi phần mềm chạy không chỉ là địa chỉ
 
-**Môi trường phần mềm (Environment)** gồm bản chạy, cấu hình, tài nguyên, dịch vụ, dữ liệu và quyền. Trình duyệt dùng cấu hình của giao diện web để gọi API; dịch vụ kiểm tra quyền và xử lý dữ liệu, có thể gọi thêm đối tác. Cùng URL có thể phục vụ bản mới; hai URL có thể chia sẻ dịch vụ. Nhánh Git tổ chức mã nguồn, không phải nơi chạy. Tách môi trường giúp bảo vệ người dùng thật và lặp lại ca thử, nhưng không bảo đảm cấu hình hoặc dữ liệu giống PROD.
+**Environment** (môi trường phần mềm) gồm bản đang chạy, cấu hình, tài nguyên, dịch vụ, dữ liệu và quyền. Trình duyệt dùng thiết lập của **Frontend** (giao diện web) để gọi **API** (giao diện trao đổi giữa các phần mềm). Dịch vụ kiểm tra quyền, xử lý dữ liệu và có thể gọi thêm đối tác.
+
+Cùng URL có thể chạy bản khác sau triển khai; hai URL có thể dùng chung dịch vụ. Nhánh Git tổ chức mã nguồn, không phải nơi chạy. Tách môi trường giúp bảo vệ người dùng thật và lặp lại ca thử, nhưng không bảo đảm cấu hình hay dữ liệu giống PROD.
 
 - **Local:** thử nhanh trên máy cá nhân với cấu hình và dữ liệu giả riêng. **DEV:** đội dự án tích hợp thay đổi bằng dữ liệu phát triển.
 - **TEST/QA:** người kiểm thử được cấp quyền xác minh với điều kiện và dữ liệu đã giao. **UAT:** đại diện nghiệp vụ/người dùng nghiệm thu theo phạm vi, có thể dùng chính TEST theo lịch.
@@ -30,9 +32,11 @@ Trước khi ghi kết quả, hãy đối chiếu đúng nơi, bản, lô và qu
 
 ## Cùng nhãn phiên bản vẫn cần so điều kiện
 
-About đều hiện **1.4.0**, nhưng DEV là build **144** và có nút gợi ý cho hồ sơ thử của đội; TEST là build **142**, không mở gợi ý cho T-A17, vốn chỉ dùng biểu mẫu thông thường. Nút hiện khác nhau giữa hai nơi chưa đủ để báo lỗi: xác nhận nơi, bản, dữ liệu và nhóm được mở tính năng. Safari trên điện thoại so với Chrome trên máy tính đổi cả trình duyệt lẫn thiết bị. Muốn tách yếu tố trình duyệt, giữ nguyên thiết bị phù hợp, build, vai trò và dữ liệu khi có thể.
+About đều hiện **1.4.0**, nhưng DEV là build **144** và có nút gợi ý cho hồ sơ thử của đội; TEST là build **142**, không mở gợi ý cho T-A17, vốn chỉ dùng biểu mẫu thông thường. Nút hiện khác nhau giữa hai nơi chưa đủ để báo lỗi. Hãy xác nhận nơi, bản, dữ liệu và nhóm được mở tính năng. Nếu có **Feature Flag** (thiết lập điều khiển việc mở tính năng), hãy xem nhóm được áp dụng thay vì suy từ nút.
 
-Khi ghi ca, nêu nơi thử được phép và URL, giờ/múi giờ, build web và API nếu biết, điều kiện mở tính năng, lô và mốc nạp, tài khoản giả/vai trò, thiết bị và trình duyệt. Đánh dấu thông tin chưa xác minh, không ghi bí mật.
+Safari trên điện thoại so với Chrome trên máy tính đổi cả trình duyệt lẫn thiết bị. Muốn tách yếu tố trình duyệt, giữ nguyên thiết bị phù hợp, build, vai trò và dữ liệu khi có thể.
+
+Khi ghi ca, nêu nơi thử được phép và URL, giờ/múi giờ, build web và API nếu biết, điều kiện mở tính năng, lô dữ liệu và giờ nạp, tài khoản giả/vai trò, thiết bị và trình duyệt. Đánh dấu thông tin chưa xác minh, không ghi bí mật.
 
 ## Tài liệu tham khảo
 
