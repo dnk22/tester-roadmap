@@ -106,3 +106,50 @@
 :is(.learning-dashboard, .auth-stage, .progress-page) [hidden] {
   display: none !important;
 }
+
+@media print {
+  :root:has(.lesson-layout) {
+    color-scheme: light;
+    --tl-accent: var(--tl-light-accent);
+    --tl-accent-hover: var(--tl-light-accent-hover);
+    --tl-accent-surface-subtle: var(--tl-light-accent-surface-subtle);
+    --tl-accent-surface-selected: var(--tl-light-accent-surface-selected);
+    --tl-accent-foreground: var(--tl-light-accent-foreground);
+    --tl-bg: var(--tl-light-bg);
+    --tl-sidebar: var(--tl-light-sidebar);
+    --tl-surface: var(--tl-light-surface);
+    --tl-text: var(--tl-light-text);
+    --tl-muted: var(--tl-light-muted);
+    --tl-border: var(--tl-light-border);
+    --tl-success: var(--tl-light-success);
+    --tl-error: var(--tl-light-error);
+    --tl-warning: var(--tl-light-warning);
+    --tl-info: var(--tl-light-info);
+    --tl-neutral: var(--tl-light-neutral);
+  }
+  .tester-shell:has(.lesson-layout) {
+    min-height: 0;
+  }
+  .tester-shell:has(.lesson-layout)
+    :is(
+      .shell-header,
+      .content-toolbar,
+      .sidebar-dock,
+      .content-context,
+      .no-js-nav,
+      #site-menu
+    ) {
+    display: none;
+  }
+  .tester-shell:has(.lesson-layout) :is(.shell-grid, .content-columns) {
+    display: block;
+  }
+  .lesson-layout {
+    color-scheme: light;
+    color: var(--tl-text);
+    background-color: var(--tl-bg);
+  }
+  .tester-shell .lesson-layout :is(.lesson-reference-row, .lesson-nav a) {
+    transition: none;
+  }
+}
