@@ -11,9 +11,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
   "kind": "router",
   "workflow": "CP",
   "requires": [
-    "VERIFICATION-LOOP",
     "CP-CONTENT-PRODUCTION-WORKFLOW",
-    "MA-PROTOCOL",
     "AR-FRAMEWORK",
     "KG",
     "AGENT-ROLES",
@@ -67,7 +65,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-INSTRUCTIONAL-DESIGN",
         "CP-PRESENTATION",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Knowledge Research, actual objectives, verified source/gallery capability map and limits in existing Playbook; relevant Instructional Design and Presentation rules",
       "assignment": "AR-01 / CP-01–02"
@@ -82,7 +81,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       "requires": [
         "CP-INSTRUCTIONAL-DESIGN",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Instructional Design, CP-01 capability map and CP-02 handoff; CP-03A learning needs/gap decisions (applicable CP-R08 section only when needed), CP-03B KU storyboard, outcomes, examples/actions",
       "assignment": "AR-02 / CP-03"
@@ -98,7 +98,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-KNOWLEDGE-SUMMARY",
         "CP-INSTRUCTIONAL-DESIGN",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Knowledge Summary & References, Instructional Design, research and reviewed plan",
       "assignment": "AR-03 / CP-04"
@@ -117,7 +118,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LESSON-CONTENT-DESIGN-SYSTEM",
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Presentation, Instructional Design, reviewed Summary and KU plan, actual static design assets, interaction specification and confirmation of CP-03 gap decisions; AR-05 assists CP-06 as needed",
       "assignment": "AR-04 / CP-05–06"
@@ -140,7 +142,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "WEBSITE-ARCHITECTURE",
         "TECHNOLOGY-STACK",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Presentation, Instructional Design, Summary & References, Technical Validation, actual source and reviewed handoffs; AR-03 assists as needed",
       "assignment": "AR-05 / CP-07"
@@ -155,7 +158,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       "requires": [
         "CP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "AR-06 locks probes/key; Mít dispatches Fresh-context Learner with render/probes only; AR-06 compares response, independently traces support and reviews Summary/MDX/PDF, feedback, transfer and QP/PP alignment",
       "assignment": "AR-06 / CP-08"
@@ -172,7 +176,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LESSON-CONTENT-DESIGN-SYSTEM",
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Technical Validation, actual exact-candidate full render, interaction and fallback, scoped tests, PDF and MP evidence",
       "assignment": "AR-07 / CP-09"
@@ -189,7 +194,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-TECHNICAL-VALIDATION",
         "EXECUTION-AUDIT",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Applicable standards, actual integrated source/render/PDF and interaction evidence, QA and Execution Report audit",
       "assignment": "AR-08 / final review"
@@ -210,7 +216,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "WEBSITE-ARCHITECTURE",
         "TECHNOLOGY-STACK",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Assist AR-04 with actual reviewed Summary and component contracts when assigned.",
       "assignment": "AR-05 / CP-06"
@@ -230,7 +237,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LESSON-CONTENT-DESIGN-SYSTEM",
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-PRODUCER"
       ],
       "guidance": "Assist AR-05 when assigned; respect content-only permissions and actual handoffs.",
       "assignment": "AR-03 / CP-07"
@@ -246,7 +254,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-KNOWLEDGE",
         "CP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Verify actual research against pinned outcomes/source criteria and authoritative evidence.",
       "assignment": "AR-06 / CP-02 independent gate"
@@ -262,7 +271,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-INSTRUCTIONAL-DESIGN",
         "CP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Use pinned outcomes/criteria; independently check progression, examples, representation alternatives, material gap resolution and embedded action.",
       "assignment": "AR-06 / CP-03 independent gate"
@@ -279,7 +289,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "CP-KNOWLEDGE-SUMMARY",
         "CP-EDUCATIONAL-QA",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Review the actual teaching draft, worked example, density and standalone Summary.",
       "assignment": "AR-06 / CP-04 independent gate"
@@ -298,7 +309,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LESSON-CONTENT-DESIGN-SYSTEM",
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Independently review KU learning fit and actual selected visual assets, separate from technical feasibility.",
       "assignment": "AR-06 / CP-05–06 independent learning-fit gate"
@@ -317,7 +329,8 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LESSON-CONTENT-DESIGN-SYSTEM",
         "PRACTICE-UI-DESIGN-SYSTEM",
         "CONTENT-AUTHORING-GUIDE",
-        "LEARNING-DESIGN-STANDARDS"
+        "LEARNING-DESIGN-STANDARDS",
+        "VERIFICATION-LOOP"
       ],
       "guidance": "Verify actual component, accessibility/fallback and technical fit; compare implementation/render to pinned design.",
       "assignment": "AR-07 / CP-06–07 independent technical gate"
@@ -329,23 +342,26 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
       "roles": [
         "MIT"
       ],
-      "requires": [],
-      "guidance": "Resolve actual parent approval, scope, inputs, dependencies, applicable stages and independent review; this is not execution permission.",
+      "requires": [
+        "VERIFICATION-LOOP",
+        "MA-PROTOCOL"
+      ],
+      "guidance": "Resolve actual parent approval, scope, inputs, dependencies, applicable stages and independent review; this is not execution permission. Read the linked specialist stage contracts for actual planned packages and unresolved decisions; not every stage is a mandatory intake read.",
       "assignment": "MIT / PARENT"
     }
   ],
   "inputs": "CP workflow, actual parent approval and current MA/AR/KG",
   "capabilities": [
-    {"id": "CAP-CP-01", "name": "Rules and component research", "requires": [], "input": "Approved scope, complete per-lesson curriculum briefs and actual shared contracts", "output": "Verified authoring guidance and existing component capabilities", "gate": "Applicable CP-01 readiness gate", "route": {"workflow": "CP", "stage": "CP-01"}, "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-CP-02", "name": "Knowledge research", "requires": ["CAP-CP-01"], "input": "Approved objectives and actual sources", "output": "Verified research, knowledge and representative evidence", "gate": "Independent research gate; applicable OPT-01 checkpoint packaging per pinned QL", "route": {"workflow": "CP", "stage": "CP-02"}, "supportedBy": ["SKILL-TESTERLAB-CONTENT-AUTHORING"], "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-CP-03", "name": "Instructional design", "requires": ["CAP-CP-02"], "input": "Verified knowledge, learner baseline and CP-01 capability map", "output": "Reviewed KU needs/gap decisions and storyboard with semantic payload, complement, representation and probes", "gate": "Independent instructional design gate; applicable OPT-01 checkpoint packaging per pinned QL", "route": {"workflow": "CP", "stage": "CP-03"}, "supportedBy": ["SKILL-TESTERLAB-CONTENT-AUTHORING"], "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-CP-04", "name": "Content authoring", "requires": ["CAP-CP-03"], "input": "Reviewed plan and verified knowledge", "output": "Detailed Knowledge Unit teaching, reviewed semantic payload and standalone Summary", "gate": "Independent educational gate; applicable OPT-01 checkpoint packaging per pinned QL", "route": {"workflow": "CP", "stage": "CP-04"}, "supportedBy": ["SKILL-TESTERLAB-CONTENT-AUTHORING"], "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-CP-05", "name": "Presentation design and visual representation", "requires": ["CAP-CP-04"], "input": "Reviewed teaching and learning intent", "output": "Reviewed selected static teaching assets and native/component/interactive specifications as applicable, with placement, states and feedback", "gate": "Independent learning-fit gate; applicable OPT-01 checkpoint packaging per pinned QL", "route": {"workflow": "CP", "stage": "CP-05"}, "supportedBy": ["SKILL-TESTERLAB-FRONTEND-DESIGN"], "verifiedBy": ["CAP-EDUCATIONAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-CP-06", "name": "Component feasibility confirmation", "requires": ["CAP-CP-05"], "input": "CP-03 gap decisions, actual assets and source contracts", "output": "Confirmed feasible design or scoped upstream correction", "gate": "Learning-fit and technical feasibility; unresolved gap blocks; applicable OPT-01 checkpoint packaging per pinned QL", "route": {"workflow": "CP", "stage": "CP-06"}, "supportedBy": ["SKILL-TESTERLAB-ASTRO-REACT"], "verifiedBy": ["CAP-EDUCATIONAL-VERIFY", "CAP-TECHNICAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-CP-07", "name": "Lesson implementation", "requires": ["CAP-CP-06"], "input": "Reviewed designs and actual source contracts", "output": "Candidate MDX, Summary, assets and rendered evidence", "gate": "Independent applicable implementation gate; applicable OPT-01 checkpoint packaging per pinned QL", "route": {"workflow": "CP", "stage": "CP-07"}, "supportedBy": ["SKILL-TESTERLAB-ASTRO-REACT"], "verifiedBy": ["CAP-TECHNICAL-VERIFY"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-CP-08", "name": "Educational lesson QA", "requires": ["CAP-CP-07"], "input": "Actual lesson, Summary/PDF and frozen outcome probes", "output": "Independent educational findings and gate evidence", "gate": "CP-08 and QL gates", "route": {"workflow": "CP", "stage": "CP-08"}, "feedbackTo": ["CAP-CP-02", "CAP-CP-03", "CAP-CP-04", "CAP-CP-05", "CAP-CP-07"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-CP-09", "name": "Technical and visual lesson QA", "requires": ["CAP-CP-07"], "input": "Exact candidate, browser/PDF and source evidence", "output": "Independent technical/visual gate evidence", "gate": "CP-09 and applicable exact-candidate gates", "route": {"workflow": "CP", "stage": "CP-09"}, "supportedBy": ["SKILL-TESTERLAB-BROWSER-QA"], "feedbackTo": ["CAP-CP-05", "CAP-CP-06", "CAP-CP-07"], "coordinatedBy": "CAP-ORCHESTRATE"},
-    {"id": "CAP-CP-HANDOFF", "name": "Stable verified taught lesson", "requires": ["CAP-CP-08", "CAP-CP-09"], "input": "Exact taught lesson, Summary/PDF and applicable CP-08/09 evidence", "output": "Pinned stable CP handoff for QP and PP", "gate": "Applicable independent CP gates; downstream QP/PP outputs are verified after this handoff", "actors": ["MIT"], "standards": ["MODULE-DELIVERY"], "coordinatedBy": "CAP-ORCHESTRATE"}
+    {"id": "CAP-CP-01","name": "Rules and component research","requires": [],"input": "Approved scope, complete per-lesson curriculum briefs and actual shared contracts","output": "Verified authoring guidance and existing component capabilities","gate": "Applicable CP-01 readiness gate","route": {"workflow": "CP","stage": "CP-01"},"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-02","name": "Knowledge research","requires": ["CAP-CP-01"],"input": "Approved objectives and actual sources","output": "Verified research, knowledge and representative evidence","gate": "Independent research gate; applicable OPT-01 checkpoint packaging per pinned QL","route": {"workflow": "CP","stage": "CP-02"},"supportedBy": ["SKILL-TESTERLAB-CONTENT-AUTHORING"],"verifiedBy": ["CAP-EDUCATIONAL-VERIFY"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-03","name": "Instructional design","requires": ["CAP-CP-02"],"input": "Verified knowledge, learner baseline and CP-01 capability map","output": "Reviewed KU needs/gap decisions and storyboard with semantic payload, complement, representation and probes","gate": "Independent instructional design gate; applicable OPT-01 checkpoint packaging per pinned QL","route": {"workflow": "CP","stage": "CP-03"},"supportedBy": ["SKILL-TESTERLAB-CONTENT-AUTHORING"],"verifiedBy": ["CAP-EDUCATIONAL-VERIFY"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-04","name": "Content authoring","requires": ["CAP-CP-03"],"input": "Reviewed plan and verified knowledge","output": "Detailed Knowledge Unit teaching, reviewed semantic payload and standalone Summary","gate": "Independent educational gate; applicable OPT-01 checkpoint packaging per pinned QL","route": {"workflow": "CP","stage": "CP-04"},"supportedBy": ["SKILL-TESTERLAB-CONTENT-AUTHORING"],"verifiedBy": ["CAP-EDUCATIONAL-VERIFY"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-05","name": "Presentation design and visual representation","requires": ["CAP-CP-04"],"input": "Reviewed teaching and learning intent","output": "Reviewed selected static teaching assets and native/component/interactive specifications as applicable, with placement, states and feedback","gate": "Independent learning-fit gate; applicable OPT-01 checkpoint packaging per pinned QL","route": {"workflow": "CP","stage": "CP-05"},"supportedBy": ["SKILL-TESTERLAB-FRONTEND-DESIGN"],"verifiedBy": ["CAP-EDUCATIONAL-VERIFY"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-06","name": "Component feasibility confirmation","requires": ["CAP-CP-05"],"input": "CP-03 gap decisions, actual assets and source contracts","output": "Confirmed feasible design or scoped upstream correction","gate": "Learning-fit and technical feasibility; unresolved gap blocks; applicable OPT-01 checkpoint packaging per pinned QL","route": {"workflow": "CP","stage": "CP-06"},"supportedBy": ["SKILL-TESTERLAB-ASTRO-REACT"],"verifiedBy": ["CAP-EDUCATIONAL-VERIFY","CAP-TECHNICAL-VERIFY"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-07","name": "Lesson implementation","requires": ["CAP-CP-06"],"input": "Reviewed designs and actual source contracts","output": "Candidate MDX, Summary, assets and rendered evidence","gate": "Independent applicable implementation gate; applicable OPT-01 checkpoint packaging per pinned QL","route": {"workflow": "CP","stage": "CP-07"},"supportedBy": ["SKILL-TESTERLAB-ASTRO-REACT"],"verifiedBy": ["CAP-TECHNICAL-VERIFY"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-08","name": "Educational lesson QA","requires": ["CAP-CP-07"],"input": "Actual lesson, Summary/PDF and frozen outcome probes","output": "Independent educational findings and gate evidence","gate": "CP-08 and QL gates","route": {"workflow": "CP","stage": "CP-08"},"feedbackTo": ["CAP-CP-02","CAP-CP-03","CAP-CP-04","CAP-CP-05","CAP-CP-07"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-09","name": "Technical and visual lesson QA","requires": ["CAP-CP-07"],"input": "Exact candidate, browser/PDF and source evidence","output": "Independent technical/visual gate evidence","gate": "CP-09 and applicable exact-candidate gates","route": {"workflow": "CP","stage": "CP-09"},"supportedBy": ["SKILL-TESTERLAB-BROWSER-QA"],"feedbackTo": ["CAP-CP-05","CAP-CP-06","CAP-CP-07"],"coordinatedBy": "CAP-ORCHESTRATE"},
+    {"id": "CAP-CP-HANDOFF","name": "Stable verified taught lesson","requires": ["CAP-CP-08","CAP-CP-09"],"input": "Exact taught lesson, Summary/PDF and applicable CP-08/09 evidence","output": "Pinned stable CP handoff for QP and PP","gate": "Applicable independent CP gates; downstream QP/PP outputs are verified after this handoff","actors": ["MIT"],"standards": ["MODULE-DELIVERY"],"coordinatedBy": "CAP-ORCHESTRATE"}
   ]
 }
 ```

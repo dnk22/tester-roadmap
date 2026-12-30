@@ -72,3 +72,7 @@ Use existing KU references. Check intent, difficulty, storyboard and rationale a
 ## Test learner experience, not presence
 
 Locate long prose runs, clusters of unfamiliar terms/IDs, hidden essential diagrams, repetitive disclosures and sparse PDF tails; check actual default/revealed states and whole-lesson flow, including mobile. These trigger review, not quotas; report educational impact and evidence, not counts. AR-08 independently checks integrated quality. The first subsequently admitted module records recurrence/prevention, upstream findings and corrected evidence in the existing audit/Execution Report; accepted work is not reopened.
+
+## CP-08 — Educational QA (AR-06)
+
+AR-06 locks probes/key before Fresh-context Learner dispatch; Mít assigns the Fresh-context Learner and returns the unedited response. AR-06 compares it, independently tests teaching sufficiency on exact render, checks sources, MDX, Summary/PDF and issues the verdict under [Educational QA](educational-qa.md). No AR-06 delegation or Mít substantive review. Missing independent expert evidence blocks progression.

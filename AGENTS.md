@@ -8,12 +8,12 @@ Vietnamese Software Testing & Quality Engineering learning platform. `dev` integ
 
 ## AG-04 — Bootstrap
 
-Every intake verify fresh origin/dev HEAD; read this file and:
+For parent/intake orchestration verify fresh origin/dev HEAD; read this file and:
 
 - [Context loading and scheduled intake](docs/governance/harness/context-loading.md)
 - [CD Feature First / CD-R26](docs/quality/corrective/operation.md)
 
-Use `pnpm --dir website docs:tasks --ref FULL_SHA` for the canonical queue projection and exact task/dependency lookup; the authoritative index is `execution/task-index.md`, and active records live under `execution/tasks/active/`. Neither execution records nor module blueprints enter knowledge context. Resolve current actual active/idle state before action. Do not infer eligibility or PASS from missing data.
+Use `pnpm --dir website docs:tasks --ref FULL_SHA` for the canonical queue projection and exact task/dependency lookup; the authoritative index is `execution/task-index.md`, and active records live under `execution/tasks/active/`. Neither execution records nor module blueprints enter knowledge context. Resolve current actual active/idle state before action. Do not infer eligibility or PASS from missing data. For explicitly assigned CP/QP/PP AR-01–07 children, Mít pins these intake decisions and supplies the scoped HE-04 L3/L4 assignment; the child does not repeat queue/claim/CI administration. Read all applicable rules and evidence; AR-08 retains execution-audit context. Other routes retain existing requirements.
 
 ## AG-05 — Routing
 

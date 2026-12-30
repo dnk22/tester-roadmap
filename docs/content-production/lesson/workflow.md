@@ -21,7 +21,7 @@ For new admissions/expressly authorized refinements apply [QL-01–06](../../gov
 
 ### OPT-01 checkpoint packaging
 
-For new-policy Standard units, combine CP-02/03 as a research and instructional-design checkpoint (retain distinct verified inputs/outputs); combine compatible CP-04–07 production outputs for scoped independent review, with author self-check and prerequisite feasibility before implementation. Pin reviewed knowledge/design before dependent production; where implementation relies on a new visual model/component or contract, retain CP-03/05/06 intermediate gates as applicable before implementation. High-risk units retain separate applicable intermediate checks. CP-QG01–10 retain their required independent checks and evidence, including language/meaning, render and Summary/PDF; CP-08/09 actual independent learner-facing and technical checks and CP handoff never collapse into authoring. Use OPT-03 sanitized bundle for CP-08.
+For new-policy Standard units, default to combining CP-02/03 as a research and instructional-design checkpoint (retain distinct verified inputs/outputs); combine compatible CP-04–07 production outputs for scoped independent review, with author self-check and prerequisite feasibility before implementation. Pin reviewed knowledge/design before dependent production; where implementation relies on a new visual model/component or contract, retain CP-03/05/06 intermediate gates as applicable before implementation. High-risk units retain separate applicable intermediate checks. CP-QG01–10 retain their required independent checks and evidence, including language/meaning, render and Summary/PDF; CP-08/09 actual independent learner-facing and technical checks and CP handoff never collapse into authoring. Use OPT-03 sanitized bundle for CP-08.
 
 ## Binding gates (CP-QG01–10)
 
@@ -42,51 +42,43 @@ Apply per lesson and material KU per [Instructional Design](instructional-design
 
 Use existing checkpoints to assess whether density, repeated generic disclosure, hidden essential teaching visuals and sparse PDF tails recur; AR-08 records upstream findings, fixes/retests and limits in the first newly admitted module's audit/Execution Report. No new report, fixture, score, quota or retrospective sweep. Non-material suggestions need not block; material gaps cannot be relabeled as improvements.
 
-## CP-01 — Rules & Component Research (AR-01)
-Inputs: task scope/revision with complete, pinned [per-lesson curriculum briefs](../../delivery/module-delivery.md#1-module-admission-and-practice-autonomy) (missing briefs block intake), current rules/amendments, actual component contracts/gallery and accepted baseline. Audit the relevant sources once per batch; capture provenance and conflicts. Output the existing reviewed authoring Playbook (derived, not authority): envelope vs free body, verified capability map and limitations/anti-patterns. Map relevant presentation families to actual source/gallery contracts, what they can express, inputs/states and mobile/accessibility limits (e.g. table, diagram, chart, timeline, screenshot, code/data, interactive comparison/manipulation). Mark unsupported/unknown; do not invent an inventory or mandate any family. Mít verifies and freezes revision before downstream work. No repeated indiscriminate repo ingestion.
+Stage contracts below are owned by the existing specialist standards. Mít plans from the applicable contracts; reviewers (including AR-08) read the exact stage requirements they audit, even if not automatically routed. The headings remain navigation anchors. Binding CP-QG01–10, scoring and cross-stage handoffs above/below remain here.
 
-Applicable standard: [knowledge-research-standard.md](knowledge-research.md).
+## CP-01 — Rules & Component Research (AR-01)
+
+See the canonical [stage contract](knowledge-research.md).
 
 ## CP-02 — Knowledge Research (AR-01)
-Separate bounded assignment: research each lesson's actual domain, mechanism, relationships, prerequisites, useful examples, limitations, misconceptions, application to testing and credible sources. Verify actual primary docs/standards and platform/version. Map approved objectives and assessed concepts without making bank the ceiling. Hand off verified key knowledge, relevant sources, coverage and material gaps in a form useful to the next role. A separate persisted Research Brief or exhaustive source log is optional when useful; do not create documentation for its own sake. Keep enough evidence to verify material claims or resolve gaps. Knowledge Gap Protocol applies. Mít checks before instructional design.
 
-Applicable standard: [knowledge-research-standard.md](knowledge-research.md).
+See the canonical [stage contract](knowledge-research.md).
 
 ## CP-03 — Instructional Design (AR-02)
 
-Design comprehension before writing, using verified CP-02 research and CP-01 capability map. CP-03A: derive the representation/action need for each material KU before selecting a component; evaluate suitable forms, decide reuse/local asset/extend/propose per [Presentation](presentation.md#component-gap-decisions--cp-06), and resolve material gaps before CP-04 (Mít routes unknown contracts back to CP-01 for targeted verification; no unapproved build). CP-03B: finalize the existing Instructional Plan storyboard (mental model, payload, form/placement, complement, action/feedback, probe) using those decisions. Choice follows learning intent, not current inventory or heading template. AR-06 independently reviews outcomes, choices, alternatives and gaps before CP-04. A material unmet need blocks the affected work, not disjoint units.
-
-Applicable standard: [instructional-design-standard.md](instructional-design.md).
+See the canonical [stage contract](instructional-design.md).
 
 ## CP-04 — Knowledge Summary (AR-03)
-Verified research + reviewed storyboard + approved scope -> detailed teaching around the representations and worked evidence (not duplicated visual content) and a canonical safe Markdown Summary, a concise standalone learning and review resource. Prioritize key ideas, concise definitions, essential mechanisms/relationships, selected examples, terminology and takeaways. Extended narratives, repeated examples and detailed teaching belong in MDX. Use REF-01–04; no fixed body sections/page target; PDF is independently intelligible for revision. Check metadata, locale/fallback, version, source fidelity and actual PDF capability. Preserve approval model: Architect/PO approve canonical knowledge before official publication; candidate-first same-PR delegation only when explicitly authorized. Mít verifies/fingerprints Summary before MDX; material scope/knowledge/version conflicts escalated.
 
-Applicable standard: [knowledge-summary-standard.md](knowledge-summary.md).
+See the canonical [stage contract](knowledge-summary.md).
 
 ## CP-05 — Presentation Design & Visual Production (AR-04)
 
-Produce the CP-03 selected assets and refine placement, label, state, feedback and accessibility per [Presentation](presentation.md); use actual approved contracts. Return changes to teaching meaning, scenario or outcome to CP-03/04 for review. No prescribed cards/headings or new visual system.
-
-Applicable standard: [lesson-presentation-standard.md](presentation.md).
+See the canonical [stage contract](presentation.md).
 
 ## CP-06 — Component Gap Analysis (AR-04 with AR-05)
-Confirm technical feasibility of the CP-03 selected representation/action against actual CP-05 assets, source/gallery contracts, data/state/feedback and responsive/accessibility limits. Reuse the earlier decision; if new limitations materially change the design, return to CP-03/04 and reverify rather than silently weaken it. AR-06 judges learning fit; AR-07 independently verifies technical feasibility before CP-07. Treat new/reusable gap proposals under CP-R08 as scoped decisions, not permission. Unresolved material gaps block affected dependencies; Mít escalates.
 
-Applicable standard: [lesson-presentation-standard.md](presentation.md).
+See the canonical [stage contract](presentation.md).
 
 ## CP-07 — Lesson Implementation (AR-05 with AR-03 as needed)
-Implement detailed MD/MDX using actual approved component contracts, reviewed KU teaching/representation decisions and assets, source and verified framework versions. Integrate reviewed static assets and implement approved interactive behavior without silently dropping or replacing them. Preserve stable IDs, navigation/anchors or compatible links, locale/version/status, Quiz/Practice relationships, PDF and shared runtime. Elaborate without conflicting with Summary. New knowledge or component proposal is not automatic permission. Keep actual scoped file ownership and tests; no invented props. Produce exact-candidate full render and state evidence for the independent gates.
 
-Applicable standard: [lesson-presentation-standard.md](presentation.md).
+See the canonical [stage contract](presentation.md).
 
 ## CP-08 — Educational QA (AR-06)
 
-AR-06 locks probes/key before Fresh-context Learner dispatch; Mít assigns the Fresh-context Learner and returns the unedited response. AR-06 compares it, independently tests teaching sufficiency on exact render, checks sources, MDX, Summary/PDF and issues the verdict under [Educational QA](educational-qa.md). No AR-06 delegation or Mít substantive review. Missing independent expert evidence blocks progression.
-
-Applicable standard: [lesson-educational-qa.md](educational-qa.md).
+See the canonical [stage contract](educational-qa.md).
 
 ## CP-09 — Technical & Visual QA (AR-07)
-Follow [Lesson Technical Validation](technical-validation.md) for the existing exact candidate, browser/PDF, regression, evidence, correction, AR-08 and Mít handoff gates.
+
+See the canonical [stage contract](technical-validation.md).
 
 ## Execution and handoffs
 Use role profile, task assignment contract, actual capability verification, KG and MA isolation. Each CP assignment pins and loads the [CP Quick Guide](../../../.agents/skills/testerlab-content-authoring/SKILL.md#cp-quick-guide). Exception: the CP-08 learner participant receives only render/probes and neutral instructions per [learner assignment](educational-qa.md#blind-learner-assignment--cp-08-only), not routed context/Quick Guide. Logical phases need not each spawn a child. Mít assigns all substantive work to qualified children. Group compatible stages only when role permissions, context separation and independent gates remain intact. Mít checks evidence completeness and coordinates handoffs, never implements, tests substantively, reviews or issues a substantive PASS. Reuse verified inputs by revision, return gaps to appropriate upstream phase and retest downstream artifacts. No extra PRs or agents from this spec alone. Existing parent-specific scope, single writer, no self-merge and exact gates govern.

@@ -5,13 +5,12 @@
 {
   "id": "VERIFICATION-LOOP",
   "kind": "standard",
-  "authority": [
+  "related": [
+    "DOC-GRAPH",
     "DEV-WORKFLOW",
     "MA-PROTOCOL",
-    "ES-RULES"
-  ],
-  "related": [
-    "DOC-GRAPH"
+    "ES-RULES",
+    "VERIFICATION-PRODUCER"
   ],
   "capabilities": [
     {"id": "CAP-EDUCATIONAL-VERIFY", "name": "Independent knowledge and learning verification", "requires": [], "input": "Pinned curriculum/criteria and actual candidate", "output": "Independent evidence, findings and gate decision", "gate": "QL and applicable workflow gates; no author or upstream producer as reviewer", "actors": ["AR-06"], "feedbackTo": ["CAP-CORRECTION-LOOP"], "coordinatedBy": "CAP-ORCHESTRATE"},
@@ -71,7 +70,7 @@ Applies to new admissions and expressly authorized refinements; PO may adopt thi
 
 Classify each KU/lesson, assessment group or exercise/component by actual risk, not the entire module. Record risk, justification, grouped stage IDs, producer/reviewer roles, inputs/outputs, criteria and applicable gates in existing QL-01/checkpoint evidence. Standard means verified taught knowledge, established contracts, familiar representation and reusable components with no material new mechanism, state or dependency. High risk includes new or disputed knowledge, complex reasoning/calculation, new interactive engine/component, consequential state/evaluation, safety/accessibility or significant contract changes. Unknown risk defaults to high until resolved. Reassess on material change or new finding; restore affected intermediate gates before handoff.
 
-Standard: group compatible design or production stages per CP/QP/PP workflow; retain every logical output, producer self-check, required technical feasibility and independent reviewer coverage, but combine independent checkpoint dispatch where scope and reviewer competency permit. A package is not permission to author before prerequisite knowledge is verified, to release unreviewed outputs to another workstream, or to combine author and reviewer. High risk: retain individual intermediate independent gates at relevant knowledge/model/design/component boundaries before dependent implementation. Mixed-risk packages keep the stricter boundary on affected units; disjoint work may proceed. Regardless of tier, final learner-facing educational, technical, answer-hidden checks, CP handoff, grouped module QA, AR-08 product and execution audit, exact CI and PO authority remain. No preset quota for gates/workers or additional artifact. R0–R3 remains per admitted node/unit, never refreshed by grouping or changing tier.
+Standard (default when risk is verified and all packaging prerequisites hold): group compatible design or production stages per CP/QP/PP workflow; retain every logical output, producer self-check, required technical feasibility and independent reviewer coverage, but combine independent checkpoint dispatch where scope and reviewer competency permit. A package is not permission to author before prerequisite knowledge is verified, to release unreviewed outputs to another workstream, or to combine author and reviewer. High risk: retain individual intermediate independent gates at relevant knowledge/model/design/component boundaries before dependent implementation. Mixed-risk packages keep the stricter boundary on affected units; disjoint work may proceed. Regardless of tier, final learner-facing educational, technical, answer-hidden checks, CP handoff, grouped module QA, AR-08 product and execution audit, exact CI and PO authority remain. No preset quota for gates/workers or additional artifact. R0–R3 remains per admitted node/unit, never refreshed by grouping or changing tier.
 
 ### OPT-04 — Reuse independent evidence
 

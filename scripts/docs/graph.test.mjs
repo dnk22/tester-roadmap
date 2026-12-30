@@ -107,3 +107,26 @@ test("QA finding verification routes deployed retest separately from classificat
     ["QA-FINDING-MANAGEMENT"]);
   assert.ok(review.required.some(node => node.id === "EXECUTION-AUDIT" && node.reasons.includes("requires: AR-08")));
 });
+
+
+test("content child routes scope L2 and assign producer vs reviewer loop without changing parent or audit authority",()=>{
+  const g=currentAssignmentGraph();
+  for(const [workflow,stage,role] of [["CP","CP-04","AR-03"],["QP","QP-03","AR-03"],["PP","PP-04","AR-03"]]){
+    const p=resolve(g,{workflow,stage,role});
+    const ids=p.required.map(x=>x.id);
+    for(const id of ["AGENT-ROLES","ASSIGNMENT","KG","AR-FRAMEWORK","VERIFICATION-PRODUCER"])assert.ok(ids.includes(id),id);
+    for(const id of ["DEV-WORKFLOW","ES-RULES","MA-PROTOCOL","VERIFICATION-LOOP"])assert.ok(!ids.includes(id),id);
+  }
+  for(const [workflow,stage,role] of [["CP","CP-04","AR-06"],["CP","CP-09","AR-07"],["QP","QP-04","AR-06"],["PP","PP-07","AR-06"]]){
+    const ids=resolve(g,{workflow,stage,role}).required.map(x=>x.id);
+    assert.ok(ids.includes("VERIFICATION-LOOP"));
+    assert.ok(!ids.includes("VERIFICATION-PRODUCER"));
+  }
+  for(const [workflow,stage,role] of [["CP","FINAL","AR-08"],["QP","QP-06","AR-08"],["PP","FINAL","AR-08"],["CP","PARENT","MIT"]]){
+    const ids=resolve(g,{workflow,stage,role}).required.map(x=>x.id);
+    for(const id of ["DEV-WORKFLOW","ES-RULES","MA-PROTOCOL","VERIFICATION-LOOP"])assert.ok(ids.includes(id),id);
+    if(role==="AR-08")assert.ok(ids.includes("EXECUTION-AUDIT"));
+  }
+  const explicit=resolve(g,{workflow:"CP",stage:"CP-04",role:"AR-03",nodes:["MA-PROTOCOL"]});
+  assert.ok(explicit.required.some(x=>x.id==="MA-PROTOCOL"),"explicit applicable context remains loadable");
+});

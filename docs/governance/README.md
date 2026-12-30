@@ -35,7 +35,7 @@ Standing rules; only PO-authorized governance revisions change them. Load only a
 | Execution state | [Task lifecycle and records](execution-state.md) |
 | Context and intake | [Context loading](harness/context-loading.md) |
 | Knowledge/Execution Graph | [Documentation graph](harness/documentation-graph.md), [Execution graph](harness/execution-graph.md) |
-| Verification | [Verification loop](harness/verification-loop.md) |
+| Verification | [Verification loop](harness/verification-loop.md) · [Producer checkpoint guide](harness/verification-producer.md) |
 | Enforcement and audit | [Executable guardrails](harness/executable-guardrails.md), [Execution audit](harness/execution-audit.md), [Harness evaluation](harness/harness-evaluation.md) |
 
 Management data (queue, task records, findings, execution reports, PR/CI evidence) are queried separately. They are not knowledge nodes. [Development Workflow](../delivery/development-workflow.md) owns Git/CI/release; [Product Engineering](../engineering/README.md) owns implementation contracts. Graph routes context, never admission or PASS.
