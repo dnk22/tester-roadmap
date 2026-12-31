@@ -1,6 +1,6 @@
-# F07 — Practical Testing Workflow & Tools — Proposal v0.2
+# F07 — Practical Testing Workflow & Tools — Module Blueprint v1.0
 
-**DRAFT FOR FINAL PO REVIEW — 2027-01-01 ICT.** Based on PO/Claude review of v0.1 (`b88d9ae1`) and PO confirmation of the proposed Project C sample application (“Có, bổ sung project C”). This revision records the reviewed design direction, not task admission, a worker launch, implementation, merge or publication authority. Final blueprint approval and separate admission remain explicit.
+**APPROVED DESIGN — 2027-01-01 ICT.** PO reviewed v0.2 (`de1f3632a2cdff387ede9743b7ba107283f68935`), confirmed Project C and explicitly instructed “Ok. Giao mít đi nhé.” v1.0 changes approval status only; the reviewed curriculum and delivery constraints remain unchanged. Task admission and actual execution state belong to the [task index](../../execution/task-index.md). This blueprint alone does not authorize a claim, merge or publication.
 
 ## 1. Position, approach and tools
 
@@ -20,7 +20,7 @@ Use the [Foundation roadmap](../foundational-knowledge.md), F01–F06 and CTFL v
 
 Optional vendor instructions must be actionable, with prerequisites, operation and expected observation, not merely a logo/name. No external accounts, paid license, personal/production data, real registration, external integration or mandatory install beyond access to a browser and a supported spreadsheet option. Hands-on requirements are learning activities, **not new progress/completion gates**. Mobile/no-DevTools users can learn from the equivalent supplied evidence; do not claim they operated DevTools. Clearly distinguish actual browser observation, deterministic simulated business outcomes and read-only examples. Do not promise a vendor product is currently free without verification.
 
-## 2. Ordered lesson tree (proposed)
+## 2. Ordered lesson tree
 
 Overview and Module Review use existing constructs. Proposed module identity foundation-f07 / practical-testing-workflow-tools; Vietnamese title: Quy trình và công cụ kiểm thử thực tế. Verify registry/identity convention before any implementation; provisional IDs below are not permission to change routes.
 
@@ -155,4 +155,4 @@ Provide observable partial-credit criteria per row, exact fixture expectations a
 
 QP maps all six outcomes with new independent scenarios, not vendor trivia or repeated Lab keys. Validate actual fixture behavior in both modes/builds: expected/actual for valid, format, duplicate, boundary and consent inputs; reset/isolation, distinct seed/build and genuinely observed read-only GET, no external writes. Inspect learner task flow and artifact chain from blank template through handoff, independent answer-hidden lab/quiz checks, rubric, accessible/static alternatives and intact standalone Summary/PDF. Confirm optional vendor operations and no-account core access; test actual mobile/desktop with honest limitations (desktop DevTools requirement, not claim all mobile browsers expose it). Retain applicable CP/QP/PP, QL, MP, ER, CI and independent review under current policy. No F06 reopen, no new progress gate, no publication or admission from this document.
 
-**Next:** final PO approval of this v0.2 and separate task admission; Mít not assigned by this draft.
+Integration, admission, ownership and actual evidence are tracked separately in the task index. Publication requires its own authorized operational gate.
