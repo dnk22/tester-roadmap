@@ -52,11 +52,11 @@ Bắt đầu với hai câu hỏi. **Nhận kết quả sớm hơn sẽ giúp nh
 
 **Nhóm có thể lặp phép kiểm một cách đáng tin không?** Cần chuẩn bị được trạng thái ban đầu, có yêu cầu đủ rõ để xác định kết quả mong đợi, có chỗ quan sát kết quả và có quyền dùng môi trường, dữ liệu, công cụ phù hợp. Ngay cả khi làm được, nhóm còn phải có người duy trì phép kiểm khi sản phẩm đổi.
 
-| Việc cần kiểm                          | Điều kiện đã biết                                                                                                                                 | Phần đáng cân nhắc                                                                                                         |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Quy tắc số lượng B01                   | Chấp nhận số nguyên từ 1 đến 10. Nhóm cần kiểm các giá trị 0, 1, 10, 11 sau mỗi bản; có thể đặt lại giỏ thử và đọc kết quả chấp nhận hay từ chối. | Cân nhắc tự động chạy bốn giá trị đã biết nếu cách chuẩn bị và quan sát ổn định, có người duy trì.                         |
-| Hủy đơn theo B03                       | Đơn ở Pending payment (chờ thanh toán) phải sang Cancelled (đã hủy) khi hủy; nhóm chưa có đơn thử riêng ở đúng trạng thái.                        | Ưu tiên tìm dữ liệu phù hợp. Quy tắc rõ không thay được điều kiện để chạy ca.                                              |
-| Người mua có hiểu cách hiện phí không? | Chưa có tiêu chí đo cụ thể cho việc người mua hiểu phí lúc nào và vì sao.                                                                         | Dùng công cụ chuẩn bị giỏ hoặc ghi nhận thao tác; để người kiểm thử quan sát, hỏi và đổi hướng khi phát hiện điều bất ngờ. |
+| Việc cần kiểm        | Điều kiện đã biết                                                                                                                                 | Phần đáng cân nhắc                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Quy tắc số lượng B01 | Chấp nhận số nguyên từ 1 đến 10. Nhóm cần kiểm các giá trị 0, 1, 10, 11 sau mỗi bản; có thể đặt lại giỏ thử và đọc kết quả chấp nhận hay từ chối. | Cân nhắc tự động chạy bốn giá trị đã biết nếu cách chuẩn bị và quan sát ổn định, có người duy trì.                         |
+| Hủy đơn theo B03     | Đơn ở Pending payment (chờ thanh toán) phải sang Cancelled (đã hủy) khi hủy; nhóm chưa có đơn thử riêng ở đúng trạng thái.                        | Ưu tiên tìm dữ liệu phù hợp. Quy tắc rõ không thay được điều kiện để chạy ca.                                              |
+| Hiểu phí             | Chưa có tiêu chí đo cụ thể cho việc người mua hiểu phí lúc nào và vì sao.                                                                         | Dùng công cụ chuẩn bị giỏ hoặc ghi nhận thao tác; để người kiểm thử quan sát, hỏi và đổi hướng khi phát hiện điều bất ngờ. |
 
 Bốn giá trị ở B01 cho thấy **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi) có thể là phần việc phù hợp. Nhưng một quy tắc ổn định không làm giao diện ổn định theo. Nếu màn hình thay đổi liên tục, hãy tính công sửa cách đọc kết quả; chỉ tính đến một điểm quan sát khác khi biết nhóm có thể dùng điểm đó và nó vẫn đáp ứng mục tiêu kiểm tra.
 
@@ -179,11 +179,11 @@ Hãy ghi lý do không chạy, chuẩn bị đơn thử phù hợp rồi mới t
 
 Ví dụ mô phỏng: cả ba lần dùng môi trường TEST, cùng bản B, cùng phiên bản quy tắc và phép kiểm. Mỗi lần đều chuẩn bị lại giỏ thử của khách không là thành viên với đúng **500.000 đ** tiền hàng, đọc cùng ô phí ở trang xem lại đơn và thực hiện phép so. B02 cho 0 đ ở ngưỡng này; số đặt trong assertion cũng là 0 đ.
 
-| Lần chạy mô phỏng | Phí đọc được | Assertion |
-| ----------------- | -----------: | --------- |
-| A1                |          0 đ | Pass      |
-| A2                |     30.000 đ | Fail      |
-| A3                |          0 đ | Pass      |
+| Lần chạy mô phỏng | Phí đọc được | Kết quả |
+| ----------------- | -----------: | ------- |
+| A1                |          0 đ | Pass    |
+| A2                |     30.000 đ | Fail    |
+| A3                |          0 đ | Pass    |
 
 Kết quả thay đổi như vậy gợi ý **Flaky Test** (phép kiểm cho kết quả lúc Pass, lúc Fail dù các điều kiện có vẻ tương đương). Ba lần này cho thấy sự không nhất quán, nhưng chưa chứng minh vì sao nó xảy ra.
 
