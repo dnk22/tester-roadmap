@@ -31,4 +31,4 @@ Follow the current [Module Delivery](../../docs/delivery/module-delivery.md), [p
 
 ## Post-publication Lesson refinement
 
-[N02 Learning Experience Refinement v1.1](n02-learning-experience-refinement.md) — PO-approved design, 2026-12-28 ICT, **NOT ADMITTED**. Retains this blueprint’s outcomes, identities, scope and accepted research. No task assignment or execution is authorized; await N01 completion/acceptance, PO-authorized integration of [CP language clarification #123](https://github.com/dnk22/tester-roadmap/pull/123), and separate explicit PO admission.
+[N02 Learning Experience Refinement v1.1](https://github.com/dnk22/tester-roadmap/blob/46d9cde5504d45c35087f1bb3ca293bad1e24846/curriculum/newbie/n02-learning-experience-refinement.md) — historical PO-approved refinement, 2026-12-28 ICT. Retains this blueprint’s outcomes, identities, scope and accepted research. Actual status is in the [task index](../../execution/task-index.md).

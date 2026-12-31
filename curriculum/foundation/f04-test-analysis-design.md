@@ -295,4 +295,4 @@ Within existing CP/QP/PP/QL/MP/ER gates, verify correct CTFL depth plus:
 - Fresh-context learner and expert review under pinned policy with contamination/limitations honestly recorded. Check actual localized rendered interaction, wrong/correct feedback and mobile/theme, not just screenshots of happy states; compare F03 visual/interaction refinements, avoid repetitive prose and decorative quota. Preserve meaningful Summary/PDF context and reserved checks; QP/PP reuse verified knowledge without competing curricula.
 - Actual independent review/audit, exact applicable CI and explicit PO integration/publication decisions only after future task admission. No claims of any of these gates from this blueprint.
 
-Current disposition: **APPROVED DESIGN / NOT ADMITTED**. No F04-DEVELOPMENT or publication task, no Mít assignment, no work claim or permission to implement. Separate explicit PO admission required.
+Actual execution and publication state are recorded only in the [task index](../../execution/task-index.md).
