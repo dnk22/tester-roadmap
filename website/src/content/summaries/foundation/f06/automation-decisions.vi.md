@@ -14,7 +14,13 @@ version: 1
 - **Điều kiện:** Có thể tạo đúng dữ liệu và trạng thái ban đầu, tính được kết quả mong đợi, quan sát được kết quả thực tế, có quyền dùng công cụ và có người duy trì không?
 - **Phán đoán:** Có thể giao phần chuẩn bị, so sánh hoặc đo lường cho công cụ mà vẫn để người kiểm thử khám phá và đánh giá điều chưa có tiêu chí đo.
 
-Với số lượng nguyên trong Project B giả lập, quy tắc chấp nhận từ 1 đến 10. Cân nhắc tự động kiểm 0, 1, 10, 11 nếu phải lặp mỗi bản, đặt lại được giỏ và quan sát được kết quả chấp nhận hay từ chối. Thiếu đơn thử ở Pending payment (chờ thanh toán) thì chưa kiểm được hủy sang Cancelled (đã hủy). Công cụ có thể chuẩn bị giỏ để tester đánh giá người mua có hiểu cách hiện phí không.
+Trong cửa hàng giả lập Project B, ba việc cần cách kiểm khác nhau:
+
+| Việc cần làm                   | Đã biết gì                                                                                      | Nên làm gì                                                                                      |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Kiểm số lượng (B01)            | Chấp nhận số nguyên 1–10. Thử 0, 1, 10, 11 mỗi bản; có thể đặt lại giỏ và đọc kết quả.          | Cân nhắc tự động nếu cách đặt lại giỏ và đọc kết quả ổn định, có người duy trì.                 |
+| Kiểm hủy đơn (B03)             | Hủy đưa đơn từ Pending payment (chờ thanh toán) sang Cancelled (đã hủy). Chưa có đơn thử riêng. | Chuẩn bị đơn ở đúng trạng thái rồi mới chạy; thiếu đơn không có nghĩa sản phẩm hủy sai.         |
+| Xem người mua hiểu phí đến đâu | Chưa có tiêu chí đo khi nào hoặc vì sao người mua hiểu phí.                                     | Dùng công cụ chuẩn bị giỏ hoặc ghi thao tác; người kiểm thử quan sát, hỏi và đổi hướng khi cần. |
 
 ## So tổng công của hai cách
 
@@ -26,11 +32,12 @@ Giả sử trong một đợt phát hành, mỗi lượt chạy **cùng một b�
 
 | Số lượt            | Thủ công (phút công) | Tự động (phút công) |
 | ------------------ | -------------------: | ------------------: |
+| 0                  |                    0 |                  72 |
 | 10                 |                   80 |                  92 |
 | **12 (bằng công)** |               **96** |              **96** |
 | 20                 |                  160 |                 112 |
 
-Ví dụ 20 lượt: 8 × 20 = 160; 60 + 12 + 2 × 20 = 112. Cách tự động ít hơn 48 phút công trong mô hình này, và chỉ bắt đầu ít hơn từ 13 lượt. Ngoài thực tế, phân biệt công của tester, thời gian máy chạy và thời gian chờ kết quả. Hãy kiểm lại số lượt dự kiến, công học, phân tích kết quả, độ tin cậy và việc khác nhóm phải hoãn. Điểm bằng công sẽ thay đổi nếu giả định đổi.
+Ví dụ 20 lượt: 8 × 20 = 160; 60 + 12 + 2 × 20 = 112. Dưới 12 lượt, cách thủ công tốn ít công hơn. Từ 13 lượt, cách tự động tốn ít công hơn; ở 20 lượt, chênh 48 phút công. Ngoài thực tế, phân biệt công của tester, thời gian máy chạy và thời gian chờ kết quả. Hãy kiểm lại số lượt dự kiến, công học, phân tích kết quả, độ tin cậy và việc khác nhóm phải hoãn. Điểm bằng công sẽ thay đổi nếu giả định đổi.
 
 ## Đọc bằng chứng trước khi đọc nhãn
 

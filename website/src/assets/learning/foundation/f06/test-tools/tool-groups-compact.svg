@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="1086" viewBox="0 0 288 1086" role="img" aria-labelledby="tool-groups-title tool-groups-desc" xml:lang="vi" font-family="Be Vietnam Pro, system-ui, Noto Sans, sans-serif">
+  <title id="tool-groups-title">Việc cần làm và nhóm công cụ hỗ trợ</title>
+  <desc id="tool-groups-desc">Chín cặp việc cần làm và nhóm công cụ hỗ trợ. Mỗi mũi tên nối một việc với nhóm công cụ có thể hỗ trợ. Đây không phải thứ tự các bước; một công cụ có thể làm nhiều việc.</desc>
+  <style>
+    .paper{fill:#fff;stroke:#596a7c;stroke-opacity:.5}
+    .ink{fill:#182230}.muted{fill:#424f60}
+    .wire,.divider{fill:none;stroke:#596a7c;stroke-linecap:round;stroke-linejoin:round}
+    .wire{stroke-width:1.5}
+    svg{color-scheme:light dark}
+    @media screen and (prefers-color-scheme:dark){
+      .paper{fill:#171f2c;stroke:#aebcce}
+      .ink{fill:#f7f8fa}.muted{fill:#d1dae5}.wire,.divider{stroke:#aebcce}
+    }
+    @media print{
+      .paper{fill:#fff;stroke:#484848}.ink{fill:#111}.muted{fill:#292929}
+      .wire,.divider{stroke:#484848}
+    }
+  </style>
+  <rect class="paper" x=".5" y=".5" width="287" height="1085" rx="12"/>
+    <text class="ink" x="16" y="24" font-size="17" font-weight="700">Việc cần làm</text>
+    <text class="ink" x="16" y="44" font-size="17" font-weight="700">Nhóm công cụ và kết quả</text>
+  <path class="divider" d="M16 64H272" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="16" y="88" font-size="17">Lần từ kết quả về ca,</text>
+    <text class="ink" x="16" y="107" font-size="17">yêu cầu hoặc lỗi đã ghi</text>
+    <path class="wire" d="M17 113V122H26M22 118l4 4-4 4" aria-hidden="true"/>
+    <text class="ink" x="33" y="128" font-size="17" font-weight="700">Quản lý kiểm thử</text>
+    <text class="muted" x="33" y="149" font-size="16">Hồ sơ liên kết để tra lại.</text>
+  </g>
+  <path class="divider" d="M16 162H272" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="16" y="184" font-size="17">Rà tài liệu hoặc mã mà</text>
+    <text class="ink" x="16" y="202" font-size="17">không chạy chức năng</text>
+    <path class="wire" d="M17 208V218H26M22 214l4 4-4 4" aria-hidden="true"/>
+    <text class="ink" x="33" y="224" font-size="17" font-weight="700">Kiểm thử tĩnh</text>
+    <text class="muted" x="33" y="245" font-size="16">Nhận xét rà soát hoặc</text>
+    <text class="muted" x="33" y="263" font-size="16">cảnh báo từ mã.</text>
+  </g>
+  <path class="divider" d="M16 272H272" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="16" y="294" font-size="17">Soạn ca, dữ liệu hoặc</text>
+    <text class="ink" x="16" y="312" font-size="17">trình tự chạy</text>
+    <path class="wire" d="M17 318V327H26M22 323l4 4-4 4" aria-hidden="true"/>
+    <text class="ink" x="33" y="333" font-size="17" font-weight="700">Thiết kế và triển khai</text>
+    <text class="ink" x="33" y="351" font-size="17" font-weight="700">kiểm thử</text>
+    <text class="muted" x="33" y="372" font-size="16">Ca, dữ liệu hoặc bước đã soạn.</text>
+  </g>
+  <path class="divider" d="M16 385H272" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="16" y="407" font-size="17">Chạy ca; tìm các mục</text>
+    <text class="ink" x="16" y="425" font-size="17">đã đi qua</text>
+    <path class="wire" d="M17 431V440H26M22 436l4 4-4 4" aria-hidden="true"/>
+    <text class="ink" x="33" y="446" font-size="17" font-weight="700">Thực hiện kiểm thử</text>
+    <text class="ink" x="33" y="465" font-size="17" font-weight="700">và đo độ bao phủ</text>
+    <text class="muted" x="33" y="486" font-size="16">Thực hiện: kết quả từng ca.</text>
+    <text class="muted" x="33" y="504" font-size="16">Đo: mục đã đi qua</text>
+    <text class="muted" x="33" y="522" font-size="16">theo tiêu chí.</text>
+  </g>
+  <path class="divider" d="M16 531H272" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="16" y="554" font-size="17">Xem ứng dụng phản hồi</text>
+    <text class="ink" x="16" y="573" font-size="17">dưới mức tải đã định</text>
+    <path class="wire" d="M17 579V588H26M22 584l4 4-4 4" aria-hidden="true"/>
+    <text class="ink" x="33" y="594" font-size="17" font-weight="700">Kiểm thử phi chức năng</text>
+    <text class="muted" x="33" y="615" font-size="16">Thời gian phản hồi,</text>
+    <text class="muted" x="33" y="633" font-size="16">số yêu cầu lỗi.</text>
+  </g>
+  <path class="divider" d="M16 646H272" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="16" y="671" font-size="17">Dựng bản, gọi kiểm tra</text>
+    <text class="ink" x="16" y="689" font-size="17">theo cấu hình</text>
+    <path class="wire" d="M17 691V704H26M22 700l4 4-4 4" aria-hidden="true"/>
+    <text class="ink" x="33" y="710" font-size="17" font-weight="700">DevOps</text>
+    <text class="muted" x="33" y="731" font-size="16">Gói phần mềm hoặc</text>
+    <text class="muted" x="33" y="749" font-size="16">báo cáo đã được tạo.</text>
+  </g>
+  <path class="divider" d="M16 762H272" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="16" y="785" font-size="17">Cùng làm rõ một yêu cầu</text>
+    <path class="wire" d="M17 791V800H26M22 796l4 4-4 4" aria-hidden="true"/>
+    <text class="ink" x="33" y="806" font-size="17" font-weight="700">Cộng tác</text>
+    <text class="muted" x="33" y="827" font-size="16">Ghi lại điều đã thống nhất.</text>
+  </g>
+  <path class="divider" d="M16 840H272" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="16" y="863" font-size="17">Dựng nhiều môi trường</text>
+    <text class="ink" x="16" y="881" font-size="17">cùng điểm xuất phát</text>
+    <path class="wire" d="M17 887V896H26M22 892l4 4-4 4" aria-hidden="true"/>
+    <text class="ink" x="33" y="902" font-size="17" font-weight="700">Chuẩn hóa và mở rộng</text>
+    <text class="ink" x="33" y="920" font-size="17" font-weight="700">môi trường</text>
+    <text class="muted" x="33" y="941" font-size="16">Máy ảo; container từ</text>
+    <text class="muted" x="33" y="959" font-size="16">gói khởi tạo.</text>
+  </g>
+  <path class="divider" d="M16 972H272" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="16" y="996" font-size="17">Gộp kết quả do tester nhập</text>
+    <path class="wire" d="M17 1002V1011H26M22 1007l4 4-4 4" aria-hidden="true"/>
+    <text class="ink" x="33" y="1017" font-size="17" font-weight="700">Hỗ trợ khác</text>
+    <text class="muted" x="33" y="1038" font-size="16">Bảng tính lọc, đếm</text>
+    <text class="muted" x="33" y="1058" font-size="16">và tổng hợp.</text>
+  </g>
+</svg>

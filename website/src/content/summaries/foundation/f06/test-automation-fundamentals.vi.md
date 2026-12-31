@@ -31,7 +31,7 @@ Một assertion **có thể Pass khi kết quả sai yêu cầu** nếu nó đư
 
 - **Bớt chạy, nhập và đối chiếu bằng tay; lặp lại nhất quán hơn và ít nhầm lẫn đơn giản.** Việc này chỉ đáng tin khi dữ liệu, cách đọc kết quả và số đem so đều đúng.
 - **Phản hồi sớm hơn; tester có thời gian tìm tình huống sâu hơn.** Cần dùng phần công đã bớt cho việc đó, không coi công cụ là người thay tester.
-- **Đo và theo dõi kết quả dễ hơn.** Xác định trước mục cần kiểm để đếm phần đã bao phủ; dùng cách ghi kết quả có cấu trúc để biết việc nào đã chạy, việc nào phải xem tiếp.
+- **Đo và theo dõi kết quả dễ hơn.** **Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét) cần có danh sách những mục cần kiểm. Ghi kết quả có cấu trúc để biết việc nào đã chạy, việc nào phải xem tiếp.
 
 ## Trước khi đưa công cụ vào dùng
 

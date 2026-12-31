@@ -26,6 +26,7 @@ references:
     importance: "recommended"
 ---
 
+import Term from "../../../../../features/learning/Term.astro";
 import Figure from "../../../../../features/learning/content/Figure.astro";
 import assertionFlowCompact from "../../../../../assets/learning/foundation/f06/f06-02-assertion-flow-compact.svg?url&no-inline";
 import assertionFlowWide from "../../../../../assets/learning/foundation/f06/f06-02-assertion-flow-wide.svg?url&no-inline";
@@ -46,7 +47,9 @@ Mỗi khi có bản mới trên TEST, nhóm Project B lại mở giỏ hàng, xe
 
 Trong cửa hàng giả lập Project B, quy tắc B02 miễn phí giao hàng nếu khách là thành viên **hoặc** tiền hàng từ **500.000 đ** trở lên. Nếu không thỏa điều kiện nào, phí là **30.000 đ**. Nhóm muốn kiểm dòng “Phí giao hàng” ở trang xem lại đơn, không kiểm số tiền thực thu.
 
-Hãy theo dõi một **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi) với khách **không là thành viên**, tiền hàng **đúng 500.000 đ**. Trong ví dụ giả lập này, trang xem lại đơn hiển thị **0 đ**. Đó là **Actual Result** (kết quả quan sát được khi thực hiện kiểm thử) mà ví dụ cung cấp.
+Hãy theo dõi một <Term term="Test Case" gloss="mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi" locale="vi" /> với khách **không là thành viên**, tiền hàng **đúng 500.000 đ**. Trong ví dụ giả lập này, trang xem lại đơn hiển thị **0 đ**. Đó là <Term term="Actual Result" gloss="kết quả quan sát được khi thực hiện kiểm thử" locale="vi" /> mà ví dụ cung cấp.
+
+Trong ví dụ này, <Term term="Assertion" gloss="điều kiện mà phép kiểm tra được đặt để đánh giá" locale="vi" /> kiểm xem hai số có bằng nhau không. Một assertion khác có thể kiểm xem thông báo có xuất hiện hay không.
 
 <Figure caption="Cùng một số phí quan sát, nhưng mỗi phép so dùng một số mong đợi khác nguồn.">
   <picture>
@@ -68,7 +71,7 @@ Hãy theo dõi một **Test Case** (mô tả cách kiểm thử một tình hu�
 
 Nhóm chuẩn bị giỏ trước rồi mở trang xem lại đơn. Công cụ chỉ có thể so phí khi đã đọc được số ở đúng ô. Khi lưu kết quả, hãy giữ cả số đã đọc lẫn số đặt trong phép kiểm tra; nếu báo cáo chỉ có chữ Pass, người khác sẽ không biết hai số đó là gì.
 
-**Assertion** (điều kiện mà phép kiểm tra được đặt để đánh giá) ở đây hỏi hai số có bằng nhau không. Ở phép kiểm tra khác, điều kiện có thể là một thông báo có xuất hiện hay không. Nếu trang đã mở nhưng ô phí chưa hiện số, hãy ghi rõ đã đến bước nào và thiếu dữ liệu gì. Bạn chưa có số để kiểm điều kiện bằng nhau; ô trống không phải **0 đ**.
+Nếu trang đã mở nhưng ô phí chưa hiện số, hãy ghi rõ đã đến bước nào và thiếu dữ liệu gì. Bạn chưa có số để kiểm điều kiện bằng nhau; ô trống không phải **0 đ**.
 
 Bạn có thể tự mở giỏ, đọc phí, so số rồi ghi lại. Khi kiểm tự động, công cụ làm những bước đã được giao, nhưng vẫn cần người chọn dữ liệu, xác định điều cần kiểm và xem lại kết quả. Tự động hóa cũng có thể hỗ trợ những việc khác, như tạo dữ liệu hoặc tổng hợp kết quả, chứ không chỉ thao tác trên giao diện.
 
@@ -76,9 +79,9 @@ Bạn có thể tự mở giỏ, đọc phí, so số rồi ghi lại. Khi kiể
 
 **Assertion báo gì?** Nó dùng số đã đặt trong phép kiểm tra. Ở ví dụ trên, số hiển thị là 0 đ và số được đặt cũng là 0 đ nên phép so sánh cho Pass.
 
-**Phí hiển thị có đúng quy tắc không?** Hãy tự tính theo B02: khách không là thành viên nhưng đã đạt ngưỡng 500.000 đ, nên **Expected Result** (kết quả mong đợi theo quy tắc) là 0 đ. So với 0 đ trên màn hình, phí đúng quy tắc ở ca này.
+**Phí hiển thị có đúng quy tắc không?** Hãy tự tính theo B02: khách không là thành viên nhưng đã đạt ngưỡng 500.000 đ, nên <Term term="Expected Result" gloss="kết quả mong đợi theo quy tắc" locale="vi" /> là 0 đ. So với 0 đ trên màn hình, phí đúng quy tắc ở ca này.
 
-B02 là **Test Oracle** (căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế) cho lần đối chiếu này. Nó cho phép bạn tính phí mong đợi mà không nhìn trước số trên màn hình.
+B02 là <Term term="Test Oracle" gloss="căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế" locale="vi" /> cho lần đối chiếu này. Nó cho phép bạn tính phí mong đợi mà không nhìn trước số trên màn hình.
 
 Một assertion có thể tự động kiểm một điều kiện rút ra từ quy tắc. Tuy nhiên, việc hai số bằng nhau không tự chứng minh rằng số được đặt trong assertion đã lấy đúng từ quy tắc. Nếu cần kiểm lại, hãy lần từ số được đặt về yêu cầu đang áp dụng và xác nhận công cụ đọc đúng ô phí, đúng giỏ, đúng bản chạy.
 
@@ -119,25 +122,25 @@ Bây giờ giữ nguyên khách không là thành viên nhưng hạ tiền hàng
               id: "pass-sai",
               label: "Pass · Phí sai quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Pass · Phí đúng quy tắc. Lấy 30.000 đ đã hiển thị so với 30.000 đ đã đặt: hai số bằng nhau nên assertion báo Pass. Theo B02, ca này cũng cần 30.000 đ, nên phí hiển thị đúng quy tắc. Bạn đọc đúng kết quả assertion. Ở phép so thứ hai, B02 cũng cho 30.000 đ vì khách không là thành viên và chưa đạt ngưỡng miễn phí.",
+                "Chưa đúng. Bạn đọc đúng chữ Pass vì phí hiển thị 30.000 đ bằng 30.000 đ đã đặt. Phí cũng đúng B02 vì quy tắc yêu cầu 30.000 đ.",
             },
             {
               id: "fail-dung",
               label: "Fail · Phí đúng quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Pass · Phí đúng quy tắc. Lấy 30.000 đ đã hiển thị so với 30.000 đ đã đặt: hai số bằng nhau nên assertion báo Pass. Theo B02, ca này cũng cần 30.000 đ, nên phí hiển thị đúng quy tắc. Bạn xác định đúng phí theo B02. Assertion không báo Fail vì hai số mà nó so đều là 30.000 đ.",
+                "Chưa đúng. Bạn xác định đúng rằng phí hiển thị khớp quy tắc: 30.000 đ theo B02 và 30.000 đ trên màn hình. Assertion báo Pass vì số hiển thị đó bằng 30.000 đ đã đặt.",
             },
             {
               id: "pass-dung",
               label: "Pass · Phí đúng quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Pass · Phí đúng quy tắc. Lấy 30.000 đ đã hiển thị so với 30.000 đ đã đặt: hai số bằng nhau nên assertion báo Pass. Theo B02, ca này cũng cần 30.000 đ, nên phí hiển thị đúng quy tắc. Cả hai phép so đều đúng ở ca này; kết quả không nói gì về những giỏ khác.",
+                "Đúng. Phí hiển thị 30.000 đ bằng 30.000 đ đã đặt nên assertion báo Pass. Số hiển thị cũng bằng 30.000 đ theo B02, nên phí đúng quy tắc.",
             },
             {
               id: "fail-sai",
               label: "Fail · Phí sai quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Pass · Phí đúng quy tắc. Lấy 30.000 đ đã hiển thị so với 30.000 đ đã đặt: hai số bằng nhau nên assertion báo Pass. Theo B02, ca này cũng cần 30.000 đ, nên phí hiển thị đúng quy tắc. Hãy tách hai câu hỏi: số đặt trong assertion và số tính theo B02 trùng nhau trong ca này, nên phí hiển thị thỏa cả hai.",
+                "Chưa đúng. Phí hiển thị 30.000 đ khớp 30.000 đ đã đặt nên assertion báo Pass. Số này cũng khớp 30.000 đ theo B02, nên phí đúng quy tắc.",
             },
           ],
         },
@@ -165,25 +168,25 @@ Bây giờ giữ nguyên khách không là thành viên nhưng hạ tiền hàng
               id: "pass-dung",
               label: "Pass · Phí đúng quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Fail · Phí đúng quy tắc. Assertion so 30.000 đ đã hiển thị với 0 đ đã đặt: hai số khác nhau nên báo Fail. B02 vẫn yêu cầu 30.000 đ, nên phí hiển thị đúng quy tắc. Bạn đọc đúng phí theo B02. Nhưng assertion không dùng số tính theo B02 mà dùng 0 đ đã đặt.",
+                "Chưa đúng. Bạn xác định đúng rằng phí hiển thị khớp quy tắc: 30.000 đ theo B02 và 30.000 đ trên màn hình. Assertion báo Fail vì số hiển thị khác 0 đ đã đặt.",
             },
             {
               id: "fail-dung",
               label: "Fail · Phí đúng quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Fail · Phí đúng quy tắc. Assertion so 30.000 đ đã hiển thị với 0 đ đã đặt: hai số khác nhau nên báo Fail. B02 vẫn yêu cầu 30.000 đ, nên phí hiển thị đúng quy tắc. So với tình huống trước, chỉ số đặt trong assertion đổi; phí hiển thị vẫn đúng. Hãy rà vì sao phép kiểm lại đặt 0 đ.",
+                "Đúng. Assertion báo Fail vì phí hiển thị 30.000 đ khác 0 đ đã đặt. B02 yêu cầu 30.000 đ nên phí hiển thị vẫn đúng quy tắc.",
             },
             {
               id: "fail-sai",
               label: "Fail · Phí sai quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Fail · Phí đúng quy tắc. Assertion so 30.000 đ đã hiển thị với 0 đ đã đặt: hai số khác nhau nên báo Fail. B02 vẫn yêu cầu 30.000 đ, nên phí hiển thị đúng quy tắc. Bạn đọc đúng kết quả assertion. Chữ Fail không làm phí trên màn hình thành sai; hãy rà số 0 đ đã đặt trước khi báo lỗi tính phí.",
+                "Chưa đúng. Bạn đọc đúng chữ Fail vì phí hiển thị 30.000 đ khác 0 đ đã đặt. Phí vẫn đúng B02 vì quy tắc yêu cầu 30.000 đ.",
             },
             {
               id: "pass-sai",
               label: "Pass · Phí sai quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Fail · Phí đúng quy tắc. Assertion so 30.000 đ đã hiển thị với 0 đ đã đặt: hai số khác nhau nên báo Fail. B02 vẫn yêu cầu 30.000 đ, nên phí hiển thị đúng quy tắc. Khi tách hai phép so, bạn sẽ thấy chỗ cần rà là số 0 đ đã đặt, không phải phí 30.000 đ trên màn hình.",
+                "Chưa đúng. Phí hiển thị 30.000 đ khác 0 đ đã đặt nên assertion báo Fail. Phí lại khớp mức 30.000 đ theo B02, nên không sai quy tắc.",
             },
           ],
         },
@@ -211,25 +214,25 @@ Bây giờ giữ nguyên khách không là thành viên nhưng hạ tiền hàng
               id: "pass-sai",
               label: "Pass · Phí sai quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Pass · Phí sai quy tắc. Assertion so 0 đ đã hiển thị với 0 đ đã đặt: hai số bằng nhau nên báo Pass. B02 yêu cầu 30.000 đ, nên phí 0 đ trên màn hình sai quy tắc. So với tình huống trước, chỉ phí hiển thị đổi. Mức 0 đ đã đặt khiến assertion bỏ qua sai lệch với B02.",
+                "Đúng. Phí hiển thị 0 đ bằng 0 đ đã đặt nên assertion báo Pass. Phí đó sai B02 vì quy tắc yêu cầu 30.000 đ.",
             },
             {
               id: "fail-sai",
               label: "Fail · Phí sai quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Pass · Phí sai quy tắc. Assertion so 0 đ đã hiển thị với 0 đ đã đặt: hai số bằng nhau nên báo Pass. B02 yêu cầu 30.000 đ, nên phí 0 đ trên màn hình sai quy tắc. Bạn đọc đúng sai lệch với B02. Assertion không dùng 30.000 đ trong ca này nên không phát hiện sai lệch đó.",
+                "Chưa đúng. Bạn xác định đúng rằng phí hiển thị sai quy tắc: màn hình hiện 0 đ, còn B02 yêu cầu 30.000 đ. Assertion vẫn báo Pass vì số hiển thị bằng 0 đ đã đặt.",
             },
             {
               id: "pass-dung",
               label: "Pass · Phí đúng quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Pass · Phí sai quy tắc. Assertion so 0 đ đã hiển thị với 0 đ đã đặt: hai số bằng nhau nên báo Pass. B02 yêu cầu 30.000 đ, nên phí 0 đ trên màn hình sai quy tắc. Bạn đọc đúng kết quả assertion. Hai số mà assertion dùng có thể bằng nhau dù phí hiển thị không đúng B02.",
+                "Chưa đúng. Bạn đọc đúng chữ Pass vì phí hiển thị 0 đ bằng 0 đ đã đặt. Hai số đó bằng nhau, nhưng phí hiển thị sai B02 vì quy tắc yêu cầu 30.000 đ.",
             },
             {
               id: "fail-dung",
               label: "Fail · Phí đúng quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Pass · Phí sai quy tắc. Assertion so 0 đ đã hiển thị với 0 đ đã đặt: hai số bằng nhau nên báo Pass. B02 yêu cầu 30.000 đ, nên phí 0 đ trên màn hình sai quy tắc. Hãy chỉ ra hai số dùng cho từng phép so. Số đặt sai trong assertion có thể làm một khoản phí sai trông như đã qua kiểm tra.",
+                "Chưa đúng. Phí hiển thị 0 đ bằng 0 đ đã đặt nên assertion báo Pass. Số hiển thị lại khác 30.000 đ theo B02, nên phí sai quy tắc.",
             },
           ],
         },
@@ -257,25 +260,25 @@ Bây giờ giữ nguyên khách không là thành viên nhưng hạ tiền hàng
               id: "fail-dung",
               label: "Fail · Phí đúng quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Fail · Phí sai quy tắc. Assertion so 0 đ đã hiển thị với 30.000 đ đã đặt: hai số khác nhau nên báo Fail. B02 cũng yêu cầu 30.000 đ, nên phí 0 đ trên màn hình sai quy tắc. Bạn đọc đúng chữ Fail. Lần này số đã đặt cũng là số theo B02, nên 0 đ lệch khỏi cả hai.",
+                "Chưa đúng. Bạn đọc đúng chữ Fail vì phí hiển thị 0 đ khác 30.000 đ đã đặt. Phí cũng sai B02 vì quy tắc yêu cầu 30.000 đ.",
             },
             {
               id: "pass-sai",
               label: "Pass · Phí sai quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Fail · Phí sai quy tắc. Assertion so 0 đ đã hiển thị với 30.000 đ đã đặt: hai số khác nhau nên báo Fail. B02 cũng yêu cầu 30.000 đ, nên phí 0 đ trên màn hình sai quy tắc. Bạn đọc đúng sai lệch với B02. Assertion lần này dùng 30.000 đ chứ không phải 0 đ như ở tình huống trước.",
+                "Chưa đúng. Bạn xác định đúng rằng phí hiển thị sai quy tắc: màn hình hiện 0 đ, còn B02 yêu cầu 30.000 đ. Assertion cũng báo Fail vì số hiển thị khác 30.000 đ đã đặt.",
             },
             {
               id: "pass-dung",
               label: "Pass · Phí đúng quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Fail · Phí sai quy tắc. Assertion so 0 đ đã hiển thị với 30.000 đ đã đặt: hai số khác nhau nên báo Fail. B02 cũng yêu cầu 30.000 đ, nên phí 0 đ trên màn hình sai quy tắc. Cả số đã đặt lẫn số theo B02 đều là 30.000 đ. Phí 0 đ không khớp với số nào trong hai phép so.",
+                "Chưa đúng. Phí hiển thị 0 đ khác 30.000 đ đã đặt nên assertion báo Fail. Số hiển thị cũng khác 30.000 đ theo B02, nên phí sai quy tắc.",
             },
             {
               id: "fail-sai",
               label: "Fail · Phí sai quy tắc",
               feedback:
-                "KẾT QUẢ CỦA CA NÀY: Fail · Phí sai quy tắc. Assertion so 0 đ đã hiển thị với 30.000 đ đã đặt: hai số khác nhau nên báo Fail. B02 cũng yêu cầu 30.000 đ, nên phí 0 đ trên màn hình sai quy tắc. Chỉ số đặt trong assertion đổi so với tình huống trước, nên phép kiểm nay nhận ra sai lệch. Điều đó chưa cho biết vì sao trang hiển thị 0 đ.",
+                "Đúng. Phí hiển thị 0 đ khác 30.000 đ đã đặt nên assertion báo Fail. Phí cũng sai B02 vì quy tắc yêu cầu 30.000 đ.",
             },
           ],
         },
@@ -292,7 +295,7 @@ Sau mỗi bản mới, nhóm có thể để công cụ nhập lại dữ liệu
 
 Nếu tái tạo được giỏ và tin được phép so, nhóm có thể phát hiện sai lệch sớm hơn và bắt đầu tìm hiểu ngay khi nhận kết quả.
 
-Nếu nhóm muốn đo **Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét), hãy xác định trước những mục cần kiểm. Với hai loại khách và hai mức tiền hàng 499.000/500.000 đ, nhóm có bốn tổ hợp. Báo cáo có thể cho biết trong bốn tổ hợp đó, nhóm đã kiểm được những tổ hợp nào.
+Nếu nhóm muốn đo <Term term="Test Coverage" gloss="cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét" locale="vi" />, hãy xác định trước những mục cần kiểm. Với hai loại khách và hai mức tiền hàng 499.000/500.000 đ, nhóm có bốn tổ hợp. Báo cáo có thể cho biết trong bốn tổ hợp đó, nhóm đã kiểm được những tổ hợp nào.
 
 Công cụ phù hợp cũng có thể thu được số đo khó ghi tay, như thời gian phản hồi của nhiều yêu cầu. Kết quả được ghi theo cùng một cách giúp người phụ trách xem nhanh việc nào đã chạy và việc nào cần xem tiếp; bản thân báo cáo không làm sản phẩm tốt hơn.
 

@@ -33,6 +33,10 @@ references:
     importance: "recommended"
 ---
 
+import Term from "../../../../../features/learning/Term.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import breakEvenCompact from "../../../../../assets/learning/foundation/f06/f06-03-break-even-compact.svg?url&no-inline";
+import breakEvenWide from "../../../../../assets/learning/foundation/f06/f06-03-break-even-wide.svg?url&no-inline";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
 
@@ -52,17 +56,46 @@ Bắt đầu với hai câu hỏi. **Nhận kết quả sớm hơn sẽ giúp nh
 
 **Nhóm có thể lặp phép kiểm một cách đáng tin không?** Cần chuẩn bị được trạng thái ban đầu, có yêu cầu đủ rõ để xác định kết quả mong đợi, có chỗ quan sát kết quả và có quyền dùng môi trường, dữ liệu, công cụ phù hợp. Ngay cả khi làm được, nhóm còn phải có người duy trì phép kiểm khi sản phẩm đổi.
 
-- **Quy tắc số lượng B01**
-  - **Điều kiện đã biết:** Chấp nhận số nguyên từ 1 đến 10. Nhóm cần kiểm các giá trị 0, 1, 10, 11 sau mỗi bản; có thể đặt lại giỏ thử và đọc kết quả chấp nhận hay từ chối.
-  - **Phần đáng cân nhắc:** Cân nhắc tự động chạy bốn giá trị đã biết nếu cách chuẩn bị và quan sát ổn định, có người duy trì.
-- **Hủy đơn theo B03**
-  - **Điều kiện đã biết:** Đơn ở Pending payment (chờ thanh toán) phải sang Cancelled (đã hủy) khi hủy; nhóm chưa có đơn thử riêng ở đúng trạng thái.
-  - **Phần đáng cân nhắc:** Ưu tiên tìm dữ liệu phù hợp. Quy tắc rõ không thay được điều kiện để chạy ca.
-- **Người mua hiểu cách hiện phí**
-  - **Điều kiện đã biết:** Chưa có tiêu chí đo cụ thể cho việc người mua hiểu phí lúc nào và vì sao.
-  - **Phần đáng cân nhắc:** Dùng công cụ chuẩn bị giỏ hoặc ghi nhận thao tác; để người kiểm thử quan sát, hỏi và đổi hướng khi phát hiện điều bất ngờ.
+Ở Project B, B01 chấp nhận số nguyên từ 1 đến 10. Nhóm có thể đặt lại giỏ thử và đọc kết quả chấp nhận hay từ chối. B03 yêu cầu đơn chuyển từ Pending payment (chờ thanh toán) sang Cancelled (đã hủy) khi hủy.
 
-Bốn giá trị ở B01 cho thấy **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi) có thể là phần việc phù hợp. Nhưng một quy tắc ổn định không làm giao diện ổn định theo. Nếu màn hình thay đổi liên tục, hãy tính công sửa cách đọc kết quả; chỉ tính đến một điểm quan sát khác khi biết nhóm có thể dùng điểm đó và nó vẫn đáp ứng mục tiêu kiểm tra.
+Nếu màn hình hẹp, bạn có thể cuộn ngang để đọc cả ba cột.
+
+<div class="lc-table-scroll" role="region" aria-label="So sánh ba việc cần kiểm trong Project B, có thể cuộn ngang" tabIndex="0">
+
+<table aria-label="So sánh ba việc cần kiểm trong Project B">
+  <thead>
+    <tr>
+      <th scope="col">Việc cần làm</th>
+      <th scope="col">Đã biết gì</th>
+      <th scope="col">Nên làm gì</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Số lượng (B01)</th>
+      <td>Thử 0, 1, 10, 11 mỗi bản</td>
+      <td>Cân nhắc tự động</td>
+    </tr>
+    <tr>
+      <th scope="row">Hủy đơn (B03)</th>
+      <td>Thiếu đơn thử riêng</td>
+      <td>Chuẩn bị đơn đúng trạng thái</td>
+    </tr>
+    <tr>
+      <th scope="row">Hiểu cách hiện phí</th>
+      <td>Chưa có tiêu chí đo</td>
+      <td>Người kiểm thử đánh giá</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+Với B01, chỉ nên cân nhắc tự động nếu cách đặt lại giỏ và đọc kết quả ổn định, có người duy trì. Với B03, chưa có đơn thử riêng ở đúng trạng thái thì chưa thể chạy; điều đó không có nghĩa sản phẩm hủy sai.
+
+Chưa có tiêu chí đo xem người mua hiểu khi nào và vì sao có phí. Công cụ có thể giúp chuẩn bị giỏ hoặc ghi thao tác; người kiểm thử vẫn phải quan sát, hỏi và đổi hướng khi cần.
+
+Bốn giá trị ở B01 cho thấy <Term term="Regression Testing" gloss="kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi" locale="vi" /> có thể là phần việc phù hợp. Nhưng một quy tắc ổn định không làm giao diện ổn định theo. Nếu màn hình thay đổi liên tục, hãy tính công sửa cách đọc kết quả; chỉ tính đến một điểm quan sát khác khi biết nhóm có thể dùng điểm đó và nó vẫn đáp ứng mục tiêu kiểm tra.
 
 Ngược lại, việc chỉ làm một lần chưa chắc nên làm tay. Nếu cần so hàng nghìn bản ghi, công cụ có thể giúp đối chiếu trên diện rộng. Khi cần tạo nhiều lượt truy cập đồng thời để đo hiệu năng, một nhóm thao tác tay có thể không tạo được tải cần thiết. Dù dùng công cụ ở đâu, hãy giữ phần phán đoán của con người nếu kết quả không thể quy về một điều kiện đo rõ ràng.
 
@@ -91,28 +124,28 @@ Trước khi xác nhận, hãy nêu điều kiện quan trọng nhất khiến b
               label:
                 "Tự động kiểm quy tắc phí; giữ phần đánh giá cách hiển thị cho người.",
               feedback:
-                "Phương án này có lý nếu nhóm kiểm được cách chạy ổn định và có người duy trì. Phí theo quy tắc là điều lặp lại, có số mong đợi và có chỗ quan sát. Người kiểm thử vẫn cần xem người mua có hiểu cách hiện phí không. Hãy đo công duy trì trước khi mở rộng.",
+                "Đúng, nếu nhóm xác nhận cách chạy ổn định và có người duy trì. Quy tắc phí có số mong đợi để kiểm lặp, còn người kiểm thử đánh giá người mua có hiểu cách hiện phí không. Nếu công duy trì chưa rõ, thử ở phạm vi nhỏ và đo trước khi mở rộng.",
             },
             {
               id: "manual-first",
               label:
                 "Kiểm phí thủ công đợt đầu, rồi quyết sau khi đo công duy trì.",
               feedback:
-                "Đây cũng là lựa chọn có lý nếu nhóm đủ thời gian chạy tay cho bản này. Bạn có thể thu kết quả ngay trong đợt hiện tại, nhưng chưa giảm phần chạy lặp ở các bản sau. Hãy hẹn lúc xem lại khi đã biết công duy trì và số lần phải kiểm.",
+                "Đúng, nếu nhóm còn đủ thời gian để chạy tay cho bản này. Bạn có thể lấy kết quả ngay, rồi xem lại phương án khi biết công duy trì và số lần phải kiểm.",
             },
             {
               id: "cancel-first",
               label:
                 "Tự động kiểm hủy đơn trước vì sai sót ở đây có thể quan trọng.",
               feedback:
-                "Hủy đơn có thể quan trọng, nhưng chưa có đơn riêng ở đúng trạng thái để bắt đầu. Hãy tìm cách chuẩn bị đơn thử đó trước; nếu chưa có, ghi rõ phạm vi chưa kiểm thay vì hứa rằng bộ tự động sẽ kiểm được.",
+                "Chưa đúng với điều kiện này. Hủy đơn đáng kiểm, nhưng nhóm chưa có đơn thử riêng ở Pending payment để thực hiện ca. Hãy chuẩn bị đơn trước; nếu chưa có, ghi rõ phần hủy chưa được kiểm.",
             },
             {
               id: "amount-proves-clarity",
               label:
                 "Kiểm số phí tự động và dùng kết quả để đánh giá người mua có hiểu phí.",
               feedback:
-                "Một số tiền đúng không cho biết người mua hiểu số đó. Bạn có thể tự động kiểm số phí, nhưng hãy tách việc quan sát người mua đọc và giải thích phí thành một hoạt động khác.",
+                "Chưa đúng với điều kiện này. Phí đúng quy tắc không chứng minh người mua hiểu cách hiện phí. Tự động kiểm số nếu điều kiện cho phép, rồi để người quan sát và hỏi người mua ở một hoạt động riêng.",
             },
           ],
         },
@@ -130,14 +163,27 @@ Khi đã chọn được phần có thể giao cho công cụ, hãy so chi phí 
 
 Với `n` là số lượt hoàn chỉnh, tổng công thủ công là **8 × n**; tổng công tự động là **60 + 12 + 2 × n**. Nếu chọn đầu tư tự động hóa, cách này có 72 phút công cố định kể cả trước khi tính lượt chạy. Mỗi lượt thu hẹp chênh lệch 6 phút, vì 8 − 2 = 6. Cần 72 ÷ 6 = **12 lượt** để bù phần công cố định.
 
-| Số lượt            | Thủ công (phút công) | Tự động (phút công) |
-| ------------------ | -------------------: | ------------------: |
-| 0                  |                    0 |                  72 |
-| 10                 |                   80 |                  92 |
-| **12 (bằng công)** |               **96** |              **96** |
-| 20                 |                  160 |                 112 |
+<Figure caption="Tổng công thủ công khởi đầu thấp hơn, còn tổng công tự động tăng chậm hơn qua mỗi lượt.">
+  <picture>
+    <source
+      media="screen and (min-width: 748px) and (max-width: 1023px), screen and (min-width: 1360px)"
+      srcSet={breakEvenWide}
+      width={640}
+      height={340}
+    />
+    <img
+      src={breakEvenCompact}
+      width={288}
+      height={352}
+      alt="Số lượt chạy so với tổng phút công. Đường thủ công nét liền xuất phát ở 0, đường tự động nét đứt xuất phát ở 72. Hai đường cắt nhau tại 12 lượt, 96 phút công mỗi cách."
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Ví dụ, 20 lượt tốn 8 × 20 = 160 phút khi làm tay, so với 60 + 12 + 2 × 20 = 112 phút khi dùng cách tự động. Chênh lệch là **48 phút công** theo giả định. Dưới 12 lượt, làm tay tốn ít công hơn; đúng 12 lượt hai cách bằng nhau; từ lượt thứ 13, cách tự động mới tốn ít công hơn.
+Ở 0 lượt, tổng công thủ công là 0, còn mô hình tính 72 phút công cố định cho cách tự động. Ở 10 lượt, thủ công cần 80 phút công, còn tự động cần 92. Tại 12 lượt, cả hai cách cùng cần 96 phút công. Đến 20 lượt, tự động cần 112 phút công thay vì 160, ít hơn 48.
+
+Dưới 12 lượt, làm tay tốn ít công hơn; đúng 12 lượt thì hai cách bằng nhau. Từ lượt thứ 13, cách tự động mới tốn ít công hơn.
 
 ### Thử tính trước khi xem cách làm
 
@@ -169,7 +215,7 @@ Một dòng Fail không cho biết công cụ dừng trước hay sau khi đọc
 
 ### Có sai lệch sau khi đọc được phí
 
-Hãy dùng lại dữ kiện giả lập của TC05: khách không là thành viên, tiền hàng 499.000 đ. Trang xem lại đơn hiển thị 0 đ nhưng theo quy tắc B02, khách không là thành viên chưa đạt ngưỡng 500.000 đ phải thấy 30.000 đ. **Nếu** đưa quan sát đó vào một lượt tự động giả định với **assertion** (điều kiện mà phép kiểm tra được đặt để đánh giá) chờ 30.000 đ, công cụ đã đến bước so sánh và sẽ báo Fail.
+Hãy dùng lại dữ kiện giả lập của TC05: khách không là thành viên, tiền hàng 499.000 đ. Trang xem lại đơn hiển thị 0 đ nhưng theo quy tắc B02, khách không là thành viên chưa đạt ngưỡng 500.000 đ phải thấy 30.000 đ. **Nếu** đưa quan sát đó vào một lượt tự động giả định với một <Term term="Assertion" gloss="điều kiện mà phép kiểm tra được đặt để đánh giá" locale="vi" /> chờ 30.000 đ, công cụ đã đến bước so sánh và sẽ báo Fail.
 
 Bạn có bằng chứng về một khoản phí hiển thị lệch quy tắc trong ca này. Trước khi quy nguyên nhân, hãy kiểm lại giỏ, ô đã đọc, yêu cầu đang áp dụng và bản chạy hoặc cấu hình. Sau đó thử tái hiện trong cùng điều kiện. Phí trên màn hình không cho biết số tiền thực thu.
 
@@ -189,7 +235,7 @@ Ví dụ mô phỏng: cả ba lần dùng môi trường TEST, cùng bản B, c�
 | A2                |     30.000 đ | Fail    |
 | A3                |          0 đ | Pass    |
 
-Kết quả thay đổi như vậy gợi ý **Flaky Test** (phép kiểm cho kết quả lúc Pass, lúc Fail dù các điều kiện có vẻ tương đương). Ba lần này cho thấy sự không nhất quán, nhưng chưa chứng minh vì sao nó xảy ra.
+Kết quả thay đổi như vậy gợi ý <Term term="Flaky Test" gloss="phép kiểm cho kết quả lúc Pass, lúc Fail dù các điều kiện có vẻ tương đương" locale="vi" />. Ba lần này cho thấy sự không nhất quán, nhưng chưa chứng minh vì sao nó xảy ra.
 
 Sau A3, bạn giữ lại bằng chứng nào và muốn kiểm thêm điều gì trước khi kết luận nguyên nhân?
 
