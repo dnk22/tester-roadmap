@@ -1,14 +1,24 @@
-# F07 — Practical Testing Workflow & Tools — Proposal v0.1
+# F07 — Practical Testing Workflow & Tools — Proposal v0.2
 
-**DRAFT FOR PO / CLAUDE REVIEW — 2026-12-31 ICT.** PO requested recording the discussed design on Git for additional review before final approval. This is not approved final curriculum, a task admission, component/engineering approval, assignment to Mít, implementation, publication or deployment authority. No change to the execution queue. Revise and obtain explicit PO decision before admission.
+**DRAFT FOR FINAL PO REVIEW — 2027-01-01 ICT.** Based on PO/Claude review of v0.1 (`b88d9ae1`) and PO confirmation of the proposed Project C sample application (“Có, bổ sung project C”). This revision records the reviewed design direction, not task admission, a worker launch, implementation, merge or publication authority. Final blueprint approval and separate admission remain explicit.
 
-## 1. Position and intended outcome
+## 1. Position, approach and tools
 
-Foundation 7 of 7, a TesterLab applied extension (not a seventh ISTQB CTFL chapter). Intended learner: beginning Manual Tester with Newbie and F01–F06 knowledge or equivalent; no access gate. Apply previously learned concepts to one coherent small testing assignment from requirements to evidence-informed handoff. Do not repeat full lessons on EP/BVA, static review, test planning, defect definitions, confirmation/regression or automation. Teach when to apply them, how work artifacts relate, and what evidence supports a decision.
+Foundation 7 of 7, TesterLab's applied extension (not an additional ISTQB CTFL chapter). Learners with Newbie and F01–F06 knowledge carry out one coherent small testing assignment, from requirements to evidence-informed handoff. No hard access gate. The goal is **doing testing work and producing usable artifacts**, not learning another catalog of concepts or memorizing vendor interfaces.
 
-Reference anchors: existing approved [Foundation roadmap](../foundational-knowledge.md), [F01](f01-fundamentals-of-testing.md)–[F06](f06-test-tools-automation-fundamentals.md), ISTQB CTFL v4.0.1 Chapters 1–6 as antecedent knowledge; F07 outcomes are TesterLab applied outcomes, not additional official CTFL learning objectives or accreditation. CP would verify official vendor documentation and rights/version when selecting specific examples and optional tool instructions. No current product-feature/API or copied proprietary course claim.
+Use the [Foundation roadmap](../foundational-knowledge.md), F01–F06 and CTFL v4.0.1 Chapters 1–6 as antecedent knowledge. Revisit EP/BVA, planning, status, metrics, defect lifecycle, confirmation/regression and automation only as needed to perform a task. Later Web/API/Mobile/DB/Automation/Management/QE domains own deeper technical skills. CP verifies current official tool instructions and rights/version before authoring; no copied proprietary training or UI clones.
 
-Teach transferable work artifacts and operations, not one vendor-specific course or a visual clone of another software UI. Representative Jira (story/task/bug), Confluence (requirements), TestRail or equivalent (cases/suites/runs), spreadsheet tools (cases/data/traceability), browser DevTools Console/Network, Postman (basic request/response), screenshot/screen recording and basic logs. Actual hands-on should be safe and accessible without mandatory external accounts, paid licenses, real credentials or user data; tool screenshots/links are illustrative or optional and must be appropriately sourced, identified and accessible. Prefer original neutral synthetic project views and downloadable/printable or existing inline equivalents; no exact proprietary interfaces. Real external tooling is optional in an authorized local/sample environment only; simulations must be honestly labeled and must not claim actual HTTP traffic, browser DevTools capture, a real bug, or proficiency in a product unless demonstrated. Awareness only: DB clients, mobile diagnostics, Git/GitHub, CI/CD, automation, performance/security tools, AI-assisted testing (verify output and avoid sensitive input); no separate catalog or AI lesson, no exhaustive list, no advanced installation, code, API/SQL/ADB, automation framework, security testing or organization-level management.
+| Tool | Learning requirement | Purpose / accessible alternative |
+| --- | --- | --- |
+| Spreadsheet | Required hands-on | One downloadable workbook; Excel, Google Sheets or no-account local LibreOffice Calc/equivalent. |
+| Browser DevTools | Required hands-on | Open Network/Console, read actual local/same-origin fixture request, record evidence. Provide keyboard/desktop guidance and a readable fallback for constrained devices; distinguish fallback interpretation from actual operation. |
+| Screenshot | Required hands-on | Capture the observed symptom and necessary context; OS-native capture or equivalent. |
+| Jira / Confluence | Optional guided product operation | Locate story/AC, create/link issue, status; equivalent requirement/issue register in workbook. |
+| TestRail or equivalent | Optional guided product operation | Organize suite, cases, run, results; workbook equivalent. |
+| Postman | Optional guided product operation | One safe read-only request to the authorized public static fixture, read response; browser Network equivalent, no secret or account needed for core learning. |
+| Screen recording / basic logs | Optional, when meaningful | Show how evidence helps; use short capture/notes rather than unsupported investigation. |
+
+Optional vendor instructions must be actionable, with prerequisites, operation and expected observation, not merely a logo/name. No external accounts, paid license, personal/production data, real registration, external integration or mandatory install beyond access to a browser and a supported spreadsheet option. Hands-on requirements are learning activities, **not new progress/completion gates**. Mobile/no-DevTools users can learn from the equivalent supplied evidence; do not claim they operated DevTools. Clearly distinguish actual browser observation, deterministic simulated business outcomes and read-only examples. Do not promise a vendor product is currently free without verification.
 
 ## 2. Ordered lesson tree (proposed)
 
@@ -23,139 +33,126 @@ Overview and Module Review use existing constructs. Proposed module identity fou
 | F07.05 | Defect Workflow & Retesting | Báo cáo lỗi và kiểm tra bản sửa | defect-workflow-retesting |
 | F07.06 | Testing Handoff & Reporting | Tổng hợp và bàn giao kết quả kiểm thử | testing-handoff-reporting |
 
-## 3. Applied objective map
+## 3. One artifact chain
 
-| Applied outcome | Lesson | Proposed verifiable output / prerequisite |
+Use one editable, downloadable workbook with stable sheet/row IDs and accessible readable equivalents. Worked examples illustrate the structure; learners fill their own rows before feedback. Do not prefill learner answers. A new learner can resume with a clearly labeled sample predecessor if needed; using it is not proof they completed the preceding operation. Do not require upload, server persistence, synchronization or a new grading engine.
+
+| Outcome / owner | Actual learner output | Consumed next |
 | --- | --- | --- |
-| F07-O1 Interpret story/AC, locate related information, clarification and scope | .01 | Clarified story/requirement baseline; F01/F03/N08 |
-| F07-O2 Organize cases, preconditions, data, traceability and readiness | .02 | Case/suite/data and requirement links; F04/F05 |
-| F07-O3 Execute or interpret bounded synthetic tests, record actuals and provenance/status | .03 | Test Run record, reasoned Pass/Fail/Blocked/Not Run; F01/F05/N09 |
-| F07-O4 Select, interpret and sanitize relevant UI/technical evidence | .04 | Evidence with correlation and bounded conclusion; N04/N09/F05/F06 |
-| F07-O5 Report/link a reproducible defect; verify changed build and choose confirmation/regression | .05 | Bug report and separate retest records; F02/F05 |
-| F07-O6 Summarize scope, results, limits, open issues, residual risk and next actions | .06 | Test summary/handoff; F05 and .01–.05 |
+| F07-O1 / .01 | Requirement & Clarification Log: story, revision, question, answer, confirmed AC IDs | .02 |
+| F07-O2 / .02 | Test Cases & Data: case ID, AC links, prerequisites, inputs, steps, expected; fixture readiness | .03 |
+| F07-O3 / .03 | Test Run: run/build/case/version, actual, status/reason, context | .04/.05/.06 |
+| F07-O4 / .04 | Evidence Log: evidence ID, run/case/build/time, screenshot or network observation, limits, redaction | .05/.06 |
+| F07-O5 / .05 | Bug Report and separate confirmation/regression Run: reproducible steps, expected/actual, evidence IDs, new build and disposition | .06 |
+| F07-O6 / .06 | Test Summary/Handoff: scope, build-specific counts, open/blocked/unrun, risk, recommendation and owner | Project Lab |
 
-Cross-cutting: use fit-for-purpose tools; trace requirement→case→data/run/build→observed result/evidence→defect→retest→handoff. Distinguish simulated and real records, observed vs inferred, evidence vs decision. Transfer checks must be distinct from worked answers. No new official K-level claim. See per-lesson outcomes below.
+Trace requirement → case/data → run/build → observation/evidence → defect/retest → handoff. Assess the chain and the actual artifacts, not just recognition questions. Preserve Summary/PDF as independently intelligible knowledge, examples and procedure. Provide separate answer-hidden transfer checks (not Lab answers).
 
-## 4. Proposed shared teaching project C — Course Registration
+## 4. Project C — Course Registration sample application
 
-An original synthetic registration feature for a course, not a real site, authentication flow or actual TestLab service. Story C-ST01: learner wants to register for a course with valid contact and eligibility data and consent. All values are dummy and no account, payment, personal data, real email delivery or real network call is required. Clarify requirements before execution; the proposed final baseline below is an example of stakeholder-approved clarified rules, not assumed from a vague original story. CP may author original ambiguity and the recorded clarification, but must keep final teaching model consistent.
+One original synthetic course-registration demo with two distinct training modes (worked teaching and independent Lab), each with Build A and Build B. Learners can actually interact with the form, observe the displayed result and repeat cases; not just read prewritten results. Use lightweight static HTML/CSS/JS (or existing equivalent static asset delivery), bounded deterministic toy behavior. No shared component/Practice Engine, database, account, login, real email delivery, external API, product registration, tracking, arbitrary code execution or hosted writes. Keep accessible labels and keyboard/touch operation; explicit mode/build, fixture ID and reset. Never present this as a real production application or evidence of backend correctness.
 
-| ID | Clarified acceptance rule (synthetic) |
+Story C-ST01: register for a course using valid dummy contact, age and consent. First show the original ambiguity, then a clearly recorded stakeholder clarification and revision.
+
+| ID | Confirmed toy rule |
 | --- | --- |
-| C01 | Email uses the toy restricted format: nonempty lowercase ASCII letter/digit local part plus exactly @example.test; this is a deliberately simplified exercise rule, not a universal email validation standard. |
-| C02 | Email must not equal an existing email in the specified seeded registration fixture. Each run starts with its stated independent fixture; no unexpected mutations from earlier examples. |
-| C03 | Age is an integer from 18 through 60 inclusive. |
-| C04 | Consent must be checked (true). |
-| C05 | Accept if all C01–C04 hold; display a success result, otherwise reject with relevant feedback. No account creation, password, real integrations, provider or unstated business rules. |
+| C01 | Nonempty lowercase ASCII letter/digit local part and exactly @example.test (not universal email validation). |
+| C02 | Reject email equal to an existing entry in the specified seeded fixture. |
+| C03 | Integer age 18 through 60 inclusive. |
+| C04 | Consent must be true. |
+| C05 | Accept only if all C01–C04 hold; otherwise show relevant feedback. |
 
-Candidate UI/API evidence model (confirm during CP): simulated POST /api/registrations with JSON containing synthetic email, age, acceptedTerms. If showing sample response, use a documented toy contract: 201 success, 422 input validation (e.g. INVALID_AGE), 409 duplicate email. These are exercise decisions, not rules for all APIs. One invalid field per worked case; no implicit error precedence when multiple invalid inputs. No real endpoint, browser capture or server behavior claimed. If optional real DevTools/Postman demo is designed on an approved local or public sample, keep it separately labeled and never substitute a simulated request for real observed network activity.
+Independent fixture per case/reset; baseline `learner01@example.test`, age 30, consent true; existing seed `existing@example.test` in the worked fixture. Lab uses a distinct fixture identifier and email set. Do not accumulate registrations across independent runs. Single invalid condition in worked cases; no assumed multiple-error precedence. Teaching Build A incorrectly rejects otherwise-valid age 60, Build B corrects it. Lab has a different fault class (see instructor-only design in §7), not an age-boundary repeat. Learner-facing Lab setup must not reveal defect location, answer, expected report or hidden seed solution before attempt; seed availability and confirmed requirements must still be sufficient to derive expected behavior. Exhibit actual outcomes only when run.
 
-Two synthetic builds: C-BUILD-A incorrectly rejects otherwise valid age 60 (not 18–59), C-BUILD-B corrects that defect. All other stated modeled cases follow clarified rules; don't infer root cause or safety of untested behavior. Explicit build IDs are fictitious. Use one valid baseline nonduplicate email learner01@example.test, age 30, consent true; reset independent data between runs. In teaching examples, a fixture can intentionally be unavailable or a test intentionally unexecuted; state why, not infer a product defect.
+### Worked snapshot (synthetic reference, not evidence of actual runtime)
 
-### Worked case/run snapshot (proposed data, not observed runtime acceptance evidence)
-
-Each case inherits the valid baseline except stated change; expected result derives from the rules, not from output. Results below are synthetic observed records for Build A only. Independent inputs and reset apply.
-
-| Case | Requirement(s) / input change | Expected | Build A record |
+| Case | Input change | Expected | Build A reference |
 | --- | --- | --- | --- |
-| C-TC01 | C01–C05, baseline | accepted | Pass |
-| C-TC02 | C03, age 17 | reject | Pass |
-| C-TC03 | C03, age 18 | accepted | Pass |
-| C-TC04 | C03, age 60 | accepted | Fail: rejected, INVALID_AGE in illustrative evidence |
-| C-TC05 | C03, age 61 | reject | Pass |
-| C-TC06 | C01, learner01example.test | reject | Pass |
-| C-TC07 | C02, known duplicate seed unavailable | reject with duplicate fixture | Blocked before execution, no actual result |
-| C-TC08 | C04, consent false | reject | Not Run (time constraint) |
+| C-TC01 | Baseline valid | Accept | Pass |
+| C-TC02 | Age 17 | Reject | Pass |
+| C-TC03 | Age 18 | Accept | Pass |
+| C-TC04 | Age 60 | Accept | Fail: rejected |
+| C-TC05 | Age 61 | Reject | Pass |
+| C-TC06 | Invalid email format | Reject | Pass |
+| C-TC07 | Duplicate fixture unavailable for this run | Reject if known duplicate | Blocked, no actual |
+| C-TC08 | Consent false | Reject | Not Run (time limit) |
 
-Test Summary: 8 planned, 6 actually executed (5 Pass, 1 Fail), 1 Blocked before execution, 1 Not Run. Executed/planned 6/8=75%; pass among executed 5/6≈83.3%, pass/planned 5/8=62.5%, distinct denominators not coverage/product quality. Use explicit conventions; no universal status metric policy. Defect C-BUG01 links C-TC04/C03, exact Build A, dummy fixture, steps, expected and observed, evidence, limits; a single observation or synthetic HTTP 422 is not confirmed root cause. Later on Build B, C-TC04 confirmation Pass when observed in the model; C-TC03/C-TC05 selected regression Pass (illustrative separate run). Retain original Build A record; do not overwrite or add Build B execution to Build A counts. Remaining blocked/unrun cases and untested scope matter. Tester communicates evidence and next action; authorized decision maker owns release.
+6/8 executed = 75%; 5/6 passed among executed ≈83.3%; 5/8 passed among planned = 62.5%. Show the rationale and distinct denominator briefly, not a second F05 metrics lesson. Actual learner runs may differ: report their evidence, not forced template totals. C-BUG01 connects C-TC04/C03 and build A, no root cause inferred. Build B confirmation C-TC04 and selected regression C-TC03/05; keep separate run IDs and original history. Unavailable/unrun scope remains visible.
 
-Use separate unfamiliar fixtures/projects for reserved transfer checks and QP. For independent Project Lab attempt, do not expose the seeded defect or expected learner artifact before action: select a reviewed variant or distinct inputs in the same registration family (e.g. another eligible boundary with explicitly different exercise data) and preserve stated rules; teaching example can be fully explained without giving away lab solution. Avoid fake scoring or invented observed behavior.
+### Actual DevTools operation
 
-## 5. Per-lesson briefs (review draft)
+On a served demo, supply a sanitized local/same-origin static JSON fixture and make a genuine read-only GET to load it; display actual resource URL/path, method, status and response in Network. CP verifies actual HTTP/network behavior, cache/reload conditions and accessible reproducible instructions. Offline/local file mode can demonstrate the form but cannot claim a real HTTP request. A registration POST example, 201/422/409 or Console sample may illustrate a stated toy contract separately, expressly **simulated**, never claimed as actual registration traffic or proof of backend fault. Correlate the actual capture with its true operation and label its limits. No third-party endpoint, secret, token, actual registration API or unauthorized network call. Keep case/build/fixture IDs available to correlate UI observations independently of the fixture GET.
 
-Shared prerequisites above. Each lesson explains necessary tool operation at tester depth, practices on synthetic artifacts, and retains independently intelligible Summary/PDF. Reserved checks below are representative; CP should author complete new scenarios/keys, independently verified and hidden until attempt. Required semantic forms marked explicitly; no fixed image/component quotas.
+## 5. Six lesson briefs
+
+Each lesson: concise prerequisite recap, demonstrated operation, learner performs a meaningful task on Project C, produces the named workbook artifact, compares against actionable feedback, and attempts a different transfer check. Explain in a sentence or two where appropriate; immediately distinguish correct, not yet correct or justified alternative, without revealing keys early. Use existing components/native tables/figures; verify actual contracts and readable print/mobile equivalents. No forced visual quota or custom engine.
 
 ### F07.01 — Project Workspace & Requirements
 
-- Outcomes: (O1a) locate story, AC and associated artifacts and identify scope/revision; (O1b) detect ambiguity, ask actionable clarification and record answered requirement before execution; (O1c) distinguish story/task/bug and when to link them. Newbie N07/N08, F01/F03.
-- Content: project board/doc/artifact organization, owner/source/revision, example vague story vs clarified C01–C05, requirements collaboration. Representative Jira/Confluence operations/find information; no exact UI cloning, product account or mandatory product tutorial.
-- Misconceptions: story title suffices; tester guesses missing business rule; bug vs unclarified requirement; sibling task confirms deployment.
-- Representation/action: neutral project workspace snapshot with related story/document/revision links, actual short AC excerpt and clarified response. Reuse existing ArtifactInspector where its contract supports selecting evidence and feedback, validate actual source; no default new component. Learner independently flags missing threshold/duplicate/consent question before reading clarification.
-- Transfer check: unrelated appointment booking story with unspecified booking cutoff and missing revision link; identify missing information, formulate precise question, name source/linked task and when no execution should be claimed. Expected evidence: specific unknown and what confirmation changes, not an invented answer.
+- Do: locate story, revision and linked AC; record clarification before execution; distinguish story/task/bug. Demonstrate Jira/Confluence workflow or neutral equivalent, then update Requirement & Clarification Log.
+- Visualize: relationship between story, clarification, approved AC and work item; original workspace/doc view with accessible link relationships.
+- Misconception: story title proves scope, ambiguity is automatically a defect, sibling task proves deployment.
+- Transfer: appointment booking with unclear cutoff and missing revision; write precise question and identify source/owner before claiming execution.
 
 ### F07.02 — Test Case & Test Data Management
 
-- Outcomes: (O2a) prepare test suite, individual cases, preconditions/input/steps and expected result from clarified requirements; (O2b) link cases to requirement and identify uncovered items; (O2c) distinguish case definition from run/results and data readiness. Uses F04 rather than teaching technique definitions again.
-- Content: test-case/table structure, suite and Test Run, data isolation/fixtures, baseline/version, traceability; representative TestRail/spreadsheet operations; no integration, backend or full tool training.
-- Required visual: readable requirement-to-case many-to-many mapping (not implied universal one-to-one), plus concise authentic-style case register and missing-item example. Use local figure/table or existing components, accessible equivalent. Learner prepares a bounded case/data and identifies a missing link/condition with feedback.
-- Transfer check: document upload feature with two explicit validation rules, cases covering only one; construct one missing precondition/test case/expected and link to requirement, identify missing data readiness. Do not count links as full technique coverage.
+- Do: create case rows in spreadsheet, add expected outcome from clarified AC, link requirements, identify missing condition and data/fixture readiness. Demonstrate TestRail suite/case/run distinction as optional equivalent; reuse F04 techniques rather than reteach definitions.
+- Visualize: many-to-many AC → cases → independent data/fixture, case definition vs per-run result. Readable example register.
+- Misconception: one requirement equals one case, links prove complete coverage, expected result can be copied from actual.
+- Transfer: document upload with two explicit rules but only one tested; write missing precondition, inputs, steps, expected and link.
 
 ### F07.03 — Test Execution
 
-- Outcomes: (O3a) check correct build/environment, fixture, case version and preconditions before executing or recording; (O3b) distinguish Pass/Fail/Blocked/Not Run from actual observed vs missing evidence; (O3c) maintain run/result records and reasons without overwriting prior build evidence.
-- Content: create run from cases, observe exact steps/result, use different run IDs and build provenance, separate actual execution from planned cases and withheld/unavailable behavior, capture notes. No automatic bug inference.
-- Required representation/action: realistic test run table of §4 with case, expected, actual observation (or explicit absent), state/reason, build and evidence link; status words not color alone. Learner records a state given independently supplied observations; existing ScenarioChoice/ArtifactInspector if adequate, explicit correct/incorrect/conditional feedback after action, no shared component change assumed.
-- Transfer check: unrelated file export run where observed mismatch, correctly observed output, fixture unavailable, and unstarted case are four distinct situations. Assign status with rationale; explain what cannot be inferred and what is needed to reproduce.
+- Do: open worked Build A, verify fixture/build/case version, execute selected cases and enter actual results/status/reason into Run sheet; record absent actual for blocked/unrun. Preserve version and run IDs.
+- Visualize: same case record linked to one actual run/build; distinguish observed mismatch, blocked before execution and not started. Show §4 reference table with accessible labels.
+- Misconception: failed setup is product Fail, planned case equals executed, new run overwrites old.
+- Transfer: separate export run with four actual/absent situations; record status and reason, name missing evidence. 
 
 ### F07.04 — Technical Evidence Collection
 
-- Outcomes: (O4a) choose evidence suited to observed UI behavior (screenshot/video, Console/Network/request-response/log) and tie to run/build/time or request ID as applicable; (O4b) interpret basic sanitized request/response and status/data without inferring unproven root cause; (O4c) redact credentials, cookies, tokens and personal/sensitive data while retaining necessary evidence. Prerequisites N04/N09, F05/F06.
-- Content: representative DevTools Console/Network and Postman request familiarity, basic HTTP method/path/status/JSON and correlation, relevant logs, optional authorized local/sample tool operation with no mandatory accounts or calls. No advanced Web/API/SQL/security investigation. Distinguish sample/illustrative data from real capture.
-- Required visual/action: paired neutral UI symptom→related synthetic request/response→bounded conclusion/evidence link, genuine relationship visual not screenshots alone. E.g. C-TC04 valid age 60 observed rejection/422 INVALID_AGE; no root cause claim. Evidence selection/redaction action with relevant vs irrelevant fields; actual ArtifactInspector/current contract first. A sample synthetic Console log is not proof of backend fault.
-- Transfer check: unrelated document export UI fails, correlated request shows permitted sample status/error and fake sensitive token field; choose relevant evidence, identify redaction and missing evidence, explain observed failure vs possible cause vs next investigation. No unauthorized calls.
+- Do: reproduce a bounded symptom, capture screenshot, open Network/Console, reload served fixture, inspect actual GET method/path/status/response and write Evidence Log with correlation and limits; redact synthetic sensitive fields if present. Optional Postman read-only equivalent; not a full API tutorial.
+- Visualize: symptom → appropriate UI/technical evidence → bounded conclusion. Separate actual fixture GET from illustrative registration response.
+- Misconception: HTTP error proves root cause, screenshot alone establishes all context, simulated request equals capture.
+- Transfer: unfamiliar export symptom, correlated sanitized example and fake secret field; choose relevant evidence, redact, state observation and next investigation.
 
 ### F07.05 — Defect Workflow & Retesting
 
-- Outcomes: (O5a) prepare linked, actionable report with precise reproduction/outcome and sanitized evidence; (O5b) distinguish developer resolution claim from actual correction evidence, verify build and perform confirmation plus selected regression; (O5c) recommend close/reopen or report remaining uncertainty according to stated workflow. Uses F02/F05, does not reteach entire lifecycle.
-- Content: C-BUG01 linked to C-TC04; note severity/priority context without automatic authority; build A/B comparison, preserve original records, test fix and neighboring checks, explain not performed/blocked. Tool-representative issue links/transitions.
-- Required representation/action: actual directional defect workflow with decision after retest, unresolved loop and confirmation/regression separation; state labels are illustrative, permissions conditional. Compare before/after evidence separately, learner writes/selects report fields and choose next action. Reuse existing ScenarioChoice/ArtifactInspector or supported authoring pattern, no Jira clone.
-- Transfer check: unrelated seat reservation defect and developer says fixed, new build not yet identified; select next step, specify confirmation and one justified regression, distinguish close/reopen criterion and original evidence. Include no forced cause/severity.
+- Do: write linked Bug Report for observed C-TC04; distinguish reproduction, severity context and evidence from speculation. Switch to Build B, perform confirmation and relevant regression, preserve both runs; recommend close/reopen/uncertain. Optional guided Jira issue creation/linking/transition with workbook equivalent.
+- Visualize: defect → reported fix → independent retest choice → close/reopen/remaining uncertainty, with distinct before/after run IDs.
+- Misconception: developer “Fixed” is test PASS; all failures prove a bug; confirmation alone proves no regression.
+- Transfer: seat reservation defect reported fixed with unknown build; specify prerequisite, confirmation case, justified regression and disposition criteria.
 
 ### F07.06 — Testing Handoff & Reporting
 
-- Outcomes: (O6a) aggregate explicitly scoped outcomes with denominators and distinguish run records/coverage; (O6b) communicate defect/blocked/unrun cases, residual risk and next action clearly; (O6c) recognize decision authority and uncertainty, avoid broad release conclusion. Uses F05, not repeat general metrics lesson.
-- Content: actual §4 sample report and separate Build B retests, test summary with scope/build/targets, executed/planned/pass denominators and limitations, audience-specific handoff to BA/Dev/Lead/PO. Broader awareness tools briefly in context across lessons, not a new vendor-list chapter.
-- Required representation/action: visible status counts/dashboard with labels, same-base proportional chart and accessible data table; link conclusions to specific cases/build and evidence. Learner produces short handoff from a separate snapshot before feedback, not just read a dashboard. No new dashboard component required.
-- Transfer check: unrelated 10 planned, 6 Pass, 1 Fail, 1 Blocked before execution, 2 Not Run; executed 7/10, 6/7 among executed, explain untested work and next action with role-aware release caveat. Hide numbers/answer until attempt if used in learner assessment.
+- Do: aggregate actual workbook Run records by build; produce concise Summary using evidence/defect links, denominator, open/blocked/unrun and residual risk, next action and responsible role. Use sample data if previous artifacts absent, label it.
+- Visualize: traceable status counts/chart and readable data table, distinct Build A vs B; show which conclusions evidence supports.
+- Misconception: high pass rate means release-ready, combine builds into one denominator, tester alone owns release.
+- Transfer: unfamiliar 10 planned, 6 Pass, 1 Fail, 1 Blocked, 2 Not Run; construct handoff with 7/10 executed and 6/7 passed among executed, scope and next action.
 
-## 6. Proposed presentation and capability decisions (review)
+## 6. Presentation and delivery constraints
 
-| Candidate | Proposed choice |
-| --- | --- |
-| ArtifactInspector | Reuse current contract for documents and evidence in .01/.04 as appropriate; verify actual fit. |
-| Traceability graph and workspace/run table | Required semantic relationships in .02/.03; native table/local Figure/current components preferred, readable print/mobile. |
-| Request/Response Viewer | Consider existing structured artifact display/inspector first; no new viewer by default. Must teach UI symptom→evidence→bounded conclusion. |
-| Defect lifecycle | Actual decision geometry and unresolved loop as local Figure, .05. |
-| ScenarioChoice | Reuse suitable actions; feedback immediately says correct/not correct or conditionally suitable, short rationale; preserve legitimate alternatives; no generic correctness schema change. |
-| Summary dashboard | Native chart/table/accessible equivalents, .06; no new standalone dashboard. |
-| Foundation Project Lab / Testing Workspace | Sole priority capability-gap investigation for standalone practice, see §7; no implementation permission. |
+Prioritize usable worksheet tables and artifact relationships over repeated ScenarioChoice questions. Reuse ArtifactInspector or existing structured displays only if suitable; native diagrams, accessible data tables and clear decision geometry for mapping, evidence and defect workflow. CP-R08 applies to genuine shared capability gaps; no component quota, custom lesson CSS or new shared implementation implied by this draft. Provide actual downloadable editable workbook template with sheet/column definitions, dummy data allowed only for worked reference, separate blank Lab template or copyable CSV/text fallback, and readable instructions and worked feedback/PDF. Verify file opens, links and cross-sheet IDs, browser/mobile, keyboard, theme and relevant no-JS equivalent; UI interactions cannot operate without JS, and alternative static evidence must be honestly labeled.
 
-CP would actively inspect current registry/contracts and propose meaning-preserving reuse or a justified gap, follow CP-R08 and approval before any new shared/engine work. No forced component count, per-lesson custom CSS, external account, runtime or engine expansion. Use accurate diagrams (wide/compact as necessary), visible semantic values/units, meaningful prior prediction/action, explicit feedback, concise language/consistent terms, mobile/touch/keyboard/theme/locale and print/no-JS equivalents under current rules. F06 learnings: avoid ambiguous grading language, overlong feedback, answer-cued distractors, split core maps, unnecessary nested lists and hover-only required knowledge. Use official tool visuals only when verified and lawful; original neutral interfaces for simulated tasks.
+## 7. Foundation Project Lab — phase 1
 
-## 7. Foundation Project Lab — independent Practice proposal (not admitted)
+One independent capstone, not six isolated quizzes: learner opens the distinct Lab fixture and completes an artifact chain using blank workbook/template and a separately revealed self-assessment guide. Use same Project C family and confirmed C01–C05, separate seed/data from teaching and transfer checks. **Instructor-only design:** Lab Build A accepts a duplicate existing email despite C02; Build B rejects it correctly. Other stated cases conform to rules. Both variants have meaningful independent valid and invalid cases. Do not publish defect as part of learner's first-attempt instructions, do not use age boundary as principal fault, and do not reuse F05 registration-defect answer. No need to conceal browser source from a determined inspector; no claim of enforced blind security.
 
-Strong proposal: one integrated standalone capstone (a learning outcome request, not approved new engine) rather than duplicate isolated activities. F07 lesson actions prepare individual skills; lab requires assembling artifacts using an independently designed variant and fresh evidence before model answers. PP-01 should assess fit and learning value; if no existing capability covers the workflow, bring an explicit scoped capability proposal for PO review before implementation. Do not silently reduce integrated skill to quiz-only or promise a lab not delivered. No mandatory tracked completion gate for Foundation.
+Learner works from story and clarification, creates cases and fixtures, runs first build, records actuals/evidence, writes reproducible Bug Report, confirms and chooses regression on new build, writes handoff. Supply sufficient data, build controls and time/scope for a genuine attempt; feedback after attempt via separate answer material, with worked examples and alternative justified cases. Manual self-assessment (not automated scored result, not completion gate):
 
-Actual current source on review baseline: `website/src/content/practices/n01-system-observation.json`, `f05-registration-defect-report.json`; `registration-report@1` supports bounded alias/age simulation and separate self-assessed Bug Report; its current model has no full requirements→cases→multi-run evidence→defect→new build→summary workflow. Other actual contracts must be checked again at future admission. Reuse existing lifecycle, artifact types and code only when semantically suitable; do not repurpose unrelated engines via unsupported config.
+| Criterion | Points | Evidence |
+| --- | ---: | --- |
+| Clarified requirements | 10 | Precise question, confirmation and correct revision/AC |
+| Cases and data | 20 | Derived expected outcomes, AC links, sufficient positive/negative data, reset/preconditions |
+| Execution | 20 | Separate builds/runs, accurate actual/status/reasons |
+| Evidence | 15 | Reproducible correlation, capture/redaction, bounded conclusion |
+| Bug Report | 15 | Clear title, steps, actual/expected, build/data and evidence links |
+| Confirmation/regression | 10 | Appropriate distinct reruns, preserved original, justified selection |
+| Handoff | 10 | Accurate scoped totals, limitations, open issue/risk and next action |
 
-Proposed bounded project-lab flow and outputs:
-1. Read story / requirements and identify needed clarification; reflect actual confirmed baseline.
-2. Construct Test Cases/Test Data (bounded forms or supported artifact contracts); identify preconditions and coverage links.
-3. Execute independent synthetic scenario on first build (or explicitly labeled evidence-based simulation), record actual and expected separately, statuses/reasons/evidence; learner chooses rather than prefilled answer.
-4. Create reproducible linked Bug Report with sanitized evidence. No root cause guess or fabricated score.
-5. Review synthetic new build and choose confirmation + relevant regression; keep distinct build records.
-6. Produce Test Summary Report including scope, results/denominators, remaining risk and next action; compare against transparent self-assessment/rubric.
+Provide observable partial-credit criteria per row, exact fixture expectations and sample artifacts only in feedback. PP-01/02 verifies applied fit and supported representation; deliver this phase as downloadable/self-assessed Lab with ordinary existing linked learning/Practice representation where supported, not a promise of persisted artifacts. No new engine, schema, account, generic workspace, upload, AI grading or server session. Integrated reusable Testing Workspace is deferred; if later considered, scope and approve separately, no technical blueprint or gap investigation required to deliver phase 1.
 
-Expected artifacts: test case(s), execution record, bug report, confirmation/regression record, concise summary. Assess observable completeness and correctness separately from self-assessment; prefer existing supported self-assessment/feedback where free-form judgment cannot be automatically verified. No AI grading, universal form builder, mandatory user account or external system, real credentials/data, actual server sandbox, paid tool, project management clone, arbitrary API/SQL/code or new database schema. Practice optional for lesson/module completion. Persist artifacts/progress only through authorized existing Guest/Account contracts with exact supported schema; avoid promising unsupported artifact types (e.g. Test Run or Summary as persisted independent types); if existing NOTE/TEST_CASE/BUG_REPORT or local export cannot preserve required learner output, identify gap with actual contract and ask for separate approval. Proposed reusable component scope, reset semantics/retained artifacts, versioned config, initial state and deterministic simulation, keyboard/mobile/accessibility, assessment method, authorized registration/tests/preview fixture, persistence and validation need explicit design review. Real network/hosted mutation not part of lab.
+## 8. Acceptance and next decision
 
-Important open decision: integrated workspace may need one isolated reviewable component capability task, or a supported no-new-engine alternative using existing practice plus traceable offline/inline artifacts. Compare pedagogical equivalence, implementation effort and actual learning outcomes, not arbitrary practice count. Separate authority if new capability is necessary; no work on it from this draft.
+QP maps all six outcomes with new independent scenarios, not vendor trivia or repeated Lab keys. Validate actual fixture behavior in both modes/builds: expected/actual for valid, format, duplicate, boundary and consent inputs; reset/isolation, distinct seed/build and genuinely observed read-only GET, no external writes. Inspect learner task flow and artifact chain from blank template through handoff, independent answer-hidden lab/quiz checks, rubric, accessible/static alternatives and intact standalone Summary/PDF. Confirm optional vendor operations and no-account core access; test actual mobile/desktop with honest limitations (desktop DevTools requirement, not claim all mobile browsers expose it). Retain applicable CP/QP/PP, QL, MP, ER, CI and independent review under current policy. No F06 reopen, no new progress gate, no publication or admission from this document.
 
-## 8. Quiz, Summary and assessment direction
-
-QP consumes verified CP knowledge, original independent scenarios not merely recalling teaching sample or vendor labels. Cover six applied outcomes with reasoning, artifact interpretation, provenance, status, arithmetic and appropriate next tasks, not only definitions. No fixed question quota. Preserve existing Quiz/completion/Practice contracts. Summary/PDF should be independently understandable, include compact model requirements, concrete artifact examples/evidence/value mapping, numerical/status assumptions and limitations; no JS required, not a literal copy of interactive page. No answer leakage before relevant independent attempt; practice feedback may be self-assessed explicitly and not misrepresented as scored or real testing.
-
-## 9. Boundaries, acceptance and open review decisions
-
-F07 owns the introductory integrated workflow, not deeper Test Analysis & Design, Execution & Defect Management, Functional Testing, Web/API/Mobile/DB, Test Automation, professional management, QE/AI or Tool Catalog. Review whether six lessons sufficient, overall density and missing role/team handoff; exact safe mock rules/status/case snapshot; real vs simulated tool familiarity; accessibility, no-account usable alternative; lab meaningful independent work vs copying worked answers; scoped actual capability and artifact contracts (risk/persistence/assessment); cross-module overlap and final Foundation readiness. Verify all six applied outcomes and model facts, original transfer tasks, actual educational and technical render/feedback/print/Quiz/Practice evidence on candidate, no synthetic evidence presented as real. Standard existing CP/QP/PP, QL/MP/ER and independent review/CI on future approved task; no new pilot hold or waiver implied. No F06 reopen or publication action.
-
-**Next:** Claude and PO review this draft. Revise according to decisions, then explicitly approve the blueprint/version and any special capability scope. No Mít task/admission, no implementation or auto-merge at this stage.
+**Next:** final PO approval of this v0.2 and separate task admission; Mít not assigned by this draft.

@@ -19,4 +19,4 @@ Outcome: learner explains basic computer/OS components, reads simple resource/fi
 
 ## Post-publication Lesson refinement
 
-[PO-approved N01 Learning Experience Refinement v1.0](n01-learning-experience-refinement.md) specifies the scoped presentation/language refinement; original objectives and knowledge remain unchanged. Execution authorization and lifecycle are separate in the task index.
+[PO-approved N01 Learning Experience Refinement v1.0](https://github.com/dnk22/tester-roadmap/blob/46d9cde5504d45c35087f1bb3ca293bad1e24846/curriculum/newbie/n01/n01-learning-experience-refinement.md) specifies the scoped presentation/language refinement; original objectives and knowledge remain unchanged. Execution authorization and lifecycle are separate in the task index.
