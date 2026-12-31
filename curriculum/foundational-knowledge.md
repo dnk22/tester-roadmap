@@ -73,6 +73,8 @@ Outcome: derive test conditions and cases, select an appropriate technique, just
 Outcome: prioritize tests by risk, produce a basic plan/report, document a reproducible issue, explain residual risk and limits of coverage. Advanced strategy/organizational management deferred.
 
 ### F06 — Test Tools & Automation Fundamentals
+
+[Detailed F06 Module Blueprint v1.0](foundation/f06-test-tools-automation-fundamentals.md) — **APPROVED DESIGN — 2026-12-31 ICT**. Three lessons, both CTFL v4.0.1 Chapter 6 objectives (one K2, one K1), applied automation decision/interpretation, shared Project B, conditional Assertion Simulator gap priority and explicit F07/Automation boundaries. Execution authority and state are recorded separately in the task index.
 - Categories of testing tools, purposes and selection criteria; benefits and risks of automation; awareness of static, design, execution, coverage, nonfunctional, DevOps and collaboration tools.
 - Distinguish reusable testing skill from a specific vendor/product; no requirement to master all tools, buy a license or write automated tests.
 Outcome: choose a suitable type of tool and explain when automation is helpful or inappropriate.
@@ -114,5 +116,6 @@ The current [learning design standards](../docs/content-production/learning-desi
 - [F03 — Static Testing](foundation/f03-static-testing.md)
 - [F04 — Test Analysis & Design Fundamentals](foundation/f04-test-analysis-design.md)
 - [F05 — Managing Test Activities](foundation/f05-managing-test-activities.md)
+- [F06 — Test Tools & Automation Fundamentals](foundation/f06-test-tools-automation-fundamentals.md)
 
-The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F03–F05 have approved detailed designs; F05 is not admitted, and F06–F07 remain module-level scope pending separate detailed design approval. Actual F03/F04 execution and publication state belongs to the task index, not these historical design approvals.
+The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F03–F06 have approved detailed designs; F07 remains module-level scope pending separate detailed design approval. Actual module execution and publication state belongs to the task index, not historical design approvals.
