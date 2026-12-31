@@ -26,6 +26,11 @@ references:
     importance: "recommended"
 ---
 
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import statusCompact from "../../../../../assets/learning/foundation/f05/test-monitoring-control/test-status-compact.svg?url&no-inline";
+import statusWide from "../../../../../assets/learning/foundation/f05/test-monitoring-control/test-status-wide.svg?url&no-inline";
+import monitoringLoopCompact from "../../../../../assets/learning/foundation/f05/test-monitoring-control/monitoring-control-loop-compact.svg?url&no-inline";
+import monitoringLoopWide from "../../../../../assets/learning/foundation/f05/test-monitoring-control/monitoring-control-loop-wide.svg?url&no-inline";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
 Nhóm dự định chạy mười ca kiểm thử đặt hàng. Đến lúc xem kết quả, sáu ca đạt, nhưng một ca cần đơn riêng để kiểm hủy vẫn chưa có dữ liệu. Số ca đạt không nói được bạn nên làm gì tiếp. Trước hết, cần biết ca nào đã thực sự chạy và vì sao những ca còn lại chưa có kết quả.
@@ -45,28 +50,36 @@ Nhóm dự định chạy mười ca kiểm thử đặt hàng. Đến lúc xem 
 
 ## Mười ca đã lên kế hoạch, bao nhiêu ca đã chạy?
 
-Đây là **bảng tình trạng giả lập tại một thời điểm** của Project B, một cửa hàng minh họa. Mỗi **Test Case** (ca kiểm thử) có đúng một trạng thái trong bảng. Ở đây, nhóm tính một ca là “đã chạy” khi hoàn thành lượt kiểm và có kết quả Pass hoặc Fail.
+**Ảnh chụp kết quả giả lập của buổi kiểm khác — 10 ca.** Ví dụ này dùng lại các ca của Project B, cửa hàng giả lập, để đọc và xử lý tình trạng kiểm thử. Nó không phải kết quả của bài lập lịch 80 phút chưa thực thi. Bài lập lịch chọn ca trong ngân sách và yêu cầu TC05–TC08; buổi giả lập ở đây dùng TC04, TC05, TC09 làm các ca bắt buộc khi xét điều kiện hoàn tất. Mốc 80 phút không phải ngân sách hay thời gian đã dùng của buổi này.
 
-| Trạng thái                                       |  Số ca |
-| ------------------------------------------------ | -----: |
-| **Pass**: Đạt                                    |      6 |
-| **Fail**: Không đạt                              |      1 |
-| **Blocked**: Bị chặn trước khi chạy              |      1 |
-| **Not Run**: Chưa chạy, ghi riêng với ca bị chặn |      2 |
-| **Tổng theo kế hoạch**                           | **10** |
+Mỗi **Test Case** (ca kiểm thử) có một trạng thái. Nhóm chỉ tính là **đã chạy** khi ca có kết quả Pass hoặc Fail. Nếu dùng bảng từ công cụ hoặc nhóm khác, hãy kiểm tra quy ước: Blocked cũng có thể chỉ ca bị chặn giữa chừng. Ở đây, TC09 bị chặn **trước khi chạy** vì thiếu đơn riêng còn Chờ thanh toán; hai ca Not Run là TC08 và TC10.
 
-Bảy ca đã chạy gồm cả ca đạt lẫn ca không đạt. Ca TC09 cần một đơn riêng còn Chờ thanh toán để kiểm hủy. Do thiếu đơn đó, TC09 bị chặn trước khi chạy; chưa có kết quả để nói sản phẩm xử lý hủy đúng hay sai. Hai ca Not Run là TC08 và TC10.
+<Figure caption="Ca bị chặn trước khi chạy không thuộc nhóm đã chạy.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={statusWide}
+      width={640}
+      height={254}
+    />
+    <img
+      src={statusCompact}
+      width={288}
+      height={317}
+      alt="Mười ca theo kế hoạch: 6 Pass và 1 Fail thuộc 7 ca đã chạy (7/10 = 70%). Một ca Blocked trước khi chạy (1/10 = 10%) và 2 ca Not Run (2/10 = 20%) thuộc 3 ca chưa thực hiện. Trong 7 ca đã chạy, 6 ca đạt (6/7 ≈ 85,7%)."
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-Nhóm khác hoặc công cụ khác có thể ghi cả ca bị chặn giữa chừng là Blocked. Khi đọc số liệu của họ, hãy xem ca ấy đã bắt đầu chưa và họ đang đếm theo quy ước nào.
-
-### Cùng một bảng, bốn câu hỏi
+### Cùng mười ca, bốn câu hỏi
 
 - **Đã chạy bao nhiêu trong kế hoạch?** (6 đạt + 1 không đạt) / 10 ca đã lên kế hoạch = **7/10 = 70%**. Không phải 80%: ca bị chặn trước khi bắt đầu có trạng thái, nhưng không thuộc nhóm đã chạy.
 - **Trong các ca đã chạy, bao nhiêu ca đạt?** **Pass Rate** (tỷ lệ đạt) theo quy ước ở đây là 6 ca đạt / 7 ca có Pass hoặc Fail = **6/7 ≈ 85,7%**.
 - **Bao nhiêu ca bị chặn trước khi chạy?** 1 ca Blocked / 10 ca theo kế hoạch = **1/10 = 10%**.
 - **Bao nhiêu ca nằm ở Not Run?** 2 ca Not Run / 10 ca theo kế hoạch = **2/10 = 20%**.
 
-Hai tỷ lệ đầu không trả lời cùng một câu hỏi. Nếu có mười ca theo kế hoạch và chưa ca nào có Pass hay Fail, tỷ lệ đã chạy là 0/10 = 0%. Lúc ấy chưa tính được tỷ lệ đạt vì mẫu số bằng 0. Một tỷ lệ đạt cao cũng không nói được những phần chưa chạy có hoạt động đúng, nhóm đã kiểm đủ hay có thể phát hành. Bảng tại một thời điểm không cho thấy diễn biến nhanh hay chậm dần.
+Hai tỷ lệ đầu không trả lời cùng một câu hỏi. Gộp Blocked trước khi chạy và Not Run thì có 3/10 ca chưa thực hiện. Nếu có mười ca theo kế hoạch và chưa ca nào có Pass hay Fail, tỷ lệ đã chạy là 0/10 = 0%. Lúc ấy chưa tính được tỷ lệ đạt vì mẫu số bằng 0. Một tỷ lệ đạt cao cũng không nói được những phần chưa chạy có hoạt động đúng, nhóm đã kiểm đủ hay có thể phát hành. Bảng tại một thời điểm không cho thấy diễn biến nhanh hay chậm dần.
 
 ### Tự tính trên một bảng khác
 
@@ -107,7 +120,7 @@ Cả tám ca đều đã được ghi trạng thái, nhưng chỉ năm ca có k�
 | Đã kiểm được những gì theo một tiêu chí?      | Số mục khác nhau đã được kiểm trên tổng số mục của tiêu chí đã chọn.                                          |
 | Công việc đã tốn bao nhiêu chi phí?           | Chi phí kiểm thử được ghi nhận, so với ngân sách nếu có.                                                      |
 
-Mười ca Project B có **126 phút công chạy ca dự kiến**. Con số **80 phút** là ngân sách của bài chọn ca trước khi chạy, không phải số thời gian đã dùng hay ngân sách thực tế của bảng kết quả. Không có thời gian thực tế trong bảng để tính chậm bao nhiêu phút. Tương tự, TC10 chưa chạy trong thiết lập tham chiếu nên chưa có số đo để so với ngưỡng hiện phí không quá 2 giây của B05.
+Tổng công chạy dự kiến của mười ca là **126 phút**, không phải thời gian quan sát được. Ví dụ này không có thời gian thực tế để tính nhanh hay chậm hơn dự kiến. TC10 cũng chưa chạy nên chưa có số đo để so với ngưỡng hiện phí không quá 2 giây trong thiết lập tham chiếu của B05.
 
 ### Số ca đã chạy khác độ bao phủ của từng quy tắc
 
@@ -120,21 +133,36 @@ TC05 không đạt, nhưng vẫn tính vào độ bao phủ B02 vì nhóm đã k
 
 ## Từ điều quan sát đến việc cần đổi
 
-- **Test Monitoring** (theo dõi kiểm thử): Kết quả khác kế hoạch ở đâu? Đã đủ điều kiện bắt đầu hay hoàn tất phần việc đang xét chưa?
-- **Test Control** (kiểm soát kiểm thử): Từ thông tin đó, nhóm cần thay đổi lịch, thứ tự hay điều kiện làm việc thế nào?
+**Test Monitoring** (theo dõi kiểm thử) giúp nhóm thu thập kết quả và so với kế hoạch để biết điều gì khác dự kiến. **Test Control** (kiểm soát kiểm thử) dùng thông tin đó để đổi lịch, thứ tự ca hoặc điều kiện làm việc. Ghi “TC09 bị chặn” là theo dõi; xác nhận ai sẽ chuẩn bị đơn rồi thống nhất lịch mới là kiểm soát.
 
-Theo dõi giúp nhóm phát hiện chỗ lệch; kiểm soát là thống nhất điều chỉnh để xử lý chỗ lệch ấy. Sau khi điều chỉnh, nhóm theo dõi lại xem điều kiện đã thay đổi và có kết quả mới chưa. Một dòng “ca bị chặn” trong bảng là thông tin theo dõi, không phải cách gỡ vướng.
+<Figure caption="Đổi cách làm rồi theo dõi lại để biết việc điều chỉnh có tác dụng không.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={monitoringLoopWide}
+      width={640}
+      height={245}
+    />
+    <img
+      src={monitoringLoopCompact}
+      width={288}
+      height={372}
+      alt="Vòng theo dõi và điều chỉnh: 1. Monitoring thu thập kết quả và so với kế hoạch; 2. Control chọn việc, người phụ trách và điều kiện thực hiện; 3. Kiểm tra lại sau điều chỉnh; 4. Cập nhật tình trạng bằng bằng chứng mới rồi tiếp tục theo dõi."
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-### Thiếu đơn kiểm hủy thì đổi cách làm thế nào?
+Sau khi chọn việc, chốt ai làm và khi nào đủ điều kiện thực hiện. Kiểm tra lại rồi dùng bằng chứng mới để cập nhật tình trạng và tiếp tục theo dõi.
 
-Project B dự kiến có đơn riêng còn Chờ thanh toán trước giờ bắt đầu buổi kiểm. Đến thời điểm ghi kết quả, đơn chưa có nên TC09 vẫn Blocked. Cùng lúc, TC05 hiện phí 0 đồng thay vì 30.000 đồng với giỏ không phải thành viên, tiền hàng 499.000 đồng. Nhóm có một vướng mắc về dữ liệu và một kết quả không đạt thuộc rủi ro sai phí. Hai việc cần cách xử lý khác nhau.
+### Một ca thiếu dữ liệu, một ca có kết quả sai
 
-- **Đơn cho TC09:** Hỏi người chuẩn bị dữ liệu khi nào có đơn riêng còn Chờ thanh toán, báo người phụ trách buổi kiểm để thống nhất đổi lịch, và xác nhận lại đơn trước khi chạy. Không lấy đơn của TC07 đã thanh toán để thay.
-- **Việc có thể làm trong lúc chờ:** TC08 dùng lại đơn TC07 để kiểm nhận hàng. Chỉ cân nhắc đưa TC08 lên nếu đơn đó còn truy cập được, được xác nhận đang Đã thanh toán và thứ tự ưu tiên đã thống nhất cho phép. Nếu thiếu điều kiện, ghi phần phụ thuộc chưa sẵn sàng.
-- **Kết quả TC05:** Chuyển bằng chứng cho nhóm xem xét lỗi. Khi có đúng bản sửa, làm **Confirmation Testing** (kiểm thử để xác nhận lỗi đã được sửa) cho TC05. Sau đó chọn **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi) cho các trường hợp lân cận có thể bị ảnh hưởng. Chưa có bản sửa thì chưa có kết quả xác nhận.
-- **TC10 và phần chưa đánh giá:** Chỉ đo thời gian hiện phí khi có thiết lập tham chiếu. Ghi rõ TC08, TC09 và TC10 chưa có kết quả ở thời điểm đang xét, cùng điều chưa biết về nhận hàng, hủy và tốc độ hiện phí.
+| Theo dõi: điều đã biết                                                                             | Kiểm soát: việc nên thống nhất                                                                                                            | Kiểm tra lại trước khi cập nhật                                                                                                    |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **TC09 · Blocked:** Thiếu đơn riêng còn Chờ thanh toán; chưa biết hệ thống xử lý hủy ra sao.       | Người phụ trách dữ liệu chuẩn bị đúng đơn; người phụ trách buổi kiểm thống nhất lịch chạy mới. Không dùng đơn TC07 đã thanh toán để thay. | Tester xác nhận đúng đơn và trạng thái rồi mới chạy TC09; cập nhật theo kết quả thực sự nhận được.                                 |
+| **TC05 · Fail:** Giỏ không phải thành viên, tiền hàng 499.000 đồng hiện phí 0 thay vì 30.000 đồng. | Tester chuyển bằng chứng để nhóm xem xét lỗi và người phát triển xử lý phần sửa nếu được chọn.                                            | Chỉ khi có đúng bản chứa phần sửa và đủ điều kiện mới kiểm lại TC05 để xác nhận. Chọn hồi quy cho các hành vi có thể bị ảnh hưởng. |
 
-Sau khi đổi lịch, kiểm tra dữ liệu hoặc bản sửa có thực sự đến chưa, rồi cập nhật theo kết quả mới. Tester báo phần chưa kiểm và rủi ro còn lại theo điều kiện đã chốt. Người có quyền quyết định mới cân nhắc phát hành; tỷ lệ đạt không thay được quyết định đó.
+Trong lúc chờ đơn cho TC09, chỉ cân nhắc đưa TC08 lên nếu đơn TC07 còn truy cập được, đúng trạng thái Đã thanh toán và thứ tự ưu tiên đã thống nhất cho phép. TC08 và TC10 vẫn chưa có kết quả tại thời điểm trong ví dụ. Khi báo tình hình, nêu rõ phần nhận hàng, hủy và tốc độ hiện phí chưa được đánh giá; người có thẩm quyền quyết định phát hành, không phải tỷ lệ đạt.
 
 ### Tự đề xuất điều chỉnh cho Luyện tập 8
 

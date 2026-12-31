@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="317" viewBox="0 0 288 317" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Mười ca kiểm thử theo kế hoạch</title>
+<desc id="desc">Ảnh chụp kết quả giả lập của một buổi kiểm khác, gồm 10 ca theo kế hoạch: 6 Pass (đạt), 1 Fail (không đạt), 1 Blocked (bị chặn trước khi chạy) và 2 Not Run (chưa chạy, không tính ca Blocked). Đã chạy 7/10 = 70%; 6/7 ca đã chạy đạt, khoảng 85,7%. Bị chặn 1/10 = 10%; Not Run 2/10 = 20%. Mỗi ô trên dải là một ca.</desc>
+<style>
+svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230;--muted:#424f60;--line:#596a7c;--calm:#f0f4f8;--go:#deeee8;--go-line:#3d6c61;--warn:#fff0d6;--warn-line:#805519;--stop:#fbe8e5;--stop-line:#964c43;--peak:#fae9dc;--middle:#e8eff5;--base:#dbe8ef}
+@media(prefers-color-scheme:dark){svg{--paper:#171f2c;--ink:#f7f8fa;--muted:#d1dae5;--line:#aebcce;--calm:#273646;--go:#234338;--go-line:#9cc6b7;--warn:#473a26;--warn-line:#e6c283;--stop:#4d3034;--stop-line:#f1b1a8;--peak:#5a3931;--middle:#354758;--base:#294555}}
+@media print{svg{--paper:#fff;--ink:#111;--muted:#292929;--line:#484848;--calm:#f4f4f4;--go:#eaeaea;--go-line:#404040;--warn:#f8f8f8;--warn-line:#4c4c4c;--stop:#dedede;--stop-line:#4a4a4a;--peak:#fff;--middle:#eee;--base:#ddd}}
+.paper{fill:var(--paper);stroke:var(--line);stroke-opacity:.45}
+.ink{fill:var(--ink)}.muted{fill:var(--muted)}
+.calm{fill:var(--calm);stroke:var(--line)}
+.go{fill:var(--go);stroke:var(--go-line)}
+.warn{fill:var(--warn);stroke:var(--warn-line)}
+.stop{fill:var(--stop);stroke:var(--stop-line)}
+.peak{fill:var(--peak)}.middle{fill:var(--middle)}.base{fill:var(--base)}
+.wire{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.head{fill:var(--line)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path class="head" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="paper" x="0.5" y="0.5" width="287" height="316" rx="12"/>
+<text class="ink" x="14" y="27" font-size="17" font-weight="700">10 ca theo kế hoạch</text>
+<text class="muted" x="14" y="46" font-size="13.5">Mỗi ô = 1 ca</text>
+<rect class="go" x="14" y="57" width="24" height="27" rx="4" data-unit="1" data-status="P"/>
+<text class="ink" x="26.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">P</text>
+<rect class="go" x="40" y="57" width="24" height="27" rx="4" data-unit="2" data-status="P"/>
+<text class="ink" x="52.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">P</text>
+<rect class="go" x="66" y="57" width="24" height="27" rx="4" data-unit="3" data-status="P"/>
+<text class="ink" x="78.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">P</text>
+<rect class="go" x="92" y="57" width="24" height="27" rx="4" data-unit="4" data-status="P"/>
+<text class="ink" x="104.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">P</text>
+<rect class="go" x="118" y="57" width="24" height="27" rx="4" data-unit="5" data-status="P"/>
+<text class="ink" x="130.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">P</text>
+<rect class="go" x="144" y="57" width="24" height="27" rx="4" data-unit="6" data-status="P"/>
+<text class="ink" x="156.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">P</text>
+<rect class="stop" x="170" y="57" width="24" height="27" rx="4" data-unit="7" data-status="F"/>
+<text class="ink" x="182.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">F</text>
+<rect class="warn" x="196" y="57" width="24" height="27" rx="4" data-unit="8" data-status="B"/>
+<text class="ink" x="208.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">B</text>
+<rect class="calm" x="222" y="57" width="24" height="27" rx="4" data-unit="9" data-status="N"/>
+<text class="ink" x="234.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">N</text>
+<rect class="calm" x="248" y="57" width="24" height="27" rx="4" data-unit="10" data-status="N"/>
+<text class="ink" x="260.0" y="74.5" font-size="13" font-weight="700" text-anchor="middle">N</text>
+<path class="wire" d="M14 89 v5 h180 v-5 M196 89 v5 h76 v-5"/>
+<rect class="go" x="14" y="104" width="260" height="75" rx="9"/>
+<text class="ink" x="25" y="124" font-size="15" font-weight="700">Đã chạy: 7/10 = 70%</text>
+<text class="ink" x="25" y="146" font-size="14">P · 6 Pass (đạt): 6/7 ≈ 85,7%</text>
+<text class="ink" x="25" y="165" font-size="14">F · 1 Fail (không đạt)</text>
+<rect class="calm" x="14" y="190" width="260" height="112" rx="9"/>
+<text class="ink" x="25" y="211" font-size="15" font-weight="700">Chưa thực hiện: 3/10</text>
+<text class="ink" x="25" y="233" font-size="14">B · 1 Blocked: 1/10 = 10%</text>
+<text class="muted" x="25" y="251" font-size="13.5">Bị chặn trước khi chạy.</text>
+<text class="ink" x="25" y="272" font-size="14">N · 2 Not Run: 2/10 = 20%</text>
+<text class="muted" x="25" y="290" font-size="13.5">Chưa chạy, không tính Blocked.</text>
+</svg>

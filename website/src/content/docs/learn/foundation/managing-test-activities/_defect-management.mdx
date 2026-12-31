@@ -26,6 +26,9 @@ references:
     importance: "recommended"
 ---
 
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import lifecycleCompact from "../../../../../assets/learning/foundation/f05/defect-management/defect-lifecycle-compact.svg?url&no-inline";
+import lifecycleWide from "../../../../../assets/learning/foundation/f05/defect-management/defect-lifecycle-wide.svg?url&no-inline";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
 Bạn thấy phí giao hàng hiện sai trên màn hình xem lại. Người nhận tin thử với giỏ khác và thấy phí đúng. Hai kết quả chưa chắc mâu thuẫn: nếu họ dùng tư cách thành viên hoặc số tiền hàng khác, quy tắc tính phí có thể cho ra kết quả khác. Báo lỗi tốt giúp người kia thử đúng tình huống trước khi bàn lỗi nằm ở đâu.
@@ -67,7 +70,7 @@ Trong Project B, một cửa hàng giả lập, bạn nhận được dữ liệ
 - **Tham chiếu:** Dòng kết quả giả lập TC05 và quy tắc B02. Không có ảnh, log, thời điểm quan sát cụ thể hay số lần lặp trong dữ liệu này.
 - **Ảnh hưởng và đề xuất:** Người mua có thể nhìn thấy phí thấp hơn quy tắc. Chỉ có nguy cơ thu thiếu nếu mức phí sai còn được dùng khi tính tiền. Đây là trường hợp thuộc rủi ro sai phí R01, nên đưa ra xem xét sớm; chưa đủ thông tin để gán mức độ ảnh hưởng hay mức ưu tiên chính thức.
 
-Ở báo cáo thứ hai, người nhận có thể thử lại với cùng bản và giỏ, rồi so đúng giá trị với B02. Khi ghi báo lỗi thật, giữ mã báo cáo, người ghi và vai trò, ngày quan sát và trạng thái nếu những thông tin ấy đã có hoặc được công cụ gán.
+Báo cáo thứ hai cho người nhận biết lấy giỏ nào và nhìn phí ở bước nào để so với B02. Nếu nhãn 1.4.2 chưa xác định được đúng bản hoặc còn thiếu thiết lập liên quan, cần hỏi thêm trước khi so hai kết quả. Khi ghi báo lỗi thật, giữ mã báo cáo, người ghi và vai trò, ngày quan sát và trạng thái nếu những thông tin ấy đã có hoặc được công cụ gán.
 
 Nếu được phép đính kèm ảnh hay log liên quan, chỉ chia sẻ phần cần thiết và loại bỏ thông tin nhạy cảm. Không có tệp thì ghi nguồn đang có; báo lỗi không cần chờ bạn đoán ra nguyên nhân.
 
@@ -126,18 +129,40 @@ Bạn không cần dùng đúng từng chữ. Để kiểm tra bản viết, hã
 
 ## Báo lỗi đi đâu sau khi được ghi?
 
-**Triage** là bước nhóm xem xét đủ thông tin chưa, phân loại vấn đề và quyết định cách xử lý. **Defect Management** (quản lý việc ghi nhận, theo dõi và xử lý lỗi hoặc bất thường) không buộc mọi báo lỗi đi theo một đường. Dưới đây là một quy trình minh họa; tên trạng thái và người có quyền chuyển trạng thái có thể khác giữa các nhóm.
+**Triage** là bước nhóm xem xét thông tin trong báo lỗi, phân loại vấn đề và chọn cách xử lý. Một báo lỗi không nhất thiết dẫn đến việc sửa ngay. Sơ đồ dưới đây minh họa một quy trình; tên trạng thái và người được quyền chuyển trạng thái tùy nhóm.
 
-1. **Ghi nhận → Triage.** Kiểm tra nguồn bằng chứng, điều mong đợi và khả năng thử lại.
-   - **Thiếu dữ kiện:** Hỏi đúng phần còn thiếu, chẳng hạn mã bản hoặc tư cách thành viên của giỏ. Có thông tin mới thì quay lại triage.
-   - **Trùng vấn đề đã có:** Liên kết báo cáo gốc để giữ thêm bằng chứng và xử lý bản trùng theo quy ước.
-   - **Không phải lỗi theo quy tắc đã chốt:** Ghi lý do từ chối. Nếu người báo muốn hành vi mới, chuyển thành yêu cầu thay đổi khi phù hợp.
-   - **Xác nhận có lỗi, chưa sửa lúc này:** Ghi lý do hoãn, người theo dõi và mốc xem lại nếu đã có.
-   - **Chọn sửa:** Chờ bản có thay đổi phù hợp rồi kiểm tra lại lỗi ban đầu.
-2. **Có bản sửa → Kiểm tra lại lỗi ban đầu.** Đó là **Confirmation Testing** (kiểm thử để xác nhận lỗi đã được sửa). Dùng đúng bản có sửa và điều kiện có thể so với lần phát hiện, rồi ghi kết quả mới.
-   - **Đúng hành vi mong đợi, đủ bằng chứng:** Cập nhật kết quả và đóng báo lỗi theo quy ước của nhóm.
-   - **Lỗi vẫn xuất hiện trong điều kiện có thể so sánh:** Ví dụ TC05 vẫn hiện 0 đồng, ghi kết quả mới và mở lại báo lỗi.
-   - **Chưa xác nhận được bản hoặc điều kiện kiểm:** Giữ việc xác nhận ở trạng thái chưa hoàn tất. Không ghi “đã kiểm chứng bản sửa”.
+<Figure caption="Nhóm chọn cách xử lý sau triage. Nếu chọn sửa, chỉ kết quả trên đúng bản và điều kiện phù hợp mới giúp xác nhận lỗi.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={lifecycleWide}
+      width={640}
+      height={706}
+    />
+    <img
+      src={lifecycleCompact}
+      width={288}
+      height={1200}
+      alt="Báo lỗi qua Triage để xem bằng chứng và khả năng thử lại. Thiếu dữ kiện: hỏi thêm rồi quay lại Triage; báo trùng: liên kết bản gốc, giữ bằng chứng bổ sung; đúng quy tắc: ghi lý do, cân nhắc yêu cầu thay đổi; hoãn sửa: ghi lý do, người theo dõi và mốc xem lại; chọn sửa: kiểm đúng bản chứa phần sửa và điều kiện so sánh được rồi chạy lại tình huống ban đầu. Đúng mong đợi và đủ bằng chứng: ghi kết quả, đóng theo quy ước; lỗi vẫn xuất hiện: ghi kết quả, mở lại; thiếu điều kiện: chưa xác nhận, chờ bản, dữ liệu hoặc thiết lập phù hợp. Hồi quy các hành vi có thể bị ảnh hưởng là việc riêng."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+<details>
+  <summary>Đọc luồng xử lý báo lỗi bằng chữ</summary>
+
+Sau khi ghi nhận báo lỗi, nhóm xem bằng chứng và khả năng thử lại ở bước Triage:
+
+- **Thiếu dữ kiện:** hỏi thêm về bản chạy, dữ liệu hoặc bằng chứng, rồi xem lại báo lỗi khi đã có thông tin.
+- **Báo trùng:** liên kết tới báo cáo gốc và giữ bằng chứng bổ sung.
+- **Đúng quy tắc hoặc không phải lỗi:** ghi lý do; nếu cần đổi hành vi, cân nhắc đề xuất thay đổi.
+- **Hoãn sửa:** ghi lý do, người theo dõi và mốc xem lại.
+- **Chọn sửa:** xác nhận đúng bản có phần sửa và điều kiện có thể so với lần phát hiện. Chạy lại tình huống ban đầu để xác nhận: đúng mong đợi và có đủ bằng chứng thì ghi kết quả và đóng theo quy ước; lỗi vẫn xuất hiện thì ghi kết quả và mở lại. Nếu thiếu bản phù hợp, dữ liệu hay thiết lập cần thiết, ghi **chưa xác nhận được** và chờ đủ điều kiện để kiểm lại.
+
+</details>
+
+**Confirmation Testing** (kiểm thử để xác nhận lỗi đã được sửa) tập trung vào lỗi đã phát hiện. **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi) kiểm lại các hành vi có thể bị ảnh hưởng bởi phần sửa. Nhóm chọn phạm vi hồi quy dựa trên ảnh hưởng của thay đổi.
 
 ### Hai ca bên cạnh đều đạt, đã đủ để đóng chưa?
 
@@ -148,7 +173,7 @@ Giả sử ở một bản mới khác với bản đã cho kết quả TC05, ng
 <details>
   <summary>Đối chiếu bước kiểm tiếp theo</summary>
 
-Hai ca cho thấy hai điều kiện miễn phí vẫn cho kết quả đúng trên bản vừa kiểm. Chúng là **Regression Testing** có chọn lọc (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi), không phải bằng chứng xác nhận lỗi ban đầu đã hết.
+TC04 và TC06 cho thấy hai điều kiện miễn phí vẫn cho kết quả đúng trên bản vừa kiểm. Chúng là hai ca hồi quy có chọn lọc, nhưng dùng giỏ khác với TC05. Vì chưa kiểm lại đúng tình huống ban đầu trên bản chứa phần sửa, nhóm chưa có bằng chứng xác nhận lỗi TC05 đã hết. Hai kết quả hồi quy đạt không thay cho kết quả xác nhận này.
 
 Xác nhận đúng bản chứa phần sửa rồi chạy lại TC05 với giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng. Mở màn hình xem lại trước khi xác nhận và so phí hiển thị với 30.000 đồng. Ghi kết quả mới để nhóm quyết định trạng thái báo lỗi. Việc đã có commit hoặc hai ca bên cạnh đạt không thay cho bước này.
 

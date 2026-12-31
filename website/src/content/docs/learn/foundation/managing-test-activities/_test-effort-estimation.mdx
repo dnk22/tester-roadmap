@@ -46,11 +46,11 @@ Một **giờ công** là lượng công việc một người thực hiện tro
 
 ### Mượn một tỷ lệ từ đợt trước
 
-**Ratio-based Estimation** (ước lượng theo tỷ lệ từ công việc tương đồng) lấy số liệu lịch sử làm điểm xuất phát. Giả sử ở các đợt trước, trung bình mỗi **1 giờ công phát triển** đi cùng **0,4 giờ công kiểm thử**. Phần phát triển ở đợt mới dự kiến 30 giờ công và nhóm giả định hai đợt có phạm vi, độ phức tạp và cách tính công tương đương.
+**Ratio-based Estimation** (ước lượng theo tỷ lệ từ công việc tương đồng) lấy tỷ lệ lịch sử làm điểm xuất phát.
 
-**0,4 giờ công kiểm thử trên mỗi giờ công phát triển × 30 giờ công phát triển = 12 giờ công kiểm thử.**
-
-Chiều tỷ lệ quan trọng: ở đây lấy công kiểm thử chia cho công phát triển, không lấy ngược lại. Nếu đợt trước đã có sẵn dữ liệu mà đợt này phải làm từ đầu, bạn cần kiểm xem tỷ lệ cũ có còn đại diện trước khi dùng 12 giờ công để lập kế hoạch.
+- **Công thức:** Công kiểm thử dự kiến = tỷ lệ công kiểm thử trên công phát triển ở đợt trước × công phát triển dự kiến của đợt mới.
+- **Tính thử:** Nếu các đợt trước cần 0,4 giờ công kiểm thử cho mỗi giờ công phát triển, thì 30 giờ công phát triển dự kiến × 0,4 giờ công kiểm thử/giờ công phát triển = **12 giờ công kiểm thử**.
+- **Khi dùng được:** Hai đợt có phạm vi, độ phức tạp và cách ghi công tương đương. Nếu đợt cũ có sẵn dữ liệu còn đợt này phải làm từ đầu, hãy xem tỷ lệ cũ có còn đại diện không.
 
 **Tự tính.** Các đợt tương đồng ghi công kiểm thử bằng 35% công phát triển. Đợt này dự kiến 40 giờ công phát triển. Hãy tính lượng công kiểm thử, ghi đơn vị và nêu một thay đổi khiến bạn không nên dùng nguyên tỷ lệ đó.
 
@@ -63,11 +63,13 @@ Chiều tỷ lệ quan trọng: ở đây lấy công kiểm thử chia cho côn
 
 ### Dùng tốc độ đã quan sát ở đợt đang làm
 
-**Extrapolation** (ngoại suy từ phần đã đo để dự đoán phần chưa làm) bắt đầu bằng số liệu trong chính đợt hiện tại. Lấy một mẫu số liệu minh họa riêng: giả sử bốn ca tương đương đã chạy hết 32 phút thực thi; còn sáu ca cùng loại. Đây không phải số đo của TC01–TC10 trong Project B: tổng 126 phút của danh sách ấy là công chạy dự kiến, còn kết quả giả lập của dự án không cho biết thời gian thực thi đã đo hay thời gian theo lịch.
+**Extrapolation** (ngoại suy từ phần đã đo để dự đoán phần chưa làm) bắt đầu bằng số liệu trong chính đợt hiện tại.
 
-**32 phút ÷ 4 ca = 8 phút/ca.** Với tốc độ tương đương, **8 phút/ca × 6 ca = 48 phút để chạy phần còn lại**. Con số 32 phút thuộc phần đã làm. Không cộng nó vào khi câu hỏi chỉ hỏi phần còn lại, và không dùng 48 phút để trả lời cho công việc như viết ca, chuẩn bị đơn hay điều tra lỗi.
+- **Công thức:** Thời gian chạy còn lại ≈ số phút đã đo trên mỗi ca × số ca tương đương còn lại.
+- **Tính thử:** Trong một mẫu minh họa riêng, bốn ca tương đương đã chạy hết 32 phút thực thi. Lấy 32 phút ÷ 4 ca = 8 phút/ca; với sáu ca còn lại, 8 phút/ca × 6 ca = **48 phút thực thi còn lại**.
+- **Khi dùng được:** Phần còn lại tương đương và giữ tốc độ gần như cũ. Bốn ca chỉ là số liệu của ví dụ, không phải cỡ mẫu tối thiểu. Nếu phần còn lại cần dữ liệu khác hoặc phức tạp hơn rõ rệt, hãy đo và ước lượng riêng.
 
-Bốn ca chỉ là số dữ liệu của ví dụ, không phải cứ có bốn ca là đủ. Nếu phần chưa chạy cần dữ liệu khác hoặc phức tạp hơn rõ rệt, hãy tách nhóm đó để đo và ước lượng riêng.
+48 phút không tính 32 phút đã chạy hay công viết ca, chuẩn bị đơn và điều tra lỗi. Mẫu này không đo TC01–TC10 trong Project B: 126 phút của danh sách ấy là công chạy dự kiến, còn ảnh chụp kết quả giả lập không ghi thời gian thực thi hoặc thời gian theo lịch.
 
 **Tự tính.** Dùng một mẫu số liệu giả định khác, cũng tách khỏi TC01–TC10: ba ca checkout tương đương trên môi trường TEST đã chạy hết 39 phút thực thi; còn bốn ca cùng loại. Hãy tính số phút để chạy phần còn lại và ghi ít nhất một việc chưa nằm trong con số ấy.
 
@@ -98,10 +100,14 @@ Lấy trung bình lúc này sẽ trộn hai phạm vi khác nhau. Nhóm làm rõ
 | M · 8              | Khả dĩ nhất: cần chỉnh một phần dữ liệu                  |
 | P · 18             | Bất lợi: phải làm lại phần dữ liệu và kiểm tra thiết lập |
 
-Trong mô hình có trọng số được dùng ở bài này, **M có trọng số 4**; hai đầu còn lại mỗi đầu có trọng số 1. Vì tổng trọng số là 6, phép tính là:
+Với mô hình có trọng số này, M được tính bốn lần; O và P mỗi số tính một lần. Tổng trọng số là 6.
 
-- **Ước lượng E = (O + 4 × M + P) ÷ 6.** Với số trên: (4 + 4 × 8 + 18) ÷ 6 = **9 giờ công**.
-- **SD = (P − O) ÷ 6.** Với số trên: (18 − 4) ÷ 6 ≈ **2,33 giờ công**. SD là độ lệch chuẩn ước tính theo mô hình này, giúp diễn đạt độ bất định từ hai đầu ước lượng. Nó không bảo đảm công thực tế nằm trong một khoảng cụ thể, và cũng không báo giờ xong.
+| Cần tìm                   | Công thức           | Tính với nhóm ca phí                  |
+| ------------------------- | ------------------- | ------------------------------------- |
+| Công ước lượng E          | (O + 4 × M + P) ÷ 6 | (4 + 4 × 8 + 18) ÷ 6 = **9 giờ công** |
+| Độ lệch chuẩn ước tính SD | (P − O) ÷ 6         | (18 − 4) ÷ 6 ≈ **2,33 giờ công**      |
+
+SD ở đây giúp diễn đạt độ bất định theo độ rộng giữa hai đầu ước lượng. Nó không cho biết giờ xong và không bảo đảm công thực tế nằm trong một khoảng cụ thể.
 
 **Tự tính.** Cùng một phần việc nhỏ có O=3, M=7, P=21 giờ công. Hãy tính E và SD, ghi đơn vị, rồi giải thích vì sao bạn chưa thể hẹn thời điểm bàn giao chỉ bằng hai số đó.
 

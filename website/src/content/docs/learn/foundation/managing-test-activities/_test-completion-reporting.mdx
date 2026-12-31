@@ -28,7 +28,7 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
-Khi đang kiểm checkout, bạn cần nhờ một thành viên chuẩn bị đơn để chạy ca hủy. Đến giờ phải bàn giao, đơn đó vẫn chưa có và kết quả kiểm phí vẫn còn phần không đạt. Trong cả hai cuộc trao đổi, bạn có thể dùng cùng bảng kết quả, nhưng thông tin người đọc cần để quyết định việc tiếp theo sẽ khác nhau.
+Cùng một bảng kết quả checkout, người chuẩn bị dữ liệu cần biết phải cấp đơn nào để nhóm kiểm tiếp. Người quyết định phát hành lại cần biết điều kiện nào chưa đạt và vì sao chưa thể bỏ qua. Chọn nội dung báo cáo theo quyết định người đọc cần đưa ra.
 
 <LearningBlock kind="objectives" locale="vi" id="f05-09-objectives">
 
@@ -55,9 +55,9 @@ Nhóm lựa chọn cách trao đổi và mức độ chi tiết phù hợp với
 
 ## Từ bảng kết quả đến một đề xuất có căn cứ
 
-Hãy dùng lại Project B, cửa hàng giả lập được kiểm thử trên TEST. Bảng dưới đây là dữ liệu giả lập của buổi kiểm checkout, không phải bằng chứng của một đợt triển khai thật.
+**Ảnh chụp kết quả giả lập của buổi kiểm khác — 10 ca.** Đây là bộ kết quả Project B trên TEST dùng để tập theo dõi và báo cáo. Bài lập lịch 80 phút chưa thực thi đặt TC05–TC08 làm ca bắt buộc để bạn tập chọn và sắp ca; buổi giả lập này dùng TC04, TC05 và TC09 để xét điều kiện hoàn tất. Hai bài dùng cùng danh sách ca, nhưng 80 phút không phải ngân sách hay thời gian đã dùng của buổi giả lập này.
 
-Toàn bộ phần việc có 10 ca dự kiến: 7 đã chạy (6 Pass, 1 Fail), 1 Blocked trước khi chạy và 2 Not Run. Trong đó, có ba ca ưu tiên mà nhóm đã thống nhất phải chạy trước khi ghi nhận hoàn tất:
+Trong 10 ca theo kế hoạch, 7 đã chạy (6 Pass, 1 Fail), 1 Blocked trước khi chạy và 2 Not Run. Ba ca bắt buộc trong ví dụ báo cáo có tình trạng sau:
 
 | Ca bắt buộc và kết quả                     | Điều ghi nhận trong buổi kiểm                                                                      |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
@@ -82,25 +82,22 @@ Nhóm đã chốt điều kiện hoàn tất: có bằng chứng đã chạy c�
 <details>
   <summary>Đối chiếu hai cách báo cùng một tình hình</summary>
 
-#### Trong buổi kiểm checkout trên TEST
+#### Báo cáo tiến độ gửi nhóm kiểm thử
 
-> Đã chạy 7/10 ca. TC05 hiện phí 0 đồng thay vì 30.000 đồng ở màn hình xem lại. TC09 đang chờ đơn riêng còn Chờ thanh toán. Nhờ người chuẩn bị dữ liệu xác nhận khi nào có thể cấp đơn và báo nếu cần đổi lịch chạy ca hủy. Xem xét chạy TC08 theo ưu tiên của nhóm khi đã xác nhận đúng đơn đã thanh toán dùng lại từ TC07. Cần kiểm lại TC05 khi có bản sửa phù hợp.
+- **Kết quả:** Trên TEST, đã chạy **7/10 ca theo kế hoạch**: 6 đạt, 1 không đạt. Còn 1 ca bị chặn trước khi chạy và 2 ca chưa chạy.
+- **Ca bắt buộc và vướng mắc:** TC04 đạt, TC05 không đạt (phí hiển thị 0 thay vì 30.000 đồng), TC09 chưa chạy vì thiếu đơn riêng. Điều kiện chạy đủ ba ca chưa đạt; chưa có quan sát về ca hủy hay số tiền thực thu.
+- **Việc tiếp theo:** Nhờ người chuẩn bị dữ liệu xác nhận khi nào có đơn riêng còn Chờ thanh toán để nhóm sắp lại TC09. Chỉ cân nhắc chạy TC08 khi xác nhận đơn TC07 còn truy cập được, vẫn Đã thanh toán và thứ tự ưu tiên cho phép. Chuyển bằng chứng TC05 để nhóm xem xét và bố trí kiểm lại khi có đúng bản sửa.
 
-Người đọc cần quyết định có phải đổi lịch chạy, phối hợp với ai và việc nào có thể làm tiếp. Đây là một cập nhật tiến độ. Trong báo cáo thực tế, nhóm ghi rõ kỳ báo cáo hoặc thời điểm cập nhật; trong ví dụ chỉ có thông tin về buổi kiểm.
+Người nhận dùng báo cáo này để gỡ vướng và sắp việc tiếp theo. Nếu có thời điểm cập nhật hoặc kỳ báo cáo, ghi rõ để người đọc biết các số liệu thuộc lúc nào.
 
-#### Khi dừng theo lịch
+#### Báo cáo hoàn tất gửi người có thẩm quyền
 
-> **Buổi kiểm checkout trên TEST: dừng theo lịch, chưa đạt điều kiện hoàn tất kiểm thử.** Tổng cộng 7/10 ca đã chạy, gồm 6 đạt và 1 không đạt; còn 1 ca bị chặn, 2 ca chưa chạy.
->
-> Trong ba ca bắt buộc, 2 đã chạy gồm TC04 đạt và TC05 không đạt; TC09 chưa chạy. Ngay cả khi lỗi TC05 được xử lý sau đó, vẫn thiếu bằng chứng đã chạy ca hủy bắt buộc.
->
-> TC05 cho thấy nguy cơ thu thiếu phí, nhưng chưa có quan sát về số tiền thực thu. Hành vi hủy đơn đang Chờ thanh toán, chuyển đơn đã thanh toán sang Hoàn tất khi nhận hàng, và thời gian hiện phí theo thiết lập tham chiếu vẫn chưa được đánh giá.
->
-> Đề xuất người có quyền quyết định lùi thời điểm xem xét phát hành nếu lịch cho phép, để chuẩn bị đơn riêng và chạy TC09.
->
-> Khi có bản sửa phù hợp, cần thực hiện **Confirmation Testing** (kiểm lại để xác nhận lỗi đã được sửa) cho lỗi ghi nhận qua TC05. Chọn phần có thể bị ảnh hưởng để thực hiện **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi). Cần bàn tiếp cách xử lý TC08, TC10 và phần rủi ro còn lại.
+- **Kết quả và phạm vi:** Dừng buổi kiểm checkout trên TEST theo lịch, đã chạy **7/10 ca theo kế hoạch** (6 đạt, 1 không đạt).
+- **Ca bắt buộc và điều kiện chưa đạt:** Chỉ **2/3** ca bắt buộc có kết quả: TC04 đạt, TC05 không đạt, TC09 bị chặn trước khi chạy. Thiếu kết quả TC09 nên chưa đạt điều kiện chạy đủ ba ca, kể cả nếu TC05 được sửa sau đó.
+- **Rủi ro và giới hạn:** TC05 cho thấy nguy cơ thu thiếu phí nếu mức đã hiển thị được dùng khi tính tiền; chưa quan sát số tiền thực thu. Hủy đơn (TC09), nhận hàng (TC08) và thời gian hiện phí trong thiết lập tham chiếu (TC10) chưa được đánh giá. TC08 và TC10 vẫn Not Run.
+- **Đề xuất và người phụ trách:** Nếu lịch cho phép, đề nghị người có thẩm quyền lùi buổi xem xét phát hành. Người phụ trách dữ liệu cấp đúng đơn riêng còn Chờ thanh toán để tester chạy TC09. Với TC05, chỉ làm **Confirmation Testing** (kiểm lại để xác nhận lỗi đã được sửa) khi có đúng bản chứa phần sửa và đủ điều kiện; chọn **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi) cho các hành vi liên quan. Thống nhất kế hoạch xử lý TC08, TC10 và rủi ro còn lại.
 
-Người có quyền quyết định cần thấy cả kết quả và giới hạn của chúng, không chỉ một tỷ lệ. Báo cáo này tổng kết phần việc theo điều kiện ban đầu và nêu đề xuất. Nếu không thể kéo dài lịch kiểm thử, vẫn phải báo rõ điều kiện chưa đạt và những lựa chọn được phép theo quy định đã thống nhất. Tester cung cấp căn cứ và kiến nghị, không tự miễn yêu cầu bắt buộc, chuyển ca chưa chạy thành đạt hay phê duyệt phát hành.
+Nếu buộc phải dừng mà không thể kéo dài lịch, vẫn ghi đúng điều kiện chưa đạt và trình bày lựa chọn trong phạm vi quy định. Tester gửi bằng chứng và kiến nghị; người có thẩm quyền quyết định phát hành. Việc gửi báo cáo không biến ca chưa chạy thành đạt, không bỏ qua tiêu chí và không phải phê duyệt phát hành.
 
 Bạn không cần viết y hệt hai mẫu trên. Điều cần giữ là mối liên hệ giữa thông tin đã có và hành động mà người đọc có thể quyết định.
 

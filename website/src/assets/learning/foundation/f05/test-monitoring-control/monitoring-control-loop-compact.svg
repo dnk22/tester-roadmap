@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="372" viewBox="0 0 288 372" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Vòng phản hồi theo dõi và kiểm soát</title>
+<desc id="desc">Vòng phản hồi: 1. Monitoring, thu thập dữ liệu và so với kế hoạch. 2. Control, chọn việc, người phụ trách và điều kiện thực hiện. 3. Kiểm tra lại sau điều chỉnh. 4. Cập nhật tình trạng bằng bằng chứng mới. Quay về bước 1.</desc>
+<style>
+svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230;--muted:#424f60;--line:#596a7c;--calm:#f0f4f8;--go:#deeee8;--go-line:#3d6c61;--warn:#fff0d6;--warn-line:#805519;--stop:#fbe8e5;--stop-line:#964c43;--peak:#fae9dc;--middle:#e8eff5;--base:#dbe8ef}
+@media(prefers-color-scheme:dark){svg{--paper:#171f2c;--ink:#f7f8fa;--muted:#d1dae5;--line:#aebcce;--calm:#273646;--go:#234338;--go-line:#9cc6b7;--warn:#473a26;--warn-line:#e6c283;--stop:#4d3034;--stop-line:#f1b1a8;--peak:#5a3931;--middle:#354758;--base:#294555}}
+@media print{svg{--paper:#fff;--ink:#111;--muted:#292929;--line:#484848;--calm:#f4f4f4;--go:#eaeaea;--go-line:#404040;--warn:#f8f8f8;--warn-line:#4c4c4c;--stop:#dedede;--stop-line:#4a4a4a;--peak:#fff;--middle:#eee;--base:#ddd}}
+.paper{fill:var(--paper);stroke:var(--line);stroke-opacity:.45}
+.ink{fill:var(--ink)}.muted{fill:var(--muted)}
+.calm{fill:var(--calm);stroke:var(--line)}
+.go{fill:var(--go);stroke:var(--go-line)}
+.warn{fill:var(--warn);stroke:var(--warn-line)}
+.stop{fill:var(--stop);stroke:var(--stop-line)}
+.peak{fill:var(--peak)}.middle{fill:var(--middle)}.base{fill:var(--base)}
+.wire{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.head{fill:var(--line)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path class="head" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="paper" x="0.5" y="0.5" width="287" height="371" rx="12"/>
+<path class="wire" d="M136 90 V107" marker-end="url(#arrow)"/>
+<path class="wire" d="M136 193 V210" marker-end="url(#arrow)"/>
+<path class="wire" d="M136 272 V289" marker-end="url(#arrow)"/>
+<path class="wire" d="M252 322 H271 V53 H253" marker-end="url(#arrow)"/>
+<rect class="calm" x="15" y="14" width="237" height="76" rx="9"/>
+<text class="ink" x="27" y="36" font-size="15" font-weight="700">1 · Monitoring</text>
+<text class="ink" x="27" y="57" font-size="14">Thu thập dữ liệu và so</text>
+<text class="ink" x="27" y="76" font-size="14">với kế hoạch.</text>
+<rect class="calm" x="15" y="108" width="237" height="85" rx="9"/>
+<text class="ink" x="27" y="130" font-size="15" font-weight="700">2 · Control</text>
+<text class="ink" x="27" y="151" font-size="14">Chọn việc, người phụ trách</text>
+<text class="ink" x="27" y="170" font-size="14">và điều kiện thực hiện.</text>
+<rect class="calm" x="15" y="211" width="237" height="61" rx="9"/>
+<text class="ink" x="27" y="233" font-size="15" font-weight="700">3 · Kiểm tra lại</text>
+<text class="ink" x="27" y="254" font-size="14">Xem kết quả sau điều chỉnh.</text>
+<rect class="calm" x="15" y="290" width="237" height="67" rx="9"/>
+<text class="ink" x="27" y="312" font-size="15" font-weight="700">4 · Cập nhật tình trạng</text>
+<text class="ink" x="27" y="333" font-size="14">Dùng bằng chứng mới.</text>
+</svg>

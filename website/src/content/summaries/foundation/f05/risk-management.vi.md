@@ -22,7 +22,7 @@ version: 1
 | 4              | 4 T |  8 V | 12 V | 16 C | 20 C |
 | 5              | 5 T | 10 V | 15 C | 20 C | 25 C |
 
-Ở cửa hàng giả lập Project B, bốn rủi ro sản phẩm là tính sai phí (L=4, I=5, 20 C), chấp nhận số lượng không hợp lệ (L=3, I=4, 12 V), cho phép chuyển trạng thái sai (L=3, I=5, 15 C) và hiện phí chậm (L=2, I=3, 6 T). Nguy cơ thiếu đơn riêng để kiểm hủy cũng ở ô L=3, I=4 nhưng là rủi ro dự án: cần chuẩn bị dữ liệu, không phải sửa một lỗi đã tìm thấy.
+Tra hàng L rồi cột I. Ở cửa hàng giả lập Project B, bốn rủi ro sản phẩm nằm ở các ô: R01 tính sai phí (L=4, I=5; 20 điểm, Cao), R02 chấp nhận số lượng không hợp lệ (L=3, I=4; 12 điểm, Vừa), R03 cho phép chuyển trạng thái sai (L=3, I=5; 15 điểm, Cao) và R04 hiện phí chậm (L=2, I=3; 6 điểm, Thấp). PR01, nguy cơ thiếu đơn riêng để kiểm hủy, cùng ô với R02 nhưng là rủi ro dự án: chuẩn bị dữ liệu để tránh trễ lịch, không phải sửa một lỗi đã tìm thấy.
 
 ## Chọn phạm vi và độ sâu
 

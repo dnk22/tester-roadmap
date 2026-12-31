@@ -59,66 +59,69 @@ Trước buổi kiểm thử ở Project B, một cửa hàng giả lập, nhóm
       src={riskCompact}
       width={288}
       height={373}
-      alt="Ma trận rủi ro 5 × 5: hàng là khả năng xảy ra, cột là mức ảnh hưởng. R02 và PR01 cùng ô hàng 3, cột 4; bảng dưới có các điểm theo từng ô."
+      alt="Ma trận rủi ro 5 × 5: hàng là khả năng xảy ra, cột là mức ảnh hưởng. R02 và PR01 cùng ô hàng 3, cột 4; mở mục Tra điểm theo hàng L và cột I để đọc từng ô dưới dạng bảng."
       decoding="async"
     />
   </picture>
 </Figure>
 
-<table aria-label="Ma trận: hàng là khả năng xảy ra, cột là mức ảnh hưởng">
-  <thead>
-    <tr>
-      <th scope="col">L / I</th>
-      <th scope="col">1</th>
-      <th scope="col">2</th>
-      <th scope="col">3</th>
-      <th scope="col">4</th>
-      <th scope="col">5</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">1</th>
-      <td>1 T</td>
-      <td>2 T</td>
-      <td>3 T</td>
-      <td>4 T</td>
-      <td>5 T</td>
-    </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>2 T</td>
-      <td>4 T</td>
-      <td>6 T</td>
-      <td>8 V</td>
-      <td>10 V</td>
-    </tr>
-    <tr>
-      <th scope="row">3</th>
-      <td>3 T</td>
-      <td>6 T</td>
-      <td>9 V</td>
-      <td>12 V</td>
-      <td>15 C</td>
-    </tr>
-    <tr>
-      <th scope="row">4</th>
-      <td>4 T</td>
-      <td>8 V</td>
-      <td>12 V</td>
-      <td>16 C</td>
-      <td>20 C</td>
-    </tr>
-    <tr>
-      <th scope="row">5</th>
-      <td>5 T</td>
-      <td>10 V</td>
-      <td>15 C</td>
-      <td>20 C</td>
-      <td>25 C</td>
-    </tr>
-  </tbody>
-</table>
+<details>
+  <summary>Tra điểm theo hàng L và cột I</summary>
+  <table aria-label="Ma trận: hàng là khả năng xảy ra, cột là mức ảnh hưởng">
+    <thead>
+      <tr>
+        <th scope="col">L / I</th>
+        <th scope="col">1</th>
+        <th scope="col">2</th>
+        <th scope="col">3</th>
+        <th scope="col">4</th>
+        <th scope="col">5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1</th>
+        <td>1 T</td>
+        <td>2 T</td>
+        <td>3 T</td>
+        <td>4 T</td>
+        <td>5 T</td>
+      </tr>
+      <tr>
+        <th scope="row">2</th>
+        <td>2 T</td>
+        <td>4 T</td>
+        <td>6 T</td>
+        <td>8 V</td>
+        <td>10 V</td>
+      </tr>
+      <tr>
+        <th scope="row">3</th>
+        <td>3 T</td>
+        <td>6 T</td>
+        <td>9 V</td>
+        <td>12 V</td>
+        <td>15 C</td>
+      </tr>
+      <tr>
+        <th scope="row">4</th>
+        <td>4 T</td>
+        <td>8 V</td>
+        <td>12 V</td>
+        <td>16 C</td>
+        <td>20 C</td>
+      </tr>
+      <tr>
+        <th scope="row">5</th>
+        <td>5 T</td>
+        <td>10 V</td>
+        <td>15 C</td>
+        <td>20 C</td>
+        <td>25 C</td>
+      </tr>
+    </tbody>
+  </table>
+</details>
 
 Bắt đầu với **R01, tính sai phí giao hàng**: hàng 4, cột 5 cho 20 điểm, mức Cao. Ba rủi ro sản phẩm còn lại là **R02, chấp nhận số lượng không hợp lệ** (L=3, I=4, 12 V); **R03, cho phép chuyển trạng thái đơn sai quy tắc** (L=3, I=5, 15 C); và **R04, hiện phí quá chậm** (L=2, I=3, 6 T).
 

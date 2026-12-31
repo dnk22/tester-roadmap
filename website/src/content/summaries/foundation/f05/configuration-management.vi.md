@@ -16,24 +16,21 @@ version: 1
 
 ## Ví dụ: lần theo một kết quả không đạt
 
-Project B là cửa hàng giả lập. Bảng sau mô tả hồ sơ của TC05; B02 v2 là nhãn phiên bản tài liệu minh họa, không đổi quy tắc phí.
+Project B là cửa hàng giả lập. B02 v2 là nhãn phiên bản tài liệu minh họa, không đổi quy tắc phí: thành viên hoặc khách có tiền hàng từ 500.000 đồng trở lên được miễn phí; còn lại trả 30.000 đồng.
 
-| Mục              | Hồ sơ TC05                                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Quy tắc          | B02 v2: thành viên hoặc tiền hàng từ 500.000 đồng trở lên được miễn phí; còn lại trả 30.000 đồng.                  |
-| Bản và điều kiện | Checkout trên TEST, build 1.4.2. Chưa có giá trị cờ tính năng và chi tiết cấu hình.                                |
-| Ca và dữ liệu    | TC05: giỏ hợp lệ, khách không phải thành viên, tiền hàng 499.000 đồng. Mở màn hình xem lại trước khi xác nhận đơn. |
-| Quan sát giả lập | Dòng TC05: hiện phí 0 đồng thay vì 30.000 đồng, ghi Fail (không đạt).                                              |
+| Lần theo TC05    | Hồ sơ đã ghi                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| Bản và điều kiện | Checkout trên TEST, nhãn 1.4.2; chưa ghi giá trị cờ tính năng và chi tiết cấu hình.                      |
+| Ca và dữ liệu    | Giỏ hợp lệ, khách không phải thành viên, tiền hàng 499.000 đồng; mở màn hình xem lại trước khi xác nhận. |
+| Kết quả giả lập  | Dòng TC05 ghi mong đợi 30.000 đồng, quan sát 0 đồng: Fail (không đạt).                                   |
 
 **Traceability** (khả năng lần theo mối liên hệ giữa các sản phẩm công việc) giúp đọc ngược từ kết quả tới quy tắc và điều kiện đã dùng, hoặc đọc xuôi từ một thay đổi tới các ca, kết quả có thể bị ảnh hưởng. Lần được về hồ sơ chưa chắc đã đủ dữ liệu để tái hiện.
 
-URL hay tên TEST không xác nhận đúng bản phần mềm. Nếu nhãn phiên bản có thể chỉ nhiều bản dựng, cần xác nhận **Build ID** (mã nhận diện lần dựng hoặc gói phần mềm). **Feature Flag** (thiết lập điều khiển việc mở tính năng theo đối tượng hoặc điều kiện) cũng có thể ảnh hưởng hành vi trên cùng một build.
+Tên TEST hay nhãn 1.4.2 không tự xác nhận đúng gói phần mềm. Khi cần, hãy tra **Build ID** (mã nhận diện lần dựng hoặc gói phần mềm) đã dùng. **Feature Flag** (thiết lập điều khiển việc mở tính năng theo đối tượng hoặc điều kiện) có thể đổi hành vi ngay cả trên cùng một build. Nếu cờ dùng để chọn nhánh hiện phí đã đổi, cần xác nhận đúng bản và cấu hình rồi kiểm lại TC05. Việc thiếu giá trị cờ cũ không chứng minh cờ gây lỗi.
 
 ## Đánh giá khả năng dùng lại kết quả
 
-Giả sử nhóm điều chỉnh bộ dữ liệu cho đợt sau, chuẩn bị giỏ hợp lệ của khách không phải thành viên với tiền hàng đúng 500.000 đồng (TC06). B02 không đổi, nhưng mức phí mong đợi cho giỏ mới là 0 đồng, khác mức mong đợi của TC05 là 30.000 đồng.
-
-Dòng Fail của TC05 không cho biết giỏ mới được xử lý ra sao. Cần bằng chứng từ lần kiểm với giỏ đó; ở đây chưa có quan sát mới.
+Một thay đổi khác: giả sử đợt sau nhóm dùng ca TC06 với giỏ hợp lệ của khách không phải thành viên, tiền hàng đúng 500.000 đồng. Theo B02, giỏ đó phải có phí 0 đồng, khác mức mong đợi 30.000 đồng của TC05. Dòng Fail cũ không cho biết TC06 sẽ cho kết quả gì trong đợt giả định này; chưa có quan sát mới.
 
 Khi đánh giá ảnh hưởng của một thay đổi, lần từ mục đã đổi đến những ca và hành vi liên quan. Xác minh phần thông tin còn thiếu với người phụ trách hoặc kiểm lại phần có thể bị ảnh hưởng. Kết quả cũ vẫn thuộc bộ điều kiện đã sử dụng lần đó.
 

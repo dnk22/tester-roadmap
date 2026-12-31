@@ -19,7 +19,10 @@ references:
     importance: "recommended"
 ---
 
+import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import scheduleCompact from "../../../../../assets/learning/foundation/f05/test-case-prioritization/schedule-comparison-compact.svg?url&no-inline";
+import scheduleWide from "../../../../../assets/learning/foundation/f05/test-case-prioritization/schedule-comparison-wide.svg?url&no-inline";
 
 Bạn còn 80 phút để kiểm bước đặt hàng. Danh sách ca đã có, nhưng chạy hết cần hơn hai giờ. Khách có thể bị tính sai phí giao hàng, còn ca kiểm nhận hàng lại cần một đơn đã thanh toán. Để chọn việc làm trước, bạn phải cân nhắc cả điều nhóm muốn biết sớm lẫn điều kiện để thực hiện từng ca.
 
@@ -52,7 +55,9 @@ Ba cách xếp có thể dẫn đến ba quyết định khác nhau. Chọn các
 
 ### Dữ liệu để lập lịch ở Project B
 
-Project B là cửa hàng giả lập. Trong bài này, một tester có **80 phút**, chạy lần lượt từng ca trên TEST, tức môi trường kiểm thử. Số phút bên dưới chỉ là thời gian **dự kiến để chạy**, không tính riêng thời gian chuẩn bị hay điều tra lỗi. Các điều kiện khác đã sẵn sàng, trừ đơn riêng còn Chờ thanh toán cho TC09. Đơn đó không có trong cả buổi, nên bạn không thể xếp TC09 vào lịch.
+**Bài lập lịch giả lập — 80 phút, chưa thực thi.** Ở cửa hàng giả lập Project B, bạn có một tester và một bản TEST để xếp các ca chạy lần lượt. Số phút bên dưới chỉ ước lượng công chạy, chưa tính công chuẩn bị hay điều tra lỗi. Các điều kiện khác đã sẵn sàng, trừ đơn riêng còn Chờ thanh toán cho TC09. Đơn đó không có trong cả buổi nên không thể xếp TC09 vào lịch.
+
+Bài này dùng cùng danh sách ca với bài theo dõi và báo cáo, nhưng mục tiêu khác: ở đây bạn chọn lịch kiểm quanh ngưỡng phí và hai bước của một đơn; ở bài báo cáo, bạn đánh giá kết quả giả lập của một buổi kiểm khác theo điều kiện hoàn tất riêng. 80 phút không phải thời gian đã dùng cho buổi kiểm đó.
 
 Với đầu vào là số nguyên, B01 chấp nhận từ 1 đến 10, kể cả hai đầu. Theo B02, thành viên **hoặc** khách có tiền hàng từ 500.000 đồng trở lên được miễn phí giao hàng; các trường hợp còn lại trả 30.000 đồng. Phí phải hiện ở màn hình xem lại trước khi xác nhận đơn.
 
@@ -140,7 +145,7 @@ Xét riêng từng cách kiểm, chọn **D** vì có ba mục, còn E và F m�
 
 ## Tự lập lịch cho 80 phút
 
-Trong buổi kiểm này, nhóm muốn giữ hai phần: kiểm phí của khách không phải thành viên ngay dưới và đúng ngưỡng (499.000 và 500.000 đồng), và kiểm luồng thanh toán rồi nhận hàng trên cùng một đơn. Ngoài hai phần đó, bạn quyết định sẽ kiểm thêm gì nếu còn thời gian.
+Riêng bài lập lịch này, **TC05–TC08 là bốn ca bắt buộc**. TC05 và TC06 kiểm phí của khách không phải thành viên ngay dưới và đúng ngưỡng (499.000 và 500.000 đồng). TC07 rồi TC08 kiểm thanh toán và nhận hàng trên cùng một đơn. Nếu còn thời gian, bạn chọn việc kiểm thêm. TC09 không thể chạy vì thiếu đơn riêng.
 
 1. Dùng **rủi ro** để chọn ca chạy đầu tiên và xếp phần còn lại. Viết lý do cho ca đầu. Dùng mỗi mã một lần, tính tổng thời gian và số phút còn lại. Nếu ca nào không có điều kiện chạy, đừng tính nó như một phần lịch sẽ thực hiện.
 2. Nhìn lại lịch theo **mức ưu tiên của yêu cầu**. Bạn có thể bắt đầu bằng một ca khác mà vẫn giữ mục tiêu, đúng điều kiện và không vượt thời gian không? Giải thích vì sao.
@@ -162,25 +167,41 @@ Cộng số phút từng ca một lần: tổng phải không quá 80. Không x�
 
 ### Sau đó, xem lịch cho bạn biết gì sớm hơn
 
-1. **TC04 → TC05 → TC06 → TC07 → TC08 → TC01**
+<Figure caption="Hai lịch giả lập trên cùng ngân sách 80 phút, chưa thực thi.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={scheduleWide}
+      width={640}
+      height={310}
+    />
+    <img
+      src={scheduleCompact}
+      width={288}
+      height={514}
+      alt="Hai lịch trên thang 0–80 phút, một ưu tiên phí và một ưu tiên trạng thái. Cả hai dùng 76 phút, chừa 4 phút; TC07 phải đi trước TC08 trên cùng một đơn. Thứ tự và thời lượng từng ca được ghi bên dưới."
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-   76 phút, còn 4 phút. Kiểm cả ba ca sẵn có về phí, rủi ro cao nhất. Sau luồng trạng thái, chọn TC01 để kiểm một giá trị không hợp lệ; B01 mới có nhóm q ≤ 0.
+Trong cả hai lịch, TC07 phải đi trước TC08 để đưa cùng một đơn về đúng trạng thái cho ca nhận hàng.
 
-2. **TC05 → TC06 → TC07 → TC08 → TC01 → TC03**
+- **Phí trước (76 phút, còn 4):** TC04 (12 phút) → TC05 (12 phút) → TC06 (12 phút) → TC07 (15 phút) → TC08 (15 phút) → TC01 (10 phút). Ba ca phí sẵn có cho nhóm biết sớm về rủi ro cao nhất. Sau luồng trạng thái, TC01 kiểm nhóm q ≤ 0 của B01.
+- **Trạng thái trước (76 phút, còn 4):** TC07 (15 phút) → TC08 (15 phút) → TC04 (12 phút) → TC05 (12 phút) → TC06 (12 phút) → TC03 (10 phút). B03 và B02 cùng mức ưu tiên 1. Lịch này xem luồng trạng thái trước nếu nhóm cần biết sớm về luồng đó; TC03 kiểm nhóm q ≥ 11 của B01.
+- **Phương án khác (74 phút, còn 6):** TC05 → TC06 → TC07 → TC08 → TC01 → TC03. Lịch xem sớm hai mức tiền quanh ngưỡng rồi kiểm hai nhóm số lượng không hợp lệ. Không chọn TC04 nên không phù hợp nếu mục tiêu là kiểm mọi ca sẵn có của R01 trước.
 
-   74 phút, còn 6 phút. Xem sớm hai mức tiền ngay dưới và đúng ngưỡng. Dùng phần thời gian còn lại cho hai nhóm số lượng bị từ chối, nên bỏ ca thành viên TC04.
+Hai lịch 76 phút dự kiến phủ quy tắc 2, 3, 4 của B02 (3/4); lịch 74 phút phủ quy tắc 3 và 4 (2/4). Cả ba lịch đều phủ 2/3 chuyển **hợp lệ** của B03: thanh toán và nhận hàng.
 
-3. **TC07 → TC08 → TC04 → TC05 → TC06 → TC03**
-
-   76 phút, còn 4 phút. B03 và B02 cùng mức 1. Bắt đầu bằng luồng trạng thái nếu nhóm cần biết sớm luồng đó có vấn đề không. Sau ba ca phí, chọn TC03 để kiểm một giá trị vượt mức tối đa; B01 mới có nhóm q ≥ 11.
-
-Ở phương án 76 phút thứ nhất và thứ ba, B02 có các quy tắc 2, 3, 4 (3/4); phương án 74 phút có quy tắc 3 và 4 (2/4). Cả ba phương án dự kiến phủ 2/3 chuyển trạng thái **hợp lệ** của B03, tức thanh toán và nhận hàng. Chọn ca nào ở đầu phụ thuộc vào mục tiêu; nhưng nếu bạn nói muốn kiểm **mọi ca sẵn có của R01 trước**, phương án 74 phút không làm như vậy vì bỏ TC04.
-
-Vừa thời gian chưa đủ để lịch tốt. Thay TC01 bằng TC10 ở phương án đầu thì tổng lên **86 phút**. Đưa TC08 lên trước TC07 vẫn tốn **76 phút** nhưng sai điều kiện. Lịch **TC07 → TC08 → TC01 → TC02 → TC03 → TC10** đủ **80 phút** và đúng thứ tự phụ thuộc, nhưng bỏ hết các ca R01 nên không đáp ứng mục tiêu kiểm phí đã nêu.
+| Thay đổi trong lịch                     | Vì sao không dùng được?                                                                                     |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Thay TC01 bằng TC10 ở lịch “Phí trước”  | Thành 86 phút, vượt 80.                                                                                     |
+| Xếp TC08 trước TC07 ở lịch “Phí trước”  | Vẫn 76 phút nhưng đơn chưa ở đúng trạng thái để chạy TC08.                                                  |
+| TC07 → TC08 → TC01 → TC02 → TC03 → TC10 | Đúng 80 phút và đúng thứ tự phụ thuộc, nhưng bỏ các ca phí bắt buộc TC05 và TC06; không còn ca nào của R01. |
 
 ### Cuối cùng, nói điều bạn sẽ chưa biết
 
-Trong mọi phương án trên, danh sách chưa có ca cho **thành viên có tiền hàng từ 500.000 đồng**. Vì vậy, lịch chưa giúp nhóm biết phí của nhóm khách đó có được miễn đúng không. Nếu chọn phương án 74 phút, bạn cũng chưa kiểm phí cho thành viên dưới ngưỡng, dù đã có TC04.
+Trong mọi phương án trên, danh sách chưa có ca cho **thành viên có tiền hàng từ 500.000 đồng**. Vì vậy, lịch chưa giúp nhóm biết phí của nhóm khách đó có được miễn đúng không. Lịch 74 phút còn bỏ cả giỏ thành viên dưới ngưỡng: danh sách có TC04 nhưng lịch này không chọn nó.
 
 Cũng chưa thể biết hệ thống sẽ hủy đúng đơn Chờ thanh toán hay không vì TC09 thiếu đơn riêng. Nhóm có thể nhờ chuẩn bị đơn để xếp lại ca đó. Hai chuyển hợp lệ đã chọn cũng không kiểm việc hệ thống từ chối thao tác sai trạng thái, ví dụ hủy một đơn đã thanh toán. Hãy nêu phần thiếu theo đúng lịch bạn lập, thay vì báo rằng cả rủi ro về phí hay trạng thái đã được đánh giá đầy đủ.
 

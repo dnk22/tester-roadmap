@@ -10,32 +10,30 @@ version: 1
 
 ## Hai loại báo cáo phục vụ hai quyết định
 
-**Test Progress Report** (báo cáo tiến độ để nhóm kịp điều chỉnh việc kiểm thử) được lập trong quá trình kiểm thử, theo kỳ hoặc khi tình hình thay đổi đáng kể. **Test Completion Report** (báo cáo tổng kết một phần việc kiểm thử khi kết thúc hoặc phải dừng) đánh giá phần việc so với mục tiêu và điều kiện hoàn tất đã thống nhất.
+- **Test Progress Report** (báo cáo tiến độ để điều chỉnh việc kiểm thử) lập trong quá trình kiểm thử, theo kỳ hoặc khi tình hình đổi đáng kể. Nêu kỳ báo cáo, tiến độ và chênh lệch so với kế hoạch, vướng mắc và cách xử lý, chỉ số, rủi ro thay đổi và việc tiếp theo.
+- **Test Completion Report** (báo cáo tổng kết khi kết thúc hoặc phải dừng) đánh giá kết quả so với mục tiêu và tiêu chí hoàn tất. Nêu chênh lệch, vướng mắc, lỗi chưa xử lý, rủi ro còn lại, bài học và bàn giao để người đọc quyết định bước sau.
 
-- **Báo cáo tiến độ:** Kỳ báo cáo, tiến độ và chênh lệch so với kế hoạch; vướng mắc và cách xử lý; chỉ số, rủi ro thay đổi, việc tiếp theo. Người đọc dùng để điều chỉnh công việc đang diễn ra.
-- **Báo cáo hoàn tất:** Kết quả, mức đáp ứng mục tiêu và tiêu chí, chênh lệch, vướng mắc, lỗi chưa xử lý, rủi ro còn lại, bài học và bàn giao. Người đọc dùng để đánh giá phần việc đã làm và quyết định bước sau.
+Cả hai có thể gửi cho cùng người đọc: nhóm thực hiện, người có thẩm quyền hoặc bên liên quan. Chọn cách trao đổi, độ chi tiết và tần suất theo thông tin họ cần, không cố định theo chat hay tài liệu.
 
-Người đọc có thể là cùng các thành viên trong nhóm, người có thẩm quyền hoặc bên liên quan. Cách trao đổi, mức độ chi tiết và tần suất tùy thông tin họ cần để quyết định, không cố định theo hình thức chat hay tài liệu.
+## Ví dụ: hai báo cáo từ cùng một ảnh chụp kết quả
 
-## Ví dụ tổng kết buổi kiểm checkout
+**Ảnh chụp kết quả giả lập của buổi kiểm khác — 10 ca.** Ở cửa hàng giả lập Project B, bài lập lịch 80 phút chưa thực thi yêu cầu TC05–TC08 để tập chọn và sắp ca. Bộ kết quả dưới đây phục vụ bài báo cáo, trong đó TC04, TC05 và TC09 là các ca bắt buộc để xét điều kiện hoàn tất. Không dùng 80 phút làm thời gian đã chạy hoặc ngân sách của buổi kiểm này.
 
-Project B là cửa hàng giả lập. Trong 10 ca dự kiến, 7 đã chạy (6 đạt, 1 không đạt), 1 bị chặn trước khi chạy và 2 chưa chạy. Nhóm đã thống nhất phải có bằng chứng chạy cả ba ca ưu tiên bắt buộc, xử lý vướng mắc theo quy ước và báo phần chưa đánh giá cùng rủi ro còn lại.
+**Kết quả chung trên TEST:** Đã chạy **7/10** ca theo kế hoạch (6 Pass, 1 Fail). **1 Blocked** trước khi chạy, **2 Not Run**.
 
-| Ca bắt buộc | Kết quả giả lập                                                                                      |
-| ----------- | ---------------------------------------------------------------------------------------------------- |
-| TC04        | Thành viên, 499.000 đồng: hiện phí 0 đồng, đạt.                                                      |
-| TC05        | Không phải thành viên, 499.000 đồng: hiện phí 0 đồng thay vì 30.000 đồng trên TEST 1.4.2, không đạt. |
-| TC09        | Thiếu đơn riêng còn Chờ thanh toán; ca hủy bị chặn trước khi chạy.                                   |
+**Ba ca bắt buộc:**
 
-Quy tắc phí: thành viên hoặc khách có tiền hàng từ 500.000 đồng trở lên được miễn phí; còn lại trả 30.000 đồng. Hai mức phí đều là quan sát giả lập ở màn hình xem lại trước khi xác nhận đơn. TC05 chỉ cho thấy nguy cơ thu thiếu phí, chưa có quan sát số tiền thực thu.
+- **TC04 · Pass:** Giỏ thành viên, 499.000 đồng, hiện phí 0 đồng, đúng quy tắc.
+- **TC05 · Fail:** Giỏ không phải thành viên, 499.000 đồng, hiện phí 0 thay vì 30.000 đồng trên TEST 1.4.2.
+- **TC09 · Blocked:** Thiếu đơn riêng còn Chờ thanh toán nên chưa chạy ca hủy.
 
-Trong buổi kiểm, cập nhật vướng mắc TC09 cho người chuẩn bị dữ liệu để biết khi nào có đơn và nhóm có cần điều chỉnh lịch không.
+B02 miễn phí cho thành viên hoặc giỏ có tiền hàng từ 500.000 đồng; còn lại trả 30.000 đồng. Phí trên là quan sát giả lập ở màn hình xem lại trước khi xác nhận. TC05 cho thấy nguy cơ thu thiếu nếu dùng số phí đó khi tính tiền; chưa có số tiền thực thu.
 
-Khi phải dừng theo lịch mà chưa có kết quả mới, ghi rõ chưa đạt điều kiện hoàn tất: chỉ 2/3 ca bắt buộc đã chạy (một đạt, một không đạt). Ngoài TC09, việc nhận hàng trên cùng đơn đã thanh toán để chuyển sang Hoàn tất (TC08) và tiêu chí hiện phí không quá 2 giây trong thiết lập tham chiếu (TC10) chưa được đánh giá.
+**Báo cáo tiến độ:** Báo nhóm mới chạy được 2/3 ca bắt buộc; nhờ người chuẩn bị dữ liệu xác nhận khi nào có đơn riêng còn Chờ thanh toán để nhóm sắp lại TC09. Chuyển bằng chứng TC05 cho nhóm xem xét.
 
-Đề xuất lùi thời điểm xem xét phát hành nếu lịch cho phép, chạy TC09 khi có đơn riêng. Khi có bản sửa phù hợp, thực hiện **Confirmation Testing** (kiểm lại để xác nhận lỗi ghi nhận qua TC05 đã được sửa) và **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi). Nêu cách xử lý phần rủi ro còn lại.
+**Báo cáo hoàn tất:** Nếu phải dừng theo lịch mà chưa có kết quả mới, ghi rõ chưa đạt điều kiện chạy đủ ba ca bắt buộc. Hủy đơn (TC09), nhận hàng (TC08) và tiêu chí hiện phí không quá 2 giây trong thiết lập tham chiếu (TC10) chưa được đánh giá. TC08 và TC10 là hai ca Not Run.
 
-Nếu không thể kéo dài lịch, vẫn báo đúng điều kiện chưa đạt và các lựa chọn trong phạm vi quy định cho phép. Tổng kết một buổi kiểm không đồng nghĩa đạt điều kiện hoàn tất hay phê duyệt phát hành; quyết định phát hành thuộc người có thẩm quyền.
+**Đề xuất:** Nếu lịch cho phép, đề nghị người có thẩm quyền lùi việc xem xét phát hành; tester chạy TC09 khi có đúng đơn. Trên đúng bản chứa phần sửa và đủ điều kiện, làm **Confirmation Testing** (kiểm thử để xác nhận lỗi TC05 đã được sửa) và chọn **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi) cho hành vi liên quan. Nếu không thể đổi lịch, vẫn báo điều kiện chưa đạt và rủi ro còn lại. Tổng kết không có nghĩa đạt tiêu chí hay được phát hành; người có thẩm quyền mới quyết định.
 
 ## Hoàn tất kiểm thử còn có việc bàn giao
 

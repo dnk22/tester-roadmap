@@ -26,6 +26,9 @@ references:
     importance: "recommended"
 ---
 
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import traceCompact from "../../../../../assets/learning/foundation/f05/configuration-management/tc05-trace-compact.svg?url&no-inline";
+import traceWide from "../../../../../assets/learning/foundation/f05/configuration-management/tc05-trace-wide.svg?url&no-inline";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 
 Bạn nhận bảng kết quả kiểm phí giao hàng trên TEST. Người phụ trách sắp chuẩn bị một bản phần mềm hoặc thiết lập mới tại cùng môi trường. Bảng kết quả cũ vẫn còn nguyên. Nếu muốn dùng kết quả đó để đánh giá lần này, bạn cần tra gì ngoài dòng Đạt hoặc Không đạt?
@@ -42,26 +45,37 @@ Bạn nhận bảng kết quả kiểm phí giao hàng trên TEST. Người ph�
 
 URL cho biết nơi truy cập, không xác nhận phần mềm nào đang chạy ở đó. Kể cả khi tên phiên bản không đổi, một **Feature Flag** (thiết lập điều khiển việc mở tính năng theo đối tượng hoặc điều kiện) vẫn có thể làm bạn gặp cách xử lý khác của cùng một tính năng.
 
-Bây giờ quay lại Project B, cửa hàng giả lập chúng ta đang kiểm thử trước buổi bàn giao. Một dòng trong bảng kết quả ghi TC05 không đạt. Để một tester khác hiểu và kiểm lại đúng việc, hãy lần qua các phần hồ sơ dưới đây.
+Ở Project B, cửa hàng giả lập, dòng kết quả TC05 chỉ ghi “không đạt” thì chưa đủ để người khác kiểm lại. Hồ sơ dưới đây cho biết kết quả gắn với quy tắc và điều kiện nào, cũng như thông tin nào chưa được ghi.
 
 ### Hồ sơ của ca TC05
 
-B02 v2 ở đây chỉ là nhãn phiên bản tài liệu minh họa cho quy tắc B02 đã thống nhất, không phải quy tắc tính phí mới.
+B02 v2 chỉ là nhãn phiên bản tài liệu minh họa cho quy tắc đã thống nhất: miễn phí cho thành viên hoặc khách có tiền hàng từ 500.000 đồng; còn lại trả 30.000 đồng. Đây không phải quy tắc tính phí mới.
 
-| Mục cần nhận diện             | Hồ sơ TC05                                                                                                            |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Quy tắc dùng để so            | B02 v2: thành viên **hoặc** tiền hàng từ 500.000 đồng trở lên được miễn phí; còn lại trả 30.000 đồng.                 |
-| Bản và điều kiện thực sự dùng | Checkout trên TEST, build 1.4.2. Giá trị cờ tính năng và chi tiết cấu hình chưa được ghi trong hồ sơ này.             |
-| Ca và dữ liệu đã dùng         | TC05: giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng. Mở màn hình xem lại trước khi xác nhận đơn. |
-| Quan sát có thể lần lại       | Dòng TC05 trong bảng kết quả giả lập: cần hiện 30.000 đồng, màn hình hiện 0 đồng, ghi Fail (không đạt).               |
+<Figure caption="Từ kết quả TC05, lần ngược lại để tìm dữ liệu, bản chạy và quy tắc đã dùng.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={traceWide}
+      width={640}
+      height={362}
+    />
+    <img
+      src={traceCompact}
+      width={288}
+      height={521}
+      alt="Quy tắc B02 v2 cùng hồ sơ checkout trên TEST nhãn 1.4.2 liên kết đến TC05. B02 miễn phí cho thành viên hoặc tiền hàng từ 500.000 đồng, còn lại trả 30.000 đồng. Hồ sơ chưa ghi giá trị cờ tính năng và chi tiết cấu hình. Với giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng, TC05 mở màn hình xem lại trước khi xác nhận. Dòng kết quả giả lập TC05 ghi Fail: mong đợi 30.000 đồng, quan sát 0 đồng. Liên kết này không chứng minh nguyên nhân gây sai lệch."
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
 **Test Object** (đối tượng đang được kiểm thử) ở đây là phần checkout. B02 là phần **Test Basis** (thông tin làm căn cứ để xác định cần kiểm thử những gì) dùng để tính mức phí mong đợi cho TC05. Dữ liệu, ca kiểm thử, kế hoạch và kết quả là những ví dụ về **Testware** (các sản phẩm công việc được tạo hoặc sử dụng trong kiểm thử).
 
-Bảng giúp bạn đọc theo hai hướng. Nếu bắt đầu từ mức phí 0 đồng, bạn có thể tìm lại giỏ đã dùng, bước quan sát, bản TEST và quy tắc để hiểu vì sao TC05 không đạt. Nếu nhóm thay đổi quy tắc, build hoặc dữ liệu chuẩn bị cho một ca kiểm thử, bạn có thể lần theo các mối liên hệ để tìm những kết quả cần xem xét lại. Đó là **Traceability** (khả năng lần theo mối liên hệ giữa các sản phẩm công việc).
+**Traceability** (khả năng lần theo mối liên hệ giữa các sản phẩm công việc) giúp bạn truy ngược từ dòng Fail: màn hình xem lại trước khi xác nhận đơn hiện 0 đồng, trong khi B02 v2 yêu cầu 30.000 đồng với giỏ hợp lệ 499.000 đồng của khách không phải thành viên. Kết quả này gắn với checkout trên TEST, nhãn 1.4.2. Nếu quy tắc, bản chạy hay dữ liệu thay đổi, bạn lần xuôi từ mục đã đổi để tìm các ca và kết quả cần xem lại.
 
-Lần được về hồ sơ TC05 không có nghĩa hồ sơ ấy đã đủ thông tin để tái hiện. Ví dụ, nếu 1.4.2 là nhãn phiên bản được dùng cho nhiều build, bạn cần hỏi người phụ trách bản chạy về **Build ID** (mã nhận diện lần dựng hoặc gói phần mềm) thực sự đã dùng.
+Trong hồ sơ TC05, nhãn TEST 1.4.2 không tự nó chứng minh gói phần mềm nào đã chạy. Khi cần tái hiện, hãy hỏi người phụ trách **Build ID** (mã nhận diện lần dựng hoặc gói phần mềm) thực sự đã dùng, nếu nhãn này không đủ để xác định.
 
-Nếu thiết lập có thể ảnh hưởng đến phí, hãy đề nghị người phụ trách cung cấp bản ghi cấu hình có liên quan. Không có bản ghi nào trong ví dụ này xác nhận giá trị cờ tính năng hoặc nguyên nhân của mức phí sai.
+Nếu thiết lập có thể ảnh hưởng đến phí, hãy đề nghị người phụ trách cung cấp bản ghi cấu hình có liên quan. Hồ sơ này chưa ghi giá trị cờ tính năng hay chi tiết cấu hình. Việc thiếu thông tin không chứng minh nguyên nhân của mức phí sai.
 
 ## Giữ được một bộ điều kiện đã thống nhất
 

@@ -10,8 +10,15 @@ version: 1
 status: "draft"
 locale: "vi"
 references:
-  - title: "ISTQB CTFL v4.0.1, §§5.1.6–5.1.7: Test Pyramid và Testing Quadrants"
+  - title: "ISTQB CTFL v4.0.1, §5.1.6: Test Pyramid"
     url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=50"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB CTFL v4.0.1, §5.1.7: Testing Quadrants"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=51"
     provider: "ISTQB"
     type: "documentation"
     language: "en"
@@ -35,21 +42,21 @@ Giả sử luồng đặt hàng ở Project B chạy đúng với một giỏ c�
 
 ## Kiểm riêng một phần hay kiểm cả luồng?
 
-**Test Pyramid** (mô hình hình tháp cho biết các ca kiểm có phạm vi lớn nhỏ ra sao) giúp nhóm phân bổ công kiểm thử, nhất là khi chọn phần nên tự động hóa. Đáy rộng biểu thị xu hướng có nhiều ca nhỏ, ít phụ thuộc và thường chạy nhanh. Lên cao, mỗi ca đi qua nhiều phần hơn, khó tách riêng và thường chạy lâu hơn, nên số ca thường ít hơn. Bề rộng nói về số lượng tương đối, không phải tỷ lệ phần trăm hay mức bao phủ đã đo được.
+**Test Pyramid** (mô hình hình tháp để phân bổ các ca có phạm vi kiểm khác nhau) giúp nhóm chọn phần nào nên kiểm riêng và phần nào cần kiểm xuyên suốt. Độ rộng của mỗi lớp giúp bạn hình dung nhóm thường dùng nhiều hay ít ca ở lớp đó. Hình tháp không cho biết độ bao phủ đã đo được.
 
-<Figure caption="Đáy rộng biểu thị xu hướng có nhiều ca nhỏ hơn, không ấn định tỷ lệ.">
+<Figure caption="Độ rộng mỗi lớp biểu thị số ca thường dùng, không phải tỷ lệ bắt buộc.">
   <picture>
     <source
       media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
       srcSet={pyramidWide}
-      width={580}
-      height={252}
+      width={640}
+      height={360}
     />
     <img
       src={pyramidCompact}
       width={288}
-      height={204}
-      alt="Hình tháp ba lớp, từ đáy lên đỉnh: Thành phần, Tích hợp thành phần, Xuyên suốt."
+      height={394}
+      alt="Đáy: Component Testing, kiểm thử thành phần; giữa: Component Integration Testing, kiểm thử tích hợp thành phần; đỉnh: End-to-End (E2E), kiểm thử xuyên suốt. Đáy thường nhiều ca hơn, phạm vi hẹp và chạy nhanh hơn. Đỉnh thường ít ca hơn, đi qua nhiều phần và chạy chậm hơn."
       decoding="async"
     />
   </picture>
@@ -57,11 +64,11 @@ Giả sử luồng đặt hàng ở Project B chạy đúng với một giỏ c�
 
 Tên các lớp có thể khác theo mô hình. Dưới đây là một cách chia theo [đối tượng được kiểm](/learn/foundation/testing-in-sdlc/test-levels/) và phạm vi của ca, áp vào Project B, cửa hàng giả lập. Hai phần “giỏ hàng” và “tính phí” được tách ra để minh họa cách kiểm, không phải mô tả kiến trúc của một hệ thống thật.
 
-- **Thành phần:** Chạy riêng phần tính phí với khách thành viên, tiền hàng 499.000 đồng. Theo quy tắc, kết quả phải là 0 đồng.
-- **Tích hợp thành phần:** Cho giỏ của khách không phải thành viên gửi đúng thông tin thành viên và tiền hàng 500.000 đồng sang phần tính phí. Kiểm thông tin hai phần trao đổi và số phí 0 đồng được trả về.
-- **Xuyên suốt:** Kiểm **End-to-End** (E2E, đi từ đầu đến cuối một luồng sử dụng): thêm số lượng hợp lệ, mở màn hình xem lại, xác nhận đặt hàng và thấy đơn sang **Chờ thanh toán** trong mô hình. Không gọi nhà cung cấp thanh toán thật.
+- **Component Testing** (kiểm thử thành phần): Chạy riêng phần tính phí với khách thành viên, tiền hàng 499.000 đồng. Theo quy tắc, kết quả phải là 0 đồng.
+- **Component Integration Testing** (kiểm thử tích hợp thành phần): Cho giỏ của khách không phải thành viên gửi đúng thông tin thành viên và tiền hàng 500.000 đồng sang phần tính phí. Kiểm thông tin hai phần trao đổi và số phí 0 đồng được trả về.
+- **End-to-End** (E2E, kiểm thử xuyên suốt từ đầu đến cuối một luồng): thêm số lượng hợp lệ, mở màn hình xem lại, xác nhận đặt hàng và thấy đơn sang **Chờ thanh toán** trong mô hình. Không gọi nhà cung cấp thanh toán thật.
 
-Ca kiểm riêng giúp bạn đổi từng đầu vào của quy tắc phí và dễ khoanh vùng khi có kết quả sai. Nhưng ca đó không cho biết phần giỏ có gửi đúng đầu vào hay người mua có thấy phí ở màn hình xem lại. Ca xuyên suốt kiểm được những bước nối với nhau trong một tình huống; nếu ca không đạt, riêng kết quả ấy thường chưa cho biết phần nào gây lỗi.
+Ca kiểm riêng thường chạy nhanh hơn ca xuyên suốt, nhưng đây là xu hướng chứ không phải quy luật cho từng ca. Kiểm riêng giúp bạn đổi từng đầu vào của quy tắc phí và dễ khoanh vùng khi có kết quả sai. Nhưng ca đó không cho biết phần giỏ có gửi đúng đầu vào hay người mua có thấy phí ở màn hình xem lại. Ca xuyên suốt kiểm được những bước nối với nhau trong một tình huống; nếu ca không đạt, riêng kết quả ấy thường chưa cho biết phần nào gây lỗi.
 
 Nhóm có thể giữ một số ca xuyên suốt quan trọng rồi bổ sung ca ở lớp thấp hơn để kiểm nhiều tổ hợp hữu ích. Không có tỷ lệ cố định như 70/20/10. Kiến trúc, phần có thể kiểm tách riêng, mục tiêu và chi phí chạy đều ảnh hưởng cách bố trí. Tầng cũng không quy định ai phải viết ca hoặc ca nào bắt buộc tự động.
 
@@ -82,7 +89,7 @@ Một phương án ở lớp **tích hợp thành phần** là dùng chính gi�
 
 ## Một ca kiểm phục vụ ai và để làm gì?
 
-**Testing Quadrants** (mô hình bốn ô để nhìn một hoạt động từ hai góc) giúp nhóm xem các cách kiểm đang bổ sung cho nhau thế nào.
+**Testing Quadrants** (mô hình bốn ô để phân loại hoạt động kiểm thử) kết hợp hai trục: góc nhìn và mục đích. Các cấp độ và loại kiểm thử dưới đây là những ví dụ điển hình. **User Story** (mô tả ngắn nhu cầu của người dùng) cho biết nhóm cần xây gì; **Acceptance Criteria** (điều kiện chấp nhận) cho biết tính năng phải đáp ứng gì.
 
 - **Góc nhìn:** hoạt động tập trung vào quy tắc, việc làm của người dùng (**nghiệp vụ**), hay cấu trúc, giao tiếp và đặc tính kỹ thuật của hệ thống (**kỹ thuật**)?
 - **Mục đích:** hoạt động chủ yếu cho nhóm phản hồi để xây đúng (**hỗ trợ nhóm**), hay xem sản phẩm đang đáp ứng mong đợi ra sao (**đánh giá sản phẩm**)?
@@ -90,37 +97,58 @@ Một phương án ở lớp **tích hợp thành phần** là dùng chính gi�
 <table aria-label="Testing Quadrants theo góc nhìn và mục đích">
   <thead>
     <tr>
-      <th scope="col">Góc nhìn và mục đích</th>
-      <th scope="col">Hỗ trợ nhóm</th>
-      <th scope="col">Đánh giá sản phẩm</th>
+      <th scope="col" id="cp06-q-support">
+        Mục đích → Hỗ trợ nhóm
+      </th>
+      <th scope="col" id="cp06-q-critique">
+        Đánh giá sản phẩm
+      </th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th scope="row">Nghiệp vụ</th>
-      <td>
-        <strong>Q2:</strong> Ví dụ tính năng
-      </td>
-      <td>
-        <strong>Q3:</strong> Trải nghiệm sử dụng
-      </td>
+      <th colspan="2" scope="rowgroup" id="cp06-q-business">
+        Góc nhìn ↓ Nghiệp vụ
+      </th>
     </tr>
     <tr>
-      <th scope="row">Kỹ thuật</th>
-      <td>
-        <strong>Q1:</strong> Logic thành phần
+      <td headers="cp06-q-business cp06-q-support">
+        <strong>Q2:</strong> Kiểm thử chức năng; ví dụ theo User Story và
+        Acceptance Criteria; kiểm qua API hoặc mô phỏng để xác nhận yêu cầu
+        nghiệp vụ.
       </td>
-      <td>
-        <strong>Q4:</strong> Đặc tính kỹ thuật
+      <td headers="cp06-q-business cp06-q-critique">
+        <strong>Q3:</strong> Exploratory Testing (kiểm thử khám phá), Usability
+        Testing (kiểm thử tính dễ sử dụng), User Acceptance Testing (UAT, kiểm
+        thử chấp nhận với người dùng).
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th colspan="2" scope="rowgroup" id="cp06-q-technology">
+        Góc nhìn ↓ Kỹ thuật
+      </th>
+    </tr>
+    <tr>
+      <td headers="cp06-q-technology cp06-q-support">
+        <strong>Q1:</strong> Component Testing và Component Integration Testing.
+      </td>
+      <td headers="cp06-q-technology cp06-q-critique">
+        <strong>Q4:</strong> Smoke Testing (kiểm nhanh các chức năng chính) và
+        kiểm thử phi chức năng như hiệu năng, bảo mật. Tính dễ sử dụng thường
+        nằm ở Q3.
       </td>
     </tr>
   </tbody>
 </table>
 
+Với Project B, hai trục giúp bạn giải thích vì sao những hoạt động sau nằm ở các ô khác nhau:
+
 - **Q1:** Nhóm kiểm riêng phần tính phí trả số tiền đúng theo quy tắc. Đối tượng là logic của thành phần; kết quả cho người phát triển biết thay đổi có làm phần này sai không. Những ca nhỏ như vậy thường được tự động hóa và chạy trong **CI** (Continuous Integration, tích hợp thay đổi thường xuyên và dùng kiểm tra tự động để phát hiện vấn đề sớm).
-- **Q2:** Tester và nhóm dùng ví dụ “phí phải hiện ở màn hình xem lại trước khi xác nhận” để thống nhất **Acceptance Criteria** (điều kiện tính năng cần đáp ứng để được chấp nhận). Việc này giúp nhóm xây đúng điều người mua cần.
+- **Q2:** Tester và nhóm dùng ví dụ “phí phải hiện ở màn hình xem lại trước khi xác nhận” để thống nhất điều kiện chấp nhận tính năng. Việc này giúp nhóm xây đúng điều người mua cần.
 - **Q3:** Cho người mua đại diện dùng chính màn hình đó, quan sát họ có tìm thấy và hiểu khoản phí trước khi quyết định đặt không. Mục đích là đánh giá trải nghiệm sử dụng, không chỉ xác nhận dòng phí có mặt.
-- **Q4:** Đo từ lúc mở màn hình xem lại đến khi phí hiển thị, so với ngưỡng **không quá 2 giây** trong thiết lập tham chiếu giả lập đã thống nhất. Lúc này nhóm đang đánh giá một đặc tính kỹ thuật của sản phẩm. Các kiểm tra hiệu năng hoặc bảo mật có thể thuộc Q4 nếu cùng mục đích; kiểm tra tính dễ sử dụng ở Q3 cũng có thể là kiểm thử phi chức năng.
+- **Q4:** Đo từ lúc mở màn hình xem lại đến khi phí hiển thị, so với ngưỡng **không quá 2 giây** trong thiết lập tham chiếu giả lập đã thống nhất. Lúc này nhóm đang đánh giá một đặc tính kỹ thuật của sản phẩm. Đo thời gian hiện phí là kiểm thử phi chức năng; việc quan sát người mua có tìm được phí hay không vẫn thuộc Q3 dù cũng có thể là kiểm thử phi chức năng.
 
 Q2 và Q3 có thể dùng cùng màn hình mà vẫn khác ô vì một bên làm rõ hành vi cần xây, một bên đánh giá việc dùng sản phẩm. Các số Q1–Q4 không phải thứ tự phải thực hiện. Mô hình không bắt buộc một cấp độ hay một công cụ chỉ xuất hiện ở một ô; hãy xét mục đích chính của hoạt động trong tình huống cụ thể.
 

@@ -26,7 +26,10 @@ references:
     importance: "recommended"
 ---
 
+import Figure from "../../../../../features/learning/content/Figure.astro";
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import entryExitCompact from "../../../../../assets/learning/foundation/f05/test-planning/entry-exit-flow-compact.svg?url&no-inline";
+import entryExitWide from "../../../../../assets/learning/foundation/f05/test-planning/entry-exit-flow-wide.svg?url&no-inline";
 import ConceptGrid from "../../../../../features/learning/content/ConceptGrid.astro";
 import ConceptCard from "../../../../../features/learning/content/ConceptCard.astro";
 
@@ -60,31 +63,35 @@ Project B là cửa hàng giả lập đã dùng ở chương Phân tích và th
 <ConceptGrid>
 <ConceptCard title="Kiểm gì?" variant="compact">
 
-Kiểm số lượng nguyên, phí giao hàng, trạng thái đơn và thời gian hiện phí trong thiết lập tham chiếu. Ưu tiên nguy cơ tính sai phí và xử lý sai trạng thái; không kết nối nhà cung cấp thanh toán thật.
+- **Mục tiêu:** Đánh giá bước đặt hàng trước bàn giao.
+- **Phạm vi:** Số lượng nguyên, phí, trạng thái đơn và thời gian hiện phí. Không nối nhà cung cấp thanh toán thật.
+- **Rủi ro ưu tiên:** Tính sai phí, xử lý sai trạng thái.
 
 </ConceptCard>
 <ConceptCard title="Kiểm bằng cách nào?" variant="compact">
 
-Thao tác thủ công trên TEST, so kết quả quan sát với quy tắc đặt hàng. Để kiểm nhận hàng trên cùng đơn, trước hết phải thanh toán giả lập để đơn sang Đã thanh toán. Để kiểm đơn chuyển sang Đã hủy, dùng một **Fixture** (dữ liệu kiểm thử chuẩn bị sẵn): đơn riêng còn Chờ thanh toán.
-
-Đo thời gian hiện phí riêng: dùng giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng, chưa mở màn hình xem lại và chưa xác nhận đơn. Dùng dữ liệu, môi trường, phiên làm việc và cấu hình trình duyệt tham chiếu đã chốt, không tạo thêm tải. Từ lúc mở màn hình xem lại đến lúc thấy phí phải **không quá 2 giây** trong thiết lập này.
+- **Cách kiểm:** Thao tác thủ công trên TEST; đo thời gian hiện phí riêng theo thiết lập tham chiếu.
+- **Bằng chứng:** Ghi đúng bản chạy và điều nhìn thấy, rồi so với quy tắc đặt hàng.
 
 </ConceptCard>
 <ConceptCard title="Ai làm, cần gì?" variant="compact">
 
-Nhóm giao việc kiểm thử cho một tester không viết phần mã checkout để có thêm góc nhìn độc lập. Người phụ trách bản chạy cung cấp đúng phiên bản; người chuẩn bị dữ liệu cấp giỏ và đơn giả lập. Tester lưu mã bản chạy và kết quả vào “Bảng kết quả checkout trên bản TEST”, báo ngay cho người có thể gỡ vướng và cập nhật nhóm nếu lịch bị ảnh hưởng.
+- **Phân công:** Một tester không viết mã checkout chạy ca; người phụ trách bản cấp đúng phiên bản; người chuẩn bị dữ liệu cấp giỏ và đơn.
+- **Môi trường và dữ liệu:** TEST, giỏ và đơn giả lập; dự kiến có đơn riêng để kiểm hủy trước giờ bắt đầu.
+- **Trao đổi:** Lưu kết quả vào “Bảng kết quả checkout trên bản TEST”. Báo ngay người có thể gỡ vướng; cập nhật nhóm nếu lịch bị ảnh hưởng.
 
 </ConceptCard>
 <ConceptCard title="Khi nào bắt đầu và chốt?" variant="compact">
 
-Trước giờ bàn giao, trong thời gian và ngân sách đã dành cho một tester, chạy trước các ca phí và hủy, chừa thời gian kiểm lại và tổng hợp. Chỉ chạy khi đã xác nhận đúng bản, yêu cầu đủ rõ, môi trường và dữ liệu phù hợp. Nếu thiếu điều kiện, chỉ chạy phần độc lập đã sẵn sàng khi nhóm đồng ý.
-
-Kế hoạch giả định đơn riêng dùng để kiểm hủy sẽ có trước giờ bắt đầu. Nếu đơn chưa có lúc đó, nhóm cần xem lại lịch chạy ca hủy và phần việc có thể làm trong buổi.
-
-Theo dõi số ca ưu tiên đã chạy trên tổng số ca ưu tiên đã chọn. Để chốt hoàn tất, cần có bằng chứng đã chạy các ca ưu tiên bắt buộc, xử lý vướng mắc cản trở theo quy ước và báo phần chưa đánh giá cùng rủi ro còn lại cho người có quyền quyết định.
+- **Lịch:** Trong ngân sách và giờ trước bàn giao, ưu tiên ca phí và hủy; chừa giờ kiểm lại và tổng hợp.
+- **Thứ tự:** Thanh toán giả lập trước nhận hàng nếu dùng cùng một đơn; đổi lịch ca hủy nếu thiếu đơn riêng.
+- **Điều kiện:** Bắt đầu khi đúng bản, quy tắc rõ, môi trường và dữ liệu phù hợp. Chốt khi có kết quả chạy các ca ưu tiên bắt buộc, xử lý vướng mắc theo quy ước và báo phần chưa đánh giá cùng rủi ro.
+- **Theo dõi:** Số ca ưu tiên đã chạy trên tổng số ca ưu tiên đã chọn.
 
 </ConceptCard>
 </ConceptGrid>
+
+**Dữ liệu và thiết lập cần chuẩn bị.** Ca hủy cần một **Fixture** (dữ liệu kiểm thử chuẩn bị sẵn): đơn riêng còn Chờ thanh toán. Với ca nhận hàng trên cùng một đơn, phải đưa đơn sang Đã thanh toán trước. Riêng ca đo thời gian hiện phí dùng giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng, chưa mở màn hình xem lại và chưa xác nhận đơn. Giữ đúng dữ liệu, môi trường, phiên làm việc và cấu hình trình duyệt tham chiếu, không tạo thêm tải. Từ lúc mở màn hình xem lại đến khi thấy phí phải không quá 2 giây trong thiết lập này.
 
 ### Bạn sẽ hỏi gì về kế hoạch này?
 
@@ -108,13 +115,30 @@ Xét việc chạy các ca checkout trên bản TEST đã thống nhất. **Entr
 
 **Acceptance Criteria** (điều kiện tính năng cần đáp ứng để được chấp nhận) lại nói về sản phẩm. Chẳng hạn, người mua phải thấy phí ở màn hình xem lại trước khi xác nhận đơn. Trước khi chạy, nhóm cần có tiêu chí đủ rõ để so. Khi chạy, tester mới tìm được bằng chứng xem tính năng có đáp ứng tiêu chí ấy không.
 
-1. **Trước khi chạy: đã đủ điều kiện chưa?**
-   - **Đủ:** Bắt đầu nhóm ca đã sẵn sàng.
-   - **Thiếu:** Hỏi người có thể gỡ vướng và kiểm tra lại điều kiện. Chỉ làm phần độc lập đã sẵn sàng nếu nhóm đã đồng ý.
-2. **Khi chạy: điều quan sát được có khớp với quy tắc không?** So **Actual Result** (kết quả quan sát được khi thực hiện kiểm thử) với **Expected Result** (kết quả mong đợi theo quy tắc). Một dòng chỉ ghi điều mong đợi chưa cho thấy ca đã chạy.
-3. **Khi chốt: đã đáp ứng điều kiện hoàn tất chưa?**
-   - **Đã đáp ứng:** Ghi nhận hoàn tất kiểm thử. Đó không phải là phê duyệt phát hành.
-   - **Chưa đáp ứng:** Tiếp tục phần còn thiếu nếu có thể. Nếu phải dừng, ghi rõ điều kiện chưa đạt và chuyển phần chưa kiểm cùng rủi ro cho người có quyền quyết định.
+Khi chạy một ca, tester so **Actual Result** (kết quả quan sát được khi thực hiện kiểm thử) với **Expected Result** (kết quả mong đợi theo quy tắc) và ghi lại cả hai. Nếu chỉ có kết quả mong đợi thì chưa có bằng chứng ca đã chạy.
+
+<Figure caption="Điều kiện bắt đầu và hoàn tất là hai quyết định riêng.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={entryExitWide}
+      width={640}
+      height={326}
+    />
+    <img
+      src={entryExitCompact}
+      width={288}
+      height={684}
+      alt="Sơ đồ hai quyết định kiểm thử: đủ điều kiện thì chạy và ghi kết quả; sau đó xét điều kiện hoàn tất. Mỗi quyết định có nhánh Có và Chưa, được giải thích ngay bên dưới."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+- **Đủ điều kiện bắt đầu?** Có: chạy ca, ghi và so kết quả thực tế với mong đợi. Chưa: gỡ vướng hoặc đổi lịch rồi xét lại điều kiện của phần việc đó. Chỉ chạy những ca độc lập đã sẵn sàng nếu nhóm đã đồng ý.
+- **Đạt điều kiện hoàn tất?** Có: ghi hoàn tất và báo kết quả. Chưa: tiếp tục phần còn thiếu nếu có thể. Nếu phải dừng, ghi điều kiện chưa đạt và báo phần chưa kiểm, rủi ro còn lại cho người có quyền quyết định.
+
+Đến giờ dừng theo lịch không có nghĩa điều kiện hoàn tất đã đạt. Nếu còn điều kiện chưa đạt, người có thẩm quyền xem xét rủi ro theo quy ước; việc chấp nhận rủi ro không biến ca chưa chạy thành ca đạt hay thay cho phê duyệt phát hành.
 
 ### Đến giờ bắt đầu
 

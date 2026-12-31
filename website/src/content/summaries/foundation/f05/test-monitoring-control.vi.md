@@ -12,36 +12,39 @@ version: 1
 
 **Test Monitoring** (theo dõi kiểm thử) là thu thập thông tin để so với kế hoạch và điều kiện đã thống nhất. **Test Control** (kiểm soát kiểm thử) dùng thông tin đó để đổi lịch, sắp lại thứ tự ca hoặc gỡ vướng.
 
-Các số dưới đây ghi nhận tình trạng của cửa hàng giả lập Project B tại một thời điểm. Chỉ ca có Pass hoặc Fail được tính là đã chạy. Blocked nghĩa là bị chặn **trước khi chạy** trong ví dụ này; nhóm khác có thể dùng quy ước khác.
+**Ảnh chụp kết quả giả lập của buổi kiểm khác — 10 ca.** Bài lập lịch 80 phút chưa thực thi ở Project B (cửa hàng giả lập) yêu cầu TC05–TC08 để tập chọn và sắp ca. Bộ kết quả riêng ở đây yêu cầu TC04, TC05 và TC09 khi xét điều kiện hoàn tất.
 
-**Mười ca theo kế hoạch:** 6 Pass (đạt), 1 Fail (không đạt), 1 Blocked (bị chặn trước khi chạy) và 2 Not Run (chưa chạy, tách khỏi nhóm bị chặn).
+Chỉ Pass và Fail được tính là đã chạy; Blocked là bị chặn **trước khi chạy**. Nhóm khác có thể dùng quy ước khác.
 
-- **Tiến độ chạy:** (6 Pass + 1 Fail) / 10 ca theo kế hoạch = **7/10 = 70%**. Cộng ca bị chặn vào số đã chạy sẽ ra 80%, nhưng ca đó chưa được thực hiện.
-- **Pass Rate** (tỷ lệ đạt trong các ca đã chạy theo quy ước trên): 6 Pass / 7 ca có kết quả = **6/7 ≈ 85,7%**. Nếu cả 10 ca chưa có Pass hay Fail, tiến độ là 0/10, còn tỷ lệ đạt chưa tính được vì mẫu số bằng 0.
+**Đã chạy (7 ca):** 6 Pass (đạt), 1 Fail (không đạt). **Chưa thực hiện (3 ca):** 1 Blocked (TC09), 2 Not Run (TC08 và TC10). Ba ca bắt buộc: TC04 đạt, TC05 không đạt, TC09 bị chặn.
+
+- **Tiến độ chạy:** (6 Pass + 1 Fail) / 10 ca theo kế hoạch = **7/10 = 70%**. Không cộng ca bị chặn thành 80%.
+- **Pass Rate** (tỷ lệ đạt trong các ca đã chạy theo quy ước trên): 6 Pass / 7 ca có kết quả = **6/7 ≈ 85,7%**. Nếu chưa có Pass hay Fail, tiến độ là 0/10; tỷ lệ đạt chưa tính được (mẫu số 0).
 - **Bị chặn trước khi chạy:** 1 Blocked / 10 ca theo kế hoạch = **10%**. **Not Run:** 2 Not Run / 10 ca theo kế hoạch = **20%**.
 
-Tỷ lệ đạt không thay cho độ bao phủ, không cho biết các ca chưa chạy sẽ ra sao, và không quyết định phát hành. Một bảng tại một thời điểm cũng không cho thấy xu hướng.
+Pass Rate không đo độ bao phủ hay chất lượng toàn sản phẩm, cũng không quyết định phát hành. Ca chưa chạy chưa có kết quả; ảnh chụp tại một thời điểm không cho thấy xu hướng.
 
 ## Đo điều gì thì chọn số liệu đó
 
-Ngoài số ca đã chuẩn bị và đã chạy, nhóm có thể theo dõi công thực tế so với kế hoạch, lỗi được ghi và đã xử lý, mức ưu tiên của lỗi còn mở và rủi ro còn lại. Thời gian phản hồi trong điều kiện đã định là một số đo chất lượng sản phẩm. Chi phí thực tế có thể so với ngân sách nếu có số liệu.
+Ngoài số ca đã chuẩn bị và đã chạy, nhóm theo dõi công thực tế so với kế hoạch, số lỗi đã ghi và đã xử lý, ưu tiên của lỗi còn mở, rủi ro còn lại. Số đo như thời gian phản hồi phản ánh một đặc tính chất lượng trong điều kiện đã định; chi phí thực tế được so với ngân sách nếu có dữ liệu.
 
-**126 phút** là công chạy dự kiến của mười ca. **80 phút** là ngân sách của bài chọn ca trước khi chạy. Bảng kết quả không có công hay thời gian thực tế. TC10 chưa chạy nên chưa có số đo để so với ngưỡng hiện phí không quá 2 giây trong thiết lập tham chiếu của B05.
+**126 phút** là công chạy dự kiến của mười ca; **80 phút** chỉ là ngân sách bài lập lịch riêng. Không có số liệu công hay thời gian thực tế. TC10 chưa chạy nên chưa có số đo so với ngưỡng hiện phí không quá 2 giây trong thiết lập tham chiếu B05.
 
-**Test Coverage** cho biết đã kiểm bao nhiêu mục trên tổng số mục theo một tiêu chí. Cùng một bảng giả lập cho hai phép đếm khác nhau:
+**Test Coverage** cho biết số mục đã kiểm trên tổng số mục theo một tiêu chí:
 
-- **B02, các trường hợp trong bảng đầy đủ về phí: 3/4.** TC04 kiểm thành viên dưới 500.000 đồng, TC05 kiểm khách không phải thành viên dưới 500.000 đồng, TC06 kiểm khách không phải thành viên từ 500.000 đồng. Còn thiếu thành viên từ 500.000 đồng. TC05 đã kiểm dù không đạt; chỉ hai trong ba ca phí đã chạy đạt.
-- **B03, các chuyển trạng thái hợp lệ của đơn: 1/3.** TC07 đã kiểm thanh toán giả lập, từ Chờ thanh toán sang Đã thanh toán. TC08 (nhận hàng từ Đã thanh toán sang Hoàn tất) chưa chạy. TC09 (hủy từ Chờ thanh toán sang Đã hủy) bị chặn. Phép đếm không bao gồm các thao tác không hợp lệ.
+- **B02, các trường hợp trong bảng đầy đủ về phí: 3/4.** TC04: thành viên dưới 500.000 đồng; TC05: không phải thành viên dưới 500.000 đồng; TC06: không phải thành viên từ 500.000 đồng. Thiếu thành viên từ 500.000 đồng. TC05 Fail vẫn được tính; chỉ 2/3 ca phí đã chạy đạt.
+- **B03, các chuyển trạng thái hợp lệ của đơn: 1/3.** TC07 đã kiểm thanh toán giả lập (Chờ thanh toán sang Đã thanh toán). TC08 chưa chạy (nhận hàng, Đã thanh toán sang Hoàn tất). TC09 bị chặn (hủy, Chờ thanh toán sang Đã hủy). Không tính thao tác không hợp lệ.
 
-Không cộng hai phép đếm thành một tỷ lệ bao phủ chung. Cả hai cũng khác phép đếm 7/10 ca đã chạy.
+Không cộng hai phép đếm thành tỷ lệ bao phủ chung; cả hai khác tỷ lệ đã chạy 7/10.
 
 ## Khi điều kiện thực tế khác kế hoạch
 
-Nhóm dự kiến có đơn riêng còn Chờ thanh toán trước giờ bắt đầu để chạy TC09. Thực tế chưa có đơn; ghi TC09 bị chặn và chưa thể đánh giá việc hủy. Đó là theo dõi. Để kiểm soát, hỏi người chuẩn bị dữ liệu khi nào có đơn, thống nhất đổi lịch với người phụ trách, rồi kiểm tra lại đơn trước khi chạy. Không dùng đơn TC07 đã thanh toán để kiểm hủy thay cho đơn riêng.
+**Vòng phản hồi:** Thu thập và so với kế hoạch; chọn việc, người phụ trách và điều kiện; kiểm tra lại sau điều chỉnh; cập nhật tình trạng bằng bằng chứng mới để tiếp tục theo dõi.
 
-Nếu đơn TC07 còn truy cập được, đúng trạng thái Đã thanh toán và thứ tự ưu tiên cho phép, nhóm có thể chạy TC08 để kiểm nhận hàng trong lúc chờ. TC05 là việc khác: giỏ không phải thành viên, tiền hàng 499.000 đồng hiện phí 0 thay vì 30.000 đồng. Chuyển kết quả để nhóm xem xét lỗi. Khi có đúng bản sửa, kiểm lại TC05 để xác nhận lỗi ban đầu đã hết hay chưa, rồi kiểm hồi quy có chọn lọc những trường hợp có thể bị ảnh hưởng bởi phần sửa.
+- **TC09:** Thiếu đơn riêng còn Chờ thanh toán nên ca hủy bị chặn, chưa có kết quả. Người chuẩn bị dữ liệu cấp đúng đơn, người phụ trách buổi kiểm thống nhất lịch. Tester xác nhận lại đơn trước khi chạy; không dùng đơn TC07 đã thanh toán để thay.
+- **TC05:** Giỏ không phải thành viên, tiền hàng 499.000 đồng hiện phí 0 thay vì 30.000 đồng. Tester chuyển bằng chứng cho nhóm xem xét. Chỉ kiểm lại để xác nhận TC05 khi có đúng bản chứa phần sửa và đủ điều kiện; chọn hồi quy các hành vi có thể bị ảnh hưởng.
 
-Sau khi điều chỉnh, theo dõi điều kiện mới và chỉ ghi kết quả khi có bằng chứng. Báo phần chưa kiểm, điều kiện chưa đạt và rủi ro còn lại cho người có quyền quyết định phát hành.
+Trong lúc chờ, chạy TC08 kiểm nhận hàng nếu đơn TC07 còn truy cập được, đúng trạng thái Đã thanh toán và ưu tiên cho phép. Chỉ cập nhật khi có bằng chứng; báo phần chưa kiểm, điều kiện chưa đạt và rủi ro còn lại cho người có thẩm quyền quyết định phát hành.
 
 ## Đọc thêm
 
