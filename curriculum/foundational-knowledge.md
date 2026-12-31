@@ -26,7 +26,7 @@ PO approved 2026-12-12: seven modules (six CTFL v4.0.1 chapter-aligned modules p
 
 ### F01 — Fundamentals of Testing
 
-[Detailed F01 Module Blueprint v1.0](foundation/f01-fundamentals-of-testing.md) **APPROVED DESIGN / NOT ADMITTED — 2026-12-20 ICT**. Seven ordered lessons; all 14 CTFL v4.0.1 Chapter 1 objectives mapped (3 K1, 11 K2), with explicit TesterLab depth extensions, boundaries, per-lesson evidence targets and QL-01–06 acceptance. This settles the F01 lesson tree only, not subsequent module lesson details or further execution. The PO expressly withheld task assignment/admission; the blueprint is not a claim or execution authorization. Await separate explicit PO direction.
+[Detailed F01 Module Blueprint v1.0](foundation/f01-fundamentals-of-testing.md) **APPROVED DESIGN — 2026-12-20 ICT**. Seven ordered lessons; all 14 CTFL v4.0.1 Chapter 1 objectives mapped (3 K1, 11 K2), with explicit TesterLab depth extensions, boundaries, per-lesson evidence targets and QL-01–06 acceptance. This settles the F01 lesson tree only, not subsequent module lesson details or further execution. Actual execution state belongs to the task index; the blueprint itself is not execution authorization.
 
 - Introduction, objectives and value of testing; software quality; QA, QC and testing; verification vs validation; testing vs debugging.
 - Error, defect, failure, root cause; seven testing principles.
@@ -53,18 +53,18 @@ Outcome: identify ambiguities, omissions and contradictions in requirements befo
 
 ### F04 — Test Analysis & Design Fundamentals
 
-[Detailed F04 Module Blueprint v1.0](foundation/f04-test-analysis-design.md) — **APPROVED DESIGN / NOT ADMITTED — 2026-12-26 ICT**. Ten ordered lessons, all 14 CTFL v4.0.1 Chapter 4 objectives (9 K2, 5 K3), clarified Project A authentication handoff and synthetic Project B e-commerce, two knowledge-depth levels, required semantic representations/actions, four conditional capability families and an integrated Test Design Workshop direction. PO explicitly withheld task admission and assignment; no implementation or publication authority.
+[Detailed F04 Module Blueprint v1.0](foundation/f04-test-analysis-design.md) — **APPROVED DESIGN — 2026-12-26 ICT**. Ten ordered lessons, all 14 CTFL v4.0.1 Chapter 4 objectives (9 K2, 5 K3), clarified Project A authentication handoff and synthetic Project B e-commerce, two knowledge-depth levels, required semantic representations/actions, four conditional capability families and an integrated Test Design Workshop direction. Actual execution state belongs to the task index.
 
 - Test basis/object/condition/scenario/case/data; expected/actual results; procedure/suite; coverage and oracle. Distinguish analysis from design and implementation.
 - Black-box: equivalence partitioning, boundary value analysis (including CTFL 2-value/3-value), decision tables, state transitions. Calculate basic coverage and design test cases, not only memorize names.
 - White-box: statement and branch coverage, value and limitations; pseudocode/flowchart sufficient at this level.
 - Experience-based: error guessing, exploratory and checklist-based testing.
 - Collaboration-based: collaborative user story writing, acceptance criteria, ATDD.
-Outcome: derive test conditions and cases, select an appropriate technique, justify expected results and coverage. Interactive demonstrations and basic exercises for EP/BVA/decision tables/state transitions/structural coverage; approved lesson tree and detailed representation intent in the blueprint, exact engines and implementation scope pending later admission. No mandatory programming.
+Outcome: derive test conditions and cases, select an appropriate technique, justify expected results and coverage. Interactive demonstrations and basic exercises for EP/BVA/decision tables/state transitions/structural coverage; approved lesson tree and detailed representation intent in the blueprint, actual implementation and acceptance are separate from this roadmap. No mandatory programming.
 
 ### F05 — Managing Test Activities
 
-[Detailed F05 Module Blueprint v1.0](foundation/f05-managing-test-activities.md) — **APPROVED DESIGN / NOT ADMITTED — 2026-12-30 ICT**. Nine ordered lessons covering all 16 CTFL v4.0.1 Chapter 5 objectives (4 K1, 9 K2, 3 K3); shared F04 Project B checkout release exercise, explicit independent transfer checks, a single conditional Prioritization Workshop capability priority, and a mandatory F05.01 rendered-lesson/Harness pilot checkpoint before extending production to F05.02–F05.09. No task admission or implementation/publication authority.
+[Detailed F05 Module Blueprint v1.0](foundation/f05-managing-test-activities.md) — **APPROVED DESIGN — 2026-12-30 ICT**. Nine ordered lessons covering all 16 CTFL v4.0.1 Chapter 5 objectives (4 K1, 9 K2, 3 K3); shared F04 Project B checkout release exercise, explicit independent transfer checks, a single conditional Prioritization Workshop capability priority, and the historical F05.01 rendered-lesson/Harness pilot. Actual execution state belongs to the task index.
 
 - Planning: scope, objectives, test plan, entry/exit criteria, estimation, prioritization, test pyramid, testing quadrants.
 - Risk: product vs project risk, likelihood/impact, analysis, prioritization, mitigation/control, residual risk.
@@ -88,11 +88,11 @@ Outcome: execute a coherent small testing workflow with basic work artifacts. No
 
 ## 3. Foundation boundaries and outcomes (AGREED)
 
-Foundation introduces canonical concepts and basic application; future domains reference them instead of repeating full introductory lessons. Test Analysis & Design deepens techniques and coverage; Test Execution & Defect Management deepens evidence/investigation/workflows; Functional Testing deepens business behavior; Web/API/DB/Mobile teach relevant technical testing; Automation deepens code/frameworks; Test Management and QE deepen strategy/process. Difficulty, learning objective, career stage and prerequisites are distinct; exact schema pending. No hard domain gates or professional-seniority claims.
+Foundation introduces canonical concepts and basic application; future domains reference them instead of repeating full introductory lessons. Test Analysis & Design deepens techniques and coverage; Test Execution & Defect Management deepens evidence/investigation/workflows; Functional Testing deepens business behavior; Web/API/DB/Mobile teach relevant technical testing; Automation deepens code/frameworks; Test Management and QE deepen strategy/process. Difficulty, learning objective, career stage and prerequisites are distinct; schema is owned by current engineering standards. No hard domain gates or professional-seniority claims.
 
 Proposed integrated practice context: registration requirements (email validity/uniqueness, age bounds, password, terms), requirement review, test conditions, EP/BVA, cases, execution, defect report, confirmation and residual risk. This illustrates agreed outcome, not final scenario/rubric or mandatory lab for every lesson. No prior API/SQL/automation skill required. Existing BE-02 full lesson quiz >=50% completion rule unchanged.
 
-Learning outcomes across Foundation: explain principles/terminology and test lifecycle; identify requirement issues; select and apply basic techniques; design and execute test cases; record evidence and defects; prioritize by risk; use basic workflow tools; report results honestly. Exact lesson granularity, actual bank content, practice specifications, asset delivery, versioning, physical schemas and acceptance remain open. Logical assessment/media policy is agreed in CA-03/05. Approximate topic counts discussed earlier are not fixed requirements.
+Learning outcomes across Foundation: explain principles/terminology and test lifecycle; identify requirement issues; select and apply basic techniques; design and execute test cases; record evidence and defects; prioritize by risk; use basic workflow tools; report results honestly. Detailed module blueprints, current content and applicable engineering standards own lesson granularity, assessment, practice, asset delivery, versioning, schemas and acceptance. Logical assessment/media policy is agreed in CA-03/05. Approximate topic counts discussed earlier are not fixed requirements.
 
 ## Delivery and learning boundaries
 
