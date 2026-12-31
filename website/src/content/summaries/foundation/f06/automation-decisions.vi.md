@@ -27,7 +27,7 @@ Trong cửa hàng giả lập Project B, ba việc cần cách kiểm khác nhau
 Giả sử trong một đợt phát hành, mỗi lượt chạy **cùng một bộ kiểm phí với cùng phạm vi**. Tất cả số sau là **phút công quy ước**, không phải số đo thực tế.
 
 - Thủ công tốn 8 phút mỗi lượt.
-- Tự động tốn 60 phút thiết lập một lần, 12 phút bảo trì cố định tính chung cho cả đợt và 2 phút mỗi lượt.
+- Tự động: 60 phút thiết lập một lần, 12 phút bảo trì cả đợt, 2 phút/lượt.
 - Với n lượt, tổng công lần lượt là **8 × n** và **72 + 2 × n**. Mỗi lượt bù 6 phút công cố định nên 72 ÷ 6 = **12 lượt** thì hai cách bằng công.
 
 | Số lượt            | Thủ công (phút công) | Tự động (phút công) |
@@ -46,7 +46,12 @@ Quy tắc phí B02 trong Project B: miễn phí nếu là thành viên **hoặc*
 - **Có phép so và có sai lệch:** Khách không là thành viên, tiền hàng 499.000 đ. Phí hiển thị 0 đ, khác số 30.000 đ đã đặt và cũng khác mức theo B02. Phép so Fail; kiểm lại giỏ, bản chạy, ô phí và khả năng tái hiện. Sai lệch đó không chỉ ra nguyên nhân hay số tiền thực thu.
 - **Chưa làm được bước cần kiểm:** Thiếu đơn thử ở Pending payment. Chưa hủy đơn và chưa so trạng thái với Cancelled, nên chưa có kết quả về chức năng hủy. Ghi điều cản trở và chỉ chạy lại khi có dữ liệu phù hợp.
 - **Lúc Pass, lúc Fail:** Với cùng cấu hình TEST dự kiến, giỏ không thành viên đúng 500.000 đ và assertion chờ 0 đ, cả ba lần đều đến phép so: A1 đọc 0 đ (Pass), A2 đọc 30.000 đ (Fail), A3 đọc 0 đ (Pass). Có dấu hiệu **Flaky Test** (phép kiểm cho kết quả không nhất quán dù điều kiện có vẻ tương đương). Giữ cả ba lần, đối chiếu dữ liệu, môi trường, thời điểm đọc, phép kiểm và hành vi sản phẩm; lần Pass cuối không chứng minh đã sửa.
-- **Chỉ các ca đã chạy đều Pass:** Bộ chỉ có khách thành viên với 499.000 đ và khách không là thành viên với đúng 500.000 đ; cả hai hiển thị 0 đ như mong đợi. Bộ không chạy giỏ khách thành viên đúng 500.000 đ và giỏ khách không là thành viên 499.000 đ. Bổ sung theo rủi ro, không suy rằng mọi tổ hợp hoặc mọi phần khác của checkout đã được kiểm.
+
+### Chỉ các ca đã chạy đều Pass
+
+**Đã chạy:** khách thành viên (499.000 đ) và khách không là thành viên (500.000 đ). Cả hai đều hiển thị 0 đ như mong đợi.
+
+**Chưa chạy:** khách thành viên (500.000 đ) và khách không là thành viên (499.000 đ). Bổ sung theo rủi ro; không suy rằng mọi tổ hợp hoặc mọi phần khác của checkout đều đã được kiểm.
 
 ## Tài liệu đọc thêm
 
