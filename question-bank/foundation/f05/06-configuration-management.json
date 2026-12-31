@@ -46,7 +46,7 @@
           "description": "Hồ sơ nhận diện và khả năng truy vết"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -92,7 +92,7 @@
           "description": "Bộ cấu hình đã được phê duyệt"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -138,7 +138,7 @@
           "description": "Lần từ kết quả về quy tắc có hiệu lực"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -184,7 +184,7 @@
           "description": "Kiểm soát thay đổi của Baseline"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -230,7 +230,7 @@
           "description": "Giới hạn của hồ sơ khi tái hiện kết quả"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -276,7 +276,7 @@
           "description": "Phân biệt kỳ vọng và bằng chứng sau đổi cấu hình"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -328,7 +328,7 @@
           "description": "Đánh giá ảnh hưởng và dùng lại kết quả"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -374,7 +374,7 @@
           "description": "Giữ lịch sử và kiểm lại bộ mới"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -420,7 +420,7 @@
           "description": "Phạm vi của kết quả theo từng lần chạy"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -466,7 +466,7 @@
           "description": "Kiểm lại có trọng tâm khi nhiều mục thay đổi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }

@@ -40,7 +40,7 @@
           "description": "Báo lỗi đủ dữ liệu để thử lại"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -92,7 +92,7 @@
           "description": "Tách căn cứ, quan sát và ảnh hưởng có thể có"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -138,7 +138,7 @@
           "description": "Sửa thiếu sót trong báo lỗi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -184,7 +184,7 @@
           "description": "Ghi thao tác và hướng dữ liệu theo thứ tự"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -230,7 +230,7 @@
           "description": "Nêu ảnh hưởng trong phạm vi quan sát"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -282,7 +282,7 @@
           "description": "Tham chiếu nguồn và không bịa bằng chứng"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -328,7 +328,7 @@
           "description": "Phân biệt Severity và Priority theo điều kiện"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -375,7 +375,7 @@
           "description": "Dữ kiện cần có trước khi gán mức"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -421,7 +421,7 @@
           "description": "Xử lý báo cáo lỗi trùng"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -467,7 +467,7 @@
           "description": "Triage và phân biệt yêu cầu thay đổi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -513,7 +513,7 @@
           "description": "Confirmation Testing và mở lại lỗi"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
@@ -559,7 +559,7 @@
           "description": "Điều kiện xác nhận lỗi và giới hạn ca khác"
         }
       ],
-      "status": "draft",
+      "status": "published",
       "version": 1,
       "translations": null
     }
