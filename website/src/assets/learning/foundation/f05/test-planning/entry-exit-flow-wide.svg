@@ -16,28 +16,28 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
  <pattern id="unused" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="var(--paper)"/><path d="M-3 3 L3 -3 M0 6 L6 0 M3 9 L9 3" stroke="var(--grid)" stroke-width="1"/></pattern>
 </defs>
 <rect class="paper" x=".5" y=".5" width="639" height="325" rx="12"/>
-<rect class="decision" x="20" y="46" width="132" height="80" rx="9" /><text class="ink" text-anchor="middle" font-size="14" font-weight="620" data-check="label"><tspan x="86.0" y="69.62">Entry Criteria</tspan><tspan x="86.0" y="90.62">Đủ điều kiện</tspan><tspan x="86.0" y="111.62">bắt đầu?</tspan></text>
-<rect class="work" x="180" y="46" width="132" height="80" rx="9" /><text class="ink" text-anchor="middle" font-size="14" font-weight="620" data-check="label"><tspan x="246.0" y="69.62">Chạy ca</tspan><tspan x="246.0" y="90.62">Ghi và so thực tế</tspan><tspan x="246.0" y="111.62">với mong đợi</tspan></text>
-<rect class="decision" x="340" y="46" width="132" height="80" rx="9" /><text class="ink" text-anchor="middle" font-size="14" font-weight="620" data-check="label"><tspan x="406.0" y="69.62">Exit Criteria</tspan><tspan x="406.0" y="90.62">Đạt điều kiện</tspan><tspan x="406.0" y="111.62">hoàn tất?</tspan></text>
-<rect class="done" x="500" y="46" width="120" height="80" rx="9" /><text class="ink" text-anchor="middle" font-size="14" font-weight="620" data-check="label"><tspan x="560.0" y="80.12">Ghi hoàn tất</tspan><tspan x="560.0" y="101.12">và báo kết quả</tspan></text>
-<path class="arrow" d="M152 86 H180"/>
-<path class="arrow" d="M312 86 H340"/>
-<path class="arrow" d="M472 86 H500"/>
-<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="166" y="77">Có</tspan></text>
-<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="486" y="77">Có</tspan></text>
-<path class="arrow" d="M86 126 V176"/>
+<rect class="decision" x="20" y="24" width="132" height="102" rx="9" /><text class="ink" text-anchor="middle" font-size="14" font-weight="620" data-check="label"><tspan x="86.0" y="58" font-size="13.5">Entry Criteria</tspan><tspan x="86.0" y="80">Đủ điều kiện</tspan><tspan x="86.0" y="102">bắt đầu?</tspan></text>
+<rect class="work" x="180" y="24" width="132" height="102" rx="9" /><text class="ink" text-anchor="middle" font-size="14" font-weight="620" data-check="label"><tspan x="246.0" y="45">Chạy ca</tspan><tspan x="246.0" y="67">Ghi và so</tspan><tspan x="246.0" y="89">thực tế với</tspan><tspan x="246.0" y="111">mong đợi</tspan></text>
+<rect class="decision" x="340" y="24" width="132" height="102" rx="9" /><text class="ink" text-anchor="middle" font-size="14" font-weight="620" data-check="label"><tspan x="406.0" y="45">Exit Criteria</tspan><tspan x="406.0" y="67">Đã đạt</tspan><tspan x="406.0" y="89">điều kiện</tspan><tspan x="406.0" y="111">hoàn tất?</tspan></text>
+<rect class="done" x="500" y="24" width="120" height="102" rx="9" /><text class="ink" text-anchor="middle" font-size="14" font-weight="620" data-check="label"><tspan x="560.0" y="45">Ghi</tspan><tspan x="560.0" y="67">hoàn tất</tspan><tspan x="560.0" y="89">và báo</tspan><tspan x="560.0" y="111">kết quả</tspan></text>
+<path class="arrow" d="M152 75 H180"/>
+<path class="arrow" d="M312 75 H340"/>
+<path class="arrow" d="M472 75 H500"/>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="166" y="66">Có</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="486" y="66">Có</tspan></text>
+<path class="arrow" d="M86 126 V168"/>
 <text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="110" y="153">Chưa</tspan></text>
-<rect class="pending" x="20" y="176" width="260" height="132" rx="9" />
-<text class="ink" text-anchor="middle" font-size="15" font-weight="650" data-check="label"><tspan x="150" y="201">Gỡ vướng hoặc đổi lịch</tspan></text>
-<path class="divider" d="M34 218 H266"/>
-<text class="ink" text-anchor="middle" font-size="14" font-weight="530" data-check="label"><tspan x="150" y="239">Chỉ chạy ca độc lập đã sẵn sàng</tspan><tspan x="150" y="260">nếu nhóm đồng ý.</tspan></text>
-<text class="ink" text-anchor="middle" font-size="14" font-weight="700" data-check="label"><tspan x="150" y="288">Xét lại Entry</tspan></text>
-<path class="arrow" d="M20 290 H8 V86 H20"/>
-<path class="arrow" d="M406 126 V176"/>
+<rect class="pending" x="20" y="168" width="260" height="148" rx="9" />
+<text class="ink" text-anchor="middle" font-size="15" font-weight="650" data-check="label"><tspan x="150" y="191">Gỡ vướng hoặc đổi lịch</tspan></text>
+<path class="divider" d="M34 206 H266"/>
+<text class="ink" text-anchor="middle" font-size="14" font-weight="530" data-check="label"><tspan x="150" y="229">Chỉ chạy ca độc lập</tspan><tspan x="150" y="249">đã sẵn sàng</tspan><tspan x="150" y="269">nếu nhóm đồng ý.</tspan></text>
+<text class="ink" text-anchor="middle" font-size="14" font-weight="700" data-check="label"><tspan x="150" y="299">Xét lại Entry</tspan></text>
+<path class="arrow" d="M20 290 H8 V75 H20"/>
+<path class="arrow" d="M406 126 V168"/>
 <text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="430" y="153">Chưa</tspan></text>
-<rect class="pending" x="340" y="176" width="280" height="132" rx="9" />
-<text class="ink" text-anchor="middle" font-size="14" font-weight="650" data-check="label"><tspan x="480" y="199">Tiếp tục phần còn thiếu nếu có thể.</tspan></text>
-<path class="divider" d="M353 216 H607"/>
-<text class="ink" text-anchor="middle" font-size="14" font-weight="700" data-check="label"><tspan x="480" y="238">Nếu phải dừng:</tspan></text>
-<text class="ink" text-anchor="middle" font-size="13.5" font-weight="550" data-check="label"><tspan x="480" y="257">Ghi điều kiện chưa đạt; báo phần</tspan><tspan x="480" y="277">chưa kiểm và rủi ro cho người</tspan><tspan x="480" y="297">có quyền quyết định.</tspan></text>
+<rect class="pending" x="340" y="168" width="280" height="148" rx="9" />
+<text class="ink" text-anchor="middle" font-size="14" font-weight="650" data-check="label"><tspan x="480" y="188">Tiếp tục phần còn thiếu</tspan><tspan x="480" y="208">nếu có thể.</tspan></text>
+<path class="divider" d="M353 220 H607"/>
+<text class="ink" text-anchor="middle" font-size="14" font-weight="700" data-check="label"><tspan x="480" y="239">Nếu phải dừng:</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="550" data-check="label"><tspan x="480" y="259">Ghi điều kiện chưa đạt; báo</tspan><tspan x="480" y="279">phần chưa kiểm và rủi ro cho</tspan><tspan x="480" y="299">người có quyền quyết định.</tspan></text>
 </svg>

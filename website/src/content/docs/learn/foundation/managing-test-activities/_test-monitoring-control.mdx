@@ -157,10 +157,66 @@ Sau khi chọn việc, chốt ai làm và khi nào đủ điều kiện thực h
 
 ### Một ca thiếu dữ liệu, một ca có kết quả sai
 
-| Theo dõi: điều đã biết                                                                             | Kiểm soát: việc nên thống nhất                                                                                                            | Kiểm tra lại trước khi cập nhật                                                                                                    |
-| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| **TC09 · Blocked:** Thiếu đơn riêng còn Chờ thanh toán; chưa biết hệ thống xử lý hủy ra sao.       | Người phụ trách dữ liệu chuẩn bị đúng đơn; người phụ trách buổi kiểm thống nhất lịch chạy mới. Không dùng đơn TC07 đã thanh toán để thay. | Tester xác nhận đúng đơn và trạng thái rồi mới chạy TC09; cập nhật theo kết quả thực sự nhận được.                                 |
-| **TC05 · Fail:** Giỏ không phải thành viên, tiền hàng 499.000 đồng hiện phí 0 thay vì 30.000 đồng. | Tester chuyển bằng chứng để nhóm xem xét lỗi và người phát triển xử lý phần sửa nếu được chọn.                                            | Chỉ khi có đúng bản chứa phần sửa và đủ điều kiện mới kiểm lại TC05 để xác nhận. Chọn hồi quy cho các hành vi có thể bị ảnh hưởng. |
+<table aria-label="Hai tình huống theo dõi và điều chỉnh">
+  <thead>
+    <tr>
+      <th scope="col" id="f05-control">
+        {"Kiểm soát: việc nên thống nhất"}
+      </th>
+      <th scope="col" id="f05-recheck">
+        {"Kiểm tra lại trước khi cập nhật"}
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th colspan="2" scope="rowgroup" id="f05-observation-0">
+        {"Theo dõi: điều đã biết:"}
+        <br />
+        <strong>{"TC09 · Blocked:"}</strong>
+        {
+          " Thiếu đơn riêng còn Chờ thanh toán; chưa biết hệ thống xử lý hủy ra sao."
+        }
+      </th>
+    </tr>
+    <tr>
+      <td headers="f05-observation-0 f05-control">
+        {
+          "Người phụ trách dữ liệu chuẩn bị đúng đơn; người phụ trách buổi kiểm thống nhất lịch chạy mới. Không dùng đơn TC07 đã thanh toán để thay."
+        }
+      </td>
+      <td headers="f05-observation-0 f05-recheck">
+        {
+          "Tester xác nhận đúng đơn và trạng thái rồi mới chạy TC09; cập nhật theo kết quả thực sự nhận được."
+        }
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th colspan="2" scope="rowgroup" id="f05-observation-1">
+        {"Theo dõi: điều đã biết:"}
+        <br />
+        <strong>{"TC05 · Fail:"}</strong>
+        {
+          " Giỏ không phải thành viên, tiền hàng 499.000 đồng hiện phí 0 thay vì 30.000 đồng."
+        }
+      </th>
+    </tr>
+    <tr>
+      <td headers="f05-observation-1 f05-control">
+        {
+          "Tester chuyển bằng chứng để nhóm xem xét lỗi và người phát triển xử lý phần sửa nếu được chọn."
+        }
+      </td>
+      <td headers="f05-observation-1 f05-recheck">
+        {
+          "Chỉ khi có đúng bản chứa phần sửa và đủ điều kiện mới kiểm lại TC05 để xác nhận. Chọn hồi quy cho các hành vi có thể bị ảnh hưởng."
+        }
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 Trong lúc chờ đơn cho TC09, chỉ cân nhắc đưa TC08 lên nếu đơn TC07 còn truy cập được, đúng trạng thái Đã thanh toán và thứ tự ưu tiên đã thống nhất cho phép. TC08 và TC10 vẫn chưa có kết quả tại thời điểm trong ví dụ. Khi báo tình hình, nêu rõ phần nhận hàng, hủy và tốc độ hiện phí chưa được đánh giá; người có thẩm quyền quyết định phát hành, không phải tỷ lệ đạt.
 

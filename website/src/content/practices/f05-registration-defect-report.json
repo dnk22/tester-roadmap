@@ -10,28 +10,28 @@
     "So sánh kết quả, tìm và tái hiện một sai lệch có thể quan sát được.",
     "Viết báo lỗi đủ dữ liệu, thao tác và kết quả để người khác có thể thử lại."
   ],
-  "context": "Bạn phụ trách kiểm thử biểu mẫu đăng ký một buổi chạy bộ giả lập. Đọc quy tắc về bí danh và tuổi hiển thị trong khu vực thao tác. Biểu mẫu phải chấp nhận khi cả hai điều kiện đều được đáp ứng, từ chối nếu một điều kiện không được đáp ứng. Các khoảng đều gồm hai đầu mút. Độ dài bí danh tính sau khi bỏ khoảng trắng ở hai đầu; tuổi là số nguyên. Chỉ dùng dữ liệu giả, không nhập thông tin cá nhân. Đây không phải biểu mẫu đăng ký thật và không tạo tài khoản.",
+  "context": "Bạn kiểm thử biểu mẫu đăng ký chạy bộ giả lập. Chỉ dùng dữ liệu giả, không nhập thông tin cá nhân. Biểu mẫu không tạo tài khoản. Theo yêu cầu, biểu mẫu chấp nhận khi cả bí danh và tuổi đều thỏa các khoảng ghi trong khu vực thao tác, tính cả hai đầu mút; nếu không thì từ chối. Độ dài bí danh tính sau khi bỏ khoảng trắng ở hai đầu.",
   "tasks": [
     {
       "id": "compare-valid",
-      "description": "Bí danh thử dùng chữ cái không dấu, chữ số, gạch ngang hoặc gạch dưới (1–32 ký tự); tuổi thử là số nguyên 0–150. Đây là phạm vi dữ liệu mô phỏng có thể xử lý, không phải quy tắc chấp nhận đăng ký. Tự chọn một bí danh và tuổi hợp lệ, dự đoán kết quả trước khi bấm “Chạy dữ liệu thử” (Run sample). Đối chiếu hai dòng “Theo yêu cầu” (Expected by requirements) và “Theo mô phỏng” (Observed in simulation). Tìm một mẫu hợp lệ mà cả hai dòng đều chấp nhận."
+      "description": "Chọn mẫu và dự đoán: Mô phỏng xử lý bí danh 1–32 ký tự (chữ cái A–Z hoặc a–z, chữ số, gạch ngang hoặc gạch dưới) và tuổi nguyên 0–150. Phạm vi thử này khác quy tắc chấp nhận. Chọn mẫu hợp lệ theo quy tắc, dự đoán rồi bấm “Chạy dữ liệu thử” (Run sample). Tìm một mẫu được cả “Theo yêu cầu” (Expected by requirements) và “Theo mô phỏng” (Observed in simulation) chấp nhận."
     },
     {
       "id": "find-discrepancy",
-      "description": "Từ mẫu hợp lệ đó, mỗi lần chỉ đổi một trường, giữ trường còn lại hợp lệ. Tự dự đoán theo quy tắc rồi chạy thử để tìm một trường hợp hai dòng kết quả khác nhau. Bạn có thể ghi dự đoán riêng; biểu mẫu không ghi dự đoán của bạn.",
+      "description": "Tìm sai lệch: Mỗi lần chỉ đổi một trường và giữ trường kia hợp lệ. Dự đoán rồi chạy để tìm hai kết quả khác nhau. Mô phỏng không ghi dự đoán của bạn.",
       "hint": "Khi kiểm thử một khoảng gồm cả hai đầu mút, hãy nghĩ tới những giá trị ở và sát mỗi đầu của khoảng. Dùng yêu cầu để dự đoán trước mỗi lần chạy."
     },
     {
       "id": "reproduce-discrepancy",
-      "description": "Khi thấy hai kết quả khác nhau, giữ nguyên cả bí danh lẫn tuổi và bấm “Chạy dữ liệu thử” lần nữa. Kiểm tra sai lệch có lặp lại không. Giữ lần chạy có sai lệch trên màn hình khi viết báo lỗi. Đổi dữ liệu sẽ xóa kết quả đang xem; một lần chạy mới sẽ thay kết quả cũ."
+      "description": "Tái hiện: Giữ nguyên bí danh và tuổi rồi chạy lại. Nếu sai lệch lặp lại, giữ kết quả đó trên màn hình khi viết báo lỗi. Đổi dữ liệu sẽ xóa kết quả đang xem; lần chạy mới thay kết quả cũ."
     },
     {
       "id": "write-defect-report",
-      "description": "Điền bốn ô báo lỗi. Tiêu đề nêu rõ hiện tượng và điều kiện. Ở phần các bước, ghi bối cảnh biểu mẫu giả lập, bí danh, tuổi, thao tác và cách chạy lại; mỗi bước một dòng. Nêu kết quả mong đợi theo quy tắc và kết quả thực tế theo đúng dòng quan sát ở khu vực mô phỏng. Chỉ ghi điều đã thấy, không đoán nguyên nhân kỹ thuật hoặc mức ảnh hưởng khi chưa có dữ kiện."
+      "description": "Viết báo lỗi: Tiêu đề nêu hiện tượng và điều kiện. Ghi rõ biểu mẫu giả lập, bí danh, tuổi và các bước để người khác làm lại; mỗi bước một dòng. Ghi kết quả mong đợi theo yêu cầu và kết quả thực tế theo điều quan sát. Không đoán nguyên nhân hay mức ảnh hưởng."
     },
     {
       "id": "review-report",
-      "description": "Trước khi xác nhận, hãy tự kiểm tra: bạn đã thử một mẫu hợp lệ mà cả hai dòng đều chấp nhận, đã tự tìm và chạy lại cùng dữ liệu có sai lệch để thấy sai lệch lặp lại, và vẫn giữ kết quả sai lệch đó trên màn hình. Nếu chưa đủ, hãy tiếp tục thử; không ghi kết quả chưa quan sát. Đọc lại báo cáo theo ba mục: các bước có thể làm lại, kết quả mong đợi đúng yêu cầu, kết quả thực tế đúng điều đã thấy. Tích các mục sau khi đối chiếu; nếu sửa báo cáo hay chạy lại thì đối chiếu và tích lại. Chọn “Xác nhận tự đánh giá” (Confirm self-assessment) khi đã tự kiểm tra đầy đủ. Đây là tự đánh giá, không phải chấm điểm hay xác minh báo lỗi đúng. Nếu có nút “Lưu báo cáo” (Save report), bạn có thể lưu riêng; việc lưu không phải điều kiện hoàn thành."
+      "description": "Tự kiểm tra: Chỉ xác nhận khi đã thử mẫu được cả hai dòng chấp nhận, đã tự tìm và tái hiện sai lệch, và vẫn thấy kết quả sai lệch. Đối chiếu ba mục rồi tích; sửa báo cáo hoặc chạy lại thì đối chiếu và tích lại. Chọn “Xác nhận tự đánh giá” (Confirm self-assessment). Không chấm điểm hay xác minh báo cáo đúng. Nếu có nút “Lưu báo cáo” (Save report), bạn có thể lưu riêng; không cần lưu để hoàn thành."
     }
   ],
   "type": "TESTING_SANDBOX",

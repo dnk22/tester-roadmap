@@ -21,26 +21,29 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 <path class="wire" d="M152 229 V262" marker-end="url(#arrow)"/>
 <path class="wire" d="M152 388 V408" marker-end="url(#arrow)"/>
 <rect class="calm" x="30" y="14" width="244" height="104" rx="9"/>
-<text class="ink" x="42" y="36" font-size="15" font-weight="700">Quy tắc B02 v2</text>
-<text class="ink" x="42" y="57" font-size="14">Thành viên hoặc tiền hàng</text>
-<text class="ink" x="42" y="76" font-size="14">từ 500.000 đồng: miễn phí.</text>
-<text class="ink" x="42" y="95" font-size="14">Còn lại: phí 30.000 đồng.</text>
+<text class="ink" x="42" y="32" font-size="15" font-weight="700">Quy tắc B02 v2</text>
+<text class="ink" x="42" y="51" font-size="14">Thành viên hoặc</text>
+<text class="ink" x="42" y="70" font-size="14">tiền hàng từ 500.000 đ:</text>
+<text class="ink" x="42" y="89" font-size="14">miễn phí.</text>
+<text class="ink" x="42" y="108" font-size="14">Còn lại: phí 30.000 đ.</text>
 <rect class="calm" x="30" y="130" width="244" height="99" rx="9"/>
-<text class="ink" x="42" y="152" font-size="15" font-weight="700">Bản và điều kiện đã ghi</text>
-<text class="ink" x="42" y="173" font-size="14">Checkout · nhãn TEST 1.4.2</text>
-<text class="ink" x="42" y="195" font-size="14" font-weight="700">Chưa ghi: giá trị cờ tính năng</text>
-<text class="ink" x="42" y="214" font-size="14">và chi tiết cấu hình.</text>
+<text class="ink" x="42" y="152" font-size="15" font-weight="700">Nhãn bản đã ghi</text>
+<text class="ink" x="42" y="173" font-size="14">Checkout · TEST 1.4.2</text>
+<text class="ink" x="42" y="195" font-size="14" font-weight="700">Chưa ghi giá trị cờ</text>
+<text class="ink" x="42" y="214" font-size="14">tính năng, chi tiết cấu hình.</text>
 <rect class="calm" x="30" y="263" width="244" height="125" rx="9"/>
-<text class="ink" x="42" y="285" font-size="15" font-weight="700">TC05 · Dữ liệu và thao tác</text>
-<text class="ink" x="42" y="306" font-size="14">Giỏ hợp lệ, khách không phải</text>
-<text class="ink" x="42" y="325" font-size="14">thành viên. Tiền hàng: 499.000 đ.</text>
-<text class="ink" x="42" y="344" font-size="14">Mở màn hình xem lại</text>
-<text class="ink" x="42" y="363" font-size="14">trước khi xác nhận đơn.</text>
+<text class="ink" x="42" y="283" font-size="15" font-weight="700">TC05 · Dữ liệu</text>
+<text class="ink" x="42" y="302" font-size="14">Giỏ hợp lệ, khách</text>
+<text class="ink" x="42" y="321" font-size="14">không phải thành viên.</text>
+<text class="ink" x="42" y="340" font-size="14">Tiền hàng: 499.000 đ.</text>
+<text class="ink" x="42" y="359" font-size="14">Mở màn hình xem lại</text>
+<text class="ink" x="42" y="378" font-size="14">trước khi xác nhận đơn.</text>
 <rect class="stop" x="30" y="409" width="244" height="66" rx="9"/>
-<text class="ink" x="42" y="431" font-size="15" font-weight="700">Kết quả giả lập · Fail</text>
-<text class="ink" x="42" y="452" font-size="13.5">Mong đợi: 30.000 đ · Quan sát: 0 đ</text>
+<text class="ink" x="42" y="428" font-size="15" font-weight="700">Kết quả giả lập · Fail</text>
+<text class="ink" x="42" y="448" font-size="14">Mong đợi: 30.000 đ</text>
+<text class="ink" x="42" y="468" font-size="14">Quan sát: 0 đ</text>
 <path class="wire" d="M17 496 V482" marker-end="url(#arrow)"/>
-<text class="ink" x="29" y="493" font-size="13.5">Lần ngược: tìm điều kiện đã dùng</text>
+<text class="ink" x="29" y="493" font-size="13.5">Lần ngược: tìm điều kiện cũ</text>
 <path class="wire" d="M17 499 V513" marker-end="url(#arrow)"/>
-<text class="ink" x="29" y="512" font-size="13.5">Lần xuôi: xem ảnh hưởng khi đổi</text>
+<text class="ink" x="29" y="512" font-size="13.5">Lần xuôi: xét tác động khi đổi</text>
 </svg>

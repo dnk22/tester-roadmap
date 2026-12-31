@@ -16,9 +16,9 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
  <pattern id="unused" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="var(--paper)"/><path d="M-3 3 L3 -3 M0 6 L6 0 M3 9 L9 3" stroke="var(--grid)" stroke-width="1"/></pattern>
 </defs>
 <rect class="paper" x=".5" y=".5" width="287" height="513" rx="12"/>
-<text class="ink" text-anchor="start" font-size="12.5" font-weight="650" data-check="label"><tspan x="14" y="25">Phút</tspan></text>
+<text class="ink" text-anchor="start" font-size="12.5" font-weight="650" data-check="label"><tspan x="7" y="25">Phút</tspan></text>
 <text class="ink" text-anchor="middle" font-size="14" font-weight="700" data-check="label"><tspan x="88" y="25">Phí trước</tspan></text>
-<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="212" y="25">Trạng thái trước</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="211" y="18">Trạng thái</tspan><tspan x="211" y="36">trước</tspan></text>
 <path class="grid" d="M30 50 H268"/>
 <text class="sub" text-anchor="end" font-size="12.5" font-weight="550" data-check="label"><tspan x="24" y="54">0</tspan></text>
 <path class="grid" d="M30 100 H268"/>
@@ -38,35 +38,47 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 <path class="grid" d="M30 450 H268"/>
 <text class="sub" text-anchor="end" font-size="12.5" font-weight="550" data-check="label"><tspan x="24" y="454">80</tspan></text>
 <rect class="fee" x="38" y="50" width="100" height="60" rx="0" data-lane="0" data-case="TC04" data-start="0" data-duration="12"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="88" y="84.7">TC04 · 12 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="88" y="76">TC04</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="88" y="94">12 phút</tspan></text>
 <rect class="fee" x="38" y="110" width="100" height="60" rx="0" data-lane="0" data-case="TC05" data-start="12" data-duration="12"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="88" y="144.7">TC05 · 12 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="88" y="136">TC05</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="88" y="154">12 phút</tspan></text>
 <rect class="fee" x="38" y="170" width="100" height="60" rx="0" data-lane="0" data-case="TC06" data-start="24" data-duration="12"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="88" y="204.7">TC06 · 12 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="88" y="196">TC06</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="88" y="214">12 phút</tspan></text>
 <rect class="state" x="38" y="230" width="100" height="75" rx="0" data-lane="0" data-case="TC07" data-start="36" data-duration="15"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="88" y="272.2">TC07 · 15 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="88" y="263.5">TC07</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="88" y="281.5">15 phút</tspan></text>
 <rect class="state" x="38" y="305" width="100" height="75" rx="0" data-lane="0" data-case="TC08" data-start="51" data-duration="15"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="88" y="347.2">TC08 · 15 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="88" y="338.5">TC08</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="88" y="356.5">15 phút</tspan></text>
 <rect class="qty" x="38" y="380" width="100" height="50" rx="0" data-lane="0" data-case="TC01" data-start="66" data-duration="10"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="88" y="409.7">TC01 · 10 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="88" y="401">TC01</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="88" y="419">10 phút</tspan></text>
 <rect class="unused" x="38" y="430" width="100" height="20" rx="0" data-lane="0" data-case="Còn" data-start="76" data-duration="4"/>
-<text class="ink" text-anchor="middle" font-size="12.5" font-weight="650" data-check="label"><tspan x="88" y="444.7">4 phút còn</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="650" data-check="label"><tspan x="88" y="444.7">Dư 4 phút</tspan></text>
 <path class="arrow" d="M138 267.5 H144 V342.5 H138"/>
 <rect class="state" x="161" y="50" width="100" height="75" rx="0" data-lane="1" data-case="TC07" data-start="0" data-duration="15"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="211" y="92.2">TC07 · 15 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="211" y="83.5">TC07</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="211" y="101.5">15 phút</tspan></text>
 <rect class="state" x="161" y="125" width="100" height="75" rx="0" data-lane="1" data-case="TC08" data-start="15" data-duration="15"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="211" y="167.2">TC08 · 15 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="211" y="158.5">TC08</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="211" y="176.5">15 phút</tspan></text>
 <rect class="fee" x="161" y="200" width="100" height="60" rx="0" data-lane="1" data-case="TC04" data-start="30" data-duration="12"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="211" y="234.7">TC04 · 12 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="211" y="226">TC04</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="211" y="244">12 phút</tspan></text>
 <rect class="fee" x="161" y="260" width="100" height="60" rx="0" data-lane="1" data-case="TC05" data-start="42" data-duration="12"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="211" y="294.7">TC05 · 12 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="211" y="286">TC05</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="211" y="304">12 phút</tspan></text>
 <rect class="fee" x="161" y="320" width="100" height="60" rx="0" data-lane="1" data-case="TC06" data-start="54" data-duration="12"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="211" y="354.7">TC06 · 12 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="211" y="346">TC06</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="211" y="364">12 phút</tspan></text>
 <rect class="qty" x="161" y="380" width="100" height="50" rx="0" data-lane="1" data-case="TC03" data-start="66" data-duration="10"/>
-<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="211" y="409.7">TC03 · 10 phút</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="211" y="401">TC03</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="211" y="419">10 phút</tspan></text>
 <rect class="unused" x="161" y="430" width="100" height="20" rx="0" data-lane="1" data-case="Còn" data-start="76" data-duration="4"/>
-<text class="ink" text-anchor="middle" font-size="12.5" font-weight="650" data-check="label"><tspan x="211" y="444.7">4 phút còn</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="650" data-check="label"><tspan x="211" y="444.7">Dư 4 phút</tspan></text>
 <path class="arrow" d="M261 87.5 H267 V162.5 H261"/>
 <text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="144" y="477">Cùng một đơn: TC07 trước TC08</tspan></text>
-<text class="sub" text-anchor="middle" font-size="13" font-weight="600" data-check="label"><tspan x="144" y="497">Mỗi lịch dùng 76/80 phút, còn 4 phút.</tspan></text>
+<text class="sub" text-anchor="middle" font-size="13" font-weight="600" data-check="label"><tspan x="144" y="497">Mỗi lịch: 76/80 phút, còn 4 phút.</tspan></text>
 </svg>

@@ -29,12 +29,16 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 <polygon class="base" points="37.53,246 114.47,246 127.3,300 24.7,300" data-band="component"/>
 <path class="wire" d="M76 84 127.3 300 H24.7 Z M59.14 155 H92.86 M37.53 246 H114.47"/>
 <path class="wire" d="M86.45 128 H121 M103.55 200 H121 M120.65 272 H124"/>
-<text class="ink" x="130" y="123" font-size="14" font-weight="700">Kiểm thử xuyên suốt</text>
-<text class="ink" x="130" y="143" font-size="14" xml:lang="en">End-to-End (E2E)</text>
-<text class="ink" x="130" y="165" font-size="14" font-weight="700">Kiểm thử tích hợp</text>
-<text class="ink" x="130" y="187" font-size="14" font-weight="700">thành phần</text>
-<text class="ink" x="130" y="211" font-size="13.5" xml:lang="en">Component Integration</text>
-<text class="ink" x="130" y="232" font-size="13.5" xml:lang="en">Testing</text>
-<text class="ink" x="130" y="269" font-size="14" font-weight="700">Kiểm thử thành phần</text>
-<text class="ink" x="130" y="289" font-size="14" xml:lang="en">Component Testing</text>
+<text class="ink" x="130" y="104" font-size="14" font-weight="700">Kiểm thử</text>
+<text class="ink" x="130" y="123" font-size="14" font-weight="700">xuyên suốt</text>
+<text class="ink" x="130" y="143" font-size="13.5" xml:lang="en">End-to-End (E2E)</text>
+<text class="ink" x="130" y="165" font-size="13.5" font-weight="700">Kiểm thử</text>
+<text class="ink" x="130" y="183" font-size="13.5" font-weight="700">tích hợp</text>
+<text class="ink" x="130" y="201" font-size="13.5" font-weight="700">thành phần</text>
+<text class="ink" x="130" y="219" font-size="13" xml:lang="en">Component</text>
+<text class="ink" x="130" y="237" font-size="13" xml:lang="en">Integration Testing</text>
+<text class="ink" x="130" y="255" font-size="13.5" font-weight="700">Kiểm thử</text>
+<text class="ink" x="130" y="273" font-size="13.5" font-weight="700">thành phần</text>
+<text class="ink" x="130" y="291" font-size="13" xml:lang="en">Component</text>
+<text class="ink" x="130" y="309" font-size="13" xml:lang="en">Testing</text>
 </svg>

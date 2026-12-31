@@ -21,17 +21,24 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 <polygon class="middle" points="93.66,205 326.34,205 375.0,284 45.0,284" data-band="component-integration"/>
 <polygon class="base" points="45.0,284 375.0,284 410.67,342 9.33,342" data-band="component"/>
 <path class="wire" d="M210 16 410.67 342 H9.33 Z M93.66 205 H326.34 M45.0 284 H375.0"/>
-<text class="ink" x="210" y="173" font-size="16" font-weight="700" text-anchor="middle">Kiểm thử xuyên suốt</text>
-<text class="ink" x="210" y="194" font-size="15" text-anchor="middle" xml:lang="en">End-to-End (E2E)</text>
-<text class="ink" x="210" y="245" font-size="17" font-weight="700" text-anchor="middle">Kiểm thử tích hợp thành phần</text>
-<text class="ink" x="210" y="267" font-size="16" text-anchor="middle" xml:lang="en">Component Integration Testing</text>
+<text class="ink" x="210" y="136" font-size="16" font-weight="700" text-anchor="middle">Kiểm thử</text>
+<text class="ink" x="210" y="160" font-size="16" font-weight="700" text-anchor="middle">xuyên suốt</text>
+<text class="ink" x="210" y="188" font-size="15" text-anchor="middle" xml:lang="en">End-to-End (E2E)</text>
+<text class="ink" x="210" y="226" font-size="16" font-weight="700" text-anchor="middle">Kiểm thử tích hợp</text>
+<text class="ink" x="210" y="250" font-size="16" font-weight="700" text-anchor="middle">thành phần</text>
+<text class="ink" x="210" y="273" font-size="15" text-anchor="middle" xml:lang="en">Component Integration Testing</text>
 <text class="ink" x="210" y="306" font-size="17" font-weight="700" text-anchor="middle">Kiểm thử thành phần</text>
 <text class="ink" x="210" y="331" font-size="16" text-anchor="middle" xml:lang="en">Component Testing</text>
 <path class="wire" d="M433 134 V312" marker-end="url(#arrow)"/>
-<text class="ink" x="450" y="132" font-size="16" font-weight="700">Thường ít ca hơn</text>
-<text class="ink" x="450" y="155" font-size="14">Chạy thường chậm hơn</text>
-<text class="ink" x="450" y="175" font-size="14">Kiểm rộng, qua nhiều phần</text>
-<text class="ink" x="450" y="298" font-size="16" font-weight="700">Thường nhiều ca hơn</text>
-<text class="ink" x="450" y="321" font-size="14">Chạy thường nhanh hơn</text>
-<text class="ink" x="450" y="341" font-size="14">Kiểm hẹp, dễ tách riêng</text>
+<text class="ink" x="450" y="116" font-size="15" font-weight="700">Thường ít ca hơn</text>
+<text class="ink" x="450" y="137" font-size="14">Chạy thường</text>
+<text class="ink" x="450" y="157" font-size="14">chậm hơn</text>
+<text class="ink" x="450" y="177" font-size="14">Kiểm rộng,</text>
+<text class="ink" x="450" y="197" font-size="14">qua nhiều phần</text>
+<text class="ink" x="450" y="235" font-size="15" font-weight="700">Thường nhiều ca</text>
+<text class="ink" x="450" y="255" font-size="15" font-weight="700">hơn</text>
+<text class="ink" x="450" y="275" font-size="14">Chạy thường</text>
+<text class="ink" x="450" y="295" font-size="14">nhanh hơn</text>
+<text class="ink" x="450" y="315" font-size="14">Kiểm hẹp,</text>
+<text class="ink" x="450" y="335" font-size="14">dễ tách riêng</text>
 </svg>

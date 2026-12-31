@@ -35,8 +35,9 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 <rect class="calm" x="32" y="14" width="278" height="36" rx="9"/>
 <text class="ink" x="171" y="37" font-size="16" font-weight="700" text-anchor="middle">Ghi nhận báo lỗi</text>
 <rect class="calm" x="32" y="68" width="278" height="68" rx="9"/>
-<text class="ink" x="44" y="90" font-size="15" font-weight="700">Triage</text>
-<text class="ink" x="44" y="111" font-size="14">Xem bằng chứng và khả năng thử lại.</text>
+<text class="ink" x="44" y="86" font-size="15" font-weight="700">Triage</text>
+<text class="ink" x="44" y="106" font-size="14">Xem bằng chứng và</text>
+<text class="ink" x="44" y="125" font-size="14">khả năng thử lại.</text>
 <rect class="calm" x="32" y="151" width="278" height="91" rx="9"/>
 <text class="ink" x="44" y="173" font-size="15" font-weight="700">Thiếu dữ kiện</text>
 <text class="ink" x="44" y="194" font-size="14">Hỏi thêm bản chạy, dữ liệu</text>
@@ -47,9 +48,10 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 <text class="ink" x="44" y="297" font-size="14">Nối với báo cáo gốc; giữ lại</text>
 <text class="ink" x="44" y="316" font-size="14">bằng chứng bổ sung.</text>
 <rect class="calm" x="32" y="341" width="278" height="83" rx="9"/>
-<text class="ink" x="44" y="363" font-size="15" font-weight="700">Đúng quy tắc / không phải lỗi</text>
-<text class="ink" x="44" y="384" font-size="14">Ghi lý do; cân nhắc yêu cầu</text>
-<text class="ink" x="44" y="403" font-size="14">thay đổi nếu cần hành vi mới.</text>
+<text class="ink" x="44" y="360" font-size="14" font-weight="700">Đúng quy tắc /</text>
+<text class="ink" x="44" y="380" font-size="14" font-weight="700">không phải lỗi</text>
+<text class="ink" x="44" y="399" font-size="14">Ghi lý do, cân nhắc yêu cầu</text>
+<text class="ink" x="44" y="418" font-size="14">đổi hành vi nếu cần.</text>
 <rect class="calm" x="32" y="436" width="278" height="72" rx="9"/>
 <text class="ink" x="44" y="458" font-size="15" font-weight="700">Hoãn sửa</text>
 <text class="ink" x="44" y="479" font-size="14">Ghi lý do, người theo dõi</text>
@@ -59,9 +61,9 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 <text class="ink" x="44" y="563" font-size="14">Chỉ nhánh này đi đến xác nhận.</text>
 <rect class="go" x="350" y="15" width="272" height="100" rx="9"/>
 <text class="ink" x="362" y="37" font-size="15" font-weight="700">Đủ điều kiện kiểm lại?</text>
-<text class="ink" x="362" y="58" font-size="14">Đúng bản thực sự chứa phần sửa</text>
-<text class="ink" x="362" y="77" font-size="14">và điều kiện có thể so với</text>
-<text class="ink" x="362" y="96" font-size="14">lần phát hiện.</text>
+<text class="ink" x="362" y="58" font-size="14">Đúng bản chứa phần sửa</text>
+<text class="ink" x="362" y="77" font-size="14">và điều kiện so sánh được</text>
+<text class="ink" x="362" y="96" font-size="14">với lần phát hiện.</text>
 <text class="ink" x="495" y="136" font-size="14" font-weight="700">Đủ</text>
 <rect class="go" x="350" y="149" width="272" height="105" rx="9"/>
 <text class="ink" x="362" y="171" font-size="15" font-weight="700">Confirmation Testing</text>
@@ -76,9 +78,10 @@ svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230
 <text class="ink" x="375" y="409" font-size="15" font-weight="700">Lỗi vẫn xuất hiện</text>
 <text class="ink" x="375" y="430" font-size="14">Ghi kết quả; mở lại báo lỗi.</text>
 <rect class="warn" x="350" y="499" width="272" height="97" rx="9"/>
-<text class="ink" x="362" y="521" font-size="15" font-weight="700">Chưa xác nhận · Thiếu điều kiện</text>
-<text class="ink" x="362" y="542" font-size="13.6">Chờ đúng bản, dữ liệu hoặc thiết lập.</text>
-<text class="ink" x="362" y="561" font-size="13.6">Kiểm lại điều kiện, chưa đóng báo lỗi.</text>
+<text class="ink" x="362" y="521" font-size="15" font-weight="700">Chưa xác nhận</text>
+<text class="ink" x="362" y="542" font-size="13.6">Thiếu điều kiện: chờ đúng bản,</text>
+<text class="ink" x="362" y="561" font-size="13.6">dữ liệu hoặc thiết lập.</text>
+<text class="ink" x="362" y="580" font-size="13.6">Xét lại, chưa đóng báo lỗi.</text>
 <path class="wire" d="M18 624 H622" stroke-dasharray="4 3"/>
 <text class="ink" x="18" y="653" font-size="15">Sau thay đổi: hồi quy các hành vi có thể bị ảnh hưởng.</text>
 <text class="ink" x="18" y="675" font-size="15">Tên trạng thái và quyền xử lý tùy nhóm.</text>
