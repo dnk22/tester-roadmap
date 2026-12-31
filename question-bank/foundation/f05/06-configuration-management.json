@@ -1,0 +1,474 @@
+[
+  {
+    "question": {
+      "id": "f05-06-q01",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm kiểm thử một công cụ dựng tài liệu. Mỗi lượt thử dùng một phiên bản quy tắc, một bản phần mềm, một mẫu trình bày và dữ liệu mẫu đã chuẩn bị. Sau khi thử, nhóm lưu kết quả. Những thông tin nào thuộc hồ sơ cần nhận diện và liên kết để lần lại đúng một kết quả? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phiên bản quy tắc và phiên bản mẫu trình bày đã dùng."
+        },
+        {
+          "id": "b",
+          "content": "Build ID, thiết lập liên quan và mã bộ dữ liệu của lượt thử."
+        },
+        {
+          "id": "c",
+          "content": "Phiên bản quy tắc mới nhất hiện có, dùng thay cho bản ghi phiên bản đã thử."
+        },
+        {
+          "id": "d",
+          "content": "Tên của thư mục chứa các tệp tài liệu, dùng thay cho mã nhận diện mẫu trình bày."
+        },
+        {
+          "id": "e",
+          "content": "Mã ca kiểm thử, mã lần chạy và liên kết đến bản ghi kết quả."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "Quy tắc, bản phần mềm, mẫu trình bày, thiết lập, dữ liệu, ca và kết quả cần gắn được với nhau theo đúng lượt thử. Quy tắc mới nhất hoặc tên thư mục không tự nhận diện phiên bản thực sự đã dùng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Hồ sơ nhận diện và khả năng truy vết"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-06-q02",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm phê duyệt bộ cấu hình để kiểm thử bản xuất tài liệu: quy tắc R3, build B6, mẫu trình bày T2, bộ dữ liệu D4. Mẫu T3 vừa được soạn, chưa được xét duyệt cho buổi kiểm này. Bộ nào là Baseline đã được nhóm phê duyệt?",
+      "options": [
+        {
+          "id": "a",
+          "content": "R3, B6, T3, D4."
+        },
+        {
+          "id": "b",
+          "content": "R3, B6, T2 và T3, D4."
+        },
+        {
+          "id": "c",
+          "content": "R3, B6, T2, D4."
+        },
+        {
+          "id": "d",
+          "content": "R3, B6, D4; không cần ghi phiên bản mẫu trình bày trong bộ đã duyệt."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Baseline gồm những mục cùng phiên bản đã được phê duyệt cho phần việc đang xét. T3 chưa được duyệt nên không thay T2, và bộ dữ liệu mới cũng không tự thay D4 chỉ vì xuất hiện sau.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Bộ cấu hình đã được phê duyệt"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-06-q03",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Bảng kết quả dựng tài liệu ghi lần chạy R17, ca V07 phiên bản 2, dữ liệu F5 và quan sát tiêu đề nằm bên trái. Kho tài liệu lưu cả quy tắc Q1 (tiêu đề bên trái) và Q2 (tiêu đề căn giữa), nhưng hồ sơ R17 thiếu thông tin quy tắc nào được áp dụng. Để biết quan sát của R17 có đạt yêu cầu không, bạn cần làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "So với Q2 vì đó là quy tắc được cập nhật sau Q1."
+        },
+        {
+          "id": "b",
+          "content": "Tìm bản ghi phê duyệt hoặc liên kết của R17 để xác nhận quy tắc thực sự áp dụng."
+        },
+        {
+          "id": "c",
+          "content": "Chọn Q1 vì vị trí đã quan sát phù hợp với nội dung của nó."
+        },
+        {
+          "id": "d",
+          "content": "Dựa vào phiên bản 2 của ca V07 để mặc định quy tắc áp dụng cũng là Q2."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Chưa biết quy tắc áp dụng thì chưa biết vị trí mong đợi cho R17. Chọn quy tắc theo ngày cập nhật, giá trị đã quan sát hoặc số phiên bản của một mục khác đều có thể dẫn đến kết luận sai. Cần tìm liên kết đáng tin cậy giữa lần chạy và căn cứ kiểm thử.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Lần từ kết quả về quy tắc có hiệu lực"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-06-q04",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy trình của nhóm yêu cầu xem ảnh hưởng và phê duyệt trước khi đổi một mục trong Baseline, sau đó ghi bộ cấu hình mới. Mẫu T2 đã duyệt sắp đổi bố cục chân trang. Tester nên phối hợp xử lý thay đổi như thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi T3 là mẫu hiện hành trước, giữ lịch chạy cũ rồi đánh giá ảnh hưởng khi có kết quả."
+        },
+        {
+          "id": "b",
+          "content": "Phê duyệt nội dung T3, thay liên kết của các lần chạy T2 thành T3 để đồng nhất hồ sơ."
+        },
+        {
+          "id": "c",
+          "content": "Xem các ca có kiểm chân trang, lưu T3 nhưng vẫn ghi T2 trong bản ghi cấu hình của lần kiểm mới."
+        },
+        {
+          "id": "d",
+          "content": "Xem phần việc chịu ảnh hưởng, thực hiện phê duyệt và ghi bộ mới có T3; giữ liên kết kết quả cũ với T2."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Thay đổi bộ đã phê duyệt cần tuân thủ quy trình, xác định công việc có thể bị ảnh hưởng và nhận diện bộ mới đúng với thực tế. Kết quả trước đó thuộc T2 nên không sửa liên kết lịch sử thành T3; điều này giúp về sau vẫn có thể hiểu đúng những gì đã thử.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Kiểm soát thay đổi của Baseline"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-06-q05",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Một lỗi dựng tài liệu được ghi trên build B4, mẫu T1 và thiết lập C8. Nhóm còn lưu các phiên bản đó, ca K12 và đường dẫn đến kết quả. Tuy nhiên, tệp dữ liệu mẫu F9 thực sự đã dùng không còn và chưa tìm được bản tương đương. Kết luận nào hợp lý nhất khi muốn tái hiện lỗi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hồ sơ giữ nhiều điều kiện, nhưng thiếu F9 nên chưa đủ để dựng lại đúng lần kiểm cũ."
+        },
+        {
+          "id": "b",
+          "content": "Có thể tái hiện đúng lần kiểm nếu dùng một tệp mới đặt cùng tên F9."
+        },
+        {
+          "id": "c",
+          "content": "Có thể bỏ qua dữ liệu mẫu vì build và thiết lập đã được nhận diện."
+        },
+        {
+          "id": "d",
+          "content": "Nên chuyển kết quả cũ thành kết quả chưa xác định vì hiện không còn tệp F9."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Khả năng lần theo hồ sơ không đồng nghĩa mọi thành phần đều còn sẵn sàng để dựng lại điều kiện kiểm. Tên tệp hoặc phiên bản phần mềm không bù được dữ liệu đã mất; đồng thời việc F9 không còn không tự thay đổi kết quả đã ghi trong lần chạy cũ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Giới hạn của hồ sơ khi tái hiện kết quả"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-06-q06",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên TEST, build B7 dùng thiết lập định dạng ngày Việt Nam: ngày trước, tháng sau. Ca kiểm ghi ngày 31/12/2026 đúng theo thiết lập đó. Nhóm phê duyệt cấu hình mới dùng định dạng tháng trước, ngày sau; quy tắc yêu cầu chương trình xuất đúng định dạng được chọn. Build và các bước kiểm không đổi, chưa có lượt thử nào với cấu hình mới. Nhận định nào có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vì build và bước kiểm không đổi, kết quả 31/12/2026 đã đủ chứng minh cấu hình mới hoạt động đúng."
+        },
+        {
+          "id": "b",
+          "content": "Kỳ vọng của cấu hình mới vẫn là 31/12/2026 cho đến khi nhóm sửa các bước kiểm."
+        },
+        {
+          "id": "c",
+          "content": "Kết quả cũ xác nhận ngày theo cấu hình trước; cần kiểm cấu hình mới với kỳ vọng 12/31/2026."
+        },
+        {
+          "id": "d",
+          "content": "Cấu hình mới phải xuất 12/31/2026; việc đổi thiết lập đã chứng minh bản phần mềm thực sự cho kết quả đó."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Quy tắc đặt ra kỳ vọng theo thiết lập được chọn. Kết quả quan sát trước chỉ nói về cấu hình cũ. Với cấu hình mới, 12/31/2026 là mong đợi được suy ra từ quy tắc đã cho, chưa phải giá trị quan sát; cần một lần kiểm trong điều kiện mới.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Phân biệt kỳ vọng và bằng chứng sau đổi cấu hình"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-06-q07",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm duyệt thay đổi công cụ xuất tài liệu. Bản đánh giá ảnh hưởng đã xác nhận luồng Xuất bị tác động, trong khi các ca Đọc tài liệu độc lập giữ nguyên điều kiện, hành vi cần kiểm và không đi qua phần đã đổi. Quy định dự án cho phép dùng lại kết quả có bằng chứng tương đương. Những việc nào phù hợp? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi bộ cấu hình mới và liên kết các lần kiểm mới với bộ thực sự dùng."
+        },
+        {
+          "id": "b",
+          "content": "Dùng lại kết quả luồng Xuất nếu hướng dẫn Test Case vẫn giữ nguyên."
+        },
+        {
+          "id": "c",
+          "content": "Chọn các ca Xuất bị ảnh hưởng để kiểm lại trên bản mới khi đủ điều kiện."
+        },
+        {
+          "id": "d",
+          "content": "Dùng lại kết quả Đọc trong phạm vi tương đương đã xác nhận và ghi rõ căn cứ."
+        },
+        {
+          "id": "e",
+          "content": "Thay mọi kết quả Đọc cũ bằng kết quả chạy mới, dù chưa chạy vì đã xác nhận tương đương."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "Đánh giá ảnh hưởng và quy định cho phép cân nhắc dùng lại bằng chứng đã xác nhận tương đương trong phạm vi Đọc. Luồng Xuất bị tác động cần kiểm lại; việc hướng dẫn ca không đổi không chứng minh hành vi không đổi. Kết quả dùng lại phải giữ đúng nguồn và phạm vi, không giả thành lần chạy mới.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Đánh giá ảnh hưởng và dùng lại kết quả"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-06-q08",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Trước đây, ca H03 ghi Fail vì mẫu in T1 trên build B4 không hiện số trang theo quy tắc. Nhóm vừa phê duyệt T2 và build B5 sau khi người phát triển báo đã sửa phần hiển thị số trang. Chưa có kết quả chạy H03 trên B5. Hồ sơ kiểm thử nên thể hiện điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi H03 Pass trên B5 vì bộ cấu hình mới được phê duyệt thay bộ cũ."
+        },
+        {
+          "id": "b",
+          "content": "Chuyển Fail của B4 sang B5 để thể hiện lỗi vẫn tồn tại cho đến khi tester chạy."
+        },
+        {
+          "id": "c",
+          "content": "Xóa dòng Fail của B4 vì T1 và B4 không còn dùng trong buổi kiểm mới."
+        },
+        {
+          "id": "d",
+          "content": "Giữ Fail gắn với B4/T1, rồi kiểm H03 trên B5/T2 để có kết quả của bộ mới."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Phê duyệt bộ mới và thông báo đã sửa không phải kết quả chạy mới. Dòng Fail lịch sử vẫn có giá trị đối với B4/T1; không chuyển nó sang B5 hay biến thành Pass. Kiểm H03 trong cấu hình mới phù hợp để có bằng chứng hiện tại.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Giữ lịch sử và kiểm lại bộ mới"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-06-q09",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai hồ sơ đều mang mã ca P14 và kết quả Pass. Hồ sơ thứ nhất dùng ca phiên bản 1, dữ liệu X, chế độ Tóm tắt; hồ sơ thứ hai dùng ca phiên bản 2, dữ liệu Y, chế độ Chi tiết. Mỗi lần chạy đạt mục tiêu ghi trong hồ sơ tương ứng. Có thể kết luận gì nếu muốn dùng kết quả đầu để thay cho kết quả của chế độ Chi tiết?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mỗi Pass nói về lần chạy tương ứng; cần chứng minh điều kiện liên quan tương đương trước khi dùng thay."
+        },
+        {
+          "id": "b",
+          "content": "Hai Pass có thể thay thế cho nhau vì mã P14 không đổi giữa các phiên bản."
+        },
+        {
+          "id": "c",
+          "content": "Kết quả của phiên bản ca cao hơn tự xác nhận hành vi của mọi phiên bản ca thấp hơn."
+        },
+        {
+          "id": "d",
+          "content": "Chỉ cần hai chế độ có cùng nhãn bản phần mềm là đủ so bằng chứng của hai ca."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Cùng mã ca không làm những phiên bản hướng dẫn, dữ liệu và chế độ kiểm trở nên tương đương. Hai Pass đều có giá trị trong phạm vi của chính chúng; muốn dùng một kết quả cho phạm vi khác cần bằng chứng về các điều kiện và hành vi cần kiểm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Phạm vi của kết quả theo từng lần chạy"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-06-q10",
+      "lessonId": "foundation-f05-configuration-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai lượt xem trước tài liệu cùng dùng build B10 và thao tác mở xem trước. Lượt 1 dùng mẫu T1, dữ liệu F1, hiện 2 trang. Lượt 2 dùng mẫu T2, dữ liệu F2, hiện 3 trang. Bạn được phép thử cả hai mẫu với cùng một bộ dữ liệu phù hợp. Làm gì để làm rõ liệu việc đổi mẫu có liên quan đến số trang khác nhau?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi T2 là nguyên nhân vì mẫu thay đổi là yếu tố liên quan trực tiếp đến trình bày."
+        },
+        {
+          "id": "b",
+          "content": "So T1 và T2 với cùng một bộ dữ liệu và điều kiện còn lại như nhau, ghi kết quả từng lượt."
+        },
+        {
+          "id": "c",
+          "content": "Chạy lại T2 với F2 nhiều lần; nếu đều hiện 3 trang thì kết luận T2 gây chênh lệch."
+        },
+        {
+          "id": "d",
+          "content": "So hai ảnh xem trước rồi quy chênh lệch cho F2 vì số trang phụ thuộc lượng dữ liệu."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Hai lượt ban đầu khác cả mẫu lẫn dữ liệu, nên chưa tách được ảnh hưởng của từng thay đổi. Giữ dữ liệu và điều kiện còn lại tương đương khi so T1 với T2 sẽ cho bằng chứng cụ thể hơn về phần đang xét. Kết quả đó vẫn không tự xác định nguyên nhân kỹ thuật trong mọi điều kiện.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý cấu hình",
+          "url": "/learn/foundation/managing-test-activities/configuration-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Kiểm lại có trọng tâm khi nhiều mục thay đổi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

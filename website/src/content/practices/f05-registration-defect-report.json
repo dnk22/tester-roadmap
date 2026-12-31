@@ -1,0 +1,50 @@
+{
+  "id": "f05-registration-defect-report",
+  "slug": "f05-registration-defect-report",
+  "moduleId": "foundation-f05",
+  "lessonIds": ["foundation-f05-defect-management"],
+  "title": "Tìm và báo lỗi đăng ký sự kiện chạy bộ",
+  "description": "Tự kiểm thử biểu mẫu đăng ký giả lập, tái hiện một hành vi sai quy tắc và viết báo lỗi để người khác thử lại được.",
+  "objectives": [
+    "Tự chọn dữ liệu và xác định kết quả mong đợi theo yêu cầu trước khi chạy thử.",
+    "So sánh kết quả, tìm và tái hiện một sai lệch có thể quan sát được.",
+    "Viết báo lỗi đủ dữ liệu, thao tác và kết quả để người khác có thể thử lại."
+  ],
+  "context": "Bạn kiểm thử biểu mẫu đăng ký chạy bộ giả lập. Chỉ dùng dữ liệu giả, không nhập thông tin cá nhân. Biểu mẫu không tạo tài khoản. Theo yêu cầu, biểu mẫu chấp nhận khi cả bí danh và tuổi đều thỏa các khoảng ghi trong khu vực thao tác, tính cả hai đầu mút; nếu không thì từ chối. Độ dài bí danh tính sau khi bỏ khoảng trắng ở hai đầu.",
+  "tasks": [
+    {
+      "id": "compare-valid",
+      "description": "Chọn mẫu và dự đoán: Mô phỏng xử lý bí danh 1–32 ký tự (chữ cái A–Z hoặc a–z, chữ số, gạch ngang hoặc gạch dưới) và tuổi nguyên 0–150. Phạm vi thử này khác quy tắc chấp nhận. Chọn mẫu hợp lệ theo quy tắc, dự đoán rồi bấm “Chạy dữ liệu thử” (Run sample). Tìm một mẫu được cả “Theo yêu cầu” (Expected by requirements) và “Theo mô phỏng” (Observed in simulation) chấp nhận."
+    },
+    {
+      "id": "find-discrepancy",
+      "description": "Tìm sai lệch: Mỗi lần chỉ đổi một trường và giữ trường kia hợp lệ. Dự đoán rồi chạy để tìm hai kết quả khác nhau. Mô phỏng không ghi dự đoán của bạn.",
+      "hint": "Khi kiểm thử một khoảng gồm cả hai đầu mút, hãy nghĩ tới những giá trị ở và sát mỗi đầu của khoảng. Dùng yêu cầu để dự đoán trước mỗi lần chạy."
+    },
+    {
+      "id": "reproduce-discrepancy",
+      "description": "Tái hiện: Giữ nguyên bí danh và tuổi rồi chạy lại. Nếu sai lệch lặp lại, giữ kết quả đó trên màn hình khi viết báo lỗi. Đổi dữ liệu sẽ xóa kết quả đang xem; lần chạy mới thay kết quả cũ."
+    },
+    {
+      "id": "write-defect-report",
+      "description": "Viết báo lỗi: Tiêu đề nêu hiện tượng và điều kiện. Ghi rõ biểu mẫu giả lập, bí danh, tuổi và các bước để người khác làm lại; mỗi bước một dòng. Ghi kết quả mong đợi theo yêu cầu và kết quả thực tế theo điều quan sát. Không đoán nguyên nhân hay mức ảnh hưởng."
+    },
+    {
+      "id": "review-report",
+      "description": "Tự kiểm tra: Chỉ xác nhận khi đã thử mẫu được cả hai dòng chấp nhận, đã tự tìm và tái hiện sai lệch, và vẫn thấy kết quả sai lệch. Đối chiếu ba mục rồi tích; sửa báo cáo hoặc chạy lại thì đối chiếu và tích lại. Chọn “Xác nhận tự đánh giá” (Confirm self-assessment). Không chấm điểm hay xác minh báo cáo đúng. Nếu có nút “Lưu báo cáo” (Save report), bạn có thể lưu riêng; không cần lưu để hoàn thành."
+    }
+  ],
+  "type": "TESTING_SANDBOX",
+  "componentKey": "registration-report",
+  "engineVersion": 1,
+  "config": {
+    "minimumAliasLength": 4,
+    "maximumAliasLength": 12,
+    "minimumAge": 21,
+    "maximumAge": 67,
+    "defects": ["reject-upper-age"]
+  },
+  "assessmentMethod": "SELF_ASSESSMENT",
+  "version": 1,
+  "status": "draft"
+}

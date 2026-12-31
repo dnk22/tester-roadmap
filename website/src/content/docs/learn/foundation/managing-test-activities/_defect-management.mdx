@@ -1,0 +1,188 @@
+---
+kind: "lesson"
+id: "foundation-f05-defect-management"
+slug: "defect-management"
+title: "Quản lý lỗi"
+description: "Viết báo lỗi từ điều bạn quan sát được, phân biệt mức độ ảnh hưởng với độ ưu tiên và biết khi nào cần kiểm lại."
+order: 7
+moduleId: "foundation-f05"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §5.5: Quản lý lỗi"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=56"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB CTFL v4.0.1, §2.2.3: Kiểm thử xác nhận và hồi quy"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=30"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import lifecycleCompact from "../../../../../assets/learning/foundation/f05/defect-management/defect-lifecycle-compact.svg?url&no-inline";
+import lifecycleWide from "../../../../../assets/learning/foundation/f05/defect-management/defect-lifecycle-wide.svg?url&no-inline";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Bạn thấy phí giao hàng hiện sai trên màn hình xem lại. Người nhận tin thử với giỏ khác và thấy phí đúng. Hai kết quả chưa chắc mâu thuẫn: nếu họ dùng tư cách thành viên hoặc số tiền hàng khác, quy tắc tính phí có thể cho ra kết quả khác. Báo lỗi tốt giúp người kia thử đúng tình huống trước khi bàn lỗi nằm ở đâu.
+
+<LearningBlock id="f05-07-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Viết báo lỗi đủ rõ để người khác thử lại, với bản chạy, dữ liệu, các bước, kết quả mong đợi, điều quan sát và nguồn bằng chứng.
+- Giải thích mức độ ảnh hưởng và độ ưu tiên xử lý dựa trên thông tin đang có; chỉ ra điều còn thiếu để đánh giá.
+- Chọn bước tiếp theo khi nhóm đang xem xét báo lỗi hoặc khi bản sửa đã sẵn sàng.
+
+</LearningBlock>
+
+## Viết sao để người khác thử lại được?
+
+**Failure** là biểu hiện hệ thống không hoạt động như mong đợi khi thực thi. Biểu hiện đó có thể do một **Defect** (khiếm khuyết trong sản phẩm công việc) nhưng chưa chỉ ra nó nằm ở đâu hay bắt nguồn từ **Error** nào (sai sót của con người).
+
+Đôi khi điều bị báo là sai xuất phát từ việc dùng nhầm bản, dữ liệu hoặc cách hiểu yêu cầu. **Defect Report** (báo lỗi ghi lại vấn đề để người khác xem xét, thử lại và theo dõi cách xử lý) có ích ngay cả khi nguyên nhân chưa rõ.
+
+Hãy phân biệt **Expected Result** (kết quả mong đợi theo quy tắc) với **Actual Result** (kết quả quan sát được khi kiểm thử). Khi ghi rõ căn cứ và điều kiện thực hiện, bạn giúp người nhận kiểm tra được cả hai: nhóm có đang mong đợi đúng hành vi không, và bản chạy thực sự đã làm gì?
+
+### Cùng một hiện tượng, hai cách báo
+
+Trong Project B, một cửa hàng giả lập, bạn nhận được dữ liệu minh họa cho **Test Case** TC05 (ca kiểm thử phí giao hàng). Đây là thông tin có sẵn, không phải kết quả từ cửa hàng thật.
+
+- **Bản chạy:** Bản 1.4.2 trên TEST, môi trường kiểm thử.
+- **Giỏ hàng:** Giỏ giả lập hợp lệ, khách không phải thành viên, tiền hàng 499.000 đồng.
+- **Quy tắc B02:** Thành viên hoặc khách có tiền hàng từ 500.000 đồng được miễn phí; các trường hợp còn lại trả 30.000 đồng.
+- **Thao tác:** Mở màn hình xem lại đơn trước khi xác nhận.
+- **Điều đã ghi:** Dòng kết quả giả lập TC05 ghi phí hiển thị là 0 đồng.
+
+**Báo nhanh:** “Phí giao hàng bị lỗi. Sửa gấp.” Người đọc chưa biết lấy giỏ nào, dùng bản nào hay so phí trên màn hình nào. Nếu họ thử bằng giỏ thành viên, thấy 0 đồng là đúng quy tắc.
+
+**Báo đủ để thử lại:**
+
+- **Tiêu đề:** Xem lại đơn: giỏ không phải thành viên, tiền hàng 499.000 đồng hiện phí 0 đồng.
+- **Bản và dữ liệu:** TEST, bản 1.4.2; giỏ giả lập hợp lệ theo dữ liệu TC05, khách không phải thành viên, tiền hàng 499.000 đồng.
+- **Cách thử:** Mở giỏ đã chuẩn bị, vào màn hình xem lại đơn, chưa xác nhận đơn. Đọc phí giao hàng hiển thị.
+- **Mong đợi:** 30.000 đồng theo B02 vì giỏ không thỏa điều kiện nào để được miễn phí. **Quan sát:** Màn hình xem lại hiện 0 đồng.
+- **Tham chiếu:** Dòng kết quả giả lập TC05 và quy tắc B02. Không có ảnh, log, thời điểm quan sát cụ thể hay số lần lặp trong dữ liệu này.
+- **Ảnh hưởng và đề xuất:** Người mua có thể nhìn thấy phí thấp hơn quy tắc. Chỉ có nguy cơ thu thiếu nếu mức phí sai còn được dùng khi tính tiền. Đây là trường hợp thuộc rủi ro sai phí R01, nên đưa ra xem xét sớm; chưa đủ thông tin để gán mức độ ảnh hưởng hay mức ưu tiên chính thức.
+
+Báo cáo thứ hai cho người nhận biết lấy giỏ nào và nhìn phí ở bước nào để so với B02. Nếu nhãn 1.4.2 chưa xác định được đúng bản hoặc còn thiếu thiết lập liên quan, cần hỏi thêm trước khi so hai kết quả. Khi ghi báo lỗi thật, giữ mã báo cáo, người ghi và vai trò, ngày quan sát và trạng thái nếu những thông tin ấy đã có hoặc được công cụ gán.
+
+Nếu được phép đính kèm ảnh hay log liên quan, chỉ chia sẻ phần cần thiết và loại bỏ thông tin nhạy cảm. Không có tệp thì ghi nguồn đang có; báo lỗi không cần chờ bạn đoán ra nguyên nhân.
+
+### Ảnh hưởng lớn có đồng nghĩa phải sửa ngay?
+
+**Severity** là mức độ ảnh hưởng của vấn đề đối với người dùng hoặc hệ thống. **Priority** là mức ưu tiên xử lý trong bối cảnh hiện tại. Một thông tin giúp nhóm hiểu hậu quả, thông tin kia giúp nhóm sắp xếp việc cần làm.
+
+Giữ nguyên hiện tượng phí sai của TC05, nhưng giả sử nhóm có hai hoàn cảnh khác nhau:
+
+- **Tình huống A:** Luồng này nằm trong đợt sắp bàn giao, nhiều người dự kiến sử dụng và chưa có cách làm tạm.
+- **Tình huống B:** Luồng này không được đưa vào đợt bàn giao sắp tới.
+
+**Nếu mức chênh lệch trên mỗi giỏ vẫn như nhau, điều gì có thể thay đổi khi nhóm chuyển từ A sang B? Cần hỏi thêm gì để đánh giá ảnh hưởng?**
+
+<details>
+  <summary>Đối chiếu mức ảnh hưởng và độ ưu tiên</summary>
+
+Việc sửa có thể ít gấp hơn trong B vì người dùng đợt này không đi qua luồng đó. Mức chênh lệch ở từng giỏ không đổi, nhưng phạm vi người gặp vấn đề có thể thay đổi, nên cũng không mặc định Severity giữ nguyên.
+
+Hỏi điều kiện nào bị ảnh hưởng, ai gặp phải, có cách làm tạm đáng tin cậy không và phần tính tiền có dùng mức phí này không. TC05 chưa trả lời các câu đó. Điểm rủi ro R01 cũng không phải nhãn Severity hay Priority của báo lỗi.
+
+</details>
+
+### Tự viết một báo lỗi về số lượng
+
+Đây là bài tập mô phỏng riêng về B01, không thuộc bảng kết quả mười ca của Project B. Bạn có quyền thử trên môi trường TEST dành cho bài tập.
+
+| Dữ liệu             | Thông tin có sẵn                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| Bản và bối cảnh     | Bản Q-01; đã có giỏ giả lập ở màn hình nhập số lượng                               |
+| Quy tắc B01         | Chấp nhận số nguyên từ 1 đến 10, gồm cả hai đầu; từ chối các số nguyên khác        |
+| Dòng quan sát B01-Q | Tester nhập 12 rồi bấm “Cập nhật”. Màn hình giỏ chấp nhận và hiển thị số lượng 12. |
+
+**Viết một báo lỗi trong ghi chú của bạn để người khác có thể thử lại.** Tự điền ba phần trước khi mở để đối chiếu:
+
+1. Tiêu đề, bản chạy, môi trường và dữ liệu.
+2. Các bước theo thứ tự, kết quả mong đợi và kết quả quan sát.
+3. Tham chiếu bằng chứng, ảnh hưởng có thể có và đề xuất mức ưu tiên hoặc thông tin cần hỏi thêm.
+
+<details>
+  <summary>Đối chiếu báo lỗi về số lượng</summary>
+
+**Một cách viết:**
+
+- **Tiêu đề:** Màn hình giỏ chấp nhận số lượng 12 dù B01 chỉ cho phép 1–10.
+- **Bản và dữ liệu:** TEST, bản Q-01, giỏ giả lập đã chuẩn bị ở màn hình nhập số lượng.
+- **Cách thử:** Nhập 12 vào ô số lượng, bấm “Cập nhật”, rồi đọc số lượng trên màn hình giỏ.
+- **Mong đợi:** Từ chối số 12 theo B01. **Quan sát:** Màn hình giỏ chấp nhận và hiển thị 12.
+- **Tham chiếu:** Dòng quan sát B01-Q của bài tập. Không có ảnh, log, thời điểm hay số lần lặp được cung cấp. Chưa biết giá trị có được lưu hay dùng ở bước sau không.
+- **Ảnh hưởng có thể có:** Người mua có thể thấy một số lượng không hợp lệ. Chỉ có nguy cơ xử lý tiếp số lượng sai nếu giá trị đi sang bước sau; chưa có bằng chứng điều đó đã xảy ra.
+- **Đề xuất xử lý:** Đưa báo lỗi ra xem xét. Hỏi ai có thể gặp vấn đề để đánh giá mức độ ảnh hưởng; hỏi luồng này có trong đợt bàn giao và có cách làm tạm đã được kiểm chứng không để cân nhắc ưu tiên. Chưa đủ dữ kiện để gán mức chính thức hay kết luận nguyên nhân kỹ thuật.
+
+Bạn không cần dùng đúng từng chữ. Để kiểm tra bản viết, hãy hỏi: người khác có thể dựng lại điều kiện và làm đủ các bước không? Họ có phân biệt được quy tắc, điều tester đã thấy và ảnh hưởng mới chỉ là khả năng không?
+
+</details>
+
+## Báo lỗi đi đâu sau khi được ghi?
+
+**Triage** là bước nhóm xem xét thông tin trong báo lỗi, phân loại vấn đề và chọn cách xử lý. Một báo lỗi không nhất thiết dẫn đến việc sửa ngay. Sơ đồ dưới đây minh họa một quy trình; tên trạng thái và người được quyền chuyển trạng thái tùy nhóm.
+
+<Figure caption="Nhóm chọn cách xử lý sau triage. Nếu chọn sửa, chỉ kết quả trên đúng bản và điều kiện phù hợp mới giúp xác nhận lỗi.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={lifecycleWide}
+      width={640}
+      height={706}
+    />
+    <img
+      src={lifecycleCompact}
+      width={288}
+      height={1200}
+      alt="Báo lỗi qua Triage để xem bằng chứng và khả năng thử lại. Thiếu dữ kiện: hỏi thêm rồi quay lại Triage; báo trùng: liên kết bản gốc, giữ bằng chứng bổ sung; đúng quy tắc: ghi lý do, cân nhắc yêu cầu thay đổi; hoãn sửa: ghi lý do, người theo dõi và mốc xem lại; chọn sửa: kiểm đúng bản chứa phần sửa và điều kiện so sánh được rồi chạy lại tình huống ban đầu. Đúng mong đợi và đủ bằng chứng: ghi kết quả, đóng theo quy ước; lỗi vẫn xuất hiện: ghi kết quả, mở lại; thiếu điều kiện: chưa xác nhận, chờ bản, dữ liệu hoặc thiết lập phù hợp. Hồi quy các hành vi có thể bị ảnh hưởng là việc riêng."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+<details>
+  <summary>Đọc luồng xử lý báo lỗi bằng chữ</summary>
+
+Sau khi ghi nhận báo lỗi, nhóm xem bằng chứng và khả năng thử lại ở bước Triage:
+
+- **Thiếu dữ kiện:** hỏi thêm về bản chạy, dữ liệu hoặc bằng chứng, rồi xem lại báo lỗi khi đã có thông tin.
+- **Báo trùng:** liên kết tới báo cáo gốc và giữ bằng chứng bổ sung.
+- **Đúng quy tắc hoặc không phải lỗi:** ghi lý do; nếu cần đổi hành vi, cân nhắc đề xuất thay đổi.
+- **Hoãn sửa:** ghi lý do, người theo dõi và mốc xem lại.
+- **Chọn sửa:** xác nhận đúng bản có phần sửa và điều kiện có thể so với lần phát hiện. Chạy lại tình huống ban đầu để xác nhận: đúng mong đợi và có đủ bằng chứng thì ghi kết quả và đóng theo quy ước; lỗi vẫn xuất hiện thì ghi kết quả và mở lại. Nếu thiếu bản phù hợp, dữ liệu hay thiết lập cần thiết, ghi **chưa xác nhận được** và chờ đủ điều kiện để kiểm lại.
+
+</details>
+
+**Confirmation Testing** (kiểm thử để xác nhận lỗi đã được sửa) tập trung vào lỗi đã phát hiện. **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi) kiểm lại các hành vi có thể bị ảnh hưởng bởi phần sửa. Nhóm chọn phạm vi hồi quy dựa trên ảnh hưởng của thay đổi.
+
+### Hai ca bên cạnh đều đạt, đã đủ để đóng chưa?
+
+Giả sử ở một bản mới khác với bản đã cho kết quả TC05, người phát triển báo đã sửa và nhóm kiểm lại hai ca phí gần đó. TC04 (thành viên, 499.000 đồng) và TC06 (không phải thành viên, 500.000 đồng) đều hiện đúng 0 đồng. Nhóm chưa chạy lại TC05 trên bản này.
+
+**Hai kết quả đạt cho biết điều gì? Bạn cần làm gì tiếp với báo lỗi TC05?**
+
+<details>
+  <summary>Đối chiếu bước kiểm tiếp theo</summary>
+
+TC04 và TC06 cho thấy hai điều kiện miễn phí vẫn cho kết quả đúng trên bản vừa kiểm. Chúng là hai ca hồi quy có chọn lọc, nhưng dùng giỏ khác với TC05. Vì chưa kiểm lại đúng tình huống ban đầu trên bản chứa phần sửa, nhóm chưa có bằng chứng xác nhận lỗi TC05 đã hết. Hai kết quả hồi quy đạt không thay cho kết quả xác nhận này.
+
+Xác nhận đúng bản chứa phần sửa rồi chạy lại TC05 với giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng. Mở màn hình xem lại trước khi xác nhận và so phí hiển thị với 30.000 đồng. Ghi kết quả mới để nhóm quyết định trạng thái báo lỗi. Việc đã có commit hoặc hai ca bên cạnh đạt không thay cho bước này.
+
+</details>
+
+<LearningBlock id="f05-07-takeaways" kind="takeaways" locale="vi" label="Nhớ để áp dụng">
+
+- Báo lỗi hữu ích nhất khi người khác biết thử trên bản nào, với dữ liệu nào và phải so điều gì. Điều quan sát được không tự giải thích nguyên nhân.
+- Severity nói về ảnh hưởng. Priority nói về việc cần xử lý sớm đến đâu trong hoàn cảnh cụ thể.
+- “Đã có bản sửa” mở ra bước kiểm lại. Chỉ kết quả kiểm phù hợp mới cho biết lỗi ban đầu đã hết trong điều kiện vừa kiểm hay chưa.
+
+</LearningBlock>

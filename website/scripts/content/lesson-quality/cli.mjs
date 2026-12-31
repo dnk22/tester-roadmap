@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { createStaticFixture } from "../../../tests/fixtures/staticBuildFixture.mjs";
+import { capturePracticePreview } from "../../../tests/fixtures/lesson-quality/practice-preview.mjs";
 import { captureQuizPreview } from "../../../tests/fixtures/lesson-quality/quiz-preview.mjs";
 import { quizPreviewTargets } from "../../../tests/fixtures/lesson-quality/quiz-preview-source.mjs";
 import { artifactReader } from "./artifact.mjs";
@@ -187,6 +188,21 @@ try {
         overviews,
         new Map(draft.map(({ key, lesson }) => [key, lesson.body])),
       );
+      try {
+        await capturePracticePreview({
+          reader,
+          candidate,
+          base,
+          units: draft,
+          normalDist: dist,
+          url: preview.url,
+          output,
+          report,
+        });
+      } catch {
+        // Keep this distinct from the learner lesson CP-QG10 result.
+        report.practicePreview.result = "FAIL";
+      }
     }
     for (const target of quizPreviewTargets(
       draft,
@@ -266,9 +282,13 @@ try {
         `\n${moduleId.slice("foundation-".length).toUpperCase()} Quiz preview ${result} · ${captures.length} attempted journey(s)`,
     )
     .join("");
-  console.log(heading + quiz);
+  const practice = report.practicePreview
+    ? `\nF05 Practice preview ${report.practicePreview.result} · ${report.practicePreview.captures.length} attempted journey(s)`
+    : "";
+  const summary = heading + quiz + practice;
+  console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY)
-    await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${heading}${quiz}\n`);
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${summary}\n`);
 }
 function quizPreviews() {
   return report.quizPreview
@@ -278,6 +298,7 @@ function quizPreviews() {
 
 if (
   report.result === "FAIL" ||
-  quizPreviews().some(({ result }) => result !== "PASS")
+  quizPreviews().some(({ result }) => result !== "PASS") ||
+  (report.practicePreview && report.practicePreview.result !== "PASS")
 )
   process.exitCode = 1;

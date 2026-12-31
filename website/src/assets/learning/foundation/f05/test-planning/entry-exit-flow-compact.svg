@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="684" viewBox="0 0 288 684" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Khi nào bắt đầu và khi nào hoàn tất kiểm thử?</title>
+<desc id="desc">Xét Entry Criteria: Có thì chạy ca, ghi và so điều thực tế với mong đợi; Chưa thì gỡ vướng hoặc đổi lịch rồi xét lại. Chỉ chạy ca độc lập đã sẵn sàng nếu nhóm đồng ý. Sau khi chạy, xét Exit Criteria: Có thì ghi hoàn tất và báo kết quả; Chưa thì tiếp tục phần còn thiếu nếu có thể, hoặc nếu phải dừng, ghi điều kiện chưa đạt và báo phần chưa kiểm cùng rủi ro cho người có quyền quyết định. Không phải quyết định phát hành.</desc>
+<style>
+svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230;--sub:#344054;--edge:#8091a3;--line:#4c6075;--decision:#e6eff6;--work:#edf2f5;--done:#e1f1ee;--pending:#fbefdf;--fee:#e4eef7;--state:#f7e7ce;--qty:#eaeff2;--grid:#c8d3dd}
+@media(prefers-color-scheme:dark){svg{--paper:#171f2c;--ink:#f6f8fa;--sub:#d8e1e9;--edge:#8da0b5;--line:#bac9d8;--decision:#2c455c;--work:#293747;--done:#244b4b;--pending:#52402f;--fee:#29455c;--state:#523f2b;--qty:#344354;--grid:#485a6e}}
+@media print{svg{--paper:#fff;--ink:#111;--sub:#222;--edge:#707070;--line:#333;--decision:#e6e6e6;--work:#fafafa;--done:#eee;--pending:#f2f2f2;--fee:#e4e4e4;--state:#f2f2f2;--qty:#fff;--grid:#ccc}}
+.paper{fill:var(--paper);stroke:var(--edge);stroke-opacity:.55}
+.decision{fill:var(--decision);stroke:var(--line);stroke-width:1.6}.work{fill:var(--work);stroke:var(--edge);stroke-width:1.2}.done{fill:var(--done);stroke:var(--line);stroke-width:1.4}.pending{fill:var(--pending);stroke:var(--line);stroke-width:1.25}
+.ink{fill:var(--ink)}.sub{fill:var(--sub)}.arrow{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.connector{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fee{fill:var(--fee);stroke:var(--line)}.state{fill:var(--state);stroke:var(--line)}.qty{fill:var(--qty);stroke:var(--line)}.unused{fill:url(#unused);stroke:var(--line);stroke-dasharray:2.5 1.5}.grid{stroke:var(--grid);stroke-width:1;stroke-dasharray:3 4}.divider{stroke:var(--edge);stroke-width:1}
+
+</style>
+<defs>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 0 7 Z" fill="var(--line)"/></marker>
+ <pattern id="unused" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="var(--paper)"/><path d="M-3 3 L3 -3 M0 6 L6 0 M3 9 L9 3" stroke="var(--grid)" stroke-width="1"/></pattern>
+</defs>
+<rect class="paper" x=".5" y=".5" width="287" height="683" rx="12"/>
+<rect class="decision" x="12" y="14" width="253" height="64" rx="9" /><text class="ink" text-anchor="middle" font-size="15" font-weight="620" data-check="label"><tspan x="138.5" y="40.95">Entry Criteria</tspan><tspan x="138.5" y="60.95">Đủ điều kiện bắt đầu?</tspan></text>
+<path class="arrow" d="M73 78 V121"/>
+<path class="arrow" d="M207 78 V121"/>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="52" y="104">Có</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="179" y="104">Chưa</tspan></text>
+<rect class="work" x="12" y="121" width="122" height="108" rx="9" /><text class="ink" text-anchor="middle" font-size="14" font-weight="620" data-check="label"><tspan x="73.0" y="148.12">Chạy ca</tspan><tspan x="73.0" y="169.12">Ghi và so</tspan><tspan x="73.0" y="190.12">thực tế với</tspan><tspan x="73.0" y="211.12">mong đợi</tspan></text>
+<rect class="pending" x="146" y="121" width="119" height="180" rx="9" />
+<text class="ink" text-anchor="middle" font-size="14" font-weight="650" data-check="label"><tspan x="205.5" y="144">Gỡ vướng</tspan><tspan x="205.5" y="165">hoặc đổi lịch</tspan></text>
+<path class="divider" d="M154 178 H257"/>
+<text class="ink" text-anchor="middle" font-size="13" font-weight="550" data-check="label"><tspan x="205.5" y="198">Chỉ chạy ca</tspan><tspan x="205.5" y="218">độc lập đã</tspan><tspan x="205.5" y="238">sẵn sàng nếu</tspan><tspan x="205.5" y="258">nhóm đồng ý.</tspan></text>
+<path class="arrow" d="M265 280 H279 V46 H265"/>
+<text class="ink" text-anchor="middle" font-size="13" font-weight="650" data-check="label"><tspan x="205.5" y="281">Xét lại Entry</tspan></text>
+<path class="arrow" d="M73 229 V330"/>
+<rect class="decision" x="12" y="330" width="253" height="64" rx="9" /><text class="ink" text-anchor="middle" font-size="15" font-weight="620" data-check="label"><tspan x="138.5" y="356.45">Exit Criteria</tspan><tspan x="138.5" y="377.45">Đạt điều kiện hoàn tất?</tspan></text>
+<path class="arrow" d="M73 394 V435"/>
+<path class="arrow" d="M207 394 V435"/>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="52" y="420">Có</tspan></text>
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="700" data-check="label"><tspan x="179" y="420">Chưa</tspan></text>
+<rect class="done" x="12" y="435" width="122" height="76" rx="9" /><text class="ink" text-anchor="middle" font-size="13.5" font-weight="620" data-check="label"><tspan x="73.0" y="467.455">Ghi hoàn tất</tspan><tspan x="73.0" y="487.455">và báo kết quả</tspan></text>
+<rect class="pending" x="146" y="435" width="119" height="235" rx="9" />
+<text class="ink" text-anchor="middle" font-size="13.5" font-weight="650" data-check="label"><tspan x="205.5" y="456">Tiếp tục phần</tspan><tspan x="205.5" y="476">còn thiếu nếu</tspan><tspan x="205.5" y="496">có thể</tspan></text>
+<path class="divider" d="M154 510 H257"/>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="700" data-check="label"><tspan x="205.5" y="530">Nếu phải dừng:</tspan></text>
+<text class="ink" text-anchor="middle" font-size="12.5" font-weight="550" data-check="label"><tspan x="205.5" y="550">Ghi điều kiện</tspan><tspan x="205.5" y="569">chưa đạt; báo</tspan><tspan x="205.5" y="588">phần chưa kiểm</tspan><tspan x="205.5" y="607">và rủi ro cho</tspan><tspan x="205.5" y="626">người có quyền</tspan><tspan x="205.5" y="645">quyết định.</tspan></text>
+</svg>

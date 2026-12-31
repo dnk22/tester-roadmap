@@ -22,6 +22,19 @@ const PREVIEW_PROFILES = new Map([
       draftInventory: { lessons: 6, questions: 64, count: 10, version: 1 },
     },
   ],
+  [
+    "foundation-f05",
+    {
+      slug: "managing-test-activities",
+      draftInventory: {
+        lessons: 9,
+        questions: 84,
+        count: 10,
+        version: 1,
+        lessonQuizCount: 5,
+      },
+    },
+  ],
 ]);
 const revision = "1";
 export const previewRandom = () => 0;
@@ -167,6 +180,34 @@ export function buildQuizPreviewSource(
     );
     assert.equal(assessment.count, draftInventory.count);
     assert.equal(assessment.version, draftInventory.version);
+  }
+  if (draftInventory?.lessonQuizCount !== undefined) {
+    const root = "website/src/content/assessments/";
+    const expectedPaths = [
+      assessmentPath,
+      ...lessonIds.map((id) => root + id + ".json"),
+    ].sort();
+    assert.deepEqual(
+      reader
+        .paths(candidate, root)
+        .filter((path) => path.startsWith(root + previewId + "-"))
+        .sort(),
+      expectedPaths,
+      "F05 Draft assessment inventory must match the exact lesson set.",
+    );
+    for (const id of lessonIds) {
+      const path = root + id + ".json";
+      const lessonAssessment = designatedAssessmentSchema.parse(
+        JSON.parse(reader.read(candidate, path)),
+      );
+      assert.deepEqual(lessonAssessment, {
+        purpose: "LESSON_QUIZ",
+        lessonId: id,
+        version: draftInventory.version,
+        count: draftInventory.lessonQuizCount,
+      });
+      sourcePaths.push(path);
+    }
   }
   if (published) {
     const { count, ...definition } = assessment;

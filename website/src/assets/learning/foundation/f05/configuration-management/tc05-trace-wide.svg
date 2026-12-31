@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="362" viewBox="0 0 640 362" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Truy vết kết quả TC05</title>
+<desc id="desc">Hai nguồn dẫn đến TC05. Quy tắc B02 v2: thành viên hoặc tiền hàng từ 500.000 đồng được miễn phí; còn lại phí 30.000 đồng. Bản ghi checkout trên TEST có nhãn 1.4.2; chưa ghi giá trị cờ tính năng và chi tiết cấu hình. TC05 dùng giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng, mở màn hình xem lại trước khi xác nhận đơn. Kết quả giả lập TC05: mong đợi phí 30.000 đồng; quan sát 0 đồng; Fail. Lần ngược từ kết quả để tìm điều kiện; lần xuôi từ mục thay đổi để xem ca và kết quả có thể bị ảnh hưởng. Liên kết hồ sơ không chỉ nguyên nhân.</desc>
+<style>
+svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230;--muted:#424f60;--line:#596a7c;--calm:#f0f4f8;--go:#deeee8;--go-line:#3d6c61;--warn:#fff0d6;--warn-line:#805519;--stop:#fbe8e5;--stop-line:#964c43;--peak:#fae9dc;--middle:#e8eff5;--base:#dbe8ef}
+@media(prefers-color-scheme:dark){svg{--paper:#171f2c;--ink:#f7f8fa;--muted:#d1dae5;--line:#aebcce;--calm:#273646;--go:#234338;--go-line:#9cc6b7;--warn:#473a26;--warn-line:#e6c283;--stop:#4d3034;--stop-line:#f1b1a8;--peak:#5a3931;--middle:#354758;--base:#294555}}
+@media print{svg{--paper:#fff;--ink:#111;--muted:#292929;--line:#484848;--calm:#f4f4f4;--go:#eaeaea;--go-line:#404040;--warn:#f8f8f8;--warn-line:#4c4c4c;--stop:#dedede;--stop-line:#4a4a4a;--peak:#fff;--middle:#eee;--base:#ddd}}
+.paper{fill:var(--paper);stroke:var(--line);stroke-opacity:.45}
+.ink{fill:var(--ink)}.muted{fill:var(--muted)}
+.calm{fill:var(--calm);stroke:var(--line)}
+.go{fill:var(--go);stroke:var(--go-line)}
+.warn{fill:var(--warn);stroke:var(--warn-line)}
+.stop{fill:var(--stop);stroke:var(--stop-line)}
+.peak{fill:var(--peak)}.middle{fill:var(--middle)}.base{fill:var(--base)}
+.wire{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.head{fill:var(--line)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path class="head" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="paper" x="0.5" y="0.5" width="639" height="361" rx="12"/>
+<path class="wire" d="M296 67 H320 V175 H296"/>
+<path class="wire" d="M320 91 H343" marker-end="url(#arrow)"/>
+<path class="wire" d="M492 163 V188" marker-end="url(#arrow)"/>
+<rect class="calm" x="18" y="17" width="278" height="96" rx="9"/>
+<text class="ink" x="30" y="39" font-size="15" font-weight="700">Quy tắc B02 v2</text>
+<text class="ink" x="30" y="60" font-size="14">Thành viên hoặc tiền hàng từ</text>
+<text class="ink" x="30" y="79" font-size="14">500.000 đồng: miễn phí.</text>
+<text class="ink" x="30" y="98" font-size="14">Còn lại: phí 30.000 đồng.</text>
+<rect class="calm" x="18" y="132" width="278" height="99" rx="9"/>
+<text class="ink" x="30" y="154" font-size="15" font-weight="700">Bản và điều kiện đã ghi</text>
+<text class="ink" x="30" y="175" font-size="14">Checkout · nhãn TEST 1.4.2</text>
+<text class="ink" x="30" y="197" font-size="14" font-weight="700">Chưa ghi: giá trị cờ tính năng</text>
+<text class="ink" x="30" y="216" font-size="14">và chi tiết cấu hình.</text>
+<rect class="calm" x="344" y="42" width="278" height="121" rx="9"/>
+<text class="ink" x="356" y="64" font-size="15" font-weight="700">TC05 · Dữ liệu và thao tác</text>
+<text class="ink" x="356" y="85" font-size="14">Giỏ hợp lệ, khách không phải</text>
+<text class="ink" x="356" y="104" font-size="14">thành viên. Tiền hàng: 499.000 đ.</text>
+<text class="ink" x="356" y="123" font-size="14">Mở màn hình xem lại</text>
+<text class="ink" x="356" y="142" font-size="14">trước khi xác nhận đơn.</text>
+<rect class="stop" x="344" y="189" width="278" height="84" rx="9"/>
+<text class="ink" x="356" y="211" font-size="15" font-weight="700">Kết quả giả lập · Fail</text>
+<text class="ink" x="356" y="232" font-size="14">Mong đợi: phí 30.000 đồng</text>
+<text class="ink" x="356" y="251" font-size="14">Quan sát: phí 0 đồng</text>
+<path class="wire" d="M620 303 H22" marker-end="url(#arrow)"/>
+<text class="ink" x="320" y="297" font-size="14" text-anchor="middle">Lần ngược từ kết quả: tìm dữ liệu, bản chạy và quy tắc</text>
+<path class="wire" d="M22 336 H620" marker-end="url(#arrow)"/>
+<text class="ink" x="320" y="330" font-size="14" text-anchor="middle">Lần xuôi từ mục thay đổi: xem ca và kết quả có thể bị ảnh hưởng</text>
+</svg>

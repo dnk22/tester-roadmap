@@ -1,0 +1,567 @@
+[
+  {
+    "question": {
+      "id": "f05-07-q01",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên bản AR17 ở TEST, tester dùng tài liệu giả lập D-41 đang ở trạng thái Chưa rà soát. Quy tắc AR-2: sau khi chọn Đánh dấu đã rà soát và bấm Lưu, màn hình chi tiết phải hiện Đã rà soát. Bản ghi O-41 cho biết tester thực hiện hai thao tác nhưng vẫn thấy Chưa rà soát. Báo lỗi nào hữu ích nhất để người khác thử lại đúng vấn đề?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trạng thái sau rà soát: AR17/TEST, D-41 đang Chưa rà soát; chọn Đánh dấu đã rà soát, Lưu. Mong đợi và quan sát: Chưa rà soát. Nguồn AR-2, O-41."
+        },
+        {
+          "id": "b",
+          "content": "Không cập nhật trạng thái rà soát: AR17/TEST, D-41 đang Chưa rà soát; chọn Đánh dấu đã rà soát, Lưu. Mong đợi Đã rà soát, thấy Chưa rà soát. Nguồn AR-2, O-41."
+        },
+        {
+          "id": "c",
+          "content": "Không đổi trạng thái tài liệu: AR17/TEST, trạng thái không đổi sau thao tác rà soát. Mong đợi Đã rà soát, thấy Chưa rà soát. Nguồn AR-2 và O-41."
+        },
+        {
+          "id": "d",
+          "content": "Lỗi lưu trạng thái rà soát: AR17/TEST, D-41 đang Chưa rà soát; chọn Đánh dấu đã rà soát, Lưu. Đã xác định chức năng Lưu không ghi trạng thái xuống hệ thống."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Phương án đúng giữ đủ bản, môi trường, tài liệu và trạng thái đầu vào, thứ tự thao tác, hành vi mong đợi, điều quan sát và nguồn. Phương án thiếu mã tài liệu hoặc điều kiện khó tái hiện; kết quả mong đợi sai và kết luận về cơ chế lưu cũng không được AR-2/O-41 hỗ trợ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Báo lỗi đủ dữ liệu để thử lại"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q02",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trên TEST build A18, tester có vai trò Biên tập, được phép sửa tài liệu giả lập D-52 chọn phân loại Nội bộ rồi bấm Lưu. Quy tắc AC-7 yêu cầu màn hình chi tiết hiện đúng phân loại đã lưu. Bản ghi O-52 cho biết màn hình hiện Công khai. Những mảnh thông tin nào có thể đưa vào báo lỗi dựa trên dữ liệu này? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "TEST A18, vai trò Biên tập, tài liệu giả lập D-52; chọn Nội bộ rồi bấm Lưu."
+        },
+        {
+          "id": "b",
+          "content": "Mong đợi: chỉ người có quyền nội bộ được truy cập tài liệu; quan sát: người ngoài đã mở được."
+        },
+        {
+          "id": "c",
+          "content": "Theo AC-7, màn hình chi tiết phải hiện Nội bộ; theo O-52, màn hình hiện Công khai."
+        },
+        {
+          "id": "d",
+          "content": "Nguy cơ người dùng hiểu sai phân loại hiển thị; chưa có bằng chứng về quyền truy cập thực tế."
+        },
+        {
+          "id": "e",
+          "content": "Nguyên nhân: thao tác Lưu đã gửi sai quyền truy cập của tài liệu đến máy chủ."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "Điều quan sát được là nhãn phân loại trên màn hình không khớp phân loại tester đã chọn trước khi bấm Lưu. Có thể báo lại điều kiện, thao tác, hai giá trị và nguồn O-52, cùng nguy cơ hiểu nhầm. AC-7 không xác nhận hành vi cấp quyền, và O-52 không cung cấp quan sát người ngoài truy cập hoặc nguyên nhân kỹ thuật.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Tách căn cứ, quan sát và ảnh hưởng có thể có"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q03",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Một báo lỗi chỉ ghi “Bộ chọn nhãn tài liệu hoạt động sai”. Bản ghi của tester cho biết: TEST build A21, tài liệu D-08 chưa có nhãn; chọn nhãn Hợp đồng, bấm Áp dụng. Quy tắc TAG-3 yêu cầu nhãn đã chọn xuất hiện ở chi tiết tài liệu; trang chi tiết vẫn không hiện nhãn. Cách bổ sung nào giúp người nhận thử lại đúng tình huống?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi A21/TEST, D-08; nêu lỗi xảy ra ở bộ chọn nhãn và đề nghị sửa phần hiển thị nhãn."
+        },
+        {
+          "id": "b",
+          "content": "Ghi D-08 chưa có nhãn; sau khi chọn Hợp đồng thì trang chi tiết phải hiện nhãn đã chọn."
+        },
+        {
+          "id": "c",
+          "content": "Ghi A21/TEST, D-08 chưa có nhãn; chọn Hợp đồng, bấm Áp dụng; mong chi tiết hiện Hợp đồng, thực tế không hiện nhãn (TAG-3)."
+        },
+        {
+          "id": "d",
+          "content": "Ghi A21/TEST, chọn Hợp đồng rồi mở chi tiết; ghi nhãn không hiện và cho rằng thao tác Áp dụng đã thất bại."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Cần bản, môi trường, tài liệu với trạng thái ban đầu, nhãn cụ thể, đủ thao tác và hai kết quả để thử đúng vấn đề. Việc bỏ bước Áp dụng, bỏ quan sát thực tế hoặc chỉ nêu nơi nghi ngờ lỗi không cho người nhận đủ cơ sở tái hiện.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Sửa thiếu sót trong báo lỗi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q04",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở TEST, tài liệu nguồn N11 có chú thích “Đã ký”; tài liệu đích N22 chưa có chú thích. Quy tắc yêu cầu chú thích nguồn xuất hiện ở đích sau hai thao tác: chọn Sao chép chú thích tại nguồn, rồi chọn Dán chú thích tại đích. Tester đã làm đủ hai thao tác nhưng N22 vẫn trống. Chuỗi bước nào cần ghi trong báo lỗi để mô tả đúng cách thử?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mở N11, chọn Sao chép chú thích; mở N22, chọn Dán chú thích; xem chú thích của N22."
+        },
+        {
+          "id": "b",
+          "content": "Mở N22, chọn Sao chép chú thích; mở N11, chọn Dán chú thích; xem chú thích của N22."
+        },
+        {
+          "id": "c",
+          "content": "Mở N11, chọn Sao chép chú thích; mở N22, xem chú thích rồi chọn Dán chú thích."
+        },
+        {
+          "id": "d",
+          "content": "Mở N11, chọn Sao chép chú thích; mở N22, chọn Dán chú thích; quay lại xem chú thích N11."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Cần chép từ tài liệu có dữ liệu sang đúng tài liệu đích, rồi quan sát đích sau khi dán. Đảo chiều nguồn/đích, xem trước khi dán hoặc chỉ đọc nguồn không tái hiện hành vi mà báo lỗi đề cập.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Ghi thao tác và hướng dữ liệu theo thứ tự"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q05",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở một lượt thử giả lập, quy tắc AR-9 yêu cầu sau một lần thêm mục lưu trữ, danh sách có đúng một dòng mới. Trước đó danh sách chưa có mục mang tên thử. Tester bấm Thêm một lần và thấy hai dòng cùng mang tên vừa nhập. Không có thông tin về dữ liệu đã lưu hay thao tác ở máy chủ. Mô tả ảnh hưởng nào được bằng chứng hỗ trợ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Máy chủ đã lưu hai bản ghi cho cùng một mục; cần đề xuất xóa bản ghi trùng."
+        },
+        {
+          "id": "b",
+          "content": "Khi người dùng mở một trong hai dòng, dữ liệu của mục sẽ bị mất do bản ghi trùng."
+        },
+        {
+          "id": "c",
+          "content": "Danh sách hiện hai dòng; người dùng có thể hiểu mục được thêm hai lần, chưa biết dữ liệu lưu."
+        },
+        {
+          "id": "d",
+          "content": "Nút Thêm đã gửi hai yêu cầu lưu trong lần bấm; cần kiểm cách hệ thống lọc yêu cầu lặp."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Quan sát chỉ xác nhận số dòng đang hiển thị không khớp AR-9. Có thể nêu nguy cơ người dùng hiểu nhầm, nhưng chưa chứng minh số bản ghi lưu, mất dữ liệu hay số yêu cầu gửi đi. Muốn kết luận thêm cần bằng chứng khác.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Nêu ảnh hưởng trong phạm vi quan sát"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q06",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Tester thử chức năng đổi tiêu đề tài liệu giả lập trên TEST build M9, tài liệu M-03. Bản ghi OBS-9 có đủ thao tác và cho biết tiêu đề cũ vẫn hiện sau khi Lưu. Ảnh SS-9 đã loại thông tin nhạy cảm và được phép chia sẻ. Hồ sơ không có giờ cụ thể, log hay số lần thử lại. Thông tin nào có thể ghi hoặc dẫn trong báo lỗi? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giờ quan sát được ước đoán từ thời điểm nhập báo lỗi để hồ sơ có đủ dữ kiện."
+        },
+        {
+          "id": "b",
+          "content": "TEST M9, tài liệu M-03 và mô tả thao tác theo OBS-9."
+        },
+        {
+          "id": "c",
+          "content": "Ảnh SS-9 được phép chia sẻ, liên kết với quan sát trong OBS-9."
+        },
+        {
+          "id": "d",
+          "content": "Ba lần thử đều gặp lỗi, dựa vào ảnh SS-9 có cùng biểu hiện như OBS-9."
+        },
+        {
+          "id": "e",
+          "content": "Chưa có log, thời điểm quan sát cụ thể và số lần thử lại trong hồ sơ."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Giữ thông tin bản chạy, dữ liệu, thao tác và các bằng chứng thật sự được cung cấp. Ảnh đã được phép chia sẻ có thể là nguồn bổ sung; không tự suy số lần lặp hoặc bịa giờ quan sát. Ghi rõ phần chưa có giúp người tiếp nhận tìm thêm bằng chứng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Tham chiếu nguồn và không bịa bằng chứng"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q07",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong ví dụ này, nhóm dùng Severity S1 nếu tác vụ cần thiết không thể hoàn thành và không có cách làm tạm; S2 nếu người dùng vẫn hoàn thành được bằng cách làm tạm đã kiểm chứng. Priority P1 dành cho lỗi làm chặn tiêu chí bắt buộc của đợt bàn giao hiện tại; P2 dành cho lỗi ngoài phạm vi đợt đó. Báo lỗi A làm tác vụ cần thiết không thể hoàn thành, không có cách làm tạm, nhưng tác vụ nằm ngoài đợt này. Báo lỗi B có cách làm tạm đã kiểm chứng, song tiêu chí bàn giao hiện tại yêu cầu dùng được luồng chuẩn và vẫn bị chặn. Nhóm nên gán cặp Severity/Priority nào theo quy ước trên?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A: S1/P1; B: S2/P2."
+        },
+        {
+          "id": "b",
+          "content": "A: S2/P2; B: S1/P1."
+        },
+        {
+          "id": "c",
+          "content": "A: S2/P1; B: S1/P2."
+        },
+        {
+          "id": "d",
+          "content": "A: S1/P2; B: S2/P1."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "A không thể hoàn thành tác vụ và không có cách tạm nên là S1, nhưng ngoài đợt hiện tại nên P2. B có cách tạm hoàn thành nên S2; tiêu chí đợt này yêu cầu luồng chuẩn và chưa đạt nên P1. Severity xét ảnh hưởng, Priority xét nhu cầu xử lý theo bối cảnh; đây là thang minh họa được nêu trong câu hỏi, không phải quy tắc chung.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Phân biệt Severity và Priority theo điều kiện"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q08",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trên một bộ dữ liệu kiểm thử, bộ lọc tìm kiếm không trả về một tài liệu mà quy tắc yêu cầu phải tìm thấy. Báo lỗi có thể thử lại, nhưng nhóm chưa rõ phạm vi người dùng bị ảnh hưởng, cách làm tạm hoặc kế hoạch bàn giao. Trước khi đề xuất Severity và Priority chính thức, tester nên hỏi thêm những thông tin nào? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Vai trò và phạm vi dữ liệu bị ảnh hưởng; có cách làm tạm đã kiểm chứng để người dùng hoàn thành việc cần làm hay không."
+        },
+        {
+          "id": "b",
+          "content": "Nhóm khác từng gán Priority gì cho lớp lỗi tương tự, để dùng lại mức đó mà không cần xét bối cảnh."
+        },
+        {
+          "id": "c",
+          "content": "Chức năng có trong phạm vi bàn giao sắp tới và ảnh hưởng đến tiêu chí nào đã thống nhất."
+        },
+        {
+          "id": "d",
+          "content": "Điểm trong bảng rủi ro của dự án, để dùng nó thay cho cả Severity và Priority."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Phạm vi người và nghiệp vụ chịu ảnh hưởng, khả năng làm tạm, cùng việc cần xử lý trong đợt nào là thông tin giúp cân nhắc Severity/Priority. Không lấy mức của một lỗi có tên tương tự hay điểm rủi ro làm hai nhãn chính thức thay cho đánh giá trong bối cảnh hiện tại.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Dữ kiện cần có trước khi gán mức"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q09",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong bước Triage, nhóm xác nhận báo lỗi D-22 trùng với D-10 đang được theo dõi. D-22 bổ sung một lần quan sát có mã bản mới và dữ liệu thử cụ thể. Nhóm xử lý thế nào để vừa tránh theo dõi trùng vừa giữ bằng chứng hữu ích?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đóng D-22 theo quy ước, bỏ lần quan sát bổ sung vì D-10 đã tồn tại."
+        },
+        {
+          "id": "b",
+          "content": "Liên kết D-22 với D-10, lưu thông tin bổ sung và xử lý báo cáo trùng theo quy ước."
+        },
+        {
+          "id": "c",
+          "content": "Mở hai công việc sửa độc lập cho D-10 và D-22 vì chúng được ghi trên hai bản khác nhau."
+        },
+        {
+          "id": "d",
+          "content": "Thay bản ghi quan sát đầu tiên ở D-10 bằng lần mới để hồ sơ gốc chỉ còn bản mới nhất."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Khi đã xác nhận trùng vấn đề, liên kết về báo cáo gốc giúp nhóm theo dõi cùng một việc xử lý. Bằng chứng của bản/dữ liệu mới vẫn có ích và nên giữ; không bỏ các quan sát cũ hoặc tự tách hai công việc sửa chỉ vì xuất hiện trên hai bản.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Xử lý báo cáo lỗi trùng"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q10",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Người báo cho rằng màn hình danh sách nên tự sắp xếp theo tên. Quy tắc đã duyệt lại yêu cầu sắp theo ngày cập nhật; nhóm kiểm lại và thấy chương trình thực hiện đúng quy tắc đó. Người báo vẫn muốn đổi sang sắp theo tên. Bước tiếp theo nào hợp lý?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi lỗi đã xác nhận vì mong muốn của người báo khác hành vi hiện tại; chuyển vấn đề cho người sửa."
+        },
+        {
+          "id": "b",
+          "content": "Sửa kết quả mong đợi trong ca sang sắp theo tên, rồi dùng kết quả đó để đánh giá báo lỗi."
+        },
+        {
+          "id": "c",
+          "content": "Ghi lý do hành vi đúng quy tắc; xử lý báo lỗi theo quy ước và chuyển đề xuất thay đổi khi phù hợp."
+        },
+        {
+          "id": "d",
+          "content": "Chuyển sang chờ xác nhận sửa lỗi vì người báo đã nêu rõ hành vi mới mà họ muốn chương trình thực hiện."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Hành vi đang khớp quy tắc được duyệt, nên báo cáo không chứng minh có lỗi theo quy tắc hiện tại. Mong muốn khác có thể được xem xét như đề xuất thay đổi; tester không tự đổi căn cứ, mở việc xác nhận sửa lỗi hay đánh giá chương trình theo yêu cầu chưa được duyệt.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Triage và phân biệt yêu cầu thay đổi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q11",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc AR-16 yêu cầu sau khi đổi tên tài liệu, tên mới hiện ở màn hình chi tiết. Nhà phát triển báo đã sửa lỗi; tester xác nhận đúng build có bản sửa, dùng tài liệu giả lập và điều kiện có thể so với lần phát hiện, thực hiện đổi tên. Chi tiết vẫn hiện tên cũ. Nhóm cho phép cập nhật kết quả xác nhận và mở lại báo lỗi theo quy ước. Tester nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi kết quả kiểm mới cho thấy lỗi còn xuất hiện và mở lại báo lỗi theo quy ước."
+        },
+        {
+          "id": "b",
+          "content": "Đóng báo lỗi vì build đã đúng và lỗi được nhà phát triển chuyển sang đã sửa."
+        },
+        {
+          "id": "c",
+          "content": "Giữ trạng thái chờ xác nhận như chưa thực hiện lượt kiểm, vì đã có thông báo sửa."
+        },
+        {
+          "id": "d",
+          "content": "Mở một báo lỗi khác không liên kết với báo lỗi gốc, vì lần này dùng build mới."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Đã chạy đúng tình huống xác nhận trên bản có sửa và quan sát vẫn không khớp quy tắc. Vì vậy lần xác nhận chưa đạt; ghi kết quả mới và mở lại báo lỗi theo quy ước. Thông báo sửa hay việc có build mới không thay cho kết quả kiểm lại.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Confirmation Testing và mở lại lỗi"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-07-q12",
+      "lessonId": "foundation-f05-defect-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Để xác nhận lỗi lưu chú thích, cần tài liệu giả lập đang ở trạng thái Đã duyệt và có chú thích cũ. Tester đã xác nhận đúng build có bản sửa, nhưng dữ liệu ở trạng thái đó chưa được cấp nên chưa thực hiện ca xác nhận. Một ca khác kiểm đổi tên tài liệu đã đạt trên cùng build. Kết luận và việc tiếp theo nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xác nhận lỗi lưu chú thích đã được sửa vì ca đổi tên đã đạt trên bản sửa."
+        },
+        {
+          "id": "b",
+          "content": "Ghi ca xác nhận Fail, vì việc thiếu dữ liệu khiến không thể kiểm được chức năng."
+        },
+        {
+          "id": "c",
+          "content": "Đóng báo lỗi theo thông báo của người sửa, còn ca lưu chú thích chuyển thành kiểm hồi quy cho lần sau."
+        },
+        {
+          "id": "d",
+          "content": "Ghi chưa có kết quả xác nhận; phối hợp chuẩn bị đúng dữ liệu rồi chạy lại tình huống lỗi."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Ca đổi tên đạt chỉ cung cấp bằng chứng cho tình huống đổi tên. Ca xác nhận lưu chú thích chưa thực hiện vì thiếu điều kiện, do đó chưa chứng minh lỗi đã hết hay vẫn còn. Cần chuẩn bị đúng dữ liệu và kiểm lại lỗi ban đầu trước khi kết luận trạng thái theo quy ước.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Quản lý lỗi",
+          "url": "/learn/foundation/managing-test-activities/defect-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended",
+          "description": "Điều kiện xác nhận lỗi và giới hạn ca khác"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

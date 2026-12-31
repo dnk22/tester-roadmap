@@ -1,0 +1,468 @@
+[
+  {
+    "question": {
+      "id": "f05-09-q01",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm kiểm các màn hình biển chỉ dẫn số. Giữa vòng kiểm, tester gửi thông tin qua chat cho người phụ trách để nhóm kịp đổi thứ tự ca. Đến mốc dừng đã thống nhất, tester lại dùng chat với chính người đó để tổng kết kết quả so với mục tiêu. Hai nội dung lần lượt thuộc loại báo cáo nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai báo cáo tiến độ, vì đều gửi qua chat cho cùng một người."
+        },
+        {
+          "id": "b",
+          "content": "Hai báo cáo hoàn tất, vì cả hai đều ghi kết quả đã có."
+        },
+        {
+          "id": "c",
+          "content": "Báo cáo tiến độ rồi báo cáo hoàn tất, vì phục vụ hai quyết định khác nhau."
+        },
+        {
+          "id": "d",
+          "content": "Báo cáo hoàn tất rồi báo cáo tiến độ, vì ở mốc sau vẫn có thể còn việc."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Test Progress Report hỗ trợ điều chỉnh phần việc đang diễn ra; Test Completion Report tổng kết phần việc tại mốc kết thúc hoặc phải dừng. Hình thức chat và người nhận có thể giống nhau; chính mục đích và thời điểm sử dụng phân biệt hai loại báo cáo.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §§5.3.2–5.3.3",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=54",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-09-q02",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Giữa buổi kiểm chức năng chỉ đường trong một tòa nhà, ba ca dùng dữ liệu tầng chưa được cấp. Người phụ trách dữ liệu có thể chuẩn bị thêm; hai ca chỉ đường ngoài trời đã sẵn sàng và nhóm đồng ý có thể chạy độc lập. Tester còn thời gian trong buổi kiểm. Cập nhật nào giúp nhóm quyết định công việc sắp tới?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Báo ba ca thiếu dữ liệu, hỏi người phụ trách khi nào có và đề xuất chạy hai ca ngoài trời."
+        },
+        {
+          "id": "b",
+          "content": "Báo tổng số ca chưa đạt là ba, đề nghị người phụ trách dữ liệu kiểm tra lỗi và giữ nguyên thứ tự."
+        },
+        {
+          "id": "c",
+          "content": "Hỏi khi nào có dữ liệu tầng, đề nghị hoãn cả hai ca ngoài trời cho tới khi chạy được ba ca trong nhà."
+        },
+        {
+          "id": "d",
+          "content": "Gửi số liệu ca đã chạy, ghi vướng mắc vào phần tổng kết cuối buổi và không đề xuất đổi lịch."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Báo cáo tiến độ giúp nhóm nhận ra vướng mắc và điều chỉnh trong khi còn thời gian. Cần nêu việc bị chặn, ai có thể gỡ vướng và phần nào đã sẵn sàng. Ba ca thiếu dữ liệu chưa có kết quả không đạt; đợi tới lúc tổng kết có thể làm mất cơ hội dùng thời gian hiện tại.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-09-q03",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong môi trường TEST, nhóm kiểm bảng lịch tàu: một màn hình hiện sai giờ so với dữ liệu mẫu, còn màn hình tra cứu chuyến nối tiếp chưa được kiểm. Người phát triển cần thử lại hiện tượng; người có quyền quyết định phát hành cần hiểu ảnh hưởng đã thấy và phần chưa đánh giá. Cách trao đổi nào phù hợp cho cả hai?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Gửi cho hai người cùng thông tin về điều kiện thử và giờ bị sai; để họ tự xác định ảnh hưởng và phần chưa kiểm."
+        },
+        {
+          "id": "b",
+          "content": "Nêu điều kiện và thao tác cho người phát triển; báo người quyết định số ca đạt thay cho phần chưa được đánh giá."
+        },
+        {
+          "id": "c",
+          "content": "Nêu điều kiện và kết quả cho người phát triển; báo người quyết định rằng cả lịch tàu và tra cứu chuyến nối tiếp đều có lỗi."
+        },
+        {
+          "id": "d",
+          "content": "Cho người phát triển điều kiện, cách thử, kết quả; báo người quyết định hiện tượng, rủi ro, phần chưa kiểm và đề xuất."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Người phát triển cần đủ chi tiết để thử lại và xem xét vấn đề. Người quyết định cần thông tin có ý nghĩa đối với quyết định: điều đã quan sát, ảnh hưởng có thể có, điểm chưa biết và đề xuất. Đổi mức chi tiết theo người nhận không được biến phần chưa kiểm thành lỗi đã xác nhận hoặc xóa phần rủi ro còn lại.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §§5.3.2–5.3.3",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=54",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-09-q04",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Đến mốc dừng buổi kiểm màn hình tồn kho, 11 ca theo kế hoạch có 9 ca đã chạy (8 Pass, 1 Fail), 2 Not Run. Trong bốn ca bắt buộc, kết quả là Pass, Pass, Fail, Not Run. Nhóm đã thống nhất để hoàn tất cần chạy cả bốn ca bắt buộc và xử lý vướng mắc cản trở theo quy định. Nội dung tổng kết nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đạt điều kiện hoàn tất vì đã chạy 9/11 ca; hai ca chưa chạy có thể để ngoài báo cáo."
+        },
+        {
+          "id": "b",
+          "content": "Chưa đạt điều kiện hoàn tất: 9/11 ca đã chạy nhưng chỉ 3/4 ca bắt buộc đã chạy; nêu ca Fail và hai ca còn chưa kiểm."
+        },
+        {
+          "id": "c",
+          "content": "Chưa đạt điều kiện hoàn tất vì mới có 2/4 ca bắt buộc được chạy; ca Fail chưa được tính đến khi sửa xong."
+        },
+        {
+          "id": "d",
+          "content": "Có thể ghi hoàn tất theo lịch vì đã đến giờ dừng, rồi chuyển ca bắt buộc chưa chạy sang danh sách công việc để theo dõi."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ba trong bốn ca bắt buộc đã chạy, gồm hai Pass và một Fail; ca bắt buộc còn lại chưa có kết quả, nên thiếu điều kiện đã chốt. Số 9/11 của toàn bộ kế hoạch không thay cho việc kiểm đủ các ca bắt buộc. Dừng theo lịch vẫn có thể tổng kết, nhưng phải ghi rõ tiêu chí chưa đạt và phần chưa đánh giá.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-09-q05",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm kiểm màn hình xem trước khi in. Tiêu chí hoàn tất đã được phê duyệt là chạy tất cả ca bắt buộc, không còn vấn đề cản trở theo quy định, và chuyển các rủi ro còn lại cho người có quyền quyết định. Tất cả ca bắt buộc đã chạy, một ca Fail được phân loại là không cản trở hoàn tất theo quy định đó; các vấn đề cản trở đều đã xử lý, rủi ro còn lại đã được thông báo. Nội dung báo cáo nào chính xác?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chưa đạt điều kiện hoàn tất vì có một ca Fail, bất kể tiêu chí đã thống nhất."
+        },
+        {
+          "id": "b",
+          "content": "Đạt điều kiện hoàn tất và có thể đánh dấu ca Fail là Pass vì lỗi không cản trở."
+        },
+        {
+          "id": "c",
+          "content": "Đạt tiêu chí hoàn tất đã nêu; vẫn ghi ca Fail và rủi ro, không coi là quyết định phát hành."
+        },
+        {
+          "id": "d",
+          "content": "Đạt tiêu chí hoàn tất nên tester có thể phê duyệt phát hành nhưng vẫn lưu kết quả Fail."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Tiêu chí đã nêu đều được đáp ứng và lỗi không cản trở theo chính sách đã chốt, nên có thể ghi hoàn tất phần việc. Kết quả Fail không đổi. Điều kiện hoàn tất kiểm thử không tự đồng nghĩa sản phẩm không có lỗi hay tester có quyền phê duyệt phát hành.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-09-q06",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Yêu cầu đối với ứng dụng theo dõi sự kiện là hiện chữ “Đã xong” khi sự kiện kết thúc. Trên bản TEST xác định, một sự kiện thường đã kết thúc cho kết quả hiển thị đúng chữ đó. Sự kiện lặp lại là trường hợp bắt buộc khác nhưng chưa chạy; nhóm cũng chưa kiểm dữ liệu đồng bộ sang bảng lịch chung. Câu nào phù hợp khi tổng kết?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trạng thái kết thúc hoạt động đúng với mọi loại sự kiện; còn đồng bộ sang lịch chung chưa rõ."
+        },
+        {
+          "id": "b",
+          "content": "Trên bản TEST vừa kiểm, sự kiện thường hiện đúng chữ; chưa kiểm sự kiện lặp lại và đồng bộ."
+        },
+        {
+          "id": "c",
+          "content": "Ứng dụng đã đồng bộ trạng thái sự kiện thường sang lịch chung vì màn hình hiện đúng chữ."
+        },
+        {
+          "id": "d",
+          "content": "Sự kiện lặp lại chưa chạy, nên không thể giữ kết quả đạt đã quan sát ở trường hợp sự kiện thường."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Bằng chứng hiện có xác nhận điều quan sát ở trường hợp sự kiện thường trong điều kiện vừa kiểm. Hiển thị đúng không chứng minh việc đồng bộ sang hệ thống khác, và không nói được hành vi của sự kiện lặp lại chưa chạy. Cũng không cần phủ nhận kết quả đúng đã thực sự quan sát.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-09-q07",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Buổi kiểm chức năng điều chỉnh âm lượng sắp hết giờ. Một ca an toàn bắt buộc vẫn chưa chạy vì thiếu thiết bị thử đúng cấu hình. Quy định đã phê duyệt không cho miễn yêu cầu có bằng chứng chạy ca này; người có quyền quyết định có thể dời mốc phát hành. Tester nên kiến nghị gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Báo điều kiện chưa đạt, đề nghị người có thẩm quyền lùi mốc để chạy ca khi có đúng thiết bị."
+        },
+        {
+          "id": "b",
+          "content": "Ghi phần việc đạt điều kiện nếu người có quyền quyết định đồng ý chấp nhận rủi ro của ca chưa chạy."
+        },
+        {
+          "id": "c",
+          "content": "Tự ra quyết định không phát hành, rồi báo lại cho người phụ trách sau khi có thiết bị."
+        },
+        {
+          "id": "d",
+          "content": "Đổi ca sang kết quả đạt dựa trên các ca khác tương tự để kịp mốc, sau đó bổ sung bằng chứng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Thiếu thiết bị dẫn tới thiếu bằng chứng cho ca bắt buộc. Quy định trong tình huống này không cho phép miễn điều kiện đó, nên không thể ghi đạt hoặc dùng sự chấp nhận rủi ro thay cho bằng chứng. Tester nêu tình trạng và đề xuất dời mốc, người có thẩm quyền quyết định trong phạm vi quy định.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-09-q08",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Kết thúc buổi kiểm danh mục việc bảo trì hiện trường, một số ca đã có kết quả và một mục còn mở vì thiếu dữ liệu thử. Tester khác sẽ tiếp tục ở buổi sau. Những thông tin nào cần giữ và bàn giao trong phạm vi được phép? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kế hoạch, tiêu chí hoàn tất và phiên bản quy tắc mà nhóm dùng."
+        },
+        {
+          "id": "b",
+          "content": "Bản phần mềm, cấu hình, các ca, dữ liệu và kết quả liên quan cùng tham chiếu hồ sơ lỗi."
+        },
+        {
+          "id": "c",
+          "content": "Lưu tỷ lệ đạt và mô tả chung thay cho liên kết tới từng ca và dữ liệu, vì nhóm đã có báo cáo cuối buổi."
+        },
+        {
+          "id": "d",
+          "content": "Mục còn mở, lý do thiếu kết quả, người tiếp nhận và điều kiện cần có để tiếp tục."
+        }
+      ],
+      "correctAnswers": ["a", "b", "d"],
+      "explanation": "Bàn giao cần đủ ngữ cảnh để người sau hiểu kết quả và tiếp tục: mục tiêu, căn cứ, đúng phiên bản/điều kiện, ca/dữ liệu/kết quả và hồ sơ lỗi. Phần còn mở cần người tiếp nhận và điều kiện thực hiện tiếp. Một tỷ lệ tổng hợp không giúp tái lập tình huống hoặc gỡ vướng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.4.1: Các hoạt động hoàn tất kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=19",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-09-q09",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai buổi kiểm mô-đun kết nối loa đều bị chậm theo ghi chép của nhóm vì thiết bị mượn chưa được chuẩn bị lúc bắt đầu. Khi tổng kết, cải tiến nào có thể giúp buổi kiểm tiếp theo mà không suy đoán nguyên nhân lỗi sản phẩm?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tăng số ca kiểm kết nối trong buổi sau để bù những ca bị chậm vì thiếu thiết bị."
+        },
+        {
+          "id": "b",
+          "content": "Dùng thời gian của buổi chậm nhất làm ước lượng chung cho mọi ca kiểm kết nối."
+        },
+        {
+          "id": "c",
+          "content": "Ghi nhận lỗi kết nối cần sửa trong sản phẩm và đề nghị ưu tiên ở vòng tiếp theo."
+        },
+        {
+          "id": "d",
+          "content": "Chốt người chuẩn bị và mốc xác nhận đúng thiết bị, cấu hình trước giờ kiểm."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Bằng chứng của hai buổi cho thấy vấn đề về chuẩn bị thiết bị. Giao rõ người chuẩn bị và kiểm tra điều kiện sẵn sàng trước buổi tiếp theo là cải tiến gắn với điều đã xảy ra. Không có kết quả kiểm cho thấy vấn đề này là lỗi kết nối trong sản phẩm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §1.4.1: Các hoạt động hoàn tất kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=19",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-09-q10",
+      "lessonId": "foundation-f05-test-completion-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đã chạy đủ phần bắt buộc của một công cụ chỉnh khung ảnh. Một ca kiểm bố cục phụ chưa chạy; chính sách cho phép người có thẩm quyền chấp nhận rủi ro của phần tùy chọn này. Người đó đã xem thông tin thiếu và chấp nhận rủi ro để đi tiếp. Cách ghi báo cáo sau quyết định nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi ca chưa chạy, giới hạn đánh giá và việc người có quyền đã chấp nhận rủi ro."
+        },
+        {
+          "id": "b",
+          "content": "Ghi ca là Pass, giữ ghi chú rủi ro vì người có thẩm quyền đã cho phép tiếp tục."
+        },
+        {
+          "id": "c",
+          "content": "Bỏ ca khỏi phần chưa kiểm và chỉ giữ quyết định chấp nhận rủi ro trong báo cáo."
+        },
+        {
+          "id": "d",
+          "content": "Ghi ca là Fail và nêu quyết định chấp nhận rủi ro như cách xử lý kết quả không đạt."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Quyết định chấp nhận rủi ro là hợp lệ theo chính sách đã nêu, nhưng không cung cấp bằng chứng về hành vi chưa được kiểm. Báo cáo cần giữ trạng thái chưa chạy, phạm vi còn chưa đánh giá và quyết định đã được người có thẩm quyền đưa ra; không đổi ca thành Pass hay Fail.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Hoàn tất và báo cáo kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-completion-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

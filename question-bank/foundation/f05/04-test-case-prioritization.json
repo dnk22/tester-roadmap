@@ -1,0 +1,318 @@
+[
+  {
+    "question": {
+      "id": "f05-04-q01",
+      "lessonId": "foundation-f05-test-case-prioritization",
+      "type": "SINGLE_CHOICE",
+      "content": "Một tester có đủ thời gian chạy ba ca của bảng công việc buồng khách sạn. Ca S mất 4 phút để chuẩn bị trạng thái duy nhất dùng cho ca R (9 phút), ca R kiểm rủi ro sản phẩm cao nhất. Ca U (6 phút) độc lập, kiểm yêu cầu được người phụ trách nghiệp vụ xếp ưu tiên cao nhất. Mỗi ca chạy một lần, nối tiếp nhau. Với hai mục tiêu xét riêng (có kết quả của R sớm nhất; có kết quả của U sớm nhất), nên xếp theo cặp lịch nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "R → S → U; U → R → S."
+        },
+        {
+          "id": "b",
+          "content": "S → U → R; U → S → R."
+        },
+        {
+          "id": "c",
+          "content": "U → S → R; S → R → U."
+        },
+        {
+          "id": "d",
+          "content": "S → R → U; U → S → R."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Muốn có kết quả R sớm nhất, phải làm S trước rồi chạy R; chèn U vào giữa sẽ làm R xong muộn hơn. Muốn có kết quả U sớm nhất, U chạy đầu vì không phụ thuộc S. Hai mục tiêu chọn thứ tự khác nhau dù cùng danh sách. Mức ưu tiên không bỏ qua được điều kiện của R.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ưu tiên Test Case",
+          "url": "/learn/foundation/managing-test-activities/test-case-prioritization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-04-q02",
+      "lessonId": "foundation-f05-test-case-prioritization",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong một thư viện đa phương tiện, tiêu chí đang xét gồm đúng sáu mục a–f. Lịch hiện có đã chọn {a, b, c}. Ba ca X, Y, Z đều sẵn sàng, tốn thời gian như nhau: X kiểm {a, b, c, d}; Y kiểm {b, e, f}; Z kiểm {c, d}. Nếu chỉ được thêm một ca, kết quả nào đúng khi lần lượt xét số mục của riêng từng ca và số mục mới bổ sung vào lịch?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn X theo số mục của riêng ca; chọn Y theo số mục mới, đưa lịch lên 5/6 mục."
+        },
+        {
+          "id": "b",
+          "content": "Chọn X theo cả hai cách, vì sau khi thêm X lịch có 4/6 mục."
+        },
+        {
+          "id": "c",
+          "content": "Chọn Y theo cả hai cách, vì Y kết hợp hai mục chưa có và một mục đã có."
+        },
+        {
+          "id": "d",
+          "content": "Chọn X theo số mục của riêng ca; chọn Z theo số mục mới, đưa lịch lên 5/6 mục."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "X có 4 mục, Y có 3 và Z có 2: xét riêng từng ca thì X lớn nhất. So với {a,b,c} đã chọn, X chỉ thêm d, Y thêm e và f, Z thêm d. Theo phần bổ sung, Y là lựa chọn có 2 mục mới; hợp của hai tập là {a,b,c,e,f}, tức 5/6 mục dự kiến.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ưu tiên Test Case",
+          "url": "/learn/foundation/managing-test-activities/test-case-prioritization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-04-q03",
+      "lessonId": "foundation-f05-test-case-prioritization",
+      "type": "SINGLE_CHOICE",
+      "content": "Buổi kiểm cảnh báo phân loại rác của một đô thị có 23 phút, một tester chạy nối tiếp từ phút 0, không chờ giữa các ca. Danh sách (phút; mục theo cùng tiêu chí a–f): A (6; {a}), B (9; {b,c}), C (7; {b,d}), D (8; {c,e}), E (6; {f}). B bắt buộc và phải chạy sau A; E thiếu dữ liệu suốt buổi. Mỗi ca chỉ chạy một lần; không có công khác. Nhóm xếp lịch hợp lệ theo ba tiêu chí lần lượt: (1) bao phủ nhiều mục khác nhau nhất, (2) B xong sớm nhất, (3) dùng ít phút nhất nếu vẫn hòa. Chọn lịch nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A → B → D."
+        },
+        {
+          "id": "b",
+          "content": "B → A → C → D."
+        },
+        {
+          "id": "c",
+          "content": "A → B → C."
+        },
+        {
+          "id": "d",
+          "content": "A → E → B."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "A → B → C phủ 4 mục {a,b,c,d}, B xong ở phút 15, lịch dài 22 phút. A → B → D cũng phủ 4 mục và B xong ở phút 15, nhưng dài 23 phút nên thua ở tiêu chí cuối. C → A → B hay A → C → B cũng phủ 4 mục và dài 22 phút, nhưng B xong ở phút 22. B không được chạy trước A, và B → A → C → D dài 30 phút. A → E → B không khả thi vì E thiếu dữ liệu. Đó là lựa chọn theo mục tiêu cụ thể của buổi này, không phải một thứ tự ưu tiên chung.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Ưu tiên Test Case",
+          "url": "/learn/foundation/managing-test-activities/test-case-prioritization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-04-q04",
+      "lessonId": "foundation-f05-test-case-prioritization",
+      "type": "SINGLE_CHOICE",
+      "content": "Một bảo tàng dùng năm mục để lên lịch kiểm bảng thông tin: M1 mở danh mục bằng chuột, M2 phóng to chữ, M3 đổi tương phản, M4 chuyển mục bằng bàn phím (ưu tiên cao), M5 quan sát việc chuyển tiêu điểm bằng phím Tab khi vừa phóng to chữ vừa mở hộp thoại. Nhóm lo ở M5 tiêu điểm có thể bị kẹt. Lịch mới chỉ chọn các ca cho M1, M2, M3, chưa chạy ca nào. Nhận xét nào đúng nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Lịch phủ 3/5 mục, nên có thể báo mức đạt 60% của phần hỗ trợ tiếp cận dù chưa ghi kết quả từng ca."
+        },
+        {
+          "id": "b",
+          "content": "Dự kiến phủ 3/5 mục; chưa đánh giá M4, M5 nên chưa rõ khả năng điều hướng bằng bàn phím và nguy cơ kẹt tiêu điểm."
+        },
+        {
+          "id": "c",
+          "content": "Lịch dự kiến phủ 4/5 mục vì ca M2 đã phóng to chữ, nên cũng kiểm được tình huống kết hợp ở M5."
+        },
+        {
+          "id": "d",
+          "content": "Đưa M4 lên đầu lịch; ghi M5 đã được kiểm khi M2 đạt vì cùng dùng một thao tác phóng to."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Các mục có ca trong lịch là M1, M2, M3, tức 3/5 theo thiết kế. Chưa chạy nên không có kết quả đạt, và phóng to chữ riêng không bao phủ tương tác với hộp thoại và phím Tab. M4 quan trọng và M5 là một mục riêng; cần báo cả hai khoảng trống cùng điều còn chưa rõ về hành vi sản phẩm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ưu tiên Test Case",
+          "url": "/learn/foundation/managing-test-activities/test-case-prioritization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-04-q05",
+      "lessonId": "foundation-f05-test-case-prioritization",
+      "type": "SINGLE_CHOICE",
+      "content": "Với màn hình cài đặt thông báo, tiêu chí gồm a–h và lịch đã chọn mục {a}. Còn 11 phút; bốn ca đều sẵn sàng: J (5 phút; {a,b,c,d}), K (4 phút; {a,c,e}), L (6 phút; {b,f,g}), M (8 phút; {d,e,h}). Nhóm sẽ thêm đúng hai ca: ở mỗi bước, chọn ca vừa thời gian còn lại và thêm nhiều mục chưa phủ nhất; nếu bằng nhau, chọn ca ít phút hơn. Không dùng lại một ca. Thứ tự nào tuân theo quy tắc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "L → J, tổng 11 phút."
+        },
+        {
+          "id": "b",
+          "content": "J → K, tổng 9 phút."
+        },
+        {
+          "id": "c",
+          "content": "K → L, tổng 10 phút."
+        },
+        {
+          "id": "d",
+          "content": "J → L, tổng 11 phút."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Ban đầu, J thêm b,c,d và L thêm b,f,g: mỗi ca có 3 mục mới; K thêm 2, M thêm 3 nhưng dài 8 phút. Theo quy tắc hòa chọn ca ngắn, J (5 phút) đi trước. Còn 6 phút; K chỉ thêm e, L thêm f,g, M không còn vừa ngân sách. Chọn L, đưa lịch lên {a,b,c,d,f,g}, tổng 11 phút. L → J có thể đạt cùng tập nhưng sai quy tắc chọn ở bước đầu.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Ưu tiên Test Case",
+          "url": "/learn/foundation/managing-test-activities/test-case-prioritization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-04-q06",
+      "lessonId": "foundation-f05-test-case-prioritization",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm kiểm thiết bị hiệu chỉnh bản đồ tại một điểm công cộng. Một tester chạy nối tiếp từ phút 0, không chờ giữa các ca, tối đa 22 phút, mỗi ca tối đa một lần. Thời lượng: A 5 phút; B 6 phút; C 3 phút; D 5 phút; E 10 phút. A và B bắt buộc, A phải chạy trước B. Chỉ B cần thiết bị: toàn bộ thời gian chạy B phải nằm trong khoảng từ phút 8 đến phút 16, kể cả hai đầu. Các ca còn lại đều sẵn sàng và không bắt buộc. Lịch nào có thể thực hiện? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "A → D → B → C."
+        },
+        {
+          "id": "b",
+          "content": "E → B → A."
+        },
+        {
+          "id": "c",
+          "content": "C → A → B → D."
+        },
+        {
+          "id": "d",
+          "content": "A → E → B → C."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c"
+      ],
+      "explanation": "A → D → B → C: B chạy từ phút 10 đến 16, cả lịch 19 phút. C → A → B → D: B chạy từ phút 8 đến 14, cả lịch 19 phút. Cả hai đều có A trước B và vừa ngân sách. E → B → A tuy có thời gian B là 10–16 nhưng sai phụ thuộc. A → E → B → C làm B chạy 15–21, vượt cửa sổ thiết bị, toàn lịch cũng dài 24 phút. Không có yêu cầu chọn lịch tốt nhất giữa các lịch hợp lệ.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Ưu tiên Test Case",
+          "url": "/learn/foundation/managing-test-activities/test-case-prioritization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-04-q07",
+      "lessonId": "foundation-f05-test-case-prioritization",
+      "type": "SINGLE_CHOICE",
+      "content": "Kiểm bảng thông tin xe buýt có 14 phút. Ca phục hồi R mất 8 phút, cần trạng thái do ca chuẩn bị S (5 phút) tạo ra. Ca kiểm hiển thị H (6 phút) độc lập và cũng bắt buộc. Lúc đầu S là cách duy nhất để có trạng thái cho R. Sau đó nhóm xác nhận có một trạng thái chuẩn tương đương sẵn sàng ngay phút 0 và đồng ý dùng nó thay cho S; không phát sinh công khác. Điều gì thay đổi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ban đầu không đủ; với trạng thái thay thế đã xác nhận, R và H vừa đúng 14 phút, không bắt buộc thứ tự."
+        },
+        {
+          "id": "b",
+          "content": "Lúc đầu đủ thời gian vì S không kiểm tính năng trực tiếp; sau đó vẫn phải chạy S trước R."
+        },
+        {
+          "id": "c",
+          "content": "Lúc đầu không đủ thời gian; sau khi thay S, chỉ lịch R → H trở thành hợp lệ."
+        },
+        {
+          "id": "d",
+          "content": "Trạng thái đã sẵn sàng nên R có thể bỏ; dùng 6 phút cho H là đáp ứng cả hai mục tiêu."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Ban đầu R cần S, tổng S + R + H = 5 + 8 + 6 = 19 phút, vượt 14. Khi đã xác nhận trạng thái thay thế và đồng ý bỏ S, R và H độc lập, tổng 8 + 6 = 14 phút. Cả R → H và H → R đều khả thi nếu chưa có mục tiêu ưu tiên khác. Có trạng thái sẵn chỉ bỏ nhu cầu chuẩn bị, không thay kết quả kiểm R.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Ưu tiên Test Case",
+          "url": "/learn/foundation/managing-test-activities/test-case-prioritization/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

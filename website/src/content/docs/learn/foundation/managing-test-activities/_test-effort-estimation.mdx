@@ -1,0 +1,148 @@
+---
+kind: "lesson"
+id: "foundation-f05-test-effort-estimation"
+slug: "test-effort-estimation"
+title: "Ước lượng công việc kiểm thử"
+description: "Chọn cách ước lượng theo dữ liệu đang có, tính công kiểm thử và nói rõ những gì con số chưa bao gồm."
+order: 3
+moduleId: "foundation-f05"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §5.1.4: Bốn kỹ thuật ước lượng công kiểm thử"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=49"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Giả sử bạn đang lập kế hoạch kiểm checkout ở Project B, một cửa hàng giả lập. Một đồng đội hỏi: “Phần kiểm checkout còn mất bao lâu?” Lấy số phút trung bình nhân với số ca còn lại có thể giúp dự đoán công chạy các ca tương đương. Người nghe lại có thể tưởng con số ấy đã bao gồm cả lúc chuẩn bị đơn riêng cho ca hủy, kiểm lại bản sửa và báo kết quả.
+
+<LearningBlock id="f05-03-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Nhìn vào thông tin nhóm đang có để chọn cách ước lượng, kể cả khi phải dựa vào người có kinh nghiệm.
+- Tự tính công theo tỷ lệ, theo số đo của phần đã làm và theo ba tình huống; viết đúng đơn vị.
+- Nêu giả định, phần chưa tính và phân biệt lượng công việc với thời gian trôi qua trên lịch.
+
+</LearningBlock>
+
+## Trước khi tính, thống nhất đang tính việc gì
+
+**Test Effort Estimation** (ước lượng lượng công việc cần để đạt mục tiêu kiểm thử) có thể bao gồm tìm hiểu yêu cầu, thiết kế ca, chuẩn bị dữ liệu và môi trường, viết các bước kiểm, chạy, tìm hiểu kết quả bất thường, xác nhận lỗi đã sửa, báo cáo và tổng kết. Công chạy ca chỉ là một phần. Nếu nhóm chưa thống nhất phạm vi, hãy tách phần việc lớn thành các việc nhỏ hơn để biết ước lượng nào đang bỏ sót điều gì.
+
+Một **giờ công** là lượng công việc một người thực hiện trong một giờ. **Thời gian theo lịch** tính từ khi bắt đầu đến khi xong, kể cả lúc phải đợi. Ví dụ, cùng một giờ công để chuẩn bị đơn và một giờ công để chạy ca hủy vẫn có thể kéo dài cả buổi nếu tester phải chờ bản TEST. Thêm một người cũng không làm hai bước chạy song song nếu ca hủy phải dùng chính đơn vừa chuẩn bị.
+
+## Khi có số liệu ở đợt trước hoặc ngay trong đợt này
+
+| Nhóm đang có gì?                                                    | Dùng con số đó như thế nào?                               |
+| ------------------------------------------------------------------- | --------------------------------------------------------- |
+| Tỷ lệ công kiểm trên công phát triển của những đợt trước tương đồng | Áp tỷ lệ lịch sử vào công phát triển dự kiến của đợt mới. |
+| Công đã đo cho phần việc tương đương trong chính đợt này            | Tính tốc độ đại diện rồi ước lượng phần còn lại.          |
+
+### Mượn một tỷ lệ từ đợt trước
+
+**Ratio-based Estimation** (ước lượng theo tỷ lệ từ công việc tương đồng) lấy tỷ lệ lịch sử làm điểm xuất phát.
+
+- **Công thức:** Công kiểm thử dự kiến = tỷ lệ công kiểm thử trên công phát triển ở đợt trước × công phát triển dự kiến của đợt mới.
+- **Tính thử:** Nếu các đợt trước cần 0,4 giờ công kiểm thử cho mỗi giờ công phát triển, thì 30 giờ công phát triển dự kiến × 0,4 giờ công kiểm thử/giờ công phát triển = **12 giờ công kiểm thử**.
+- **Khi dùng được:** Hai đợt có phạm vi, độ phức tạp và cách ghi công tương đương. Nếu đợt cũ có sẵn dữ liệu còn đợt này phải làm từ đầu, hãy xem tỷ lệ cũ có còn đại diện không.
+
+**Tự tính.** Các đợt tương đồng ghi công kiểm thử bằng 35% công phát triển. Đợt này dự kiến 40 giờ công phát triển. Hãy tính lượng công kiểm thử, ghi đơn vị và nêu một thay đổi khiến bạn không nên dùng nguyên tỷ lệ đó.
+
+<details>
+  <summary>Đối chiếu cách tính theo tỷ lệ</summary>
+
+35% × 40 giờ công phát triển = **14 giờ công kiểm thử**. Tỷ lệ chỉ có ích nếu hai bên vẫn tính cùng phạm vi công việc và các yếu tố chính tương đồng. Ví dụ, nếu phải kiểm thêm một nhóm môi trường mà đợt trước không có, hãy tính phần tăng thêm hoặc chọn căn cứ khác. Con số 14 không phải hạn giao.
+
+</details>
+
+### Dùng tốc độ đã quan sát ở đợt đang làm
+
+**Extrapolation** (ngoại suy từ phần đã đo để dự đoán phần chưa làm) bắt đầu bằng số liệu trong chính đợt hiện tại.
+
+- **Công thức:** Thời gian chạy còn lại ≈ số phút đã đo trên mỗi ca × số ca tương đương còn lại.
+- **Tính thử:** Trong một mẫu minh họa riêng, bốn ca tương đương đã chạy hết 32 phút thực thi. Lấy 32 phút ÷ 4 ca = 8 phút/ca; với sáu ca còn lại, 8 phút/ca × 6 ca = **48 phút thực thi còn lại**.
+- **Khi dùng được:** Phần còn lại tương đương và giữ tốc độ gần như cũ. Bốn ca chỉ là số liệu của ví dụ, không phải cỡ mẫu tối thiểu. Nếu phần còn lại cần dữ liệu khác hoặc phức tạp hơn rõ rệt, hãy đo và ước lượng riêng.
+
+48 phút không tính 32 phút đã chạy hay công viết ca, chuẩn bị đơn và điều tra lỗi. Mẫu này không đo TC01–TC10 trong Project B: 126 phút của danh sách ấy là công chạy dự kiến, còn ảnh chụp kết quả giả lập không ghi thời gian thực thi hoặc thời gian theo lịch.
+
+**Tự tính.** Dùng một mẫu số liệu giả định khác, cũng tách khỏi TC01–TC10: ba ca checkout tương đương trên môi trường TEST đã chạy hết 39 phút thực thi; còn bốn ca cùng loại. Hãy tính số phút để chạy phần còn lại và ghi ít nhất một việc chưa nằm trong con số ấy.
+
+<details>
+  <summary>Đối chiếu phần ước lượng còn lại</summary>
+
+39 phút ÷ 3 ca = **13 phút/ca**. 13 phút/ca × 4 ca = **52 phút thực thi còn lại**. Không phải 91 phút, vì số đó đã cộng cả 39 phút của ba ca đã chạy. Công chuẩn bị dữ liệu, điều tra lỗi hoặc kiểm lại chưa nằm trong dự đoán này. Nếu các ca còn lại cần thiết lập riêng hoặc phải thực hiện lại nhiều hơn, hãy xem lại giả định về tốc độ.
+
+</details>
+
+## Khi phải dựa vào kinh nghiệm của người làm
+
+Nếu chưa có số liệu đủ tương đồng, nhóm có thể hỏi những người hiểu phần việc. Tùy điều cần làm rõ, nhóm có thể so các ước lượng độc lập để đi đến đồng thuận, hoặc tính từ ba tình huống khác nhau của cùng một việc.
+
+### Tìm lý do vì sao nhóm ước lượng khác nhau
+
+**Wideband Delphi** (ước lượng độc lập, trao đổi lý do chênh lệch rồi ước lượng lại) giúp phát hiện những giả định nhóm chưa thống nhất. Chẳng hạn, ba người ước lượng việc chuẩn bị dữ liệu hủy đơn là **3, 4 và 9 giờ công**. Khi thu kết quả và hỏi vì sao số 9 nằm xa hai số còn lại, nhóm biết hai người giả định đơn thử có sẵn, người thứ ba tính cả việc tạo đơn.
+
+Lấy trung bình lúc này sẽ trộn hai phạm vi khác nhau. Nhóm làm rõ việc nào cần tính, sau đó mỗi người ước lượng lại độc lập. Nếu kết quả vẫn chênh quá mức đã thống nhất, nhóm tiếp tục trao đổi và ước lượng lại để đi đến đồng thuận. **Planning Poker** (một biến thể dùng thẻ số để thể hiện ước lượng) có thể phục vụ cuộc trao đổi đó, không phải một công thức tính trung bình khác. Số trên thẻ theo đơn vị hoặc thang đo nhóm thống nhất, không mặc định là giờ công.
+
+### Tính từ ba điều kiện của cùng một việc
+
+**Three-point Estimation** (ước lượng từ ba tình huống của cùng một phần việc) giúp bạn tính cả trường hợp thuận lợi lẫn bất lợi. Giả sử phạm vi đã chốt là chuẩn bị và kiểm nhóm ca phí. Đơn vị của cả ba đầu vào là giờ công:
+
+| Ký hiệu · giờ công | Điều kiện                                                |
+| ------------------ | -------------------------------------------------------- |
+| O · 4              | Thuận lợi: giỏ và môi trường đã sẵn sàng                 |
+| M · 8              | Khả dĩ nhất: cần chỉnh một phần dữ liệu                  |
+| P · 18             | Bất lợi: phải làm lại phần dữ liệu và kiểm tra thiết lập |
+
+Với mô hình có trọng số này, M được tính bốn lần; O và P mỗi số tính một lần. Tổng trọng số là 6.
+
+| Cần tìm                   | Công thức           | Tính với nhóm ca phí                  |
+| ------------------------- | ------------------- | ------------------------------------- |
+| Công ước lượng E          | (O + 4 × M + P) ÷ 6 | (4 + 4 × 8 + 18) ÷ 6 = **9 giờ công** |
+| Độ lệch chuẩn ước tính SD | (P − O) ÷ 6         | (18 − 4) ÷ 6 ≈ **2,33 giờ công**      |
+
+SD ở đây giúp diễn đạt độ bất định theo độ rộng giữa hai đầu ước lượng. Nó không cho biết giờ xong và không bảo đảm công thực tế nằm trong một khoảng cụ thể.
+
+**Tự tính.** Cùng một phần việc nhỏ có O=3, M=7, P=21 giờ công. Hãy tính E và SD, ghi đơn vị, rồi giải thích vì sao bạn chưa thể hẹn thời điểm bàn giao chỉ bằng hai số đó.
+
+<details>
+  <summary>Đối chiếu cách tính ba điểm</summary>
+
+E = (3 + 4 × 7 + 21) ÷ 6 = 52 ÷ 6 ≈ **8,67 giờ công**. SD = (21 − 3) ÷ 6 = **3 giờ công**.
+
+Hai số dựa trên các điều kiện đã giả định, không kể mọi thứ có thể phát sinh. Muốn hẹn giờ bàn giao còn phải biết khi nào có thể bắt đầu, có việc nào phải chờ và ai có thể làm phần nào. Công ước lượng không tự chuyển thành thời gian theo lịch.
+
+</details>
+
+## Chọn phương pháp từ thông tin đang có
+
+Chưa cần tính. Với từng tình huống, **viết tên kỹ thuật bạn chọn và chỉ ra dữ liệu nào khiến bạn chọn nó**. Riêng A, hãy viết thêm bước tiếp theo của nhóm.
+
+- **A.** Các tester đã ước lượng riêng việc chuẩn bị dữ liệu hủy đơn, nhưng kết quả chênh nhau vì mỗi người giả định dữ liệu đã sẵn sàng ở mức khác nhau. Nhóm cần thống nhất phần việc được tính.
+- **B.** Với một việc đã rõ phạm vi, nhóm có ba ước lượng theo điều kiện thuận lợi nhất, thường gặp nhất và bất lợi nhất.
+- **C.** Các bản phát hành trước có tỷ lệ giờ công kiểm thử so với giờ công phát triển, với quy mô và phạm vi tương đồng.
+- **D.** Một số ca có độ phức tạp tương đương đã chạy trong đợt hiện tại. Nhóm có số phút thực thi và muốn dự đoán phần còn lại.
+
+<details>
+  <summary>Đối chiếu kỹ thuật và căn cứ đã chọn</summary>
+
+- **A. Wideband Delphi:** đã có các ước lượng độc lập. Thảo luận vì sao chúng lệch, thống nhất dữ liệu nào có sẵn và phần việc nào tính vào, rồi mỗi người ước lượng lại độc lập. Lặp nếu cần để đi đến đồng thuận, không thay bằng số trung bình.
+- **B. Three-point Estimation:** ba con số thuộc cùng một việc dưới ba điều kiện. Có thể dùng công thức có trọng số, không coi chúng là ba ý kiến bất kỳ.
+- **C. Ratio-based Estimation:** số liệu lịch sử cho tỷ lệ trong phạm vi tương đồng. Có thể áp dụng có điều kiện cho đợt này.
+- **D. Extrapolation:** số liệu đại diện đến từ các ca đã chạy trong chính đợt này. Dùng để dự đoán công chạy phần còn lại, không tự biến phút thực thi thành công của toàn bộ đợt kiểm thử.
+
+</details>
+
+<LearningBlock id="f05-03-takeaways" kind="takeaways" locale="vi" label="Nhớ để áp dụng">
+
+- Nguồn thông tin gợi cách ước lượng: tỷ lệ của đợt tương đồng, số đo ở đợt hiện tại hay nhận định có căn cứ của người làm.
+- Kết quả tính cần đi cùng đơn vị, phạm vi và giả định. Chỉ đo lúc chạy thì chỉ ước lượng được phần công tương ứng.
+- Giờ công mô tả lượng việc; mốc bàn giao còn phụ thuộc vào lịch, người làm và việc phải chờ.
+
+</LearningBlock>

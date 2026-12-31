@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="1200" viewBox="0 0 288 1200" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Quy trình minh họa xử lý báo lỗi</title>
+<desc id="desc">Ghi nhận báo lỗi rồi đưa qua Triage để xem bằng chứng và khả năng thử lại. Năm cách xử lý: thiếu dữ kiện thì hỏi thêm bản chạy, dữ liệu hoặc bằng chứng rồi quay lại Triage khi có; báo trùng thì liên kết báo cáo gốc và giữ bằng chứng bổ sung; đúng quy tắc hoặc không phải lỗi thì ghi lý do, có thể đề xuất thay đổi; hoãn sửa thì ghi lý do, người theo dõi và mốc xem lại; chọn sửa thì kiểm đúng bản chứa phần sửa và điều kiện so sánh được. Nếu đủ, chạy lại tình huống ban đầu để xác nhận: đúng mong đợi và đủ bằng chứng thì ghi kết quả, đóng theo quy ước; lỗi vẫn xuất hiện thì ghi kết quả, mở lại. Nếu thiếu điều kiện, kể cả khi đang xác nhận, chưa xác nhận được: chờ bản, dữ liệu hoặc thiết lập phù hợp rồi kiểm lại điều kiện. Hồi quy có trọng điểm sau thay đổi là việc riêng theo phạm vi ảnh hưởng. Tên trạng thái và quyền xử lý tùy nhóm.</desc>
+<style>
+svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230;--muted:#424f60;--line:#596a7c;--calm:#f0f4f8;--go:#deeee8;--go-line:#3d6c61;--warn:#fff0d6;--warn-line:#805519;--stop:#fbe8e5;--stop-line:#964c43;--peak:#fae9dc;--middle:#e8eff5;--base:#dbe8ef}
+@media(prefers-color-scheme:dark){svg{--paper:#171f2c;--ink:#f7f8fa;--muted:#d1dae5;--line:#aebcce;--calm:#273646;--go:#234338;--go-line:#9cc6b7;--warn:#473a26;--warn-line:#e6c283;--stop:#4d3034;--stop-line:#f1b1a8;--peak:#5a3931;--middle:#354758;--base:#294555}}
+@media print{svg{--paper:#fff;--ink:#111;--muted:#292929;--line:#484848;--calm:#f4f4f4;--go:#eaeaea;--go-line:#404040;--warn:#f8f8f8;--warn-line:#4c4c4c;--stop:#dedede;--stop-line:#4a4a4a;--peak:#fff;--middle:#eee;--base:#ddd}}
+.paper{fill:var(--paper);stroke:var(--line);stroke-opacity:.45}
+.ink{fill:var(--ink)}.muted{fill:var(--muted)}
+.calm{fill:var(--calm);stroke:var(--line)}
+.go{fill:var(--go);stroke:var(--go-line)}
+.warn{fill:var(--warn);stroke:var(--warn-line)}
+.stop{fill:var(--stop);stroke:var(--stop-line)}
+.peak{fill:var(--peak)}.middle{fill:var(--middle)}.base{fill:var(--base)}
+.wire{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.head{fill:var(--line)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path class="head" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="paper" x="0.5" y="0.5" width="287" height="1199" rx="12"/>
+<path class="wire" d="M149 45 V59" marker-end="url(#arrow)"/>
+<path class="wire" d="M43 134 H15 V554"/>
+<path class="wire" d="M15 171 H31" marker-end="url(#arrow)"/>
+<path class="wire" d="M15 266 H31" marker-end="url(#arrow)"/>
+<path class="wire" d="M15 350 H31" marker-end="url(#arrow)"/>
+<path class="wire" d="M15 452 H31" marker-end="url(#arrow)"/>
+<path class="wire" d="M15 554 H31" marker-end="url(#arrow)"/>
+<path class="wire" d="M268 211 H279 V89 H269" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<path class="wire" d="M149 591 V607" marker-end="url(#arrow)"/>
+<path class="wire" d="M152 701 V730" marker-end="url(#arrow)"/>
+<path class="wire" d="M268 683 H279 V1055 H269" marker-end="url(#arrow)"/>
+<path class="wire" d="M268 787 H279" stroke-dasharray="4 3"/>
+<path class="wire" d="M51 824 H23 V954"/>
+<path class="wire" d="M23 865 H43" marker-end="url(#arrow)"/>
+<path class="wire" d="M23 954 H43" marker-end="url(#arrow)"/>
+<rect class="calm" x="30" y="11" width="238" height="34" rx="9"/>
+<text class="ink" x="149" y="33" font-size="15" font-weight="700" text-anchor="middle">Ghi nhận báo lỗi</text>
+<rect class="calm" x="31" y="60" width="237" height="74" rx="9"/>
+<text class="ink" x="43" y="82" font-size="15" font-weight="700">Triage</text>
+<text class="ink" x="43" y="103" font-size="14">Xem bằng chứng và</text>
+<text class="ink" x="43" y="122" font-size="14">khả năng thử lại.</text>
+<rect class="calm" x="32" y="142" width="236" height="97" rx="9"/>
+<text class="ink" x="44" y="164" font-size="15" font-weight="700">Thiếu dữ kiện</text>
+<text class="ink" x="44" y="185" font-size="14">Hỏi thêm bản chạy,</text>
+<text class="ink" x="44" y="204" font-size="14">dữ liệu hoặc bằng chứng.</text>
+<text class="ink" x="44" y="223" font-size="14">Có dữ kiện: về Triage.</text>
+<rect class="calm" x="32" y="250" width="236" height="73" rx="9"/>
+<text class="ink" x="44" y="272" font-size="15" font-weight="700">Báo trùng</text>
+<text class="ink" x="44" y="293" font-size="14">Nối báo cáo gốc; giữ lại</text>
+<text class="ink" x="44" y="312" font-size="14">bằng chứng bổ sung.</text>
+<rect class="calm" x="32" y="334" width="236" height="92" rx="9"/>
+<text class="ink" x="44" y="352" font-size="14" font-weight="700">Đúng quy tắc</text>
+<text class="ink" x="44" y="372" font-size="14" font-weight="700">Không phải lỗi</text>
+<text class="ink" x="44" y="392" font-size="14">Ghi lý do, cân nhắc</text>
+<text class="ink" x="44" y="412" font-size="14">yêu cầu đổi hành vi.</text>
+<rect class="calm" x="32" y="437" width="236" height="73" rx="9"/>
+<text class="ink" x="44" y="459" font-size="15" font-weight="700">Hoãn sửa</text>
+<text class="ink" x="44" y="480" font-size="14">Ghi lý do, người theo dõi</text>
+<text class="ink" x="44" y="499" font-size="14">và mốc xem lại.</text>
+<rect class="go" x="32" y="522" width="236" height="69" rx="9"/>
+<text class="ink" x="44" y="544" font-size="15" font-weight="700">Chọn sửa</text>
+<text class="ink" x="44" y="565" font-size="13.5">Chỉ nhánh này đi đến</text>
+<text class="ink" x="44" y="585" font-size="13.5">bước xác nhận.</text>
+<rect class="go" x="32" y="608" width="236" height="93" rx="9"/>
+<text class="ink" x="44" y="630" font-size="15" font-weight="700">Đủ điều kiện kiểm lại?</text>
+<text class="ink" x="44" y="651" font-size="13.5">Đúng bản chứa phần sửa</text>
+<text class="ink" x="44" y="670" font-size="13.5">và điều kiện so sánh được</text>
+<text class="ink" x="44" y="689" font-size="13.5">với lần phát hiện.</text>
+<text class="ink" x="160" y="720" font-size="13.5" font-weight="700">Đủ</text>
+<rect class="go" x="32" y="731" width="236" height="93" rx="9"/>
+<text class="ink" x="44" y="753" font-size="15" font-weight="700">Confirmation Testing</text>
+<text class="ink" x="44" y="774" font-size="13.5">Chạy lại tình huống cũ.</text>
+<text class="ink" x="44" y="793" font-size="13.5">Thiếu điều kiện: chuyển</text>
+<text class="ink" x="44" y="812" font-size="13.5">sang Chưa xác nhận.</text>
+<rect class="go" x="44" y="835" width="224" height="73" rx="9"/>
+<text class="ink" x="56" y="857" font-size="15" font-weight="700">Đúng mong đợi</text>
+<text class="ink" x="56" y="878" font-size="13">Đủ bằng chứng: ghi kết quả</text>
+<text class="ink" x="56" y="898" font-size="14">đóng theo quy ước.</text>
+<rect class="stop" x="44" y="921" width="224" height="73" rx="9"/>
+<text class="ink" x="56" y="943" font-size="15" font-weight="700">Lỗi vẫn xuất hiện</text>
+<text class="ink" x="56" y="964" font-size="14">Ghi kết quả;</text>
+<text class="ink" x="56" y="983" font-size="14">mở lại báo lỗi.</text>
+<rect class="warn" x="32" y="1010" width="236" height="94" rx="9"/>
+<text class="ink" x="44" y="1032" font-size="15" font-weight="700">Chưa xác nhận</text>
+<text class="ink" x="44" y="1053" font-size="13.5">Thiếu điều kiện: chờ đúng</text>
+<text class="ink" x="44" y="1072" font-size="13.5">bản, dữ liệu hoặc thiết lập;</text>
+<text class="ink" x="44" y="1091" font-size="13.5">xét lại, chưa đóng báo lỗi.</text>
+<path class="wire" d="M14 1122 H273" stroke-dasharray="4 3"/>
+<text class="ink" x="14" y="1144" font-size="14">Sau thay đổi: hồi quy hành vi</text>
+<text class="ink" x="14" y="1163" font-size="14">có thể bị ảnh hưởng. Tên trạng</text>
+<text class="ink" x="14" y="1182" font-size="14">thái, quyền xử lý tùy nhóm.</text>
+</svg>

@@ -1,0 +1,221 @@
+---
+kind: "lesson"
+id: "foundation-f05-test-case-prioritization"
+slug: "test-case-prioritization"
+title: "Ưu tiên Test Case"
+description: "Chọn ca cần kiểm, xếp thứ tự chạy trong thời gian có hạn và chỉ ra phần vẫn chưa được đánh giá."
+order: 4
+moduleId: "foundation-f05"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §5.1.5: Ưu tiên Test Case"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=50"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import scheduleCompact from "../../../../../assets/learning/foundation/f05/test-case-prioritization/schedule-comparison-compact.svg?url&no-inline";
+import scheduleWide from "../../../../../assets/learning/foundation/f05/test-case-prioritization/schedule-comparison-wide.svg?url&no-inline";
+
+Bạn còn 80 phút để kiểm bước đặt hàng. Danh sách ca đã có, nhưng chạy hết cần hơn hai giờ. Khách có thể bị tính sai phí giao hàng, còn ca kiểm nhận hàng lại cần một đơn đã thanh toán. Để chọn việc làm trước, bạn phải cân nhắc cả điều nhóm muốn biết sớm lẫn điều kiện để thực hiện từng ca.
+
+<LearningBlock
+  id="f05-04-objectives"
+  kind="objectives"
+  locale="vi"
+  label="Sau bài này, bạn làm được gì?"
+>
+
+- Xếp các ca theo rủi ro, độ bao phủ hoặc mức ưu tiên của yêu cầu; tính được một ca bổ sung bao nhiêu mục chưa phủ.
+- Lập thứ tự chạy vừa thời gian có sẵn và đúng điều kiện của từng ca.
+- Nêu rõ hành vi nào chưa được kiểm và vì sao nhóm vẫn cần quan tâm.
+
+</LearningBlock>
+
+## Chọn căn cứ trước khi xếp lịch
+
+Một **Test Case** (mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi) cho bạn biết phải thử gì và mong thấy gì. **Test Case Prioritization** (sắp thứ tự chạy các ca để sớm có thông tin nhóm cần) giúp bạn quyết định nên làm ca nào trước. Nếu thời gian không đủ, thứ tự này còn giúp nhóm chọn phần sẽ chạy và thấy rõ phần phải dời lại.
+
+Ba cách xếp có thể dẫn đến ba quyết định khác nhau. Chọn cách phù hợp với câu hỏi nhóm cần trả lời trong buổi kiểm.
+
+| Xếp theo                | Điều bạn muốn biết sớm                                                                                                                                     |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rủi ro sản phẩm         | Hành vi nào, nếu sai, khiến nhóm lo nhất? Chạy trước các ca kiểm rủi ro quan trọng hơn theo kết quả đánh giá rủi ro.                                       |
+| Độ bao phủ              | Ca nào giúp kiểm được nhiều mục nhất theo cùng một tiêu chí? Nếu đã chọn vài ca, bạn cũng có thể xét mục nào ca tiếp theo mới bổ sung.                     |
+| Mức ưu tiên của yêu cầu | Những người phụ trách nghiệp vụ và các bên liên quan muốn đánh giá yêu cầu nào trước? Dùng mức ưu tiên họ đã thống nhất rồi tìm các ca gắn với yêu cầu đó. |
+
+**Mức ưu tiên giúp bạn chọn trước; điều kiện chạy quyết định bạn có thể làm trước hay không.** Một ca có thể cần dữ liệu, môi trường, công cụ hoặc một người chỉ có mặt trong một khoảng nhất định. Nếu ca được ưu tiên cần trạng thái do ca khác tạo ra, bạn phải xếp ca tạo trạng thái lên trước, kể cả khi ca đó có mức ưu tiên thấp hơn.
+
+### Dữ liệu để lập lịch ở Project B
+
+**Bài lập lịch giả lập — 80 phút, chưa thực thi.** Ở cửa hàng giả lập Project B, bạn có một tester và một bản TEST để xếp các ca chạy lần lượt. Số phút bên dưới chỉ ước lượng công chạy, chưa tính công chuẩn bị hay điều tra lỗi. Các điều kiện khác đã sẵn sàng, trừ đơn riêng còn Chờ thanh toán cho TC09. Đơn đó không có trong cả buổi nên không thể xếp TC09 vào lịch.
+
+Bài này dùng cùng danh sách ca với bài theo dõi và báo cáo, nhưng mục tiêu khác: ở đây bạn chọn lịch kiểm quanh ngưỡng phí và hai bước của một đơn; ở bài báo cáo, bạn đánh giá kết quả giả lập của một buổi kiểm khác theo điều kiện hoàn tất riêng. 80 phút không phải thời gian đã dùng cho buổi kiểm đó.
+
+Với đầu vào là số nguyên, B01 chấp nhận từ 1 đến 10, kể cả hai đầu. Theo B02, thành viên **hoặc** khách có tiền hàng từ 500.000 đồng trở lên được miễn phí giao hàng; các trường hợp còn lại trả 30.000 đồng. Phí phải hiện ở màn hình xem lại trước khi xác nhận đơn.
+
+Để đo thời gian hiện phí, dùng giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng, chưa mở màn hình xem lại. Giữ nguyên môi trường, phiên làm việc và cấu hình trình duyệt tham chiếu; không tạo thêm tải. Mốc 2 giây chỉ áp dụng cho thiết lập này.
+
+| Test Case · phút | Dữ liệu hoặc thao tác → điều mong đợi                                           |
+| ---------------- | ------------------------------------------------------------------------------- |
+| TC01 · 10        | Nhập 0 → từ chối.                                                               |
+| TC02 · 10        | Nhập 10 → chấp nhận.                                                            |
+| TC03 · 10        | Nhập 11 → từ chối.                                                              |
+| TC04 · 12        | Thành viên, 499.000 đồng → phí 0 đồng.                                          |
+| TC05 · 12        | Không phải thành viên, 499.000 đồng → phí 30.000 đồng.                          |
+| TC06 · 12        | Không phải thành viên, 500.000 đồng → phí 0 đồng.                               |
+| TC07 · 15        | Thanh toán giả lập đơn Chờ thanh toán → Đã thanh toán.                          |
+| TC08 · 15        | Nhận hàng trên cùng đơn sau TC07 → Hoàn tất.                                    |
+| TC09 · 10        | Hủy đơn riêng còn Chờ thanh toán → Đã hủy. Chưa có đơn để chạy.                 |
+| TC10 · 20        | Mở màn hình xem lại → thấy phí trong không quá 2 giây với thiết lập tham chiếu. |
+
+Cả danh sách cần 126 phút, tính cả TC09. Bảng này mô tả dữ liệu và kết quả mong đợi, chưa ghi nhận lần chạy nào.
+
+| Nhóm ca         | Rủi ro sản phẩm · điểm                     | Ưu tiên yêu cầu |
+| --------------- | ------------------------------------------ | --------------- |
+| TC04–TC06 · B02 | R01 · Tính sai phí · 20                    | 1               |
+| TC07–TC09 · B03 | R03 · Xử lý sai chuyển trạng thái · 15     | 1               |
+| TC01–TC03 · B01 | R02 · Chấp nhận số lượng không hợp lệ · 12 | 2               |
+| TC10 · B05      | R04 · Hiện phí quá chậm · 6                | 3               |
+
+Mức 1 là cao nhất, do các bên liên quan trong ví dụ đặt riêng cho từng yêu cầu hoặc tiêu chí. Nếu dựa vào **rủi ro**, bạn có lý do để xem phí trước trạng thái vì 20 cao hơn 15. Nếu dựa vào **yêu cầu**, B02 và B03 cùng mức 1. Lúc đó có thể dùng rủi ro để phân thứ tự giữa hai nhóm, hoặc bắt đầu với luồng trạng thái nếu nhóm cần thông tin về luồng đó sớm hơn.
+
+### Một ca phải đi trước dù bạn muốn xem ca còn lại sớm hơn
+
+Giả sử bạn dành riêng 30 phút để xem cùng một đơn chuyển từ Chờ thanh toán đến Hoàn tất. TC08 cần đơn đã ở trạng thái Đã thanh toán. Hai ca ở đây dùng chung một đơn bắt đầu ở trạng thái Chờ thanh toán, nên chạy **TC07 → TC08**, hết 15 + 15 = 30 phút. Đảo thứ tự vẫn cho tổng 30 phút nhưng sẽ không có đúng trạng thái để thực hiện TC08.
+
+Nếu một dự án khác cung cấp sẵn đơn Đã thanh toán phù hợp, bạn cần xét lại sự phụ thuộc thay vì mặc định rằng ca nhận hàng luôn phải đứng sau ca thanh toán.
+
+## Đếm mục được phủ, không cộng số của từng ca
+
+**Test Coverage** (cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm theo tiêu chí đang xét) chỉ có nghĩa khi bạn biết mình đang đếm gì. Khi lập lịch, đây là **độ bao phủ dự kiến**: các ca đã chọn nhắm vào những mục nào. Nó không cho biết ca nào đã chạy hay phần mềm có xử lý đúng không.
+
+- **B01 · Ba nhóm số nguyên:** Nhỏ hơn hoặc bằng 0 (TC01), từ 1 đến 10 (TC02), từ 11 trở lên (TC03). Chọn cả ba sẽ phủ 3/3 nhóm, nhưng chưa phủ đủ các giá trị biên; chẳng hạn, chưa có giá trị 1.
+- **B02 · Bốn quy tắc tính phí:** Mỗi quy tắc ghép tình trạng thành viên với việc tiền hàng có đạt ngưỡng hay không. Xem bốn trường hợp bên dưới.
+- **B03 · Ba chuyển trạng thái hợp lệ:** Chờ thanh toán → Đã thanh toán (TC07); Đã thanh toán → Hoàn tất (TC08); Chờ thanh toán → Đã hủy (TC09).
+
+Với B03, ba chuyển hợp lệ chỉ là 3 trong 12 cặp trạng thái và thao tác. Chín cặp còn lại phải bị từ chối và đơn giữ nguyên trạng thái. Những cặp đó không thuộc tiêu chí đang xét.
+
+Bảng dưới dùng **đủ bốn quy tắc** của B02. Phí bằng nhau không có nghĩa hai trường hợp được tính là cùng một mục khi tiêu chí yêu cầu phân biệt cả bốn.
+
+| Quy tắc · ca | Điều kiện                                           |
+| ------------ | --------------------------------------------------- |
+| 1 · Chưa có  | Thành viên, tiền hàng từ 500.000 đồng.              |
+| 2 · TC04     | Thành viên, tiền hàng dưới 500.000 đồng.            |
+| 3 · TC06     | Không phải thành viên, tiền hàng từ 500.000 đồng.   |
+| 4 · TC05     | Không phải thành viên, tiền hàng dưới 500.000 đồng. |
+
+Chẳng hạn, TC04–TC06 nhắm tới ba mục khác nhau của B02, nên độ bao phủ dự kiến là 3/4 **quy tắc tính phí**. Không cộng 3/4 này với số nhóm số lượng hay số chuyển trạng thái thành một tỷ lệ chung. Các mẫu số trả lời những câu hỏi khác nhau.
+
+### Khi nhiều cách kiểm nhắm vào cùng một quy tắc
+
+Hãy tạm rời lịch 80 phút. Trong ví dụ nhỏ này, mỗi cụm dưới đây lần lượt kiểm nhiều giỏ tương ứng với các quy tắc B02. Ba cụm đều sẵn sàng và tốn thời gian tương đương. Chữ A, B, C chỉ là tên cụm để so cách xếp, không phải ca mới trong danh sách.
+
+| Cụm · quy tắc kiểm | Tổng số mục | Mục mới sau A |
+| ------------------ | ----------- | ------------- |
+| A · 1, 2, 3        | 3           | Đã chọn trước |
+| B · 1, 2           | 2           | 0             |
+| C · 4              | 1           | 1             |
+
+Nếu xếp theo số mục của **từng cụm**, thứ tự là A → B → C. Nhưng sau A, quy tắc 1, 2 và 3 đã nằm trong phần dự kiến kiểm. Theo **Additional Coverage Prioritization** (ưu tiên cách kiểm bổ sung nhiều mục chưa phủ nhất), bạn chọn C trước B, vì C thêm quy tắc 4. Sau A và C, bốn mục đã có trong lịch. Thêm B không nâng độ bao phủ theo tiêu chí này, dù nhóm vẫn có thể muốn làm B vì một mục tiêu khác.
+
+**Thử lại với một điểm xuất phát khác:** bạn đã xếp các ca kiểm quy tắc 1 và 3. Ba cách kiểm còn lại đều làm được với thời gian tương đương:
+
+| Cách kiểm | Quy tắc kiểm |
+| --------- | ------------ |
+| D         | 1, 3, 4      |
+| E         | 1, 3         |
+| F         | 2, 4         |
+
+Bạn sẽ chọn cách nào nếu xét số mục của từng cách kiểm? Nếu muốn bổ sung nhiều mục chưa có trong lịch nhất, bạn chọn cách nào và thêm được những mục gì?
+
+<details>
+  <summary>Đối chiếu cách đếm</summary>
+
+Xét riêng từng cách kiểm, chọn **D** vì có ba mục, còn E và F mỗi cách có hai. Nếu xét phần thêm vào lịch, D chỉ bổ sung quy tắc 4 và E không bổ sung mục nào. **F** thêm cả quy tắc 2 và 4, đưa phần dự kiến kiểm từ 2/4 lên 4/4 quy tắc B02. Đếm những mục chưa có trong lịch, thay vì cộng số mục của từng cách kiểm.
+
+</details>
+
+## Tự lập lịch cho 80 phút
+
+Riêng bài lập lịch này, **TC05–TC08 là bốn ca bắt buộc**. TC05 và TC06 kiểm phí của khách không phải thành viên ngay dưới và đúng ngưỡng (499.000 và 500.000 đồng). TC07 rồi TC08 kiểm thanh toán và nhận hàng trên cùng một đơn. Nếu còn thời gian, bạn chọn việc kiểm thêm. TC09 không thể chạy vì thiếu đơn riêng.
+
+1. Dùng **rủi ro** để chọn ca chạy đầu tiên và xếp phần còn lại. Viết lý do cho ca đầu. Dùng mỗi mã một lần, tính tổng thời gian và số phút còn lại. Nếu ca nào không có điều kiện chạy, đừng tính nó như một phần lịch sẽ thực hiện.
+2. Nhìn lại lịch theo **mức ưu tiên của yêu cầu**. Bạn có thể bắt đầu bằng một ca khác mà vẫn giữ mục tiêu, đúng điều kiện và không vượt thời gian không? Giải thích vì sao.
+3. Liệt kê riêng các quy tắc B02 và chuyển trạng thái hợp lệ B03 mà lịch dự kiến phủ. Chọn **hai điều chưa được đánh giá** và viết rõ vì sao lịch chưa kiểm được, nhóm vẫn chưa biết gì về sản phẩm. Đừng ghi kết quả đạt hay không đạt cho những ca mới nằm trên lịch.
+
+Bạn có thể ghi trên giấy hoặc trong ghi chú của mình:
+
+- **Thứ tự và lý do chọn ca đầu:** …
+- **Tổng thời gian / số phút còn:** …
+- **Mục B02 / mục B03 dự kiến phủ:** …
+- **Chưa đánh giá và điều còn chưa biết:** …
+
+<details>
+  <summary>Kiểm tra lịch và xem các phương án</summary>
+
+### Trước hết, lịch có chạy được và đáp ứng mục tiêu không?
+
+Cộng số phút từng ca một lần: tổng phải không quá 80. Không xếp TC09 vì không có đơn riêng. Nếu chọn TC08, hãy đặt TC07 ở trước nó để có đúng trạng thái. Kiểm tra lịch có cả hai ca khách không phải thành viên ở ngưỡng đã nêu và đủ hai bước của luồng thanh toán rồi nhận hàng.
+
+### Sau đó, xem lịch cho bạn biết gì sớm hơn
+
+<Figure caption="Hai lịch giả lập trên cùng ngân sách 80 phút, chưa thực thi.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={scheduleWide}
+      width={640}
+      height={310}
+    />
+    <img
+      src={scheduleCompact}
+      width={288}
+      height={514}
+      alt="Hai lịch trên thang 0–80 phút, một ưu tiên phí và một ưu tiên trạng thái. Cả hai dùng 76 phút, chừa 4 phút; TC07 phải đi trước TC08 trên cùng một đơn. Thứ tự và thời lượng từng ca được ghi bên dưới."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Trong cả hai lịch, TC07 phải đi trước TC08 để đưa cùng một đơn về đúng trạng thái cho ca nhận hàng.
+
+- **Phí trước (76 phút, còn 4):** TC04 (12 phút) → TC05 (12 phút) → TC06 (12 phút) → TC07 (15 phút) → TC08 (15 phút) → TC01 (10 phút). Ba ca phí sẵn có cho nhóm biết sớm về rủi ro cao nhất. Sau luồng trạng thái, TC01 kiểm nhóm q ≤ 0 của B01.
+- **Trạng thái trước (76 phút, còn 4):** TC07 (15 phút) → TC08 (15 phút) → TC04 (12 phút) → TC05 (12 phút) → TC06 (12 phút) → TC03 (10 phút). B03 và B02 cùng mức ưu tiên 1. Lịch này xem luồng trạng thái trước nếu nhóm cần biết sớm về luồng đó; TC03 kiểm nhóm q ≥ 11 của B01.
+- **Phương án khác (74 phút, còn 6):** TC05 → TC06 → TC07 → TC08 → TC01 → TC03. Lịch xem sớm hai mức tiền quanh ngưỡng rồi kiểm hai nhóm số lượng không hợp lệ. Không chọn TC04 nên không phù hợp nếu mục tiêu là kiểm mọi ca sẵn có của R01 trước.
+
+Hai lịch 76 phút dự kiến phủ quy tắc 2, 3, 4 của B02 (3/4); lịch 74 phút phủ quy tắc 3 và 4 (2/4). Cả ba lịch đều phủ 2/3 chuyển **hợp lệ** của B03: thanh toán và nhận hàng.
+
+| Thay đổi trong lịch                     | Vì sao không dùng được?                                                                                     |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Thay TC01 bằng TC10 ở lịch “Phí trước”  | Thành 86 phút, vượt 80.                                                                                     |
+| Xếp TC08 trước TC07 ở lịch “Phí trước”  | Vẫn 76 phút nhưng đơn chưa ở đúng trạng thái để chạy TC08.                                                  |
+| TC07 → TC08 → TC01 → TC02 → TC03 → TC10 | Đúng 80 phút và đúng thứ tự phụ thuộc, nhưng bỏ các ca phí bắt buộc TC05 và TC06; không còn ca nào của R01. |
+
+### Cuối cùng, nói điều bạn sẽ chưa biết
+
+Trong mọi phương án trên, danh sách chưa có ca cho **thành viên có tiền hàng từ 500.000 đồng**. Vì vậy, lịch chưa giúp nhóm biết phí của nhóm khách đó có được miễn đúng không. Lịch 74 phút còn bỏ cả giỏ thành viên dưới ngưỡng: danh sách có TC04 nhưng lịch này không chọn nó.
+
+Cũng chưa thể biết hệ thống sẽ hủy đúng đơn Chờ thanh toán hay không vì TC09 thiếu đơn riêng. Nhóm có thể nhờ chuẩn bị đơn để xếp lại ca đó. Hai chuyển hợp lệ đã chọn cũng không kiểm việc hệ thống từ chối thao tác sai trạng thái, ví dụ hủy một đơn đã thanh toán. Hãy nêu phần thiếu theo đúng lịch bạn lập, thay vì báo rằng cả rủi ro về phí hay trạng thái đã được đánh giá đầy đủ.
+
+</details>
+
+<LearningBlock
+  id="f05-04-takeaways"
+  kind="takeaways"
+  locale="vi"
+  label="Nhớ để áp dụng"
+>
+
+- Rủi ro, độ bao phủ và ưu tiên của yêu cầu cho bạn ba căn cứ khác nhau. Thời gian, dữ liệu và thứ tự phụ thuộc quyết định lịch có chạy được không.
+- Khi xét phần bao phủ bổ sung, chỉ đếm mục chưa nằm trong lịch và giữ nguyên tiêu chí đang xét.
+- Một lịch hữu ích nói rõ nhóm sẽ kiểm gì và điều gì vẫn chưa biết. Lịch chạy không phải bảng kết quả.
+
+</LearningBlock>

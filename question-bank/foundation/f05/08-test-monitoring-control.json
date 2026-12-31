@@ -1,0 +1,554 @@
+[
+  {
+    "question": {
+      "id": "f05-08-q01",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn đang kiểm thử ứng dụng dùng để ghi kết quả kiểm tra thiết bị. Nhóm muốn biết còn bao nhiêu vấn đề cần xem xét, nhất là vấn đề có mức ưu tiên cao. Chỉ số nào phù hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tỷ lệ ca kiểm thử không đạt trên số ca đã chạy."
+        },
+        {
+          "id": "b",
+          "content": "Số báo lỗi còn mở, chia theo mức ưu tiên."
+        },
+        {
+          "id": "c",
+          "content": "Số ca đã thiết kế cho từng nhóm nghiệp vụ."
+        },
+        {
+          "id": "d",
+          "content": "Số lần một ca kiểm thử được chạy lại."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Số báo lỗi còn mở theo mức ưu tiên cho biết nhóm đang có những vấn đề nào cần xử lý trước. Nhiều ca Fail có thể cùng liên quan đến một lỗi, nên tỷ lệ ca không đạt hoặc số lượt chạy lại không cho biết số báo lỗi còn mở.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §§5.3–5.3.1",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q02",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm kiểm chức năng xuất ảnh đã lên kế hoạch 12 ca: 5 Pass, 3 Fail, 2 Blocked và 2 Not Run. Trong bảng này, mỗi ca có một trạng thái; hai ca Blocked bị chặn trước khi chạy, chỉ Pass hoặc Fail mới được tính là đã chạy. Tỷ lệ đã chạy trên kế hoạch và tỷ lệ Pass trong số đã chạy lần lượt là bao nhiêu? Làm tròn đến một chữ số thập phân.",
+      "options": [
+        {
+          "id": "a",
+          "content": "83,3% và 50,0%."
+        },
+        {
+          "id": "b",
+          "content": "66,7% và 41,7%."
+        },
+        {
+          "id": "c",
+          "content": "41,7% và 62,5%."
+        },
+        {
+          "id": "d",
+          "content": "66,7% và 62,5%."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Đã chạy 5 + 3 = 8 ca, nên tiến độ là 8/12 ≈ 66,7%. Trong 8 ca ấy có 5 Pass, tương ứng 5/8 = 62,5%. Ca Blocked chưa bắt đầu không được tính vào số đã chạy; 5/12 chỉ là tỷ lệ ca đạt trên toàn bộ kế hoạch.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q03",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong 15 ca kiểm thử tính năng lọc tài liệu, bảng hiện có 8 Pass, 2 Fail, 3 Blocked trước khi chạy và 2 Not Run. Hai trạng thái Blocked và Not Run được ghi riêng, mỗi ca chỉ có một trạng thái. Tỷ lệ Blocked và tỷ lệ Not Run trên toàn bộ kế hoạch lần lượt là bao nhiêu? Làm tròn đến một chữ số thập phân.",
+      "options": [
+        {
+          "id": "a",
+          "content": "20,0% và 13,3%."
+        },
+        {
+          "id": "b",
+          "content": "30,0% và 20,0%."
+        },
+        {
+          "id": "c",
+          "content": "60,0% và 40,0%."
+        },
+        {
+          "id": "d",
+          "content": "13,3% và 20,0%."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Mẫu số của cả hai phép tính là 15 ca theo kế hoạch. Blocked chiếm 3/15 = 20,0%, Not Run chiếm 2/15 ≈ 13,3%. 3/5 và 2/5 mô tả cơ cấu riêng của năm ca chưa có kết quả, không phải tỷ lệ trên kế hoạch.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q04",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm lên kế hoạch kiểm bảy ca về lịch chiếu phim minh họa. Bảng hiện chưa có ca Pass hoặc Fail, có ba ca Blocked trước khi chạy và bốn ca Not Run. Nhóm chỉ tính đã chạy khi ca có Pass hoặc Fail. Tỷ lệ đã chạy trên kế hoạch và tỷ lệ Pass trong số đã chạy là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "0% và 0%."
+        },
+        {
+          "id": "b",
+          "content": "42,9% và 0%."
+        },
+        {
+          "id": "c",
+          "content": "0% và chưa tính được."
+        },
+        {
+          "id": "d",
+          "content": "100% và chưa tính được."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Số ca đã chạy bằng 0, nên tiến độ là 0/7 = 0%. Chưa có kết quả Pass hoặc Fail, vì vậy tỷ lệ Pass trong số đã chạy có mẫu số bằng 0 và chưa xác định được. Không nên gán cho tỷ lệ thứ hai giá trị 0%.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q05",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Trình phát video có bốn cỡ phụ đề cần kiểm: Nhỏ, Vừa, Lớn và Rất lớn. Kế hoạch gồm năm ca; kết quả lần lượt là Nhỏ: Pass, Vừa: Pass, Vừa: Fail ở ca khác, Lớn: Not Run và Rất lớn: Blocked trước khi chạy. Nhóm chỉ tính Pass và Fail là đã chạy. Đã thực hiện bao nhiêu ca trong kế hoạch và đã kiểm được bao nhiêu cỡ phụ đề khác nhau trong bốn cỡ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "3/5 ca và 3/4 cỡ."
+        },
+        {
+          "id": "b",
+          "content": "3/5 ca và 2/4 cỡ."
+        },
+        {
+          "id": "c",
+          "content": "2/5 ca và 2/4 cỡ."
+        },
+        {
+          "id": "d",
+          "content": "4/5 ca và 3/4 cỡ."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ba ca có Pass hoặc Fail nên số ca đã chạy là 3/5. Chúng bao phủ hai cỡ khác nhau là Nhỏ và Vừa, tương ứng 2/4 theo tiêu chí cỡ phụ đề. Cỡ Vừa chỉ được đếm một lần trong độ bao phủ dù có hai ca, và ca Fail vẫn là một ca đã chạy. Cỡ Rất lớn chưa được kiểm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q06",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm kiểm một ứng dụng đọc truyện theo hai tiêu chí riêng: đã kiểm hai trong ba ngôn ngữ cần kiểm và bốn trong năm hướng hiển thị được phép chọn. Nhóm chưa thống nhất bất kỳ tiêu chí bao phủ kết hợp hay cách tính trọng số nào. Cách báo cáo độ bao phủ nào phù hợp với dữ liệu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi 2/3 ngôn ngữ và 4/5 hướng hiển thị, nêu rõ từng tiêu chí."
+        },
+        {
+          "id": "b",
+          "content": "Ghi 6/8 cho độ bao phủ chung và không cần nêu hai phần riêng."
+        },
+        {
+          "id": "c",
+          "content": "Lấy trung bình hai tỷ lệ để có một độ bao phủ chung của ứng dụng."
+        },
+        {
+          "id": "d",
+          "content": "Chọn 4/5 làm độ bao phủ chung vì hướng hiển thị có nhiều mục hơn."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Test Coverage cho biết đã kiểm bao nhiêu mục theo một tiêu chí xác định. Ngôn ngữ và hướng hiển thị là hai tập mục khác nhau. Khi chưa có tiêu chí tổng hợp, cộng các số đếm, lấy trung bình hay chọn một tỷ lệ thay cho tỷ lệ kia đều không tạo ra phép đo chung đã được xác định.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q07",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm dự kiến cần 90 phút công chạy các ca kiểm bộ thông báo. Bảng hiện ghi số ca đạt và không đạt nhưng không có giờ bắt đầu, giờ kết thúc hay công thực tế đã ghi nhận. Bạn có thể nói gì về thời gian lúc này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tổng thời gian đã dùng là 90 phút vì kế hoạch đã ghi con số đó."
+        },
+        {
+          "id": "b",
+          "content": "Công thực tế bằng 90 phút nếu các ca đang chạy không bị chặn."
+        },
+        {
+          "id": "c",
+          "content": "Có thể lấy 90 phút nhân với tỷ lệ ca đã chạy để ra công thực tế."
+        },
+        {
+          "id": "d",
+          "content": "90 phút là công dự kiến; chưa biết thời gian đã dùng hay tốc độ chạy thực tế."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Ước lượng công chạy không phải số đo thời gian thực tế. Số ca có kết quả cũng không cho biết từng ca mất bao lâu hoặc công việc kéo dài bao nhiêu. Muốn so công hay tốc độ thực tế với kế hoạch, cần dữ liệu thời gian phù hợp.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §§5.3–5.3.1",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q08",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đặt mốc rà soát cần có ít nhất 6 trong 9 ca kiểm danh mục sách đã chạy. Tại mốc đó, có 3 Pass, 1 Fail, 2 Blocked trước khi chạy và 3 Not Run. Mỗi ca có một trạng thái; chỉ ca Pass hoặc Fail được tính là đã chạy. Chỉ có bảng ở mốc này, không có số liệu thời gian hoặc các mốc trước. Nhận xét nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã chạy 6/9 ca, đạt mốc vì tính cả hai ca bị chặn; chưa thể nhận xét xu hướng."
+        },
+        {
+          "id": "b",
+          "content": "Mới chạy 3/9 ca, thiếu ba ca so với mốc đã chốt; chưa thể nhận xét về xu hướng."
+        },
+        {
+          "id": "c",
+          "content": "Đã chạy 4/9 ca, thiếu hai ca so với mốc; chưa thể nhận xét về xu hướng."
+        },
+        {
+          "id": "d",
+          "content": "Đã chạy 4/9 ca, thiếu hai ca so với mốc; từ đó biết tốc độ chạy đang giảm."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Nhóm có 3 + 1 = 4 ca đã chạy, thấp hơn mục tiêu 6 ca đúng hai ca. Blocked trước khi chạy không được cộng vào kết quả thực hiện, còn Fail vẫn tính là đã chạy. Một bảng tại một mốc chỉ cho thấy chênh lệch ở mốc đó, không đủ thông tin để nói tốc độ đang tăng hay giảm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q09",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trong đợt kiểm chức năng đổi hình đại diện, người phụ trách thấy một phần việc chưa sẵn sàng nên nhóm xem lại lịch chạy. Những hành động nào thuộc Test Monitoring (theo dõi kiểm thử)? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đối chiếu số ca đã có kết quả với mục tiêu của buổi kiểm."
+        },
+        {
+          "id": "b",
+          "content": "Thống nhất đổi lịch kiểm vì dữ liệu chuẩn bị chậm."
+        },
+        {
+          "id": "c",
+          "content": "Thu thập kết quả sau khi lịch đã được điều chỉnh."
+        },
+        {
+          "id": "d",
+          "content": "Phê duyệt bố trí thêm người và thay thứ tự công việc."
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Theo dõi là thu thập và đối chiếu thông tin để biết tình hình trước hoặc sau một thay đổi. Việc thống nhất lịch mới và bố trí nguồn lực là Test Control (kiểm soát kiểm thử): nhóm dùng thông tin theo dõi để điều chỉnh cách làm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §§5.3–5.3.1",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q10",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Một tester kiểm phần mềm phát âm thanh. Nhóm thiếu bộ tệp mẫu cho ca ưu tiên A; người chuẩn bị dữ liệu báo bộ tệp sẽ đến sau 30 phút. Ca B độc lập đã đủ điều kiện, cần khoảng 10 phút trên một công cụ thử. Từ lúc này, nhóm chỉ còn 15 phút được sử dụng công cụ. Nhóm đã đồng ý có thể đổi thứ tự để tận dụng công cụ khi ca đang ưu tiên bị chặn. Cách điều chỉnh nào phù hợp nhất ngay lúc này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ lịch A trước B, chờ bộ tệp tới rồi mới xin dùng công cụ cho B."
+        },
+        {
+          "id": "b",
+          "content": "Dùng tệp đã có của B cho A để tránh phải đợi, dù chưa xác nhận phù hợp với ca A."
+        },
+        {
+          "id": "c",
+          "content": "Chạy B trong khung còn lại, giữ nguyên thời điểm đã đặt cho A và chưa báo việc thiếu dữ liệu."
+        },
+        {
+          "id": "d",
+          "content": "Tranh thủ chạy B trong khung công cụ còn sẵn, phối hợp nhận dữ liệu A và cập nhật lịch."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "B độc lập, đã sẵn sàng và cần 10 phút, trong khi nhóm chỉ còn được dùng công cụ trong 15 phút. Việc đổi thứ tự đã được nhóm đồng ý. Nên chạy B ngay, đồng thời phối hợp lấy đúng dữ liệu A và chỉ chạy A khi đã đủ điều kiện. Điều chỉnh lịch không làm A thành đã chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q11",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm bổ sung dữ liệu cho một trong hai ca bị chặn trước khi chạy của chức năng tính điểm. Ca vừa đủ điều kiện được thực hiện và có kết quả Fail. Ca còn lại vẫn bị chặn. Cách cập nhật tình trạng nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ nguyên số ca đã chạy vì ca mới thực hiện chưa đạt."
+        },
+        {
+          "id": "b",
+          "content": "Ghi thêm một ca đã chạy và một kết quả Fail; vẫn còn ca bị chặn cần xử lý."
+        },
+        {
+          "id": "c",
+          "content": "Ghi rằng chất lượng của cả chức năng đã giảm vì số ca Fail tăng thêm một."
+        },
+        {
+          "id": "d",
+          "content": "Ghi hai vướng mắc dữ liệu đã được xử lý vì nhóm có thêm kết quả."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ca vừa chạy từ Blocked chuyển thành Fail nên tiến độ chạy tăng một ca, nhưng không có thêm ca đạt. Kết quả này cũng không cho biết toàn bộ chất lượng sản phẩm thay đổi ra sao. Ca kia vẫn chưa chạy và vướng mắc của nó chưa được giải quyết.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-08-q12",
+      "lessonId": "foundation-f05-test-monitoring-control",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đã chốt yêu cầu: trong thiết lập TEST tham chiếu, bảng điểm phải hiện trong tối đa 3 giây. Trên đúng bản và thiết lập ấy, tester đo được 4 giây. Quy định của đợt kiểm cho phép nhóm xem xét lại ưu tiên khi kết quả vượt ngưỡng, nhưng không cho tester tự phê duyệt phát hành. Kết luận và đề xuất nào có căn cứ nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi nhận vi phạm ngưỡng và kết luận phần xử lý phía máy chủ là nguyên nhân chính."
+        },
+        {
+          "id": "b",
+          "content": "Tạm coi tiêu chí đạt vì chỉ có một số đo và chưa kiểm trên các thiết lập khác."
+        },
+        {
+          "id": "c",
+          "content": "Ghi kết quả không đạt ở thiết lập tham chiếu, báo nhóm xem xét và ưu tiên việc kiểm tiếp phù hợp."
+        },
+        {
+          "id": "d",
+          "content": "Đề xuất không phát hành trên mọi môi trường vì đã có bằng chứng chúng đều không đạt yêu cầu."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "4 giây vượt ngưỡng tối đa 3 giây ở đúng điều kiện đã thống nhất, nên lần kiểm này không đạt. Nhóm có thể dùng bằng chứng để xem xét lại ưu tiên, rồi thu thập kết quả mới. Chưa có dữ kiện chỉ ra nguyên nhân kỹ thuật hoặc kết quả ở thiết lập khác; quyết định phát hành thuộc người có thẩm quyền.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Theo dõi và kiểm soát kiểm thử",
+          "url": "/learn/foundation/managing-test-activities/test-monitoring-control/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        },
+        {
+          "title": "ISTQB CTFL v4.0.1, §§5.3–5.3.1",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

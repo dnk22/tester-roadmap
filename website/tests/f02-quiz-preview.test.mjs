@@ -70,7 +70,7 @@ const serve = () =>
     assessment: { purpose: "MODULE_QUIZ", moduleId, version: 1, count: 1 },
   });
 
-test("only the two authorized Draft profiles are selected; Published remains F02-only", () => {
+test("only authorized Draft profiles are selected; Published remains F02-only", () => {
   const unit = (id, status = "draft") => ({
     lesson: {
       source: source
@@ -80,6 +80,7 @@ test("only the two authorized Draft profiles are selected; Published remains F02
   });
   const f02 = { moduleId, sourceMode: "draft" };
   const f03 = { moduleId: "foundation-f03", sourceMode: "draft" };
+  const f05 = { moduleId: "foundation-f05", sourceMode: "draft" };
   const published = { moduleId, sourceMode: "published-refinement" };
   assert.deepEqual(quizPreviewTargets([]), []);
   assert.deepEqual(quizPreviewTargets([unit(moduleId)]), [f02]);
@@ -90,6 +91,7 @@ test("only the two authorized Draft profiles are selected; Published remains F02
   assert.deepEqual(
     quizPreviewTargets([
       unit("foundation-f03", "published"),
+      unit("foundation-f05", "published"),
       unit("other-module"),
     ]),
     [],
@@ -99,8 +101,11 @@ test("only the two authorized Draft profiles are selected; Published remains F02
     [f02, f03],
   );
   assert.deepEqual(
-    quizPreviewTargets([unit("foundation-f03"), unit(moduleId)], true),
-    [published, f03],
+    quizPreviewTargets(
+      [unit("foundation-f05"), unit("foundation-f03"), unit(moduleId)],
+      true,
+    ),
+    [published, f03, f05],
   );
   const projected = fixtureReleaseSource(source, lessonId);
   assert.equal(

@@ -1,0 +1,49 @@
+---
+kind: "module"
+id: "foundation-f05"
+domainId: "foundation"
+slug: "managing-test-activities"
+title: "Quản lý hoạt động kiểm thử"
+description: "Tìm hiểu cách lập kế hoạch, theo dõi và tổng kết công việc kiểm thử."
+order: 5
+status: "draft"
+locale: "vi"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+
+Ở Project B, một cửa hàng giả lập, bạn là tester duy nhất được giao kiểm bước đặt hàng trước buổi bàn giao. Danh sách ca đã có nhưng thời gian không đủ để chạy hết. Bạn cần chọn việc đáng kiểm trước, xác nhận mình đang kiểm đúng phiên bản phần mềm và báo cho nhóm những điều vẫn chưa biết. Chương này giúp bạn ra quyết định trong những tình huống như vậy.
+
+Bạn sẽ dễ theo dõi hơn nếu đã học chủ đề Kiến thức IT và phần mềm (Newbie) cùng bốn chương Foundation trước. Kiến thức tương đương về quy trình, cấp độ, loại kiểm thử, cách rà soát yêu cầu và thiết kế ca kiểm thử cũng hữu ích. Đây là phần chuẩn bị được khuyến nghị, không phải điều kiện bắt đầu. Bạn cũng không cần biết lập trình, tạo tài khoản hay cài thêm công cụ để học.
+
+<LearningBlock
+  kind="objectives"
+  locale="vi"
+  id="f05-module-objectives"
+  label="Sau chương này, bạn làm được gì?"
+>
+
+1. Đọc một kế hoạch kiểm thử để nhận ra điều nhóm còn phải thống nhất, phân biệt điều kiện bắt đầu với điều kiện hoàn tất. Góp ý khi nhóm lập kế hoạch cho đợt phát hành hoặc vòng làm việc.
+2. Phân biệt rủi ro đối với sản phẩm với rủi ro có thể cản trở dự án, đánh giá mức rủi ro và đề xuất cách xử lý và theo dõi. Ước lượng công kiểm thử, chọn ca cần kiểm, xếp thứ tự chạy phù hợp với mục tiêu và điều kiện thực tế.
+3. Nhận biết các cấp độ kiểm thử trong **Test Pyramid** (mô hình gợi ý cách phân bố kiểm thử giữa các cấp độ) và các nhóm hoạt động trong **Testing Quadrants** (mô hình phân nhóm hoạt động kiểm thử theo góc nhìn và mục đích). Giải thích vì sao cần quản lý đúng phiên bản, môi trường và dữ liệu khi kiểm. Viết báo cáo lỗi để người khác có thể kiểm tra lại.
+4. Đọc số liệu tiến độ, đề xuất cách điều chỉnh khi công việc lệch kế hoạch. Viết báo cáo tiến độ và báo cáo tổng kết với thông tin phù hợp từng người nhận. Dùng kết quả và rủi ro còn lại để đề xuất hướng xử lý trong phạm vi quy định của dự án.
+
+</LearningBlock>
+
+## Chín bài học nối với nhau thế nào?
+
+- **Bài 1 đến 4: Chuẩn bị và chọn việc.** Từ yêu cầu, rủi ro và thời gian có sẵn, hình thành một kế hoạch và thứ tự chạy khả thi.
+- **Bài 5 đến 7: Kiểm đúng phần, ghi đủ thông tin.** Chọn cách kiểm phù hợp, xác nhận điều kiện của bản chạy và ghi kết quả để nhóm có thể xem lại, xử lý lỗi.
+- **Bài 8 và 9: Theo dõi, điều chỉnh và hoàn tất.** Dựa vào bằng chứng để xem kế hoạch có cần thay đổi không, rồi tổng hợp việc đã làm và phần chưa được đánh giá.
+
+Đây là thứ tự học để bạn dễ nối các quyết định với nhau, không phải quy trình cứng nhắc. Khi dữ liệu thay đổi hoặc phát hiện rủi ro mới, nhóm có thể quay lại điều chỉnh kế hoạch và cách kiểm bất cứ lúc nào cần thiết.
+
+## Phạm vi của chương
+
+Các tình huống và kết quả của Project B dùng dữ liệu giả lập, không phải bằng chứng về một sản phẩm thật. Chương tập trung vào công việc của tester, chưa đi sâu quản lý ngân sách, nhân sự hay chiến lược cấp tổ chức.
+
+Tester cần cung cấp kết quả kiểm thử và nói rõ phần chưa đánh giá để nhóm có căn cứ bàn giao. Nếu phải cân nhắc đi tiếp khi còn rủi ro, người có quyền quyết định sẽ xem xét trong phạm vi quy định cho phép; đề xuất của tester không thay cho quyết định phát hành.
+
+## Tài liệu tham khảo
+
+- [ISTQB CTFL v4.0.1, Chương 5: Managing the Test Activities (tr. 47–57)](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=47)

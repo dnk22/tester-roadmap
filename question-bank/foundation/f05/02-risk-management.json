@@ -1,0 +1,389 @@
+[
+  {
+    "question": {
+      "id": "f05-02-q01",
+      "lessonId": "foundation-f05-risk-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi chuẩn bị kiểm chú giải bản đồ hỗ trợ tiếp cận ở chế độ ngoại tuyến, nhóm chấm khả năng xảy ra (L) và mức ảnh hưởng (I) bằng số nguyên từ 1 đến 5. Điểm = L × I; Thấp: 1–7, Vừa: 8–14, Cao: 15–25. Rủi ro A có L=4, I=2; B có L=5, I=3. Điểm và mức của từng rủi ro là gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A: 8 (Thấp); B: 15 (Vừa)."
+        },
+        {
+          "id": "b",
+          "content": "A: 6 (Thấp); B: 8 (Vừa)."
+        },
+        {
+          "id": "c",
+          "content": "A: 8 (Vừa); B: 15 (Cao)."
+        },
+        {
+          "id": "d",
+          "content": "A: 8 (Cao); B: 15 (Cao)."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Điểm A = 4 × 2 = 8, vừa chạm ngưỡng dưới của mức Vừa. Điểm B = 5 × 3 = 15, vừa chạm ngưỡng dưới của mức Cao. Kết quả phụ thuộc công thức và các ngưỡng mà nhóm đã quy định cho ví dụ này.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.2.1: Risk Likelihood và Risk Impact",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=52",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-02-q02",
+      "lessonId": "foundation-f05-risk-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đang đánh giá rủi ro chức năng hiển thị sai thời điểm gửi thông báo. Theo thang điểm từ 1 đến 5 cho mỗi yếu tố, nhóm lấy khả năng xảy ra nhân mức ảnh hưởng và được một điểm rủi ro. Nhóm chưa chạy thử chức năng. Điểm này thể hiện điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tỷ lệ phần trăm thông báo dự kiến hiển thị sai thời điểm."
+        },
+        {
+          "id": "b",
+          "content": "Số lần lỗi hiển thị đã xuất hiện trong các lượt kiểm thử."
+        },
+        {
+          "id": "c",
+          "content": "Mức độ nghiêm trọng của một lỗi hiển thị đã được xác nhận."
+        },
+        {
+          "id": "d",
+          "content": "Mức đánh giá rủi ro theo quy ước khả năng xảy ra và ảnh hưởng."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Điểm rủi ro được tính từ hai đánh giá theo thang đã chọn, giúp nhóm so sánh và quyết định cách ứng phó. Nó không phải tỷ lệ xác suất thực nghiệm, số lần xảy ra lỗi hay Severity của một vấn đề đã ghi nhận. Tình huống này còn chưa có kết quả kiểm thử.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.2.1: Định nghĩa và thuộc tính rủi ro",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=52",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-02-q03",
+      "lessonId": "foundation-f05-risk-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm kiểm luồng xuất PDF bản đồ quy hoạch. Có ba ghi nhận: (1) báo cáo có thể bị thiếu chú giải; (2) chưa chắc mượn được máy có công cụ đọc màn hình đúng lịch; (3) trong một ca giả lập đã chạy, tệp PDF mất trang cuối dù quy tắc yêu cầu đủ trang. Phân loại nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "(1) Rủi ro sản phẩm; (2) rủi ro dự án; (3) hành vi sai đã quan sát."
+        },
+        {
+          "id": "b",
+          "content": "(1) Rủi ro sản phẩm; (2) rủi ro dự án; (3) mới chỉ là rủi ro có thể xảy ra."
+        },
+        {
+          "id": "c",
+          "content": "(1) Rủi ro dự án; (2) rủi ro sản phẩm; (3) hành vi sai đã quan sát."
+        },
+        {
+          "id": "d",
+          "content": "(1) Hành vi sai đã quan sát; (2) rủi ro dự án; (3) rủi ro sản phẩm chưa quan sát."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Khả năng PDF thiếu chú giải ảnh hưởng chất lượng sản phẩm. Khả năng thiếu máy phù hợp ảnh hưởng việc kiểm theo lịch của dự án. Trái lại, mất trang cuối là điều đã quan sát trong một tình huống giả lập, không còn chỉ là khả năng chưa xảy ra. Quan sát này không tự chứng minh nguyên nhân hay hành vi trong mọi điều kiện khác.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.2.2: Rủi ro sản phẩm và dự án",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=52",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-02-q04",
+      "lessonId": "foundation-f05-risk-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai thiết bị A và B dùng chung một tài liệu thử nghiệm. Yêu cầu: sau khi B kết nối lại và báo đã đồng bộ, trạng thái hiển thị trên B phải khớp trạng thái đã lưu thành công gần nhất ở A. Nhóm lo B vẫn giữ trạng thái cũ. Ca nào nên được ưu tiên bổ sung để đánh giá đúng rủi ro này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ cả hai thiết bị trực tuyến, lưu trạng thái ở A rồi so với B sau khi đồng bộ."
+        },
+        {
+          "id": "b",
+          "content": "Cho B mất kết nối, đổi trạng thái và lưu ở A; kết nối lại B, chờ báo đã đồng bộ rồi so trạng thái."
+        },
+        {
+          "id": "c",
+          "content": "Cho B mất kết nối, không thay đổi trạng thái ở A; nối lại B rồi so trạng thái trên hai thiết bị."
+        },
+        {
+          "id": "d",
+          "content": "Cho B mất kết nối, đổi trạng thái và lưu ở A; xem trạng thái B ngay khi mới kết nối lại, trước báo đã đồng bộ."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ca cần làm xuất hiện sự khác biệt mà nhóm đang lo: A đã lưu trạng thái mới trong khi B không nhận được cập nhật. Sau khi B báo đã đồng bộ, mới có đủ điều kiện theo yêu cầu để so hai trạng thái. Ca trực tuyến hoặc không đổi trạng thái không kiểm được cùng nguy cơ; quan sát trước khi đồng bộ xong không đủ để kết luận vi phạm yêu cầu đã nêu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.2.3: Ảnh hưởng của rủi ro đến kiểm thử",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-02-q05",
+      "lessonId": "foundation-f05-risk-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Cảnh báo bảo trì giả lập chỉ được gửi cho tài khoản được gán việc. Nhóm đánh giá nguy cơ gửi sai người nhận ở mức Cao, còn nguy cơ hiện cảnh báo quá chậm ở mức Thấp. Tiêu chí thời gian đã được thống nhất trong một thiết lập tham chiếu. Kế hoạch yêu cầu giữ cả hai tiêu chí; thời gian còn đủ cho một ca phân biệt đối tượng nhận và một ca đo trong thiết lập đó. Nên chọn cách kiểm nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng cả hai khoảng thời gian để lặp lại thao tác nhận cảnh báo trên cùng một tài khoản hợp lệ."
+        },
+        {
+          "id": "b",
+          "content": "Dùng cả hai khoảng thời gian để kiểm nhiều trường hợp sai người nhận, bỏ ca đo vì mức rủi ro Thấp."
+        },
+        {
+          "id": "c",
+          "content": "Đo thời gian cảnh báo trong hai tình huống, rồi suy ra người nhận cũng đúng nếu đều đạt tiêu chí."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm cảnh báo đến tài khoản được gán việc và không đến tài khoản khác, rồi đo thời gian theo thiết lập đã thống nhất."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Cần làm sâu phần có rủi ro quan trọng bằng một ca phân biệt gửi đúng và sai người, không chỉ lặp lại một ca dễ chạy. Mức Thấp không loại bỏ tiêu chí thời gian đã cam kết. Lịch ở đây đủ cho cả ca trọng tâm và ca đo cơ bản, nên giữ cả hai; đo đúng thời gian không chứng minh gửi tới đúng người.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.2.3: Rủi ro ảnh hưởng đến phạm vi và độ sâu",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-02-q06",
+      "lessonId": "foundation-f05-risk-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm có lịch dùng thiết bị hiển thị chữ nổi để kiểm tài liệu lúc 14 giờ, nhưng có thể bị trùng lịch với nhóm khác. Người quản lý thiết bị cho phép dùng một khung giờ dự phòng lúc 16 giờ nếu xác nhận đổi trước 13 giờ. Các điều kiện kiểm khác đã sẵn sàng. Phương án theo dõi và ứng phó nào phù hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bắt đầu chờ thiết bị từ 14 giờ; nếu bận thì hỏi người quản lý về khung giờ dự phòng."
+        },
+        {
+          "id": "b",
+          "content": "Hẹn người quản lý xác nhận lịch lúc 13 giờ 30; nếu trùng thì quyết định dùng khung dự phòng."
+        },
+        {
+          "id": "c",
+          "content": "Nhờ người quản lý xác nhận lịch trước 13 giờ; nếu trùng thì chốt khung dự phòng đúng hạn và cập nhật lịch kiểm."
+        },
+        {
+          "id": "d",
+          "content": "Chuyển sang khung 16 giờ trên lịch của nhóm; coi việc chuẩn bị đã xong mà không cần xác nhận lại."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Rủi ro nằm ở khả năng không có thiết bị đúng giờ. Cần giao việc xác nhận cho người biết lịch dùng, đặt mốc trước hạn đổi và nêu cách xử lý nếu có xung đột. Hai phương án chờ tới sau 13 giờ có thể mất cơ hội dùng khung dự phòng; tự ghi giờ mới không bảo đảm thiết bị đã được đặt. Có lịch thiết bị vẫn chưa có bằng chứng rằng sản phẩm xử lý tài liệu đúng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.2.4: Kiểm soát và theo dõi rủi ro",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-02-q07",
+      "lessonId": "foundation-f05-risk-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc chuyển đổi phụ đề giả lập yêu cầu giữ đúng nội dung của ba nhóm tệp hợp lệ: chỉ tiếng Việt, chỉ tiếng Anh, và kết hợp hai ngôn ngữ. Hai nhóm đầu được kiểm và cho kết quả đúng. Nhóm thứ ba chưa được kiểm. Kết luận nào thích hợp về rủi ro còn lại?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết quả hai nhóm cho thấy có thể bỏ rủi ro sai nội dung với cả ba nhóm."
+        },
+        {
+          "id": "b",
+          "content": "Chưa biết cách chuyển đổi tệp kết hợp hai ngôn ngữ; cần ghi phần chưa kiểm và đề xuất thử thêm."
+        },
+        {
+          "id": "c",
+          "content": "Tệp kết hợp có nguy cơ sai, nên ghi nhận một lỗi chuyển đổi ở nhóm đó để sửa."
+        },
+        {
+          "id": "d",
+          "content": "Tiếp tục lặp lại hai nhóm đã đạt để có thêm kết quả rồi dùng chúng đánh giá thay nhóm còn thiếu."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Kiểm thử thành công cho biết điều đã được đánh giá trong các điều kiện thử. Nó chưa chứng minh rủi ro đã hết ở nhóm dữ liệu khác. Tester nêu khoảng trống này và đề xuất ca giúp thu thêm bằng chứng, thay vì suy ra có lỗi hoặc dùng kết quả từ hai nhóm để thay thế nhóm chưa kiểm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.2.4: Ứng phó và theo dõi rủi ro",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-02-q08",
+      "lessonId": "foundation-f05-risk-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong hệ thống giả lập, nhân viên có quyền xuất trang thông tin công cộng chỉ được xuất trang ở trạng thái Đã duyệt. Nhóm lo trang Chờ duyệt lọt vào danh sách đã xuất. Kênh kiểm A chưa sẵn sàng. Nhóm đã cho phép dùng kênh thay thế nếu vẫn kiểm được quy tắc này; chấp nhận rủi ro chưa kiểm cần quyết định của người phụ trách. Cả B và C dùng đúng bản TEST và cùng cấu hình quyền, đều có tài khoản được phép xuất và xem được danh sách đã xuất. B chỉ có trang Đã duyệt; C có cả trang Đã duyệt và trang Chờ duyệt. Cách nào giúp nhóm thu thêm bằng chứng về rủi ro đang xét ngay trong buổi này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng C thử xuất trang Chờ duyệt, quan sát phản hồi và kiểm trang có lọt vào danh sách đã xuất không."
+        },
+        {
+          "id": "b",
+          "content": "Dùng B xuất trang Đã duyệt, rồi dùng kết quả trong danh sách đã xuất để đánh giá nguy cơ xuất nhầm."
+        },
+        {
+          "id": "c",
+          "content": "Dùng C kiểm trang Đã duyệt xuất được, rồi dành ca về trang Chờ duyệt tới khi A sẵn sàng."
+        },
+        {
+          "id": "d",
+          "content": "Báo A chưa mở và trình người phụ trách chấp nhận phần rủi ro chưa đánh giá thay cho việc chạy ca."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "C đáp ứng điều kiện thay thế và có dữ liệu để đánh giá trực tiếp rủi ro: thử xuất trang Chờ duyệt bằng tài khoản có quyền xuất, rồi quan sát phản hồi và kiểm danh sách. Theo quy tắc, trang này không được xuất. Kiểm trang Đã duyệt ở B hay C không trả lời được việc trang chưa duyệt có bị xuất nhầm không. Trình người phụ trách chấp nhận rủi ro là một hướng ứng phó khác, không đem lại bằng chứng kiểm thử. Ở đây đã có cách thử phù hợp được phép thực hiện. Có kênh thay thế để kiểm cũng chưa chứng minh rủi ro đã giảm; cần xem kết quả sau khi chạy.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.2.4: Kiểm soát rủi ro",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f05-02-q09",
+      "lessonId": "foundation-f05-risk-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm đánh giá nguy cơ thông báo nội bộ đến muộn là ít có khả năng xảy ra. Trong buổi theo dõi, nguồn ghi nhận trên môi trường thử nghiệm báo hai lần xử lý kéo dài. Nguồn này chưa cho biết thông báo thực sự đến màn hình người dùng lúc nào. Tester nên đề xuất bước tiếp theo nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ nguyên mức rủi ro đến hết đợt vì chưa có đủ quan sát về thời điểm hiện thông báo."
+        },
+        {
+          "id": "b",
+          "content": "Tăng ngay mức ảnh hưởng trong bảng rủi ro vì đã có thêm hai lần xử lý kéo dài."
+        },
+        {
+          "id": "c",
+          "content": "Ghi biện pháp giảm rủi ro đã thành công vì hệ thống theo dõi đã phát hiện được tín hiệu."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm chứng thời điểm người dùng nhìn thấy thông báo, rồi cùng nhóm xem lại đánh giá khả năng xảy ra."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Tín hiệu mới có thể liên quan đến rủi ro nhưng chưa chứng minh thông báo thực sự tới muộn. Cần kiểm điều chưa biết, rồi dựa trên thông tin mới để xem lại đánh giá. Tần suất hoặc dấu hiệu xảy ra không tự thay đổi mức ảnh hưởng khi chưa có thông tin mới về hậu quả. Phát hiện tín hiệu cũng không có nghĩa là cách giảm rủi ro đã hiệu quả.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "ISTQB CTFL v4.0.1, §5.2.4: Theo dõi và đánh giá lại rủi ro",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=53",
+          "type": "documentation",
+          "provider": "ISTQB",
+          "language": "en",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

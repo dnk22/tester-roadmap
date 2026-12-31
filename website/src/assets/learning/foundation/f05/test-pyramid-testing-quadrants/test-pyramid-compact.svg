@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="394" viewBox="0 0 288 394" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Test Pyramid: ba lớp kiểm thử</title>
+<desc id="desc">Đáy: Component Testing, kiểm thử thành phần; giữa: Component Integration Testing, kiểm thử tích hợp thành phần; đỉnh: End-to-End (E2E), kiểm thử xuyên suốt. Ở đáy thường nhiều ca hơn, chạy nhanh hơn và dễ tách riêng. Ở đỉnh thường ít ca hơn, chạy chậm hơn và đi qua nhiều phần. Bề rộng không phải tỷ lệ cố định.</desc>
+<style>
+svg{font-family:"Be Vietnam Pro",system-ui,sans-serif;--paper:#fff;--ink:#182230;--muted:#424f60;--line:#596a7c;--calm:#f0f4f8;--go:#deeee8;--go-line:#3d6c61;--warn:#fff0d6;--warn-line:#805519;--stop:#fbe8e5;--stop-line:#964c43;--peak:#fae9dc;--middle:#e8eff5;--base:#dbe8ef}
+@media(prefers-color-scheme:dark){svg{--paper:#171f2c;--ink:#f7f8fa;--muted:#d1dae5;--line:#aebcce;--calm:#273646;--go:#234338;--go-line:#9cc6b7;--warn:#473a26;--warn-line:#e6c283;--stop:#4d3034;--stop-line:#f1b1a8;--peak:#5a3931;--middle:#354758;--base:#294555}}
+@media print{svg{--paper:#fff;--ink:#111;--muted:#292929;--line:#484848;--calm:#f4f4f4;--go:#eaeaea;--go-line:#404040;--warn:#f8f8f8;--warn-line:#4c4c4c;--stop:#dedede;--stop-line:#4a4a4a;--peak:#fff;--middle:#eee;--base:#ddd}}
+.paper{fill:var(--paper);stroke:var(--line);stroke-opacity:.45}
+.ink{fill:var(--ink)}.muted{fill:var(--muted)}
+.calm{fill:var(--calm);stroke:var(--line)}
+.go{fill:var(--go);stroke:var(--go-line)}
+.warn{fill:var(--warn);stroke:var(--warn-line)}
+.stop{fill:var(--stop);stroke:var(--stop-line)}
+.peak{fill:var(--peak)}.middle{fill:var(--middle)}.base{fill:var(--base)}
+.wire{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.head{fill:var(--line)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path class="head" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="paper" x="0.5" y="0.5" width="287" height="393" rx="12"/>
+<text class="ink" x="32" y="29" font-size="14">Thường ít ca hơn</text>
+<text class="ink" x="32" y="48" font-size="14">Chạy thường chậm hơn</text>
+<text class="ink" x="32" y="67" font-size="14">Kiểm rộng, qua nhiều phần</text>
+<path class="wire" d="M14 79 V310" marker-end="url(#arrow)"/>
+<text class="ink" x="32" y="330" font-size="14">Thường nhiều ca hơn</text>
+<text class="ink" x="32" y="349" font-size="14">Chạy thường nhanh hơn</text>
+<text class="ink" x="32" y="368" font-size="14">Kiểm hẹp, dễ tách riêng</text>
+<polygon class="peak" points="76,84 92.86,155 59.14,155" data-band="end-to-end"/>
+<polygon class="middle" points="59.14,155 92.86,155 114.47,246 37.53,246" data-band="component-integration"/>
+<polygon class="base" points="37.53,246 114.47,246 127.3,300 24.7,300" data-band="component"/>
+<path class="wire" d="M76 84 127.3 300 H24.7 Z M59.14 155 H92.86 M37.53 246 H114.47"/>
+<path class="wire" d="M86.45 128 H121 M103.55 200 H121 M120.65 272 H124"/>
+<text class="ink" x="130" y="104" font-size="14" font-weight="700">Kiểm thử</text>
+<text class="ink" x="130" y="123" font-size="14" font-weight="700">xuyên suốt</text>
+<text class="ink" x="130" y="143" font-size="13.5" xml:lang="en">End-to-End (E2E)</text>
+<text class="ink" x="130" y="165" font-size="13.5" font-weight="700">Kiểm thử</text>
+<text class="ink" x="130" y="183" font-size="13.5" font-weight="700">tích hợp</text>
+<text class="ink" x="130" y="201" font-size="13.5" font-weight="700">thành phần</text>
+<text class="ink" x="130" y="219" font-size="13" xml:lang="en">Component</text>
+<text class="ink" x="130" y="237" font-size="13" xml:lang="en">Integration Testing</text>
+<text class="ink" x="130" y="255" font-size="13.5" font-weight="700">Kiểm thử</text>
+<text class="ink" x="130" y="273" font-size="13.5" font-weight="700">thành phần</text>
+<text class="ink" x="130" y="291" font-size="13" xml:lang="en">Component</text>
+<text class="ink" x="130" y="309" font-size="13" xml:lang="en">Testing</text>
+</svg>
