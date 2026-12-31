@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="498" viewBox="0 0 640 498" role="img" aria-labelledby="figure-title figure-desc" xml:lang="vi">
+<title id="figure-title">Từ giỏ hàng đến hai phép so phí giao hàng</title>
+<desc id="figure-desc">Chuẩn bị giỏ của khách không là thành viên, tiền hàng 500.000 đ. Mở trang xem lại đơn, đọc ô Phí giao hàng và quan sát 0 đ. Assertion so phí quan sát 0 đ với phí đặt trong phép kiểm tra 0 đ, báo Pass rồi ghi kết quả phép kiểm tra. Đối chiếu riêng: theo B02, thành viên hoặc tiền hàng từ 500.000 đ được miễn phí; còn lại phí 30.000 đ. B02 cho phí mong đợi 0 đ ở ca này. So với phí quan sát 0 đ, phí đúng quy tắc ở ca này. Kết luận thứ hai không lấy từ kết quả Pass.</desc>
+<style>
+  svg { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+  .paper { fill: #ffffff; }
+  .lane { fill: #f5f8fb; stroke: #a4b4c4; }
+  .step, .source { fill: #eef3f8; stroke: #a4b4c4; }
+  .observed { fill: #e9f3fb; stroke: #185482; }
+  .compare { fill: #ffffff; stroke: #556a81; }
+  .result { fill: #e8f3ee; stroke: #22564a; }
+  .label { fill: #142235; }
+  .hint { fill: #44566b; }
+  .actual { fill: #185482; }
+  .verdict { fill: #22564a; }
+  .wire { stroke: #556a81; }
+  .bus { stroke: #185482; }
+  .head { fill: #556a81; }
+  .bus-head, .junction { fill: #185482; }
+  .wire, .bus {
+    fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+  }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #18212d; }
+    .lane { fill: #1e2a37; stroke: #627a92; }
+    .step, .source { fill: #263647; stroke: #627a92; }
+    .observed { fill: #213b52; stroke: #c9e8ff; }
+    .compare { fill: #18212d; stroke: #b2c5d8; }
+    .result { fill: #213d36; stroke: #bce7d7; }
+    .label { fill: #f2f6fc; }
+    .hint { fill: #c1d0e2; }
+    .actual { fill: #c9e8ff; }
+    .verdict { fill: #bce7d7; }
+    .wire { stroke: #b2c5d8; }
+    .bus { stroke: #c9e8ff; }
+    .head { fill: #b2c5d8; }
+    .bus-head, .junction { fill: #c9e8ff; }
+  }
+  @media print {
+    .paper { fill: #ffffff; }
+    .lane { fill: #ffffff; stroke: #767676; }
+    .step, .source { fill: #f4f4f4; stroke: #767676; }
+    .observed { fill: #efefef; stroke: #202020; }
+    .compare { fill: #ffffff; stroke: #424242; }
+    .result { fill: #eeeeee; stroke: #151515; }
+    .label { fill: #111111; }
+    .hint { fill: #2d2d2d; }
+    .actual { fill: #202020; }
+    .verdict { fill: #151515; }
+    .wire { stroke: #424242; }
+    .bus { stroke: #202020; }
+    .head { fill: #424242; }
+    .bus-head, .junction { fill: #202020; }
+  }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+    <path class="head" d="M0 0L8 4L0 8Z"/>
+  </marker>
+  <marker id="observed-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+    <path class="bus-head" d="M0 0L8 4L0 8Z"/>
+  </marker>
+</defs>
+<rect class="paper" x="0" y="0" width="640" height="498" rx="12"/>
+<!-- Lane fields and shared observation bus -->
+<rect class="lane" x="14" y="119" width="300" height="367" rx="10"/>
+<rect class="lane" x="326" y="119" width="300" height="367" rx="10"/>
+<path class="wire" d="M199 52H226" marker-end="url(#arrow)"/>
+<path class="wire" d="M402 52H429" marker-end="url(#arrow)"/>
+<path class="bus" d="M527 90V105H34V363H54" marker-end="url(#observed-arrow)"/>
+<path class="bus" d="M346 105V363H366" marker-end="url(#observed-arrow)"/>
+<circle class="junction" cx="346" cy="105" r="3"/>
+<!-- Preparation, action, observation -->
+<rect class="step" x="14" y="14" width="185" height="76" rx="8"/>
+<text class="label" x="106.5" y="34" font-size="16" font-weight="720" text-anchor="middle">Chuẩn bị</text>
+<text class="hint" x="106.5" y="55" font-size="15" font-weight="400" text-anchor="middle">Không là thành viên</text>
+<text class="label" x="106.5" y="77" font-size="15" font-weight="650" text-anchor="middle">Tiền hàng 500.000 đ</text>
+<rect class="step" x="226" y="14" width="176" height="76" rx="8"/>
+<text class="label" x="314" y="45" font-size="15" font-weight="670" text-anchor="middle">Mở trang</text>
+<text class="label" x="314" y="67" font-size="15" font-weight="670" text-anchor="middle">xem lại đơn</text>
+<rect class="observed" x="429" y="14" width="197" height="76" rx="8"/>
+<text class="label" x="527.5" y="46" font-size="15" font-weight="670" text-anchor="middle">Đọc ô Phí giao hàng</text>
+<text class="actual" x="527.5" y="69" font-size="16" font-weight="730" text-anchor="middle">Phí quan sát: 0 đ</text>
+<!-- Assertion uses the configured amount -->
+<text class="label" x="54" y="148" font-size="18" font-weight="740" text-anchor="start">Assertion</text>
+<path class="wire" d="M236 267V327" marker-end="url(#arrow)"/>
+<path class="wire" d="M176 384V403" marker-end="url(#arrow)"/>
+<path class="wire" d="M176 438V453" marker-end="url(#arrow)"/>
+<rect class="source" x="54" y="230" width="244" height="37" rx="8"/>
+<text class="label" x="176" y="254" font-size="15" font-weight="670" text-anchor="middle">Phí đặt trong assertion: 0 đ</text>
+<rect class="compare" x="54" y="327" width="244" height="57" rx="8"/>
+<text class="actual" x="113" y="348" font-size="14" font-weight="650" text-anchor="middle">Quan sát</text>
+<text class="hint" x="236" y="348" font-size="14" font-weight="650" text-anchor="middle">Đã đặt</text>
+<text class="actual" x="113" y="371" font-size="19" font-weight="730" text-anchor="middle">0 đ</text>
+<text class="label" x="176.0" y="370" font-size="18" font-weight="700" text-anchor="middle">=</text>
+<text class="label" x="236" y="371" font-size="19" font-weight="730" text-anchor="middle">0 đ</text>
+<rect class="result" x="54" y="403" width="244" height="35" rx="8"/>
+<text class="verdict" x="176" y="426" font-size="16" font-weight="730" text-anchor="middle">Assertion: Pass</text>
+<text class="label" x="176" y="474" font-size="15" font-weight="650" text-anchor="middle">Ghi kết quả phép kiểm tra</text>
+<!-- An independent comparison uses the rule-derived amount -->
+<text class="label" x="366" y="148" font-size="18" font-weight="740" text-anchor="start">So theo quy tắc</text>
+<path class="wire" d="M488 254V271" marker-end="url(#arrow)"/>
+<path class="wire" d="M548 308V327" marker-end="url(#arrow)"/>
+<path class="wire" d="M488 384V403" marker-end="url(#arrow)"/>
+<rect class="source" x="366" y="160" width="244" height="94" rx="8"/>
+<text class="label" x="378" y="181" font-size="15" font-weight="700" text-anchor="start">Quy tắc B02</text>
+<text class="hint" x="378" y="202" font-size="15" font-weight="400" text-anchor="start">Thành viên hoặc tiền hàng</text>
+<text class="hint" x="378" y="223" font-size="15" font-weight="400" text-anchor="start">từ 500.000 đ: miễn phí;</text>
+<text class="hint" x="378" y="244" font-size="15" font-weight="400" text-anchor="start">còn lại 30.000 đ.</text>
+<rect class="source" x="366" y="271" width="244" height="37" rx="8"/>
+<text class="label" x="488" y="295" font-size="15" font-weight="670" text-anchor="middle">Phí theo quy tắc: 0 đ</text>
+<rect class="compare" x="366" y="327" width="244" height="57" rx="8"/>
+<text class="actual" x="425" y="348" font-size="14" font-weight="650" text-anchor="middle">Quan sát</text>
+<text class="hint" x="548" y="348" font-size="14" font-weight="650" text-anchor="middle">Theo B02</text>
+<text class="actual" x="425" y="371" font-size="19" font-weight="730" text-anchor="middle">0 đ</text>
+<text class="label" x="488.0" y="370" font-size="18" font-weight="700" text-anchor="middle">=</text>
+<text class="label" x="548" y="371" font-size="19" font-weight="730" text-anchor="middle">0 đ</text>
+<rect class="result" x="366" y="403" width="244" height="35" rx="8"/>
+<text class="verdict" x="488" y="426" font-size="15" font-weight="730" text-anchor="middle">Phí đúng quy tắc ở ca này</text>
+</svg>

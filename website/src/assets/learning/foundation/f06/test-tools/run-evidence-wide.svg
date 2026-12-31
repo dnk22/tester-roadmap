@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="288" viewBox="0 0 640 288" role="img" aria-labelledby="run-evidence-title run-evidence-desc" xml:lang="vi" font-family="Be Vietnam Pro, system-ui, Noto Sans, sans-serif">
+  <title id="run-evidence-title">Hai loại thông tin từ lần chạy giả định A</title>
+  <desc id="run-evidence-desc">Lần chạy giả định A, độc lập với TC05. Hai ca đã chạy: TC-A1 đạt, TC-A2 không đạt. Ở điểm rẽ thứ nhất, lần chạy đi qua 2 trong 2 hướng; ở điểm thứ hai, đi qua 1 trong 2 hướng. Độ bao phủ hướng rẽ trong phần mã được đo là 3 ÷ 4 = 75%, không phải tỷ lệ ca đạt.</desc>
+  <style>
+    .paper{fill:#fff;stroke:#596a7c;stroke-opacity:.5}
+    .panel{fill:#f0f4f8;stroke:#596a7c}
+    .ink{fill:#182230}.muted{fill:#424f60}
+    .wire,.divider{fill:none;stroke:#596a7c;stroke-linecap:round;stroke-linejoin:round}
+    .wire{stroke-width:1.5}.divider{stroke-opacity:.65}
+    .open{fill:#fff;stroke:#596a7c;stroke-width:1.25}
+    .hit{fill:#dcebf5;stroke:#345f7a;stroke-width:1.25}
+    .tick{fill:none;stroke:#345f7a;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    .pass{fill:#deeee8;stroke:#3d6c61}.fail{fill:#fbe8e5;stroke:#964c43}
+    svg{color-scheme:light dark}
+    @media screen and (prefers-color-scheme:dark){
+      .paper,.open{fill:#171f2c;stroke:#aebcce}.panel{fill:#273646;stroke:#aebcce}
+      .ink{fill:#f7f8fa}.muted{fill:#d1dae5}.wire,.divider{stroke:#aebcce}
+      .hit{fill:#27475f;stroke:#b3d7ef}.tick{stroke:#b3d7ef}
+      .pass{fill:#234338;stroke:#9cc6b7}.fail{fill:#4d3034;stroke:#f1b1a8}
+    }
+    @media print{
+      .paper,.open{fill:#fff;stroke:#484848}.panel{fill:#f4f4f4;stroke:#484848}
+      .ink{fill:#111}.muted{fill:#292929}.wire,.divider{stroke:#484848}
+      .hit{fill:#e9e9e9;stroke:#343434}.tick{stroke:#343434}
+      .pass{fill:#eee;stroke:#404040}.fail{fill:#f5f5f5;stroke:#4a4a4a}
+    }
+  </style>
+  <rect class="paper" x=".5" y=".5" width="639" height="287" rx="12"/>
+  <text class="ink" x="320" y="31" font-size="20" font-weight="700" text-anchor="middle">Lần chạy giả định A</text>
+  <text class="muted" x="320" y="53" font-size="14.5" text-anchor="middle">Độc lập với TC05</text>
+  <path class="wire" d="M320 63V75M164 89V75H476V89"/>
+  <g aria-label="Báo cáo kết quả">
+    <rect class="panel" x="15" y="89" width="298" height="182" rx="10"/>
+    <text class="ink" x="32" y="115" font-size="16.5" font-weight="700">Ca nào đã chạy,</text>
+    <text class="ink" x="32" y="138" font-size="16.5" font-weight="700">kết quả ra sao?</text>
+    <path class="divider" d="M32 150H296"/>
+    <text class="muted" x="32" y="173" font-size="14.5">Hai ca đã chạy</text>
+    <text class="ink" x="32" y="203" font-size="16" font-weight="700">TC-A1</text>
+    <rect class="pass" x="197" y="184" width="99" height="27" rx="6"/>
+    <text class="ink" x="246.5" y="203" font-size="15" font-weight="600" text-anchor="middle">Đạt</text>
+    <text class="ink" x="32" y="243" font-size="16" font-weight="700">TC-A2</text>
+    <rect class="fail" x="197" y="224" width="99" height="27" rx="6"/>
+    <text class="ink" x="246.5" y="243" font-size="15" font-weight="600" text-anchor="middle">Không đạt</text>
+  </g>
+  <g aria-label="Dữ liệu độ bao phủ">
+    <rect class="panel" x="327" y="89" width="298" height="182" rx="10"/>
+    <text class="ink" x="344" y="115" font-size="16.5" font-weight="700">Những hướng rẽ nào</text>
+    <text class="ink" x="344" y="138" font-size="16.5" font-weight="700">đã đi qua?</text>
+    <path class="divider" d="M344 150H608"/>
+    <text class="ink" x="344" y="175" font-size="15">Điểm rẽ 1</text>
+    <rect class="hit" x="441" y="161" width="18" height="18" rx="4"/>
+    <path class="tick" d="M445.5 170l3 3 6-6"/>
+    <rect class="hit" x="467" y="161" width="18" height="18" rx="4"/>
+    <path class="tick" d="M471.5 170l3 3 6-6"/>
+    <text class="ink" x="608" y="175" font-size="14.5" font-weight="600" text-anchor="end">2/2 đã qua</text>
+    <text class="ink" x="344" y="209" font-size="15">Điểm rẽ 2</text>
+    <rect class="hit" x="441" y="195" width="18" height="18" rx="4"/>
+    <path class="tick" d="M445.5 204l3 3 6-6"/>
+    <rect class="open" x="467" y="195" width="18" height="18" rx="4"/>
+    <text class="ink" x="608" y="209" font-size="14.5" font-weight="600" text-anchor="end">1/2 đã qua</text>
+    <path class="divider" d="M344 225H608"/>
+    <text class="muted" x="344" y="243" font-size="14.5">Độ bao phủ</text>
+    <text class="muted" x="344" y="263" font-size="14.5">hướng rẽ</text>
+    <text class="ink" x="608" y="253" font-size="21" font-weight="700" text-anchor="end">3 ÷ 4 = 75%</text>
+  </g>
+</svg>

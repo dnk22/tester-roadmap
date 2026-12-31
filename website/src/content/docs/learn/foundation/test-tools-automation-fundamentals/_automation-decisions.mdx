@@ -1,0 +1,232 @@
+---
+kind: "lesson"
+id: "foundation-f06-automation-decisions"
+slug: "automation-decisions"
+title: "Lựa chọn phạm vi kiểm thử tự động"
+description: "Chọn việc đáng kiểm tự động, so công cho cùng phạm vi và đọc kết quả dựa vào việc thực sự đã chạy."
+order: 3
+moduleId: "foundation-f06"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, §6.2: Lợi ích và rủi ro của tự động hóa kiểm thử"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=59"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB CT-TAS v1.0, §3.3: Chọn phạm vi phù hợp để tự động hóa"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CT-TAS_Syllabus_v1.0.pdf#page=26"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB CTAL-TAE v2.0, §6.1.2: Đọc kết quả kiểm thử tự động"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf#page=40"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+
+Ở cửa hàng giả lập Project B, nhóm kiểm lại số lượng và phí giao hàng mỗi khi có bản mới. Lần này, có người muốn đưa cả thao tác hủy đơn vào bộ kiểm tra tự động. Hủy đơn là việc quan trọng, nhưng nếu chưa có đơn thử ở đúng trạng thái thì nhóm chưa thể kiểm điều gì xảy ra khi bấm hủy. Trước khi chia việc, hãy xét phần nào đem lại bằng chứng hữu ích và nhóm thực sự có thể làm được.
+
+<LearningBlock id="f06-03-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Chọn phần nên kiểm tự động, thủ công hoặc kết hợp, rồi giải thích điều kiện khiến lựa chọn đó phù hợp.
+- Tính tổng công của hai cách khi kiểm cùng phạm vi, tìm điểm bằng công và nêu giới hạn của con số.
+- Đọc một kết quả Fail, một ca chưa chạy, những lần chạy không nhất quán và một bộ toàn Pass để xác định nên kiểm tiếp điều gì.
+
+</LearningBlock>
+
+## Chọn phần đáng tự động hóa
+
+Bắt đầu với hai câu hỏi. **Nhận kết quả sớm hơn sẽ giúp nhóm làm gì?** Kiểm đi kiểm lại những quy tắc quan trọng sau mỗi bản thường đáng cân nhắc, nhất là khi có nhiều dữ liệu.
+
+**Nhóm có thể lặp phép kiểm một cách đáng tin không?** Cần chuẩn bị được trạng thái ban đầu, có yêu cầu đủ rõ để xác định kết quả mong đợi, có chỗ quan sát kết quả và có quyền dùng môi trường, dữ liệu, công cụ phù hợp. Ngay cả khi làm được, nhóm còn phải có người duy trì phép kiểm khi sản phẩm đổi.
+
+| Việc cần kiểm                          | Điều kiện đã biết                                                                                                                                 | Phần đáng cân nhắc                                                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Quy tắc số lượng B01                   | Chấp nhận số nguyên từ 1 đến 10. Nhóm cần kiểm các giá trị 0, 1, 10, 11 sau mỗi bản; có thể đặt lại giỏ thử và đọc kết quả chấp nhận hay từ chối. | Cân nhắc tự động chạy bốn giá trị đã biết nếu cách chuẩn bị và quan sát ổn định, có người duy trì.                         |
+| Hủy đơn theo B03                       | Đơn ở Pending payment (chờ thanh toán) phải sang Cancelled (đã hủy) khi hủy; nhóm chưa có đơn thử riêng ở đúng trạng thái.                        | Ưu tiên tìm dữ liệu phù hợp. Quy tắc rõ không thay được điều kiện để chạy ca.                                              |
+| Người mua có hiểu cách hiện phí không? | Chưa có tiêu chí đo cụ thể cho việc người mua hiểu phí lúc nào và vì sao.                                                                         | Dùng công cụ chuẩn bị giỏ hoặc ghi nhận thao tác; để người kiểm thử quan sát, hỏi và đổi hướng khi phát hiện điều bất ngờ. |
+
+Bốn giá trị ở B01 cho thấy **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi) có thể là phần việc phù hợp. Nhưng một quy tắc ổn định không làm giao diện ổn định theo. Nếu màn hình thay đổi liên tục, hãy tính công sửa cách đọc kết quả; chỉ tính đến một điểm quan sát khác khi biết nhóm có thể dùng điểm đó và nó vẫn đáp ứng mục tiêu kiểm tra.
+
+Ngược lại, việc chỉ làm một lần chưa chắc nên làm tay. Nếu cần so hàng nghìn bản ghi, công cụ có thể giúp đối chiếu trên diện rộng. Khi cần tạo nhiều lượt truy cập đồng thời để đo hiệu năng, một nhóm thao tác tay có thể không tạo được tải cần thiết. Dù dùng công cụ ở đâu, hãy giữ phần phán đoán của con người nếu kết quả không thể quy về một điều kiện đo rõ ràng.
+
+### Chọn một phương án cho đợt này
+
+Trước khi xác nhận, hãy nêu điều kiện quan trọng nhất khiến bạn chọn phương án đó và một thay đổi có thể khiến bạn chọn khác. Nếu đang đọc dạng tĩnh, hãy ghi lựa chọn rồi mới mở phần tự kiểm.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "choose-automation-scope",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Chọn phạm vi kiểm thử cho bản mới",
+      steps: [
+        {
+          id: "checkout-release",
+          context:
+            "Trong TEST của Project B, nhóm kiểm phí sau mỗi bản mới. Nhóm có thể chuẩn bị hai loại khách và giỏ 499.000 hoặc 500.000 đ; đã thống nhất quy tắc và đọc được ô phí. Công duy trì chưa rõ, chưa có đơn riêng để thử hủy và phần diễn đạt phí vẫn cần người xem xét.",
+          prompt:
+            "Bạn sẽ chọn phương án nào cho đợt này, với những điều kiện trên?",
+          options: [
+            {
+              id: "fee-and-human-review",
+              label:
+                "Tự động kiểm quy tắc phí; giữ phần đánh giá cách hiển thị cho người.",
+              feedback:
+                "Phương án này có lý nếu nhóm kiểm được cách chạy ổn định và có người duy trì. Phí theo quy tắc là điều lặp lại, có số mong đợi và có chỗ quan sát. Người kiểm thử vẫn cần xem người mua có hiểu cách hiện phí không. Hãy đo công duy trì trước khi mở rộng.",
+            },
+            {
+              id: "manual-first",
+              label:
+                "Kiểm phí thủ công đợt đầu, rồi quyết sau khi đo công duy trì.",
+              feedback:
+                "Đây cũng là lựa chọn có lý nếu nhóm đủ thời gian chạy tay cho bản này. Bạn có thể thu kết quả ngay trong đợt hiện tại, nhưng chưa giảm phần chạy lặp ở các bản sau. Hãy hẹn lúc xem lại khi đã biết công duy trì và số lần phải kiểm.",
+            },
+            {
+              id: "cancel-first",
+              label:
+                "Tự động kiểm hủy đơn trước vì sai sót ở đây có thể quan trọng.",
+              feedback:
+                "Hủy đơn có thể quan trọng, nhưng chưa có đơn riêng ở đúng trạng thái để bắt đầu. Hãy tìm cách chuẩn bị đơn thử đó trước; nếu chưa có, ghi rõ phạm vi chưa kiểm thay vì hứa rằng bộ tự động sẽ kiểm được.",
+            },
+            {
+              id: "amount-proves-clarity",
+              label:
+                "Kiểm số phí tự động và dùng kết quả để đánh giá người mua có hiểu phí.",
+              feedback:
+                "Một số tiền đúng không cho biết người mua hiểu số đó. Bạn có thể tự động kiểm số phí, nhưng hãy tách việc quan sát người mua đọc và giải thích phí thành một hoạt động khác.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+## So tổng công cho cùng một bộ kiểm
+
+Khi đã chọn được phần có thể giao cho công cụ, hãy so chi phí làm đi làm lại. Giả sử trong **một đợt phát hành**, mỗi lượt đều chạy hết **cùng một bộ kiểm phí**, không đổi phạm vi giữa hai cách. Để dễ tính, mọi số dưới đây đều là **phút công quy ước** có thể so với nhau. Đây là giả định, không phải số đo ở Project B.
+
+- **Thủ công:** 8 phút cho mỗi lượt.
+- **Tự động:** 60 phút thiết lập một lần, 12 phút bảo trì tính chung cho cả đợt và 2 phút cho mỗi lượt. 12 phút không cộng lại sau mỗi lượt và cũng không có nghĩa phải làm hết phần bảo trì trước khi chạy.
+
+Với `n` là số lượt hoàn chỉnh, tổng công thủ công là **8 × n**; tổng công tự động là **60 + 12 + 2 × n**. Nếu chọn đầu tư tự động hóa, cách này có 72 phút công cố định kể cả trước khi tính lượt chạy. Mỗi lượt thu hẹp chênh lệch 6 phút, vì 8 − 2 = 6. Cần 72 ÷ 6 = **12 lượt** để bù phần công cố định.
+
+| Số lượt            | Thủ công (phút công) | Tự động (phút công) |
+| ------------------ | -------------------: | ------------------: |
+| 0                  |                    0 |                  72 |
+| 10                 |                   80 |                  92 |
+| **12 (bằng công)** |               **96** |              **96** |
+| 20                 |                  160 |                 112 |
+
+Ví dụ, 20 lượt tốn 8 × 20 = 160 phút khi làm tay, so với 60 + 12 + 2 × 20 = 112 phút khi dùng cách tự động. Chênh lệch là **48 phút công** theo giả định. Dưới 12 lượt, làm tay tốn ít công hơn; đúng 12 lượt hai cách bằng nhau; từ lượt thứ 13, cách tự động mới tốn ít công hơn.
+
+### Thử tính trước khi xem cách làm
+
+Giữ nguyên bộ kiểm và các giả định. Nếu nhóm dự kiến **16 lượt**, mỗi cách tốn bao nhiêu công, cách nào ít hơn và ít hơn bao nhiêu? Nêu một giả định bạn sẽ xác minh trước khi dùng kết quả để chọn.
+
+<details>
+<summary>Xem cách tính với 16 lượt</summary>
+
+Thủ công: 8 × 16 = **128 phút công**. Tự động: 60 + 12 + 2 × 16 = **104 phút công**, ít hơn **24 phút công**. Chẳng hạn, hãy kiểm xem cả hai cách có thực sự chạy đủ cùng số tổ hợp phí, hay phương án chạy nhanh hơn đã bỏ bớt tình huống.
+
+</details>
+
+Nếu công bảo trì **của cả đợt** tăng từ 12 lên **24 phút**, còn mọi giả định khác giữ nguyên, cần bao nhiêu lượt để hai cách bằng công?
+
+<details>
+<summary>Xem cách tính khi công bảo trì tăng</summary>
+
+Phần cố định thành 60 + 24 = **84 phút công**. Mỗi lượt vẫn bù 8 − 2 = **6 phút công**. Hai cách bằng công khi chạy **14 lượt** vì 84 ÷ 6 = 14. Khi đó cả hai cách đều tốn 112 phút công.
+
+</details>
+
+Đừng lấy 12 lượt ở ví dụ làm ngưỡng chung. Công của tester khác thời gian máy chạy, và cả hai khác thời gian từ lúc bắt đầu đến lúc nhận phản hồi. Máy có thể chạy trong khi tester làm việc khác; một bộ hay báo kết quả bất thường có thể kéo thêm thời gian phân tích.
+
+Trước khi quyết định, hãy xem số lượt thực tế có khả thi không, việc nào chưa được tính như học công cụ hoặc xem lại kết quả, và nhóm sẽ phải hoãn việc gì nếu dùng công cho thiết lập, duy trì.
+
+## Mở kết quả và xem bước nào đã chạy
+
+Một dòng Fail không cho biết công cụ dừng trước hay sau khi đọc được kết quả. Một dòng Pass cũng không cho biết có bao nhiêu tình huống nằm ngoài bộ kiểm. Hãy bắt đầu từ bước cuối cùng có bằng chứng, rồi mới nêu điều có thể kết luận. Các ví dụ sau là những tình huống riêng trong TEST, không phải bốn phần của một báo cáo chạy thật.
+
+### Có sai lệch sau khi đọc được phí
+
+Hãy dùng lại dữ kiện giả lập của TC05: khách không là thành viên, tiền hàng 499.000 đ. Trang xem lại đơn hiển thị 0 đ nhưng theo quy tắc B02, khách không là thành viên chưa đạt ngưỡng 500.000 đ phải thấy 30.000 đ. **Nếu** đưa quan sát đó vào một lượt tự động giả định với **assertion** (điều kiện mà phép kiểm tra được đặt để đánh giá) chờ 30.000 đ, công cụ đã đến bước so sánh và sẽ báo Fail.
+
+Bạn có bằng chứng về một khoản phí hiển thị lệch quy tắc trong ca này. Trước khi quy nguyên nhân, hãy kiểm lại giỏ, ô đã đọc, yêu cầu đang áp dụng và bản chạy hoặc cấu hình. Sau đó thử tái hiện trong cùng điều kiện. Phí trên màn hình không cho biết số tiền thực thu.
+
+### Thiếu đơn nên chưa kiểm được hủy
+
+Ở tình huống giả lập TC09, nhóm cần một đơn riêng ở Pending payment để bấm hủy và đọc trạng thái mới, nhưng chưa có đơn thử đó. Nhóm ghi **Blocked** vì vướng khâu chuẩn bị. Bước hủy và phép so với Cancelled chưa diễn ra, nên không có kết quả Pass hay Fail cho hành vi hủy đơn. Nếu một công cụ báo phiên chạy thất bại ở bước chuẩn bị, điều đó vẫn không phải bằng chứng rằng sản phẩm hủy sai.
+
+Hãy ghi lý do không chạy, chuẩn bị đơn thử phù hợp rồi mới thực hiện ca. Công cụ khác có thể đặt tên trạng thái khác; điều bạn cần đọc là bước nào đã thực sự được thực hiện.
+
+### Ba lần chạy, hai kiểu kết quả
+
+Ví dụ mô phỏng: cả ba lần dùng môi trường TEST, cùng bản B, cùng phiên bản quy tắc và phép kiểm. Mỗi lần đều chuẩn bị lại giỏ thử của khách không là thành viên với đúng **500.000 đ** tiền hàng, đọc cùng ô phí ở trang xem lại đơn và thực hiện phép so. B02 cho 0 đ ở ngưỡng này; số đặt trong assertion cũng là 0 đ.
+
+| Lần chạy mô phỏng | Phí đọc được | Assertion |
+| ----------------- | -----------: | --------- |
+| A1                |          0 đ | Pass      |
+| A2                |     30.000 đ | Fail      |
+| A3                |          0 đ | Pass      |
+
+Kết quả thay đổi như vậy gợi ý **Flaky Test** (phép kiểm cho kết quả lúc Pass, lúc Fail dù các điều kiện có vẻ tương đương). Ba lần này cho thấy sự không nhất quán, nhưng chưa chứng minh vì sao nó xảy ra.
+
+Sau A3, bạn giữ lại bằng chứng nào và muốn kiểm thêm điều gì trước khi kết luận nguyên nhân?
+
+<details>
+<summary>Xem cách xử lý sau lần Pass cuối</summary>
+
+Giữ các lần A1, A2 và A3 cùng điều kiện, giá trị đã đọc và bước đã tới. Đối chiếu bản chạy, trạng thái giỏ, cách đọc phí và thời điểm đọc giữa các lần. Sau đó thử lại có kiểm soát, chẳng hạn xác nhận khi nào ô phí đã tải xong trước khi so.
+
+Cách viết phép kiểm, môi trường, dữ liệu, thời điểm đọc hoặc chính sản phẩm đều là khả năng cần xem xét. A3 Pass không xóa A2 Fail và không chứng minh đã sửa được vấn đề.
+
+</details>
+
+### Tất cả phép so đã chạy đều Pass
+
+Đây là báo cáo giả lập khác, không nối tiếp A1–A3. Bộ chỉ gồm hai ca và cả hai đã đến assertion. Mỗi ca đọc được 0 đ, khớp với số 0 đ đã đặt và cũng khớp quy tắc B02.
+
+**Đã kiểm**
+
+- Khách là thành viên, tiền hàng 499.000 đ.
+- Khách không là thành viên, tiền hàng đúng 500.000 đ.
+
+**Bộ này không chạy**
+
+- Khách là thành viên, tiền hàng đúng 500.000 đ.
+- Khách không là thành viên, tiền hàng 499.000 đ.
+
+Khi được hỏi “Vậy toàn bộ phần phí đã ổn chưa?”, bạn sẽ trả lời thế nào và bổ sung ca nào trước?
+
+<details>
+<summary>Xem cách mô tả phạm vi đã kiểm</summary>
+
+Hai giỏ đã chạy đều hiển thị đúng phí 0 đ. Chưa biết phí hiển thị ở hai tổ hợp không có trong bộ. Chẳng hạn, có thể ưu tiên giỏ của khách không là thành viên dưới ngưỡng để kiểm xem màn hình có hiện phí 30.000 đ khi giỏ không đủ điều kiện miễn phí hay không.
+
+Bộ này cũng không đánh giá người mua hiểu phí đến đâu, không kiểm tiền thực thu hay thay đổi trạng thái đơn. Hai kết quả Pass không đủ để quyết định phát hành.
+
+</details>
+
+<LearningBlock id="f06-03-takeaways" kind="takeaways" locale="vi" label="Điều nên nhớ">
+
+- Một việc đáng kiểm chưa chắc đã sẵn sàng để kiểm tự động. Chọn phần có giá trị, có thể lặp đáng tin và có người duy trì; giữ phần cần phán đoán cho người.
+- So tổng công cho cùng phạm vi và cùng đợt. Đừng lấy thời gian chạy máy hay một điểm bằng công giả định làm quyết định thay cho nhóm.
+- Với kết quả chạy, hãy nêu điều đã quan sát và điều còn thiếu. Không có phép so thì chưa có kết quả cho hành vi cần kiểm; một lần Pass sau Fail không xóa kết quả trước đó.
+
+</LearningBlock>
