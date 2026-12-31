@@ -10,7 +10,7 @@ version: 1
 
 ## Công cụ làm theo điều đã được giao
 
-Thứ tự của một phép kiểm tra tự động: **chuẩn bị dữ liệu → thực hiện thao tác → đọc kết quả → so sánh theo điều kiện đã đặt → ghi kết quả**. Công cụ có thể thực hiện các bước lặp lại hoặc giúp làm việc khác như tạo dữ liệu, ghi kết quả. Người kiểm thử vẫn chọn điều cần kiểm, xác định kỳ vọng rồi xem bằng chứng có đủ hay không.
+Trước hết **chuẩn bị dữ liệu**, rồi **thực hiện thao tác**, **đọc kết quả**, **so sánh theo điều kiện đã đặt** và **ghi kết quả**. Công cụ có thể thực hiện các bước lặp lại hoặc giúp làm việc khác như tạo dữ liệu, ghi kết quả. Người kiểm thử vẫn chọn điều cần kiểm, xác định kỳ vọng rồi xem bằng chứng có đủ hay không.
 
 **Assertion** (điều kiện mà phép kiểm tra được đặt để đánh giá) có thể hỏi hai số có bằng nhau không. Nếu công cụ chưa đọc được số, hãy ghi bước đã dừng; chưa có số để so không có nghĩa là đọc được số 0.
 

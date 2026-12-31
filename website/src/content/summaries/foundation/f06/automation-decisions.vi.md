@@ -14,7 +14,7 @@ version: 1
 - **Điều kiện:** Có thể tạo đúng dữ liệu và trạng thái ban đầu, tính được kết quả mong đợi, quan sát được kết quả thực tế, có quyền dùng công cụ và có người duy trì không?
 - **Phán đoán:** Có thể giao phần chuẩn bị, so sánh hoặc đo lường cho công cụ mà vẫn để người kiểm thử khám phá và đánh giá điều chưa có tiêu chí đo.
 
-Ở Project B giả lập, các số lượng 0, 1, 10, 11 giúp kiểm quy tắc chấp nhận số nguyên từ 1 đến 10. Nếu mỗi bản đều phải kiểm lại, nhóm đặt lại được giỏ thử và quan sát được kết quả chấp nhận hay từ chối, đây là phần đáng cân nhắc tự động. Ngược lại, chưa có đơn thử ở trạng thái Pending payment (chờ thanh toán) thì chưa thể quan sát thao tác hủy, dù quy tắc phải sang Cancelled (đã hủy) đã rõ. Công cụ có thể chuẩn bị giỏ để người kiểm thử tập trung đánh giá người mua có hiểu cách hiện phí hay không.
+Với số lượng nguyên trong Project B giả lập, quy tắc chấp nhận từ 1 đến 10. Cân nhắc tự động kiểm 0, 1, 10, 11 nếu phải lặp mỗi bản, đặt lại được giỏ và quan sát được kết quả chấp nhận hay từ chối. Thiếu đơn thử ở Pending payment (chờ thanh toán) thì chưa kiểm được hủy sang Cancelled (đã hủy). Công cụ có thể chuẩn bị giỏ để tester đánh giá người mua có hiểu cách hiện phí không.
 
 ## So tổng công của hai cách
 
