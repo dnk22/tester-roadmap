@@ -80,6 +80,9 @@ Outcome: prioritize tests by risk, produce a basic plan/report, document a repro
 Outcome: choose a suitable type of tool and explain when automation is helpful or inappropriate.
 
 ### F07 — Practical Testing Workflow & Tools (TesterLab extension)
+
+[Draft F07 Module Blueprint v0.1](foundation/f07-practical-testing-workflow-tools.md) — **DRAFT FOR PO / CLAUDE REVIEW — 2026-12-31 ICT**. Six proposed lessons, Project C registration workflow, evidence and artifact handoff, and an independent Project Lab candidate with conditional capability decision. Not approved final design, no admission or implementation authority.
+
 - Project workspace, requirement documentation, issue tracking, test case/suite/run management, spreadsheets/templates, evidence collection, defect communication, summary reporting and technical tools overview.
 - Representative tools for hands-on workflow: Jira (issue/story/bug), TestRail or equivalent (case/run/results), Excel/Google Sheets (cases/checklists/data/traceability/reports), Confluence or equivalent (read requirements/AC), screenshots/screen recording and basic logs. Basic DevTools Console/Network inspection for evidence and basic Postman request familiarization; not full Web/API testing.
 - Awareness only: database clients (DBeaver/pgAdmin), mobile diagnostics (ADB/Logcat), Git/GitHub, Playwright/Selenium/Cypress, JMeter/k6, ZAP/Burp, CI/CD; AI-assisted testing introductory awareness with verification and data privacy. Product names are representative, not mandatory subscriptions or final tool integrations. Use simulations/free alternatives where appropriate.
@@ -117,5 +120,6 @@ The current [learning design standards](../docs/content-production/learning-desi
 - [F04 — Test Analysis & Design Fundamentals](foundation/f04-test-analysis-design.md)
 - [F05 — Managing Test Activities](foundation/f05-managing-test-activities.md)
 - [F06 — Test Tools & Automation Fundamentals](foundation/f06-test-tools-automation-fundamentals.md)
+- [F07 — Practical Testing Workflow & Tools — draft](foundation/f07-practical-testing-workflow-tools.md)
 
-The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F03–F06 have approved detailed designs; F07 remains module-level scope pending separate detailed design approval. Actual module execution and publication state belongs to the task index, not historical design approvals.
+The [original roadmap and PO decision history](https://github.com/dnk22/tester-roadmap/blob/3be6a96cc3d2a3b91ce109d0474addf151e4233a/docs/curriculum/foundational-knowledge.md) preserve the exact historical approval, revision identities and delivery decisions. F03–F06 have approved detailed designs; F07 has a draft detailed design pending Claude/PO review and separate approval. Actual module execution and publication state belongs to the task index, not historical design approvals.
