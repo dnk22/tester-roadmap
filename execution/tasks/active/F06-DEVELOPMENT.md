@@ -73,3 +73,220 @@ Required under ER-01–06; populate actual scoped execution receipts and concise
 - R2 changed hypothesis (not repeat labels): remove auto-sized three-column table only in O1, preserve all three comparison candidates and exact condition/recommendation content using existing native structured three-item list with bold candidate labels and explicit condition/consideration subitems; no table CSS, scroll wrapper, shared component, engine, data, QP, PP or Summary change. Keep corrected O3 table and all O2 arithmetic. Actual AR03-B `f06_cp04_ar03_b` selects robust native list rather than speculative two-column auto-layout. Scoped CP03/04 independent educational equivalence and CP08/09 exact render retest mandatory; no assumption of PASS. R2 within QL05 R0–R3; stop on passing gate or escalate if exhausted. Requested Sol Ultra actual telemetry UNKNOWN. No new authority or scope expansion.
 - Scheduled intake 15:43 ICT checked verified latest dev unchanged `6d9034f343ba56b8e815b4a5f152b85338ecb0a6`, exact AGENTS/context-loading/CD operation and same canonical sole F06 IN_PROGRESS actual #151/children; continued existing parent, no duplicate claim or CD, no schedule changes.
 - R2 actual AR03-B final native list candidate `cf13b06b0c307561ca2897b0826dab6a3fe509fd04b14a9a83f4f65304a70e46` 18510B, no preliminary two-column changes used. Actual AST native 3 items×2 labeled subitems, two other tables remain; exact six original condition/consideration sentences preserved, everything outside O1 block byte-identical, metadata/ScenarioChoice/feedback/references and corrected header unchanged. MDX compiler/parser, Prettier and extended editorial zero findings. Actual separate `F06-CP03-04-03-MOBILE-R2-AR06-B` `f06_cp02_ar06_b` independent educational source rebind PASS exact output SHA/bytes: same six payloads, all other bytes, both Summary hashes unchanged; consistent item ordering and labels preserve meaningful comparison, separate quantitative/result tables and learner choice/feedback remain. No material learning representation loss, no new component. Actual rendered R2 CP08/09 closure remains required. No learner, Hosted or source merge claim.
+
+### Actual R2 independent CP08/09 acceptance and PO fixture scope — 2026-12-31 ICT
+
+- Exact R2 source `7d1615321279266c094ea31df9cbe2724399c9e5`, tree `54f4341de6047ee6eb983b05340aae7c3202d59a`, product `9421cab40484936509b26630fc89c2e11becb1bd66128c1bf1b3d0a97aeadb4d`, tested merge `a840d5393f8373304415fcca319108077285b237` base claim6d9034; [Website run52933924853](https://github.com/dnk22/tester-roadmap/actions/runs/52933924853), official [artifact18317011381](https://github.com/dnk22/tester-roadmap/actions/runs/52933924853/artifacts/18317011381), ZIP21,522,981B SHA `0a85dacfc6405175728f0feadec9ec7491042f22241eee3ba8ba244ef579c9ee`, manifest `0aec00efa49aa5db8ca8849b3a88e4d3931d26470d7d3bd955b0489e88f33a39`. Actual R1 DB4/4 SUCCESS; R1 Website cancelled by exact successor after artifact/candidate capture, not CI green. R2 independent AR07 verified product rebuild normal/DEV236/244 HTML 30819/32869 links, .03 actual body `f7fc549a03bb01748ccaa443a3acd3d5cc2352ac156c327f910cf5dfbd21b420`, .01/.02 body unchanged. Canonical normal release Draft isolation preserved.
+- Actual independent `F06-CP08-R2-AR06-A` `f06_cp08_ar06_a` CP08 PASS Overview and .01 99.10/100: five source blobs unchanged, 45/45 scoped refs, eight full pages byte-identical R1; 33/44 PNG identical, 11 localized focus/disabled tint/chevron changes visually checked, same no text/controls/layout change. All6 actual .01 contexts 3+3 options, zero density, 320 focus/action. Official PDF SHA `00ffaec27a031d95e1c2cf1b16407c21985564bd1f4e4a1bd689620821e09661` all3 A4 pages rendered pixels/structured text/links identical to already inspected R1, updated binary metadata. Overview 4 contexts actual three HTTP200 links each, both responses unchanged. Fresh-context diagnostic NOT_SELECTED/never learner PASS.
+- Actual independent `F06-CP08-R2-AR06-B` `f06_cp08_ar06_b` .02 PASS99.05, both exact prior .02 density dispositions preserved; .03 PASS99.20/100, both O1/O3 material readability findings closed on actual1440 light/390 dark VI/EN fallback full captures. Three bold case groups and legible nested condition→consideration pairs, exact six prior payloads; O3 title and numeric results visible, O2 unaffected. New .03 located diagnostics VI `d4aed57cb4ecd1613e0f3e1b725356e183c2004edd114fe361d8badff28c9f9d`, EN `60c5fb472a69b7fb11b0ab51663ee7875fdd5ae8b34855ee4ab7b417fe4a5fb9`, source L51 section `chọn-phần-đáng-tự-động-hóa`, 270 units including list, independently retained per actual locale render: two framing questions and three clearly separated labelled condition/decision groups with hierarchy, then contrasting cases and closed decision action. Readable whole-word mobile; restoring table reopens verified obstruction, trimming removes reasoning/preconditions. Not blanket count waiver. Official PDFs .02 `213aa477e1fb225431ae7e0bfcaa6c3a03fdb5335e745e9c5f279b0df4a11f14` and .03 `f855387deeb13c51d3fe1c9c0f7fe5590bfe9bd4a9b98a7353ae64ec3e99d54a`, 4 actual pages pixel-identical R0/R1, all sources and corrected images/text intact.
+- Actual independent `F06-CP09-R2-AR07` `f06_cp09_ar07` exact actual visual .03 correction CLOSED on all four full 1440 light/390 dark captures, O1 headings/nested labels readable whole-word, no new scroll control; O2 96=96, 80/92,160/112 and O3 0/30000/0 Pass/Fail/Pass intact, all existing required native 320 reflow/focus/choice and other browser contexts pass. Supplemental per-block 320 table/list geometry NOT_RUN (no separate mandatory per-block gate; retired failed O1 table no longer present); no native-device/screen-reader/lesson-print or Hosted claim. Exact .02 VI 320 focus PNG blank single-color `1b8e064c…` is unusable visual witness; intermittent R0/R1 capture anomaly history, not claimed as valid. Same exact unchanged .02 R1 VI focus actual visible SHA `ba9b1004a83a5d0d01fc899984aa567ccee707e77fc7b6a12e6d901f4cfa65eb`, R2 EN actual visible disclosure focus SHA `ddcfc560a2e15e2b68fcda468a11b485d65068fa22023c7ba3a71d897dc2d967`; both exact current shells actual AX/geometry 19 tabs, 2px solid #fb923c, Enter/Space retained, sibling isolation, ShiftTab restored and feedback closed/open/closed. Current 1440/390 actual full/reveal valid. AR07 independent judgment representative visual + actual runtime + byte-exact prior same-locale proof meets scoped CP09, blank optional supplemental PNG retained as limitation, not a product failure/waiver. All seven actual current PDF A4 pages independently visually compared and rendered pixel/text/URL annotation equality. CP08/09 product review receipts below bind actual R2 source/product/render/PDF, not independent final module review or CI PASS from human verdict. Required native candidate machine receipt successor will verify.
+- Explicit PO 15:47:51 ICT `Sentinel_2f9f983535dc81918f6cf0ce3cf475e6` (answer to scoped fixture/capture option): approve only extension of existing F06-specific Quiz/Practice allowlist/fixture capture in #151, preserving Draft isolation, engine, CI jobs and gates. Actual F06-MP-FIXTURE-AR05 `f06_cp07_ar05_a` assigned isolated disjoint groundwork only; inspected exact R2 existing profile and candidate contracts. F06 Quiz fixture needs scoped profile and existing source regression, strict inventory pinned to actual reviewed QP (no guessed counts, dynamic weakening or active profile before bank). Existing F05 negative changing to genuine unknown F07, preserve all F05 and earlier behavior, answer-hidden presentation/security. F05 standalone registration-report specialized; F06 standalone profile only if actual independent PP selection supported. No QP/PP source creation or speculative synthetic question bank during CP. PO approval no broader CI/job, engine/schema, publication, or Hosted data authority.
+
+```lesson-quality
+{
+  "candidate": "7d1615321279266c094ea31df9cbe2724399c9e5",
+  "product": "9421cab40484936509b26630fc89c2e11becb1bd66128c1bf1b3d0a97aeadb4d",
+  "unit": "foundation-f06-automation-decisions:vi",
+  "mode": "lesson",
+  "source": "cf13b06b0c307561ca2897b0826dab6a3fe509fd04b14a9a83f4f65304a70e46",
+  "summary": "16b6d81018929b0c1001f7ccb31851a11c416eda9fed5e0dfaaa801d07b97ba5",
+  "rendered": {
+    "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/": "f7fc549a03bb01748ccaa443a3acd3d5cc2352ac156c327f910cf5dfbd21b420",
+    "/en/learn/foundation/test-tools-automation-fundamentals/automation-decisions/": "f7fc549a03bb01748ccaa443a3acd3d5cc2352ac156c327f910cf5dfbd21b420"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52933924853/artifacts/18317011381",
+  "producers": [
+    "f06_cp03_ar02_b",
+    "f06_cp04_ar03_b",
+    "f06_cp05_ar04_b",
+    "f06_cp07_ar05_b"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F06-CP03-04-03-MOBILE-R2-AR06-B",
+      "result": "PASS",
+      "observation": "Scoped independent representation-by-intent rebind: exact six condition/consideration payloads retained in three consistent labeled native groups; arithmetic and outcome tables and independent decision action retained, no material comparison loss."
+    },
+    "CP-04": {
+      "reviewer": "F06-CP03-04-03-MOBILE-R2-AR06-B",
+      "result": "PASS",
+      "observation": "Exact R2 source hash independent rebind, outside replaced O1 block byte-identical including repaired O3, both Summary hashes stable; all six former cells exact."
+    },
+    "CP-05": {
+      "reviewer": "F06-CP05-06-R0-AR06-B",
+      "result": "PASS",
+      "observation": "Native effort/equality table, no redundant SVG, .03 learning fit99.5; R2 scoped native list rebind preserves comparative intent. Existing decision and quantitative evidence retained."
+    },
+    "CP-06": {
+      "reviewer": "F06-CP05-06-R0-AR07-B",
+      "result": "PASS",
+      "observation": "Actual native presentation and ScenarioChoice 1x4 schema/feedback feasibility, no new shared component; R2 native list no new behavior."
+    },
+    "CP-08": {
+      "reviewer": "F06-CP08-R2-AR06-B",
+      "result": "PASS",
+      "observation": "99.20/100; all actual 1440/390 VI/EN captures show legible native 3 groups, closed O1/O3 findings, actual two PDFs pages preserved and exact density rationale."
+    },
+    "CP-09": {
+      "reviewer": "F06-CP09-R2-AR07",
+      "result": "PASS",
+      "observation": "Actual four full .03 native render contexts close O1/O3 mobile table defects. Arithmetic and A1–A3 values legible; 320 native reflow/focus/action and 4 option outcomes each context; all PDF pages visually checked. Supplemental 320 per-block geometry not directly observed."
+    }
+  },
+  "density": {
+    "d4aed57cb4ecd1613e0f3e1b725356e183c2004edd114fe361d8badff28c9f9d": {
+      "reviewer": "F06-CP08-R2-AR06-B",
+      "result": "PASS",
+      "observation": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/: actual 1440 light and 390 dark 270-unit L51 section Chọn phần đáng tự động hóa; two framing questions, three bold case groups each with two indented labelled condition/consideration subitems, then distinct explanatory text/decision activity. Readable whole-word mobile.",
+      "rationale": "Native list removes observed auto-column shrink without losing six exact payloads; grouping preserves condition-to-decision reasoning. Restoring table reopens defect; truncating removes required preconditions. Actual scoped CP08 and CP09 independently retain this located diagnostic."
+    },
+    "60c5fb472a69b7fb11b0ab51663ee7875fdd5ae8b34855ee4ab7b417fe4a5fb9": {
+      "reviewer": "F06-CP08-R2-AR06-B",
+      "result": "PASS",
+      "observation": "/en/learn/foundation/test-tools-automation-fundamentals/automation-decisions/: actual 1440 light and 390 dark 270-unit L51 section Chọn phần đáng tự động hóa; two framing questions, three bold case groups each with two indented labelled condition/consideration subitems, then distinct explanatory text/decision activity. Readable whole-word mobile.",
+      "rationale": "Native list removes observed auto-column shrink without losing six exact payloads; grouping preserves condition-to-decision reasoning. Restoring table reopens defect; truncating removes required preconditions. Actual scoped CP08 and CP09 independently retain this located diagnostic."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "observation": "Actual official browser-downloaded PDF inspected all affected A4 pages by independent CP08 and CP09; R2 pixels, extracted text and link annotations identical to inspected R0/R1; correct Summary/version/fallback resource.",
+    "sha256": "f855387deeb13c51d3fe1c9c0f7fe5590bfe9bd4a9b98a7353ae64ec3e99d54a"
+  }
+}
+```
+
+```lesson-quality
+{
+  "candidate": "7d1615321279266c094ea31df9cbe2724399c9e5",
+  "product": "9421cab40484936509b26630fc89c2e11becb1bd66128c1bf1b3d0a97aeadb4d",
+  "unit": "foundation-f06-test-automation-fundamentals:vi",
+  "mode": "lesson",
+  "source": "2a59893f8944f9946da5fc14961452e41d857d0f018893a4a243a67fb7726ce3",
+  "summary": "c9ba3f050ddbca7fad6e02d57e24cd7689455e8af2590498224d9fcd8ad833d1",
+  "rendered": {
+    "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/": "f4c24daeea081ab2087e0531bce26dca2399c5267cdec062be334d7e816cf5f0",
+    "/en/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/": "f4c24daeea081ab2087e0531bce26dca2399c5267cdec062be334d7e816cf5f0"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52933924853/artifacts/18317011381",
+  "producers": [
+    "f06_cp03_ar02_b",
+    "f06_cp04_ar03_b",
+    "f06_cp05_ar04_b",
+    "f06_cp07_ar05_b"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F06-CP03-R0-AR06-B",
+      "result": "PASS",
+      "observation": "99.55 independent: four paired fixed-case BOTH verdicts, 3 Gray one-variable transitions, actual 500k worked visual; finite prediction equivalence, not a simulator."
+    },
+    "CP-04": {
+      "reviewer": "F06-CP04-R1-AR06-B",
+      "result": "PASS",
+      "observation": "100 independent corrected takeaway; 4/4 cases and 16 feedback paths unchanged, exact later Summary R1 ordinary words independently rebound, no loss."
+    },
+    "CP-05": {
+      "reviewer": "F06-CP05-06-R0-AR06-B",
+      "result": "PASS",
+      "observation": "100 learning fit; exact dual comparator wide/compact visual, independent B02 requirement, only assertion feeds report, no solved matrix."
+    },
+    "CP-06": {
+      "reviewer": "F06-CP05-06-R0-AR07-B",
+      "result": "PASS",
+      "observation": "Exact SVG source/font/arrow/palette checks, valid 4x4 schema, 16/16 feedback, local Figure/fallback; shared component reuse."
+    },
+    "CP-08": {
+      "reviewer": "F06-CP08-R2-AR06-B",
+      "result": "PASS",
+      "observation": "99.05/100; actual four full locale/viewport images and response branches, two-page PDF visually retained; exact 255-unit density dispositions with rationale."
+    },
+    "CP-09": {
+      "reviewer": "F06-CP09-R2-AR07",
+      "result": "PASS",
+      "observation": "Actual 1440/390 full, 320 runtime reflow/AX/keyboard, 16 option responses, noJS/retry/reset/reload, two PDF pages; .02 current VI focus crop blank supplemental NOT_RUN; actual same-source R1 VI and R2 EN focus plus current runtime verified independently."
+    }
+  },
+  "density": {
+    "05915ada1ab38d23c3fac1125c72e9681a2c66e6e55973841f5b2257ae162246": {
+      "reviewer": "F06-CP08-R2-AR06-B",
+      "result": "PASS",
+      "observation": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/: actual 1440 light and 390 dark 255-unit section Tự động hóa giúp gì khi nhóm phải kiểm đi kiểm lại; five separate readable paragraphs on repeatability, conditional early feedback, coverage combinations, report measures and tester judgment, followed by separate risk table and closed exercise.",
+      "rationale": "Deduplicating into another column list blurs conditional mechanisms with distinct risk comparison; truncating solely for count loses qualifications. Actual VI/EN fallback reading order and varied representations verified independently."
+    },
+    "f4c7dc922874ee222f815321869cb36a4e359049bc25fa1bcec09cdff7e4d0c0": {
+      "reviewer": "F06-CP08-R2-AR06-B",
+      "result": "PASS",
+      "observation": "/en/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/: actual 1440 light and 390 dark 255-unit section Tự động hóa giúp gì khi nhóm phải kiểm đi kiểm lại; five separate readable paragraphs on repeatability, conditional early feedback, coverage combinations, report measures and tester judgment, followed by separate risk table and closed exercise.",
+      "rationale": "Deduplicating into another column list blurs conditional mechanisms with distinct risk comparison; truncating solely for count loses qualifications. Actual VI/EN fallback reading order and varied representations verified independently."
+    }
+  },
+  "pdf": {
+    "result": "PASS",
+    "pages": 2,
+    "observation": "Actual official browser-downloaded PDF inspected all affected A4 pages by independent CP08 and CP09; R2 pixels, extracted text and link annotations identical to inspected R0/R1; correct Summary/version/fallback resource.",
+    "sha256": "213aa477e1fb225431ae7e0bfcaa6c3a03fdb5335e745e9c5f279b0df4a11f14"
+  }
+}
+```
+
+```lesson-quality
+{
+  "candidate": "7d1615321279266c094ea31df9cbe2724399c9e5",
+  "product": "9421cab40484936509b26630fc89c2e11becb1bd66128c1bf1b3d0a97aeadb4d",
+  "unit": "foundation-f06-test-tools:vi",
+  "mode": "lesson",
+  "source": "0d71919f5c67859986a82a5e0205812befd234d71de4e8e034335e4a72666f77",
+  "summary": "ba8f10b436c31eb6db5154927c4d8d778d4e5caa61d6bc46b71bcd7cee9db72e",
+  "rendered": {
+    "/learn/foundation/test-tools-automation-fundamentals/test-tools/": "8636f805fc3b1fe9d7c9d03907b9036df814396e97ef8d93a8c794e992b6107c",
+    "/en/learn/foundation/test-tools-automation-fundamentals/test-tools/": "8636f805fc3b1fe9d7c9d03907b9036df814396e97ef8d93a8c794e992b6107c"
+  },
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/52933924853/artifacts/18317011381",
+  "producers": [
+    "f06_cp03_ar02_a",
+    "f06_cp04_ar03_a",
+    "f06_cp05_ar04_a",
+    "f06_cp07_ar05_a"
+  ],
+  "reviews": {
+    "CP-03": {
+      "reviewer": "F06-CP03-R0-AR06-A",
+      "result": "PASS",
+      "observation": "Independent storyboard 98.90: six KUs, nine tool categories, synthetic TC05 separate from run A, report/access transfer and 2-step ScenarioChoice."
+    },
+    "CP-04": {
+      "reviewer": "F06-CP04-R1-AR06-A",
+      "result": "PASS",
+      "observation": "Exact revised source and Summary independently 99.0: only two reviewed text lines corrected, categories, CI evidence and image/container distinction preserved."
+    },
+    "CP-05": {
+      "reviewer": "F06-CP05-06-R0-AR06-A",
+      "result": "PASS",
+      "observation": "Independent CP05 learning fit99.5: wide/compact vector actual render, two case outcomes distinct from three of four branch directions, complete alt/caption."
+    },
+    "CP-06": {
+      "reviewer": "F06-CP05-06-R0-AR07-A",
+      "result": "PASS",
+      "observation": "Actual schema/source/asset technical feasibility: 2x3 choices, native Figure/no-JS, measured label separation and palette contrast; no new component."
+    },
+    "CP-08": {
+      "reviewer": "F06-CP08-R2-AR06-A",
+      "result": "PASS",
+      "observation": "99.10/100 exact R2; all45 scoped refs, eight full captures byte-identical to R1; all changed state images inspected, correct/incorrect feedback, three A4 PDF pages actually viewed."
+    },
+    "CP-09": {
+      "reviewer": "F06-CP09-R2-AR07",
+      "result": "PASS",
+      "observation": "Actual VI/EN fallback 1440 light/390 dark full and 320 focus/action/reflow; all6 option responses each context, keyboard, noJS, reset/reload, PDF3 pages visually exact; no material defect."
+    }
+  },
+  "density": {},
+  "pdf": {
+    "result": "PASS",
+    "pages": 3,
+    "observation": "Actual official browser-downloaded PDF inspected all affected A4 pages by independent CP08 and CP09; R2 pixels, extracted text and link annotations identical to inspected R0/R1; correct Summary/version/fallback resource.",
+    "sha256": "00ffaec27a031d95e1c2cf1b16407c21985564bd1f4e4a1bd689620821e09661"
+  }
+}
+```
