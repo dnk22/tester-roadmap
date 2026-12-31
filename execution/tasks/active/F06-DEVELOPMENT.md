@@ -545,3 +545,151 @@ Historical CP R2 receipts above preserved as ordinary JSON at original exact rec
 }
 ```
 - Actual independent `F06-QP05-FINAL-AR07` f06_qp05_ar07 **PASS applicable Draft source technical validation** after exact integrated Database CI52941895686 4/4 SUCCESS. Website exact 5/7 SUCCESS, generic fixture actual `CP-QG fixture BROWSER_AND_MACHINE_PIPELINE_PASS` (artifact18320084552); candidate and aggregate failed solely `LESSON_QUALITY_CANDIDATE_RESULT` missing current bound independent receipts. All native applicable product lanes green, no CI suppression. Actual real disposable Auth/PostgREST/PG exercised fixed assignments, Guest/Account reload without pre-submit keys, stale-plan/no-op publication and all-draft empty-release, but `smoke-question-bank-import.mjs` explicitly pins historical F01 `3414a283…`: actual import rehearsal 457 authored/0 Draft excluded, 451→457 persisted, NOT current818/34/784. Exact F06 isolated local `questions:import --target local --dry-run` NOT_RUN (no disposable local target); actual source Draft proof current818 valid, 34 Draft isolated from unchanged release, source eligibility/schema/identity, no old bank changes, current normal output no Draft and isolated module fixture actual behavior. Direct individual Lesson Quiz browser journeys, F06 real Hosted/Account/physical/screen reader NOT_RUN; source task not publication, no new mandatory test lane, no false import claim. AR07 final technical verdict scoped Draft and CP09 PASS; exact metadata successor full Website/Database CI still required before final handoff. QP06 nonauthor and integrated module QA/MP and AR08 final product+ER audit pending.
+
+
+### F06 integrated module review evidence — frozen candidate basis, 2026-12-31 ICT
+
+- Independent QP06 f06_qp06_ar08 PASS on bf317ef37915724fe8498c53fbf409f463850b87: exact 34/34 answers/coverage and seven changed + 27 byte-identical retests, old 784-bank duplicate scan, four configs, explicit fixture limitations. Nonblocking copy suggestion .02 q10 “Cặp kết luận nào đúng?”; no new source correction required.
+- Independent CAP-MODULE-QA AR06 f06_module_qa_ar06 PASS educational and MP01: actual complete latest Overview/lesson/Summary/quiz/inline evidence, 34/34 locks; 12/12 overview links 200; 16 full-page and 12 Quiz images exactly match prior. Actual 56 differing inline image regions are only chevrons or disabled button tint/outline. All four latest 320 focus captures valid. Nonblocking label polish in .02 selected pair vs actual result; explicit verdict and reasons correct.
+- Independent CAP-MODULE-QA AR07 f06_module_qa_ar07 PASS technical + MP01: exact head bf317ef3, tested merge 948c1af50efb9e95714096aa0814c808840d947b, base 6d9034f343ba56b8e815b4a5f152b85338ecb0a6, product d87f8ce2ca976ddffa4cc12786399747e9d7b8e549569a709e8549521d71d404 independently recomputed. All eleven exact jobs checked out that merge: [Website CI 7/7](https://github.com/dnk22/tester-roadmap/actions/runs/52943449527), [Database CI 4/4](https://github.com/dnk22/tester-roadmap/actions/runs/52943449541).
+- MP02 owner handoff: [official Preview Pack artifact 18321655096](https://github.com/dnk22/tester-roadmap/actions/runs/52943449527/artifacts/18321655096), attempt 1, expiry 2027-03-31T09:55:03Z; verified authenticated GitHub availability, repo owner authorized, actual PO opening not observed. ZIP 23,135,899 B, SHA256 e7896be5de59d7f96d4465202ff19b420662a977a880f9844cc7eff0e2cdc0a1; 182 unique CRC-clean entries / 181 hashrefs; manifest 3077df20d128b7f27343e1e0057f48bfe2ba0e32b7a39070f91a66517eaf1ab8. Native three units MACHINE_PASS; 156 response observations, 42 no-JS captures, 20 native disclosure reveals; latest .02 EN320 visible orange focus (prior image blank, invalid). Current PDF SHA256 .01 1b4ab7956d39fad4cfb60c223598bd735ae6a330fe1112031cef919132fba4ae, .02 a0378b6da31dbae16922c828442ed0c5562f974f998b4b2e5068e76c03253d36, .03 d2c59e580241babd7ec070f5c69013406ccf73020c0ae3060c6b159ba72700cd; all seven A4 pages actual pixel/text/link equivalent to reviewed predecessor, only binary generation metadata differs. Keep exact historical density dispositions.
+- Four actual isolated Module Quiz fixture journeys VI/EN shell and desktop/mobile, each ten distinct questions across all lessons, fixed sample 8/1/1, 9/10 with deliberately incorrect first choice, one grade call, no pre-submit answer/feedback, locked review. Not a difficulty-representative sample or actual learner evidence. Full validation 818 authored, 454/454; 784 prior published and 91 prior configs unchanged; 34 Draft v1 (11/12/11), four configs 5/5/5/10, canonical release digest a10ac6ee7eceb5bdab5be2b249436a93ab0ba9101de5a3f251dc71438782b198 unchanged.
+- Integrated educational/technical QA have no material finding. Standalone/external Practice N/A by independent PP01/02; actual .03 inline finite activities/no persisted attempt, no new component or engine. No separate individual Lesson Quiz browser journeys, exact F06 disposable import, F06 real Account/Hosted, physical device/screen reader: NOT_RUN. Database import rehearsal is historical F01, not F06. Fresh-context learner NOT_SELECTED under actual CP diagnostic policy; answer-hidden QP 34+7 procedural locks observed, strict runtime isolation UNKNOWN.
+
+### Module Execution Report — consolidated ER-01–04, frozen for final AR-08
+
+- Parent F06-DEVELOPMENT, approved v1.0 a40f0ea2…; evidence basis exact [candidate bf317ef3](https://github.com/dnk22/tester-roadmap/commit/bf317ef37915724fe8498c53fbf409f463850b87), reviewed exact product d87f8ce2…; initial exclusive claim 6d9034f3…, user-approved narrow existing fixture/capture (2026-12-31 15:47 ICT). No admission/scope/engine/gate change since approved scope. No production or Hosted mutation. No F07 claim.
+- ER01/02: preceding chronological actual dispatches, returned packets, role boundaries, permissions, exact stage input/output, rework and handoffs are preserved above and at their immutable commits; registry below is a compact machine-normalized index, not a claim of extra worker launches. IDs denote actual local subassignments (reused instances explicitly recorded); auxiliary blind solvers/leak auditors separate and not reclassified as AR roles. Requested Sol Ultra, actual model/effort, usage/worker timing UNKNOWN where not observable. Mít exclusively coordinated, materialized actual child outputs mechanically, maintained expected-head Git and obtained real CI/artifacts. No solo substantive review.
+- CP: CP02 research fact corrections independently retested; CP03 overview design revision; .03 R1 mobile table and Summary corrections R2 verified on official current evidence. .01 exact container precision clarification independently checked on new product; CP08 99.10/99.05/99.20 + Overview PASS, CP09 technical PASS, all three bound native receipts. Previous blank focus capture NOT_VALID, latest actual visual valid; no fake continuity. Evidence per block/mobile limitations recorded above.
+- QP: QP01/02 risk gates and separate high-risk review precede QP03. R0 34 separate procedural answer locks, seven real material findings fixed by AR03; seven changed items independently re-locked and AR06 retest PASS 99.20/99.00/99.65; QP05 technical, QP06 nonauthor PASS. Answer-hidden procedural isolation only, not strict sandbox or empirical learner grade. Only existing F06 fixture capture after explicit PO approval; previous CI missing native receipt corrected and full exact green.
+- PP: PP01/02 actual independent decisions PASS 99.15/99.60; inline CP evidence used by conditional route, no standalone/external/Workshop. PP03–08 standalone route N/A.
+- ER03: Independent role assignments and non-author relation per each row and chronological evidence; final AR08 is separate from all F06 research/design/production and distinct from QP06 reviewer. Local temporary workspace loss earlier was resolved via reconstructing exact pinned source and actual product/CI artifacts (not recreating unseen assignments); no unsupported PASS. No unresolved material issue reported by integrated AR06/AR07; advisory and NOT_RUN scopes explicitly disclosed.
+- Native read-only execution receipt: node scripts/docs/execution-receipt.mjs --task F06-DEVELOPMENT --ref bf317ef37915724fe8498c53fbf409f463850b87 --ci-json <actual snapshot> --evidence-json <actual assignment/gate index> returned STRUCTURE_COMPLETE_NOT_VERIFIED, zero structural issues, 87 actual completed role assignment records, 34 scoped gate dispositions. Candidate tree f0aa7fe4ad76825a4ad5cd4e73b7f66d5279fcad; original record blob 1b20d59036d53281614981ed5c8cfbebe83c5df9, verified receipt SHA256 2a34a0eddbd8e21d7c0f43d1cdabcd6ec0d779e770d8ce3086f0b390052f0368. CI normalization uses exact-head run API, job relation and actual checkout logs; missing per-job timestamps/telemetry UNKNOWN. This does not replace independent review. The gate/assignment compact index follows; detailed pins/actual outputs remain in preceding log and official artifacts.
+- Final AR08 actual dispatch f06_module_final_ar08 (separate independent instance, requested GPT-6.2 Sol Ultra, actual runtime UNKNOWN): read-only exact frozen candidate/report, verify final product including CP/QP/PP/QA/MP and separately audit ER01–04 scope, evidence, independence and deviations; no source/metadata/Hosted writes. Assigned before frozen report; no verdict yet. ER05 product and ER audit, ER06 handoff, exact successor CI and PO merge remain pending.
+
+#### Compact machine receipt index
+
+- CP01-AR01 (AR-01, COMPLETED): all F06 readiness; approved brief, registry and capability readiness; f06_cp01_ar01 actual return readiness PASS; no source writes.
+- CP02-A-R0-AR01 (AR-01, COMPLETED): .01 research; primary tool, CI and container knowledge; f06_cp01_ar01 R0 packet fd633f4d; RETRY findings.
+- CP02-A-R0-AR06 (AR-06, COMPLETED): .01 research review; independent facts and mechanisms; f06_cp02_ar06_a RETRY93.65.
+- CP02-A-R1-AR01 (AR-01, COMPLETED): .01 research correction; CI execution and image/container distinction; exact R1 4a7a21ed.
+- CP02-A-R1-AR06 (AR-06, COMPLETED): .01 research retest; recheck exact R1 correction; actual independent 99.8 PASS, normalized b09c1299.
+- CP02-B-AR01 (AR-01, COMPLETED): .02/.03 research; assertion/decision mechanics and sources; f06_cp02_ar01_b exact310d488f.
+- CP02-B-AR06 (AR-06, COMPLETED): .02/.03 research review; independent exact research facts; f06_cp02_ar06_b 99/99 PASS.
+- CP03-A-AR02 (AR-02, COMPLETED): .01 instructional design; KU/outcomes and evidence storyboard; f06_cp03_ar02_a exact734b2898.
+- CP03-A-AR06 (AR-06, COMPLETED): .01 design review; observed design and independent coverage; F06-CP03-R0-AR06-A actual98.90 PASS.
+- CP03-B-AR02 (AR-02, COMPLETED): .02/.03 instructional design; 4 paired finite predictions and effort; f06_cp03_ar02_b exact42c07403.
+- CP03-B-AR06 (AR-06, COMPLETED): .02/.03 design review; independent equivalence, correct models; actual99.55/99.80 PASS.
+- CP03-OV-R0-AR02 (AR-02, COMPLETED): Overview design; native navigation and purpose; f06_cp03_ar02_a R0 ab5527ee.
+- CP03-OV-R0-AR06 (AR-06, COMPLETED): Overview review; actor ambiguity; actual RETRY96.9.
+- CP03-OV-R1-AR02 (AR-02, COMPLETED): Overview correction; actor distinction only; exact c17f26e3.
+- CP03-OV-R1-AR06 (AR-06, COMPLETED): Overview recheck; one-line rebind; actual PASS100.
+- CP04-OV-AR03 (AR-03, COMPLETED): Overview content; draft native index; f06_cp04_ar03_ov source b9023a37.
+- CP04-OV-AR06 (AR-06, COMPLETED): Overview educational review; independent source evaluation; F06-CP04-R0-AR06-OV PASS.
+- CP04-A-R0-AR03 (AR-03, COMPLETED): .01 MDX/Summary; teach exact reviewed KUs; f06_cp04_ar03_a R0 source5f69140.
+- CP04-A-R0-AR06 (AR-06, COMPLETED): .01 content review; rubric evaluation; f06_cp04_ar06_a PASS98.2 with advisory.
+- CP04-A-R1-AR03 (AR-03, COMPLETED): .01 two editorial corrections; correct only two lines; actual b5458847/ac8a8fc.
+- CP04-A-R1-AR06 (AR-06, COMPLETED): .01 source rebind; independent exact two lines; actual PASS99.0.
+- CP04-B-R0-AR03 (AR-03, COMPLETED): .02/.03 MDX+Summary; reviewed knowledge and action payload; f06_cp04_ar03_b actual R0 four files.
+- CP04-B-R0-AR06 (AR-06, COMPLETED): .02/.03 source review; exact learning criteria; actual .02 RETRY98.60, .03 PASS98.85.
+- CP04-B-R1-AR03 (AR-03, COMPLETED): .02 single phrase; separate wrong data/action and numeric observation; actual4bee2be9.
+- CP04-B-R1-AR06 (AR-06, COMPLETED): .02 retest; exact single line, all4/16 intact; actual PASS100.
+- CP05-A-AR04 (AR-04, COMPLETED): .01 wide/compact SVG; actual approved visual assets; f06_cp05_ar04_a actual4d9435…/bea939….
+- CP05-A-AR06 (AR-06, COMPLETED): .01 visual education; actual learning fit; actual R0 PASS99.5.
+- CP06-A-AR07 (AR-07, COMPLETED): .01 feasibility; native Figure/ScenarioChoice; f06_cp06_ar07_a actual technical PASS.
+- CP05-B-AR04 (AR-04, COMPLETED): .02 visual and .03 native representation; exact approved assets; f06_cp05_ar04_b actual302966…/b3a9b53….
+- CP05-B-AR06 (AR-06, COMPLETED): .02/.03 fit; native dual comparator and effort table; actual .02 PASS100/.03 PASS99.5.
+- CP06-B-AR07 (AR-07, COMPLETED): .02/.03 feasibility; existing native component contracts; f06_cp06_ar07_b PASS.
+- CP07-A-AR05 (AR-05, COMPLETED): Overview/.01 implementation; exact source/asset and format-only integration; f06_cp07_ar05_a actual fcf87c67.
+- CP07-B-AR05 (AR-05, COMPLETED): .02/.03 implementation; existing Figure/choice source; f06_cp07_ar05_b actual7bf8f724.
+- CP04-B-PDF-R1-AR03 (AR-03, COMPLETED): .02/.03 Summary repair; glyph and page tail; f06_cp04_ar03_b exact corrections.
+- CP04-B-PDF-R2-AR03 (AR-03, COMPLETED): .03 integer-only Summary clause; repair exact compact paragraph; actual16b6d810.
+- CP04-B-PDF-R2-AR06 (AR-06, COMPLETED): .02/.03 source rebind; check exact repair before actual PDFs; f06_cp02_ar06_b PASS source only.
+- CP07-COMBINED-AR05 (AR-05, COMPLETED): all lessons; exact combined native checks and draft segregation; f06_cp07_ar05_a actual452 tests/784 valid/80 PDFs at f114a1e7.
+- CP08-A-R0-AR06 (AR-06, COMPLETED): Overview/.01; actual official learner render/PDF; f06_cp08_ar06_a PASS99.10.
+- CP08-B-R0-AR06 (AR-06, COMPLETED): .02/.03; actual independent render/PDF; f06_cp08_ar06_b .02 PASS99.05, .03 RETRY96.90.
+- CP09-R0-AR07 (AR-07, COMPLETED): all lessons actual native artifact; technical and visual independent; f06_cp09_ar07 actual .03 mobile finding.
+- CP04-03-MOBILE-R1-AR03 (AR-03, COMPLETED): .03 2 labels; localized source author repair; f06_cp04_ar03_b actual725f9a7f.
+- CP04-03-MOBILE-R1-AR06 (AR-06, COMPLETED): .03 R1 source; exact source rebind; f06_cp02_ar06_b PASS source only.
+- CP08-A-R1-AR06 (AR-06, COMPLETED): Overview/.01; R1 actual artifact continuity; f06_cp08_ar06_a PASS99.10.
+- CP08-B-R1-AR06 (AR-06, COMPLETED): .02/.03; R1 actual render educational; f06_cp08_ar06_b .02 PASS99.05/.03 RETRY96.00.
+- CP09-R1-AR07 (AR-07, COMPLETED): all lessons R1; actual narrow table worsened; f06_cp09_ar07 actual RETRY .03.
+- CP04-03-MOBILE-R2-AR03 (AR-03, COMPLETED): .03 native comparison list; actual exact six payloads and no shared CSS; f06_cp04_ar03_b cf13b06b.
+- CP03-04-03-MOBILE-R2-AR06 (AR-06, COMPLETED): .03 localized representation rebind; actual six payloads / three groups; f06_cp02_ar06_b PASS source.
+- CP08-A-R2-AR06 (AR-06, COMPLETED): Overview/.01; same source and actual artifact rebind; f06_cp08_ar06_a PASS99.10.
+- CP08-B-R2-AR06 (AR-06, COMPLETED): .02/.03; actual visual closure+located density; f06_cp08_ar06_b PASS99.05/99.20.
+- CP09-R2-AR07 (AR-07, COMPLETED): all R2; actual native visual and PDF closure; f06_cp09_ar07 PASS.
+- CP04-PRECISION-AR03 (AR-03, COMPLETED): .01 MDX/Summary container precision; two exact sentences; f06_cp04_container_precision hashes13576/d9a8.
+- CP04-PRECISION-AR06 (AR-06, COMPLETED): .01 precision rebind; exact source + T08 meaning; f06_cp08_ar06_a PASS independent.
+- MP-FIXTURE-AR05-GROUNDWORK (AR-05, COMPLETED): Quiz-only preliminary scope; strict inventory prepared no activation; f06_cp07_ar05_a actual453 tests, temp loss explicit.
+- MP-FIXTURE-AR05-REBUILD (AR-05, COMPLETED): Quiz-only actual scoped patch; exact current profile and regressions; f06_mp_fixture_ar05 actual patch1a3a02a5, syntax and apply; QP05 native later.
+- QP01-R0-AR01 (AR-01, COMPLETED): all three question research; taught objectives and existing bank; f06_qp01_ar01 exact17528B.
+- QP01-R0-AR06 (AR-06, COMPLETED): all three question research; independent alignment; f06_cp08_ar06_a .01 PASS99.70/.02 PASS100/.03 RETRY98.50.
+- QP01-R1-AR01 (AR-01, COMPLETED): .03 exact brief wording and strict nullable translation; three approved substitutions; f06_qp01_ar01 1f03d625.
+- QP01-R1-AR06 (AR-06, COMPLETED): .03 brief recheck; exact reverse and math; f06_cp08_ar06_a PASS100.
+- QP02-A-R0-AR02 (AR-02, COMPLETED): .01/.02 question design; 11/12 approved objectives; f06_qp02_ar02_a actual raw handoff.
+- QP02-A-R0-AR06 (AR-06, COMPLETED): .01/.02 independent design; QP coverage and D01 ordering; f06_qp02_ar06_a .01 PASS99.70/.02 RETRY98.85.
+- QP02-A-R1-AR02 (AR-02, COMPLETED): .02 D01 only; ordered explicit B02 pair; f06_qp02_ar02_a exact one row overlay.
+- QP02-A-R1-AR06 (AR-06, COMPLETED): .02 D01 retest; independent 500k/498k math; f06_qp02_ar06_a PASS99.85.
+- QP02-B-R0-AR02 (AR-02, COMPLETED): .03 design; 11 target slots; f06_qp02_ar02_b exact18291B.
+- QP02-B-R0-AR06 (AR-06, COMPLETED): .03 design review; E3 independent assertion evidence gap; f06_cp08_ar06_a RETRY98.50.
+- QP02-B-R1-AR02 (AR-02, COMPLETED): .03 E3 antecedent; same configured comparison exact P/F/F/P; f06_qp02_ar02_b exact18413B.
+- QP02-B-R1-AR06 (AR-06, COMPLETED): .03 scope rebind; reverse identical; exact uncertainty; f06_cp08_ar06_a PASS100.
+- QP03-01-R0-AR03 (AR-03, COMPLETED): .01 bank/config; 11 questions Draft v1; f06_qp03_ar03_01 exact8c76935e, no writes by child.
+- QP03-02-R0-AR03 (AR-03, COMPLETED): .02 bank/config; 12 questions Draft v1; f06_qp03_ar03_02 exactf9d2ae1d.
+- QP03-03-R0-AR03 (AR-03, COMPLETED): .03 bank/config + module Quiz; 11 questions and sole module config; f06_qp03_ar03_03 exactc057b134.
+- QP04-01-R0-AR06 (AR-06, COMPLETED): .01 bank independent audit; post-lock QED; f06_cp08_ar06_a RETRY96.50 despite11/11 keyed.
+- QP04-02-R0-AR06 (AR-06, COMPLETED): .02 bank independent audit; post-lock QED risk cluster; f06_qp04_ar06_02 RETRY94.60 despite12/12 keyed.
+- QP04-03-R0-AR06 (AR-06, COMPLETED): .03 bank independent audit; post-lock QED whole-table ambiguity; f06_qp04_ar06_03 RETRY93.55 despite11/11 keyed.
+- QP03-01-R1-AR03 (AR-03, COMPLETED): .01 q05/08/10 only; fix material wording and cue; f06_qp03_r1_ar03_01 exactec1146bc.
+- QP03-02-R1-AR03 (AR-03, COMPLETED): .02 q06–08 only; improve valid risk discrimination; f06_qp03_r1_ar03_02 exact2a287440.
+- QP03-03-R1-AR03 (AR-03, COMPLETED): .03 q08 only; full table count and no cause; f06_qp03_r1_ar03_03 exactc8c2b38c.
+- QP04-01-R1-AR06 (AR-06, COMPLETED): .01 changed three items; fresh lock+exact carry-forward; f06_cp08_ar06_a PASS99.20.
+- QP04-BC-R1-AR06 (AR-06, COMPLETED): .02/.03 changed four items; fresh lock+exact carry-forward; f06_qp04_r1_ar06_bc PASS99.00/99.65.
+- PP01-AR01 (AR-01, COMPLETED): Practice selection; actual inline/standalone/external/none; f06_pp01_ar01 exact7016B.
+- PP01-AR06 (AR-06, COMPLETED): Practice selection QA; inline rationale/engine scope; f06_cp08_ar06_b PASS99.15 HIGH.
+- PP02-AR02 (AR-02, COMPLETED): existing inline design; precise three outcomes/no standalone; f06_pp02_ar02 exact7287B.
+- PP02-AR06 (AR-06, COMPLETED): inline design and CP reuse; independent QL+conditional inline evidence; f06_cp08_ar06_b PASS99.60 and inline evidence PASS.
+- CP08-FINAL-A-AR06 (AR-06, COMPLETED): Overview/.01 combined final; actual new precision render/PDF; f06_cp08_ar06_a PASS99.10 at combined exact artifact.
+- CP08-FINAL-B-AR06 (AR-06, COMPLETED): .02/.03 combined continuity; actual equivalent new artifact and PDFs; f06_cp08_final_b PASS99.05/99.20.
+- CP09-QP05-FINAL-AR07 (AR-07, COMPLETED): combined technical CP/QP; actual exact native visual/PDF/source/Quiz/DB evidence; f06_qp05_ar07 CP09/ QP05 PASS on 6d087b product, explicit direct F06 import NOT_RUN.
+- QP06-AR08 (AR-08, COMPLETED): question workstream final; independent 34 items, trace and exact CI; f06_qp06_ar08 PASS at bf317, exact CI7/7+4/4.
+- MODULE-QA-AR06 (AR-06, COMPLETED): whole module integrated education; actual current lesson/PDF/quiz/inline and MP education; f06_module_qa_ar06 PASS CAP-MODULE-QA/MP01 exact bf317; 34/34 items, current 16 lesson/overview +12 quiz PNG, 7 A4 PDF pages, inline 156/42/20, no material findings; selected-vs-actual label advisory.
+- MODULE-QA-AR07 (AR-07, COMPLETED): whole module integrated technical; actual exact current module and official MP evidence; f06_module_qa_ar07 PASS CAP-MODULE-QA and MP01, exact bf317/merge948c1af5, current 182 entries/181 references, native focus4/4, 818 authored/454 tests, exact CI7/7+4/4, no material findings; direct import/individual lesson Quiz/Hosted not run.
+
+Independent gate index (reviewed candidate bf317ef3, source continuity as above):
+
+- CP02-A: PASS, reviewer CP02-A-R1-AR06; producers CP02-A-R0-AR01, CP02-A-R1-AR01; independent corrected source research PASS99.8.
+- CP02-B: PASS, reviewer CP02-B-AR06; producers CP02-B-AR01; independent .02/.03 99/99.
+- CP03-A: PASS, reviewer CP03-A-AR06; producers CP03-A-AR02; PASS98.90.
+- CP03-B: PASS, reviewer CP03-B-AR06; producers CP03-B-AR02; PASS99.55/99.80.
+- CP03-OV: PASS, reviewer CP03-OV-R1-AR06; producers CP03-OV-R0-AR02, CP03-OV-R1-AR02; PASS100.
+- CP04-A: PASS, reviewer CP04-PRECISION-AR06; producers CP04-A-R0-AR03, CP04-A-R1-AR03, CP04-PRECISION-AR03; previous independent content PASS99 and exact final precision rebind.
+- CP04-B: PASS, reviewer CP04-B-R1-AR06; producers CP04-B-R0-AR03, CP04-B-R1-AR03; actual .02 PASS100 /.03 original98.85; scoped later rebind below.
+- CP04-B-PDF: PASS, reviewer CP04-B-PDF-R2-AR06; producers CP04-B-PDF-R1-AR03, CP04-B-PDF-R2-AR03; exact source rebind confirmed, CP09 actual official PDF.
+- CP04-OV: PASS, reviewer CP04-OV-AR06; producers CP04-OV-AR03; PASS exact draft Overview.
+- CP03-04-B-MOBILE: PASS, reviewer CP03-04-03-MOBILE-R2-AR06; producers CP04-03-MOBILE-R1-AR03, CP04-03-MOBILE-R2-AR03; independent source equivalence, 6 payloads intact; actual CP08/09 closure.
+- CP05-A: PASS, reviewer CP05-A-AR06; producers CP05-A-AR04; learning fit99.5.
+- CP05-B: PASS, reviewer CP05-B-AR06; producers CP05-B-AR04; learning fit100/99.5.
+- CP06-A: PASS, reviewer CP06-A-AR07; producers CP05-A-AR04, CP04-A-R1-AR03; actual existing contract feasibility.
+- CP06-B: PASS, reviewer CP06-B-AR07; producers CP05-B-AR04, CP04-B-R1-AR03; actual existing contract feasibility.
+- CP08-A: PASS, reviewer CP08-FINAL-A-AR06; producers CP04-A-R0-AR03, CP04-A-R1-AR03, CP07-A-AR05, CP04-PRECISION-AR03; actual combined artifact https://github.com/dnk22/tester-roadmap/actions/runs/52941895772/artifacts/18318924193 PASS99.10 and Overview.
+- CP08-B: PASS, reviewer CP08-FINAL-B-AR06; producers CP04-B-R0-AR03, CP04-B-R1-AR03, CP04-B-PDF-R2-AR03, CP04-03-MOBILE-R2-AR03, CP07-B-AR05; actual combined artifact https://github.com/dnk22/tester-roadmap/actions/runs/52941895772/artifacts/18318924193 PASS99.05/99.20, density.
+- CP09: PASS, reviewer CP09-QP05-FINAL-AR07; producers CP07-A-AR05, CP07-B-AR05, CP07-COMBINED-AR05, CP04-PRECISION-AR03; actual 18 contexts, 7 PDF pages, current bound receipts and exact native lane.
+- QP01-01-02: PASS, reviewer QP01-R0-AR06; producers QP01-R0-AR01; PASS99.70/100.
+- QP01-03: PASS, reviewer QP01-R1-AR06; producers QP01-R0-AR01, QP01-R1-AR01; PASS100.
+- QP02-01: PASS, reviewer QP02-A-R0-AR06; producers QP02-A-R0-AR02; PASS99.70.
+- QP02-02: PASS, reviewer QP02-A-R1-AR06; producers QP02-A-R0-AR02, QP02-A-R1-AR02; PASS99.85.
+- QP02-03: PASS, reviewer QP02-B-R1-AR06; producers QP02-B-R0-AR02, QP02-B-R1-AR02; PASS100.
+- QP04-01: PASS, reviewer QP04-01-R1-AR06; producers QP03-01-R0-AR03, QP03-01-R1-AR03; PASS99.20; original & changed procedural lock, exact unchanged items.
+- QP04-02-03: PASS, reviewer QP04-BC-R1-AR06; producers QP03-02-R0-AR03, QP03-02-R1-AR03, QP03-03-R0-AR03, QP03-03-R1-AR03; PASS99.00/99.65; all answers locked before reveal, exact 7 retests.
+- QP05: PASS, reviewer CP09-QP05-FINAL-AR07; producers QP03-01-R1-AR03, QP03-02-R1-AR03, QP03-03-R1-AR03, MP-FIXTURE-AR05-REBUILD; Draft source technical PASS, native validators/fixture and exact DB; F06 direct local import NOT_RUN as no publication.
+- QP06: PASS, reviewer QP06-AR08; producers QP03-01-R1-AR03, QP03-02-R1-AR03, QP03-03-R1-AR03; actual nonauthor QUESTION handoff PASS at exact bf317.
+- PP01: PASS, reviewer PP01-AR06; producers PP01-AR01; PASS99.15.
+- PP02: PASS, reviewer PP02-AR06; producers PP02-AR02; PASS99.60 independent.
+- PP-INLINE-EVIDENCE: PASS, reviewer PP02-AR06; producers PP02-AR02, CP07-B-AR05; verified exact CP inline scope applicability; no tracked attempt.
+- PP-STANDALONE-03-08: N/A, independent PP01/02 selected only existing inline .03, no standalone Workshop, actual registry constraints; no standalone PP branch.
+- PP-EXTERNAL: N/A, explicit independently reviewed no external activity.
+- MODULE-QA-EDUCATIONAL: PASS, reviewer MODULE-QA-AR06; producers CP07-A-AR05, CP07-B-AR05, QP03-01-R1-AR03, QP03-02-R1-AR03, QP03-03-R1-AR03; f06_module_qa_ar06 PASS CAP-MODULE-QA/MP01 exact bf317; 34/34 items, current 16 lesson/overview +12 quiz PNG, 7 A4 PDF pages, inline 156/42/20, no material findings; selected-vs-actual label advisory.
+- MODULE-QA-TECHNICAL: PASS, reviewer MODULE-QA-AR07; producers CP07-A-AR05, CP07-B-AR05, MP-FIXTURE-AR05-REBUILD; f06_module_qa_ar07 PASS CAP-MODULE-QA and MP01, exact bf317/merge948c1af5, current 182 entries/181 references, native focus4/4, 818 authored/454 tests, exact CI7/7+4/4, no material findings; direct import/individual lesson Quiz/Hosted not run.
+- MP-01-02: PASS, reviewer MODULE-QA-AR07; producers CP07-A-AR05, CP07-B-AR05, MP-FIXTURE-AR05-REBUILD; MP01 independent education+technical PASS; MP02 verified actual authenticated GitHub artifact, registry SHA e7896be5de59d7f96d4465202ff19b420662a977a880f9844cc7eff0e2cdc0a1, 182 unique CRC-clean/181 refs manifest3077df20d128b7f27343e1e0057f48bfe2ba0e32b7a39070f91a66517eaf1ab8, attempt1 expiry2027-03-31T09:55:03Z; actual owner-open status not asserted https://github.com/dnk22/tester-roadmap/actions/runs/52943449527/artifacts/18321655096.
