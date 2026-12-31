@@ -42,7 +42,7 @@ Khi chuẩn bị ca khác, công cụ có thể sinh tổ hợp từ hai trạng
 
 **CI** (Continuous Integration, tích hợp thay đổi thường xuyên và dùng kiểm tra tự động để phát hiện vấn đề sớm) có thể điều phối nhiều việc. Nếu trạng thái chung xanh, bước dựng bản thành công nhưng bước kiểm tra trình duyệt ghi Skipped (đã bỏ qua), bước kiểm tra đó chưa chạy. Nếu thiếu cả trạng thái của bước lẫn báo cáo từng ca, chưa đủ thông tin để biết nó có chạy hay không. Muốn biết kết quả áp dụng cho bản nào, tìm báo cáo ca và hồ sơ nhận diện build, không suy từ dấu xanh hay URL của TEST.
 
-Một **image** là gói dùng để khởi tạo; một **container** đang chạy là tiến trình được cách ly, khởi tạo từ gói đó. **VM** (Virtual Machine, máy ảo) khởi động hệ điều hành khách với nhân riêng. Dùng cùng image không bảo đảm thiết lập, dữ liệu và dịch vụ kết nối giống nhau. Dựng được môi trường không có nghĩa đã chạy kiểm thử hoặc đã chứng minh khả năng chịu tải.
+Một **image** là gói dùng để khởi tạo; một **container** đang chạy là môi trường thực thi được cách ly, khởi tạo từ gói đó và có thể chạy một hoặc nhiều tiến trình. **VM** (Virtual Machine, máy ảo) khởi động hệ điều hành khách với nhân riêng. Dùng cùng image không bảo đảm thiết lập, dữ liệu và dịch vụ kết nối giống nhau. Dựng được môi trường không có nghĩa đã chạy kiểm thử hoặc đã chứng minh khả năng chịu tải.
 
 ## Chọn theo số đo và điều kiện làm việc
 

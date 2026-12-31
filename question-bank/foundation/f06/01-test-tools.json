@@ -1,0 +1,498 @@
+[
+  {
+    "question": {
+      "id": "f06-01-q01",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong môi trường thử nghiệm, nhóm kiểm nhãn trưng bày cho một bảo tàng. Cùng một chức năng có nhiều bản yêu cầu và nhiều bộ dữ liệu mẫu đã lưu. Từ dòng kết quả mới, đồng nghiệp cần mở đúng ca kiểm thử, bản yêu cầu, bộ dữ liệu đã dùng và hồ sơ lỗi liên quan. Đầu ra nào giúp đồng nghiệp làm việc đó?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Danh sách ca cần chạy lại, sắp theo chức năng và người phụ trách."
+        },
+        {
+          "id": "b",
+          "content": "Dòng thời gian trao đổi về nhãn, sắp theo lúc mỗi người gửi tin."
+        },
+        {
+          "id": "c",
+          "content": "Báo cáo ca đã chạy, sắp theo thời gian và trạng thái Đạt hay Không đạt."
+        },
+        {
+          "id": "d",
+          "content": "Dòng kết quả có liên kết đến đúng ca, bản yêu cầu, dữ liệu và lỗi."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Liên kết giữa các hồ sơ là phần việc của công cụ quản lý kiểm thử trong tình huống này. Nhờ đó, người xem biết kết quả thuộc ca nào, dựa trên bản yêu cầu nào và đã dùng dữ liệu gì. Lịch chạy, lịch sử trao đổi hay bảng trạng thái đều hữu ích nhưng không tự chỉ ra được các hồ sơ tương ứng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q02",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "Với chức năng dựng nhãn, một công cụ dùng bộ quy tắc để đọc mã và chỉ đến dòng có thể bỏ sót việc xử lý tên để trống. Nhóm chưa chạy chức năng với dữ liệu đó. Cách nào mô tả đúng kết quả công cụ vừa tạo?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết quả một ca in thử cho thấy phần mềm xử lý sai tên để trống."
+        },
+        {
+          "id": "b",
+          "content": "Cảnh báo từ phân tích tĩnh chỉ ra vị trí cần xem, chưa xác minh hành vi."
+        },
+        {
+          "id": "c",
+          "content": "Kết quả rà soát yêu cầu cho biết nghiệp vụ đã chấp nhận tên để trống."
+        },
+        {
+          "id": "d",
+          "content": "Báo cáo đo độ bao phủ cho thấy ca in đã đi qua nhánh tên để trống."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Static Analysis (phân tích sản phẩm công việc mà không chạy đối tượng kiểm thử) có thể chạy bộ phân tích trên mã mà không chạy chức năng dựng nhãn. Cảnh báo cho bạn điểm bắt đầu để xem xét, không cung cấp kết quả của ca in hay xác nhận cách xử lý mà nghiệp vụ mong muốn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q03",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "Để kiểm chức năng in vé, nhóm đã chọn loại vé và khổ giấy cần thử. Công cụ tạo một tệp đầu vào giả lập từ các giá trị đã chọn. Lần sau có thể dùng lại đúng bộ vé mẫu từ tệp này, nhưng chưa ai gửi lệnh in. Công cụ vừa hỗ trợ phần việc nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chuẩn bị dữ liệu có thể tạo lại cho những ca in vé đã chọn."
+        },
+        {
+          "id": "b",
+          "content": "Thực hiện các ca in và ghi lại thông tin về ca nào đã chạy."
+        },
+        {
+          "id": "c",
+          "content": "Xác định kết quả in mong đợi cho từng vé theo yêu cầu."
+        },
+        {
+          "id": "d",
+          "content": "Đo những loại vé chức năng đã xử lý qua các ca đã chạy."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Công cụ hỗ trợ thiết kế và triển khai kiểm thử bằng cách chuẩn bị dữ liệu từ các điều kiện nhóm chọn. Có tệp đầu vào chưa có nghĩa máy đã in vé hay nhóm đã quan sát được kết quả. Muốn xác định bản in phải trông thế nào, tester vẫn cần căn cứ vào yêu cầu in.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q04",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Sau một lần kiểm chức năng đổi cỡ chữ, báo cáo K ghi trạng thái của từng ca. Báo cáo H liệt kê các hướng rẽ trong phần mã được đo và đánh dấu những hướng đã đi qua. Nhóm muốn biết ca nào không đạt và hướng nào chưa đi qua. Cách đọc nào trả lời đúng một trong hai câu hỏi? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng báo cáo H để xác định mã ca nào có kết quả Không đạt."
+        },
+        {
+          "id": "b",
+          "content": "Dùng báo cáo K để xác định mã ca nào có kết quả Không đạt."
+        },
+        {
+          "id": "c",
+          "content": "Dùng báo cáo K để xác định hướng nào chưa đi qua trong phần mã được đo."
+        },
+        {
+          "id": "d",
+          "content": "Dùng báo cáo H để xác định hướng nào chưa đi qua trong phần mã được đo."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Báo cáo K cho biết kết quả thực hiện từng ca; báo cáo H phục vụ Test Coverage (độ bao phủ theo tiêu chí đang xét), ở đây là các hướng rẽ trong phần mã đã được đo. Cùng thuộc một lần chạy không có nghĩa hai báo cáo thay thế nhau: biết mã ca không đạt chưa cho biết hướng nào bỏ sót, và biết hướng đã đi qua chưa cho biết ca nào không đạt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q05",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên TEST (môi trường kiểm thử), nhóm cần bàn giao số đo thời gian chờ mà người dùng trải qua khi yêu cầu xem trước một trang mẫu. Các phép đo dùng cùng bản phần mềm, trình duyệt, trang mẫu và cấu hình mạng. Khoảng đo nào đáp ứng yêu cầu này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Từ khi người dùng bấm “Xem mẫu” đến khi máy chủ nhận yêu cầu."
+        },
+        {
+          "id": "b",
+          "content": "Từ khi máy chủ nhận yêu cầu đến khi gửi xong dữ liệu trang mẫu."
+        },
+        {
+          "id": "c",
+          "content": "Từ khi người dùng bấm “Xem mẫu” đến khi nội dung trang mẫu hiện trên màn hình."
+        },
+        {
+          "id": "d",
+          "content": "Từ khi trình duyệt nhận xong dữ liệu đến khi nội dung trang mẫu hiện trên màn hình."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Khoảng chờ của người dùng bắt đầu khi bấm “Xem mẫu” và kết thúc khi thấy nội dung. Chỉ đo đến khi máy chủ nhận yêu cầu, chỉ đo thời gian xử lý ở máy chủ hoặc chỉ đo phần hiển thị sau khi trình duyệt nhận dữ liệu đều bỏ qua một phần khoảng chờ. Muốn kết luận Đạt hay Không đạt, nhóm còn cần ngưỡng chấp nhận.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q06",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai hồ sơ CI (Continuous Integration, tích hợp thay đổi thường xuyên) của một ứng dụng giả lập đều hiện dấu xanh. Mỗi hồ sơ có gói phần mềm được dựng từ chính lần đó. L08 ghi bước kiểm qua trình duyệt là Skipped (đã bỏ qua); L09 không có trạng thái bước này và cũng không có báo cáo từng ca. Nhóm biết được gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cả hai đã tạo gói; L08 chưa chạy bước kiểm, còn L09 chưa rõ bước đó có chạy không."
+        },
+        {
+          "id": "b",
+          "content": "Cả hai đã tạo gói; L08 đã chạy bước kiểm, còn L09 chưa rõ bước đó có chạy không."
+        },
+        {
+          "id": "c",
+          "content": "Cả hai đã tạo gói; bước kiểm ở cả L08 và L09 đều đã được bỏ qua."
+        },
+        {
+          "id": "d",
+          "content": "Cả hai đã tạo gói; L08 đã bỏ qua bước kiểm, còn L09 đã chạy và đạt."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Công cụ DevOps có thể lưu gói đã dựng; gói đó không phải báo cáo chạy ca kiểm thử. L08 ghi rõ bước kiểm bị bỏ qua. Với L09, dấu xanh chỉ cho thấy trạng thái chung; thiếu cả trạng thái của bước lẫn báo cáo từng ca nên không thể kết luận bước kiểm đã chạy, đã đạt hay bị bỏ qua.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q07",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "Tester và người phụ trách nghiệp vụ cần thống nhất cách hiểu của câu hướng dẫn trên màn hình đổi lịch. Ca làm hôm sau phải đọc được lời giải thích áp dụng cho chính đoạn đang xét. Tài liệu chỉ được chia sẻ trong nhóm được cấp quyền. Nhóm cần khả năng nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nối yêu cầu với danh sách ca dự kiến chạy trong sổ theo dõi kiểm thử."
+        },
+        {
+          "id": "b",
+          "content": "Ghi lại thao tác của tester và xuất trình tự để người khác chạy lại."
+        },
+        {
+          "id": "c",
+          "content": "Tổng hợp số lượt xem và số lần chỉnh sửa của từng phần tài liệu."
+        },
+        {
+          "id": "d",
+          "content": "Lưu lời giải thích ngay tại đoạn đang xét, trong tài liệu mà nhóm có quyền mở."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Nhu cầu ở đây là cộng tác: người tham gia có thể trao đổi đúng chỗ, giữ lại lời giải thích và để người có quyền đọc lại. Liên kết yêu cầu với ca hay đếm lượt sửa giúp trả lời câu hỏi khác, nhưng không thay được nội dung và phạm vi chia sẻ của cuộc trao đổi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q08",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai container được khởi tạo từ cùng một image (gói chứa ứng dụng và các thành phần cần để chạy). Lần thử thứ nhất dùng cấu hình tiếng Việt và bộ nhãn thử X; lần thứ hai dùng cấu hình tiếng Anh và bộ nhãn thử Y. Nếu các điều kiện liên quan khác được giữ nguyên, tester cần lưu gì để tạo lại điều kiện của lần thử thứ nhất?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mã xác định chính xác image đã dùng; lúc chạy lại lấy cấu hình và bộ nhãn mặc định."
+        },
+        {
+          "id": "b",
+          "content": "Mã xác định chính xác image đã dùng, cấu hình tiếng Việt và bộ nhãn thử X."
+        },
+        {
+          "id": "c",
+          "content": "Mã image mới nhất lúc chạy lại, cấu hình tiếng Việt và bộ nhãn thử X."
+        },
+        {
+          "id": "d",
+          "content": "Mã xác định chính xác image đã dùng, cấu hình tiếng Việt và bộ nhãn có sẵn ở môi trường khác."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Cùng image giúp chuẩn hóa điểm xuất phát, nhưng cấu hình và dữ liệu đưa vào khi chạy vẫn có thể khác nhau. Khi các điều kiện khác được giữ nguyên, lưu đúng mã image, cấu hình tiếng Việt và bộ nhãn thử X giúp tạo lại điều kiện lần thử thứ nhất. Image mới nhất, cấu hình mặc định hay bộ nhãn có sẵn ở nơi khác không bảo đảm trùng với những gì đã dùng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q09",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "Tester tự mở từng phiếu nhận đồ, quan sát trạng thái rồi nhập kết quả vào bảng tính. Bảng tính lọc các dòng không đạt và tính tổng theo điểm nhận đồ; nó không mở ứng dụng chứa phiếu. Bảng tính đang hỗ trợ việc gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thực hiện các ca kiểm thử, vì công thức tự cập nhật số ca không đạt."
+        },
+        {
+          "id": "b",
+          "content": "Đo độ bao phủ của chức năng, vì báo cáo có tổng theo từng điểm nhận đồ."
+        },
+        {
+          "id": "c",
+          "content": "Chuẩn bị các ca kiểm thử, vì bộ lọc chọn được những dòng cần xem lại."
+        },
+        {
+          "id": "d",
+          "content": "Tổng hợp kết quả kiểm thử từ các dòng mà tester đã ghi thủ công."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Bảng tính lọc và đếm dữ liệu đã nhập, không tự mở phiếu hay quan sát trạng thái. Tester vẫn thực hiện các ca bằng tay. Báo cáo tổng theo điểm nhận đồ cũng không phải số đo độ bao phủ: ở đây nhóm chưa nêu các mục phải bao phủ hay cách đối chiếu với chúng.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q10",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "P và Q đều đo được thời gian hiển thị bản xem trước trên trình duyệt cần kiểm. Tệp bàn giao phải ghi phạm vi đo, đơn vị, mã lượt đo và Build ID (mã nhận diện bản phần mềm). Tester phải có quyền đối chiếu các thông tin này trước khi xuất đúng mẫu của hệ thống nhận, không điền lại bằng tay. P xuất đúng mẫu nhưng thiếu phạm vi và Build ID; tester không có nguồn được phép tra hai thông tin đó. Với Q, tester được phép xem báo cáo ghi trang mẫu, phạm vi, đơn vị và mã lượt đo. Mã này khớp với hồ sơ chạy mà tester được phép xem, trong đó ghi Build ID thực tế của lượt đo. Q xuất được đầy đủ các trường được phép bàn giao theo đúng mẫu. Nên chọn phương án nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chọn P vì tệp đúng mẫu; xác nhận phạm vi và Build ID sau khi đã bàn giao."
+        },
+        {
+          "id": "b",
+          "content": "Chọn P hoặc Q vì cùng đo được thời gian và tệp đều nhập được vào hệ thống."
+        },
+        {
+          "id": "c",
+          "content": "Chọn Q vì tester kiểm tra được thông tin cần thiết và xuất đúng mẫu."
+        },
+        {
+          "id": "d",
+          "content": "Hoãn chọn cả hai để đo xem công cụ nào xuất tệp nhanh hơn."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Q cho tester đối chiếu phạm vi và đơn vị trong báo cáo, rồi dùng mã lượt đo để xác nhận Build ID thực tế trong hồ sơ chạy được phép xem. Sau đó, tester có thể xuất các trường được phép bàn giao theo đúng mẫu. Tệp đúng mẫu, một nhãn hiển thị hay tốc độ xuất tệp không thay thế được căn cứ xác minh còn thiếu ở P.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-01-q11",
+      "lessonId": "foundation-f06-test-tools",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai công cụ đều lọc được nhật ký giả lập theo quy tắc hiện tại. Nhóm yêu cầu tester của ca trực tự thêm một điều kiện lọc theo tài liệu trong 30 phút, không viết mã và không xin thêm quyền. Với A, nhóm đã xác minh việc đó làm được. Với B, đây là điều duy nhất còn chưa rõ; nhóm được phép thử trên bộ nhật ký tổng hợp ở TEST (môi trường kiểm thử). Phép thử nhỏ nào sẽ giải đáp trực tiếp điều còn thiếu của B?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Cho tester chạy quy tắc hiện tại bằng B và so thời gian xuất báo cáo với A."
+        },
+        {
+          "id": "b",
+          "content": "Trong 30 phút, để tester dùng tài liệu B tự thêm điều kiện mẫu rồi đối chiếu các dòng lọc."
+        },
+        {
+          "id": "c",
+          "content": "Nhờ người quản trị thêm điều kiện trong B rồi cho tester xem các dòng được lọc."
+        },
+        {
+          "id": "d",
+          "content": "Cho tester đọc mục hướng dẫn về điều kiện mới và ghi lại các bước mà chưa chạy lọc."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Để kiểm giả định này, người trực tiếp sử dụng cần tự làm trong điều kiện nhóm đặt ra. Đối chiếu các dòng lọc từ dữ liệu tổng hợp cho thấy điều kiện mới có hoạt động hay không, thay vì chỉ biết tester đã đọc tài liệu. Đo tốc độ với quy tắc cũ hoặc nhờ người quản trị làm thay không trả lời câu hỏi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Các công cụ hỗ trợ kiểm thử",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-tools/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

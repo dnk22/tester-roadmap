@@ -35,6 +35,24 @@ const PREVIEW_PROFILES = new Map([
       },
     },
   ],
+  [
+    "foundation-f06",
+    {
+      slug: "test-tools-automation-fundamentals",
+      draftInventory: {
+        lessons: 3,
+        lessonIds: [
+          "foundation-f06-automation-decisions",
+          "foundation-f06-test-automation-fundamentals",
+          "foundation-f06-test-tools",
+        ],
+        questions: 34,
+        count: 10,
+        version: 1,
+        lessonQuizCount: 5,
+      },
+    },
+  ],
 ]);
 const revision = "1";
 export const previewRandom = () => 0;
@@ -118,7 +136,14 @@ export function buildQuizPreviewSource(
     return [{ path, id: data.id, data, source }];
   });
   const lessons = documents.filter(({ data }) => data.kind === "lesson");
-  const lessonIds = [...new Set(lessons.map(({ id }) => id))].sort();
+  const authoredLessonIds = lessons.map(({ id }) => id).sort();
+  if (draftInventory?.lessonIds)
+    assert.deepEqual(
+      authoredLessonIds,
+      draftInventory.lessonIds,
+      "Draft Quiz inventory must match the exact reviewed lesson IDs.",
+    );
+  const lessonIds = [...new Set(authoredLessonIds)];
   assert.equal(lessonIds.length, overview.lessons.length);
   assert.equal(documents.filter(({ id }) => id === previewId).length, 1);
   for (const id of lessonIds) {
@@ -193,7 +218,7 @@ export function buildQuizPreviewSource(
         .filter((path) => path.startsWith(root + previewId + "-"))
         .sort(),
       expectedPaths,
-      "F05 Draft assessment inventory must match the exact lesson set.",
+      "Draft assessment inventory must match the exact lesson set.",
     );
     for (const id of lessonIds) {
       const path = root + id + ".json";

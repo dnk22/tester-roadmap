@@ -22,10 +22,20 @@ const quizRoot =
 const assessmentRoot = "website/src/content/assessments/";
 const bankRoot = "question-bank/foundation/f05/";
 const chapter = "/learn/foundation/managing-test-activities/";
-const doc = (id, kind, status = "draft") =>
-  `---\nkind: ${kind}\nid: ${id}\nmoduleId: ${moduleId}\nstatus: "${status}"\n---\nTest fixture.\n`;
+const doc = (id, kind, status = "draft", parentId = moduleId) =>
+  `---\nkind: ${kind}\nid: ${id}\nmoduleId: ${parentId}\nstatus: "${status}"\n---\nTest fixture.\n`;
 
-function fixture() {
+function fixture({
+  previewId = moduleId,
+  documentRoot = quizRoot,
+  questionRoot = bankRoot,
+  chapterPath = chapter,
+  lessonIds = Array.from(
+    { length: 9 },
+    (_, index) => previewId + "-example-" + (index + 1),
+  ),
+  questionCounts = lessonIds.map((_, index) => (index < 3 ? 10 : 9)),
+} = {}) {
   const paths = new Map();
   const reader = {
     paths: (_, prefix) =>
@@ -37,32 +47,32 @@ function fixture() {
   };
   const put = (path, value) =>
     paths.set(path, typeof value === "string" ? value : JSON.stringify(value));
-  const lessonIds = Array.from(
-    { length: 9 },
-    (_, index) => moduleId + "-example-" + (index + 1),
-  );
-  const overview = quizRoot + "_index.mdx";
-  put(overview, doc(moduleId, "module"));
+  const overview = documentRoot + "_index.mdx";
+  put(overview, doc(previewId, "module", "draft", previewId));
   const questions = [];
   const parents = new Map();
   const lessons = new Map();
   for (const [index, lessonId] of lessonIds.entries()) {
-    put(quizRoot + "_" + lessonId + ".mdx", doc(lessonId, "lesson"));
+    put(
+      documentRoot + "_" + lessonId + ".mdx",
+      doc(lessonId, "lesson", "draft", previewId),
+    );
     put(assessmentRoot + lessonId + ".json", {
       purpose: "LESSON_QUIZ",
       lessonId,
       version: 1,
       count: 5,
     });
-    parents.set(lessonId, { moduleId });
+    parents.set(lessonId, { moduleId: previewId });
     lessons.set(
       lessonId + ":vi",
       ["vi", "en"].map((locale) => ({
-        path: (locale === "vi" ? "" : "/en") + chapter + lessonId + "/",
+        path: (locale === "vi" ? "" : "/en") + chapterPath + lessonId + "/",
         shellLocale: locale,
       })),
     );
-    const rows = Array.from({ length: index < 3 ? 10 : 9 }, (_, ordinal) => ({
+    const length = questionCounts[index];
+    const rows = Array.from({ length }, (_, ordinal) => ({
       question: {
         id: `fixture-${index + 1}-q${String(ordinal + 1).padStart(2, "0")}`,
         lessonId,
@@ -81,19 +91,24 @@ function fixture() {
         references: [],
       },
     }));
-    put(bankRoot + lessonId + ".json", rows);
+    put(questionRoot + lessonId + ".json", rows);
     questions.push(...rows.map(({ question }) => question));
   }
-  const assessment = assessmentRoot + moduleId + "-module-quiz.json";
-  put(assessment, { purpose: "MODULE_QUIZ", moduleId, version: 1, count: 10 });
+  const assessment = assessmentRoot + previewId + "-module-quiz.json";
+  put(assessment, {
+    purpose: "MODULE_QUIZ",
+    moduleId: previewId,
+    version: 1,
+    count: 10,
+  });
   const overviews = new Map(
     ["vi", "en"].map((locale) => [
-      moduleId + ":" + locale,
+      previewId + ":" + locale,
       {
         status: "draft",
-        path: (locale === "vi" ? "" : "/en") + chapter,
+        path: (locale === "vi" ? "" : "/en") + chapterPath,
         lessons: lessonIds.map((lessonId) => ({
-          path: (locale === "vi" ? "" : "/en") + chapter + lessonId + "/",
+          path: (locale === "vi" ? "" : "/en") + chapterPath + lessonId + "/",
           title: "Synthetic lesson",
         })),
       },
@@ -106,7 +121,7 @@ function fixture() {
       "exact",
       { manifest, parents, questions },
       { overviews, lessons },
-      { moduleId, ...options },
+      { moduleId: previewId, ...options },
     );
   return { build, put, paths, questions, lessonIds, manifest, assessment };
 }
@@ -158,7 +173,7 @@ test("F05 exact Draft Quiz preview scopes 84 rows, 9 lessons and 10 assessment d
 
 test("F05 Quiz rejects unknown/published profiles, mixed sources, changed bank bytes, and incomplete assessments", () => {
   const cases = [
-    [() => ({ moduleId: "foundation-f06" }), /not authorized/u],
+    [() => ({ moduleId: "foundation-f07" }), /not authorized/u],
     [() => ({ sourceMode: "published-refinement" }), /Draft-only/u],
     [
       ({ put, lessonIds }) => {
@@ -224,6 +239,126 @@ test("F05 Quiz rejects unknown/published profiles, mixed sources, changed bank b
     const options = change(input);
     assert.throws(() => input.build(options), pattern);
   }
+});
+
+const f06ModuleId = "foundation-f06";
+const f06Chapter = "/learn/foundation/test-tools-automation-fundamentals/";
+const f06DocumentRoot = "website/src/content/docs" + f06Chapter;
+const f06BankRoot = "question-bank/foundation/f06/";
+const f06LessonIds = [
+  "foundation-f06-test-tools",
+  "foundation-f06-test-automation-fundamentals",
+  "foundation-f06-automation-decisions",
+];
+
+function f06Fixture(lessonIds = f06LessonIds) {
+  return fixture({
+    previewId: f06ModuleId,
+    documentRoot: f06DocumentRoot,
+    questionRoot: f06BankRoot,
+    chapterPath: f06Chapter,
+    lessonIds,
+    questionCounts: lessonIds.map((_, index) => [11, 12, 11][index] ?? 5),
+  });
+}
+
+test("F06 Draft Quiz covers exact lessons and grades one scoped submission", () => {
+  const data = f06Fixture().build();
+  assert.equal(data.sourceMode, "draft");
+  assert.deepEqual(data.lessonIds, [...f06LessonIds].sort());
+  assert.equal(data.questions.length, 34);
+  assert.deepEqual(data.assessment, {
+    purpose: "MODULE_QUIZ",
+    moduleId: f06ModuleId,
+    version: 1,
+    count: 10,
+  });
+  assert.equal(data.sources.length, 7);
+  assert.equal(data.selections.length, 10);
+  assert.equal(new Set(data.selections.map(({ id }) => id)).size, 10);
+  assert.deepEqual(
+    [...new Set(data.selections.map(({ lessonId }) => lessonId))].sort(),
+    data.lessonIds,
+  );
+  assert.equal(data.siteLessons.vi.chapter, f06Chapter + "quiz/");
+  assert.equal(data.siteLessons.en.chapter, "/en" + f06Chapter + "quiz/");
+
+  const rpc = createPreviewRpc(data);
+  const scope = { scopeType: "MODULE", scopeId: f06ModuleId };
+  const summary = rpc.answer("get_question_bank_summary", { p_scope: scope });
+  assert.deepEqual(summary.groups, [
+    { scopeId: f06LessonIds[2], count: 11 },
+    { scopeId: f06LessonIds[1], count: 12 },
+    { scopeId: f06LessonIds[0], count: 11 },
+  ]);
+  const args = {
+    p_assessment: { purpose: "MODULE_QUIZ", scopeId: f06ModuleId, version: 1 },
+    p_questions: data.selections.map((item) => ({
+      questionId: item.id,
+      questionVersion: 1,
+      selectedAnswerIds: item.selectedAnswerIds,
+    })),
+  };
+  assert.throws(() => rpc.allowSubmit());
+  assert.throws(() => rpc.answer("grade_quiz", args));
+  const request = { p_scope: scope, p_cursor: null, p_limit: 34 };
+  assert.throws(() =>
+    rpc.answer("get_published_questions", {
+      ...request,
+      p_scope: { ...scope, scopeId: moduleId },
+    }),
+  );
+  const page = rpc.answer("get_published_questions", request);
+  assert.equal(page.nextCursor, null);
+  assert.equal(page.questions.length, 34);
+  assert.ok(
+    page.questions.every(
+      (item) =>
+        !("correctAnswers" in item) &&
+        !("explanation" in item) &&
+        !("references" in item) &&
+        item.translations === null,
+    ),
+  );
+  assert.throws(() => rpc.answer("grade_quiz", args));
+  rpc.allowSubmit();
+  assert.throws(() =>
+    rpc.answer("grade_quiz", {
+      ...args,
+      p_assessment: { ...args.p_assessment, scopeId: moduleId },
+    }),
+  );
+  assert.equal(rpc.calls.grade, 0);
+  const grade = rpc.answer("grade_quiz", args);
+  assert.equal(grade.score, 90);
+  assert.equal(grade.questionResults[0].explanation, "Fixture explanation");
+  assert.throws(() => rpc.answer("grade_quiz", args));
+});
+
+test("F06 Quiz rejects unreviewed lesson inventory and Published mode", () => {
+  const cases = [
+    f06Fixture(f06LessonIds.slice(1)),
+    f06Fixture([...f06LessonIds, "foundation-f06-extra"]),
+    f06Fixture([...f06LessonIds.slice(1), "foundation-f06-substituted"]),
+  ];
+  const duplicate = f06Fixture();
+  duplicate.put(
+    f06DocumentRoot + "_duplicate.mdx",
+    doc(f06LessonIds[0], "lesson", "draft", f06ModuleId),
+  );
+  cases.push(duplicate);
+  for (const input of cases)
+    assert.throws(() => input.build(), /exact reviewed lesson IDs/u);
+  const foreign = f06Fixture();
+  foreign.put(
+    f06DocumentRoot + "_foreign.mdx",
+    doc("foundation-f05-foreign", "lesson"),
+  );
+  assert.throws(() => foreign.build(), /Unrelated document/u);
+  assert.throws(
+    () => f06Fixture().build({ sourceMode: "published-refinement" }),
+    /Draft-only/u,
+  );
 });
 
 const practice = {
