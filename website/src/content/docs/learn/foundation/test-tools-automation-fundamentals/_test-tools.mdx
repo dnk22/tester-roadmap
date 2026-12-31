@@ -1,0 +1,299 @@
+---
+kind: "lesson"
+id: "foundation-f06-test-tools"
+slug: "test-tools"
+title: "Các công cụ hỗ trợ kiểm thử"
+description: "Nhìn vào việc cần làm và kết quả cần có để chọn công cụ phù hợp với cách nhóm kiểm thử."
+order: 1
+moduleId: "foundation-f06"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 6: Công cụ kiểm thử"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=58"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-31"
+  - title: "GitHub Actions: Điều kiện quyết định việc nào được chạy"
+    url: "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions"
+    provider: "GitHub"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-31"
+  - title: "Docker: Phân biệt image, container và máy ảo"
+    url: "https://docs.docker.com/learn/content/what-is-a-container/#what-an-image-is"
+    provider: "Docker"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2026-12-31"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import toolGroupsCompact from "../../../../../assets/learning/foundation/f06/test-tools/tool-groups-compact.svg?url&no-inline";
+import toolGroupsWide from "../../../../../assets/learning/foundation/f06/test-tools/tool-groups-wide.svg?url&no-inline";
+import runEvidenceCompact from "../../../../../assets/learning/foundation/f06/test-tools/run-evidence-compact.svg?url&no-inline";
+import runEvidenceWide from "../../../../../assets/learning/foundation/f06/test-tools/run-evidence-wide.svg?url&no-inline";
+
+export const interaction = {
+  id: "f06-01-choose-tool",
+  engineKey: "scenario-choice",
+  engineVersion: 1,
+  config: {
+    title: "Chọn công cụ cho nhóm tìm kiếm tài liệu",
+    steps: [
+      {
+        id: "need-measurement",
+        context:
+          "Trong tình huống giả định, nhóm được phép kiểm tra chức năng tìm kiếm tài liệu trên TEST, trong phạm vi yêu cầu HTTP đã thống nhất. Chỉ dùng dữ liệu và người dùng giả lập.",
+        records: [
+          {
+            label: "Tải dự kiến",
+            text: "20 người dùng giả lập đồng thời trong 2 phút.",
+          },
+          {
+            label: "Số đo cần có",
+            text: "Thời gian phản hồi và số yêu cầu HTTP gặp lỗi, không phải thời gian trình duyệt vẽ trang.",
+          },
+        ],
+        prompt: "Bạn chọn nhóm công cụ nào để thu được các số đo này?",
+        options: [
+          {
+            id: "issue-management",
+            label: "Công cụ quản lý vấn đề",
+            feedback:
+              "Chưa đúng. Công cụ này giúp lưu số đo để theo dõi vấn đề, nhưng không tạo tải HTTP và đo phản hồi.",
+          },
+          {
+            id: "performance-testing",
+            label: "Công cụ kiểm thử hiệu năng",
+            feedback:
+              "Đúng. Công cụ kiểm thử hiệu năng có thể tạo tải HTTP đã nêu và đo thời gian phản hồi, số yêu cầu lỗi. Muốn kết luận Đạt hay Không đạt, còn cần số đo thực tế và ngưỡng đã thống nhất.",
+          },
+          {
+            id: "source-analysis",
+            label: "Công cụ phân tích mã nguồn",
+            feedback:
+              "Chưa đúng. Phân tích mã giúp tìm vị trí cần xem mà không chạy chức năng; muốn biết yêu cầu HTTP phản hồi ra sao dưới tải, bạn phải đo khi gửi các yêu cầu đó.",
+          },
+        ],
+      },
+      {
+        id: "check-team-fit",
+        context:
+          "Vẫn là phép đo HTTP trên TEST với 20 người dùng giả lập đồng thời trong 2 phút. Cả ba phương án đều hỗ trợ phép đo, nhưng bạn phải tự đọc và bàn giao kết quả trong chiều nay. Hai công cụ nội bộ đều đã được nhóm duyệt và sẵn để dùng, không cần mua thêm.",
+        records: [
+          {
+            label: "Quyền và dữ liệu",
+            text: "Chỉ dùng TEST được duyệt và dữ liệu giả lập. Không mua, mở tài khoản mới hay gửi dữ liệu ra ngoài.",
+          },
+          {
+            label: "Báo cáo cần giao",
+            text: "Có phạm vi, đơn vị đo và Build ID đã xác nhận. Chỉ đính kèm phần được phép vào hồ sơ theo dõi của nhóm.",
+          },
+          {
+            label: "Người hỗ trợ",
+            text: "Không có người phụ trách thay bạn đọc báo cáo hoặc xác minh build trong chiều nay.",
+          },
+        ],
+        prompt:
+          "Phương án nào cho phép bạn bàn giao kết quả theo đúng các điều kiện đã nêu?",
+        options: [
+          {
+            id: "team-access",
+            label:
+              "A. Báo cáo nội bộ ghi phạm vi và đơn vị; tester tự đọc bằng tài khoản hiện có, có quyền tự tra Build ID bản đã đo trong hồ sơ triển khai. Bản ghi HTTP lưu nội bộ.",
+            feedback:
+              "Đúng. Bạn tự đọc được phạm vi và đơn vị, tự tra Build ID bản đã đo từ hồ sơ triển khai được phép xem rồi đính kèm phần được phép. Nếu chưa có ngưỡng, hãy bàn giao số đo thay vì ghi Đạt hay Không đạt.",
+          },
+          {
+            id: "lead-access",
+            label:
+              "B. Báo cáo nội bộ, quyền đọc theo vai trò phụ trách; báo cáo ghi phạm vi, đơn vị và nhãn lần chạy. Quyền đọc của tester cấp ngày mai. Bản ghi HTTP lưu nội bộ.",
+            feedback:
+              "Chưa đúng. Chiều nay bạn chưa có quyền đọc báo cáo, còn nhãn lần chạy chưa xác nhận Build ID. Có thể xét lại khi nhóm cấp quyền phù hợp và có thông tin để lần về đúng bản.",
+          },
+          {
+            id: "external-service",
+            label:
+              "C. Báo cáo ở kho bên ngoài, người chạy có quyền đọc; báo cáo ghi phạm vi, đơn vị và Build ID. Tạo tài khoản dịch vụ rồi tải bản ghi HTTP lên kho.",
+            feedback:
+              "Chưa đúng. Dù báo cáo có đủ thông tin, bạn phải mở tài khoản mới và đưa bản ghi HTTP ra ngoài, hai việc tình huống không cho phép.",
+          },
+        ],
+      },
+    ],
+  },
+};
+
+Bạn nhận được một dòng ghi chú từ lần kiểm phí giao hàng ở Project B, một cửa hàng giả lập: màn hình xem lại đơn hiện phí 0 đồng, dù người kiểm mong đợi 30.000 đồng. Để đồng nghiệp xem lại được, bạn có thể lưu dòng đó cùng dữ liệu giỏ hàng và quy tắc tính phí. Phần mềm giúp bạn giữ các thông tin này với nhau, nhưng việc lưu ghi chú không phải là chạy lại checkout.
+
+<LearningBlock kind="objectives" locale="vi" id="f06-01-objectives">
+
+- Giải thích các nhóm công cụ hỗ trợ tester làm việc gì, nhận thông tin gì và cho ra kết quả nào.
+- Chọn loại công cụ theo kết quả cần có, rồi giải thích vì sao lựa chọn đó phù hợp với cách làm việc và giới hạn của nhóm.
+
+</LearningBlock>
+
+## Việc cần làm, nhóm công cụ cần tìm
+
+Bắt đầu từ việc bạn muốn làm và kết quả bạn cần dùng, rồi mới chọn công cụ.
+
+<Figure caption="Mỗi mũi tên nối một việc với nhóm công cụ có thể hỗ trợ. Đây không phải thứ tự các bước; một công cụ có thể làm nhiều việc.">
+  <picture>
+    <source media="print" srcSet={toolGroupsWide} width={640} height={730} />
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={toolGroupsWide}
+      width={640}
+      height={730}
+    />
+    <img
+      src={toolGroupsCompact}
+      width={288}
+      height={1086}
+      alt="Chín cặp việc cần làm và nhóm công cụ hỗ trợ. Bản chữ ở ngay dưới hình."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+<details>
+<summary>Đọc bản chữ của sơ đồ</summary>
+
+- Lần từ kết quả về ca, yêu cầu hoặc lỗi đã ghi → **Quản lý kiểm thử**. Hồ sơ liên kết để tra lại.
+- Rà tài liệu hoặc mã mà không chạy chức năng → **Kiểm thử tĩnh**. Nhận xét rà soát hoặc cảnh báo từ mã.
+- Soạn ca, dữ liệu hoặc trình tự chạy → **Thiết kế và triển khai kiểm thử**. Ca, dữ liệu hoặc bước đã soạn.
+- Chạy ca; tìm các mục đã đi qua → **Thực hiện kiểm thử và đo độ bao phủ**. Thực hiện: kết quả từng ca. Đo: mục đã đi qua theo tiêu chí.
+- Xem ứng dụng phản hồi dưới mức tải đã định → **Kiểm thử phi chức năng**. Thời gian phản hồi, số yêu cầu lỗi.
+- Dựng bản, gọi kiểm tra theo cấu hình → **DevOps**. Gói phần mềm hoặc báo cáo đã được tạo.
+- Cùng làm rõ một yêu cầu → **Cộng tác**. Ghi lại điều đã thống nhất.
+- Dựng nhiều môi trường cùng điểm xuất phát → **Chuẩn hóa và mở rộng môi trường**. Máy ảo; container từ gói khởi tạo.
+- Gộp kết quả do tester nhập → **Hỗ trợ khác**. Bảng tính lọc, đếm và tổng hợp.
+
+</details>
+
+## Từ dòng ghi chú đến việc nhóm cần làm
+
+Trong hồ sơ minh họa, TC05 là tên của một <Term term="Test Case" gloss="mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi" locale="vi" />. Quy tắc B02 miễn phí giao hàng cho thành viên **hoặc** khách có tiền hàng từ 500.000 đồng trở lên. Nếu không thỏa điều kiện nào, phí là 30.000 đồng.
+
+| Tìm lại thông tin gì?      | Hồ sơ TC05 cho biết gì?                                                                                                                                                                                                                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Dữ liệu và bước quan sát   | Giỏ hợp lệ của khách không phải thành viên, tiền hàng 499.000 đồng. Người kiểm mở màn hình xem lại trước khi xác nhận đơn.                                                                                                                                                                       |
+| Đối chiếu kết quả          | Giỏ không đạt điều kiện miễn phí nào nên <Term term="Expected Result" gloss="kết quả mong đợi theo quy tắc" locale="vi" /> là 30.000 đồng. <Term term="Actual Result" gloss="kết quả quan sát được khi thực hiện kiểm thử" locale="vi" /> trong hồ sơ giả lập là 0 đồng. Hai giá trị không khớp. |
+| Bản phần mềm và môi trường | Hồ sơ ghi TEST, môi trường dùng để kiểm thử trong ví dụ, và nhãn phiên bản 1.4.2. Chưa xác nhận chính xác <Term term="Build ID" gloss="mã nhận diện lần dựng hoặc gói phần mềm" locale="vi" /> và cấu hình đã dùng.                                                                              |
+
+Với hồ sơ này, công cụ **quản lý kiểm thử** giúp bạn liên kết B02, TC05, dữ liệu, bước quan sát và kết quả để nhóm dễ theo dõi tình trạng của ca. Nếu nhóm đã mở hồ sơ lỗi, hãy nối tới hồ sơ đó để người khác tìm được nguồn. Thông tin về bản phần mềm và cấu hình có thể đến từ hệ thống khác. Khi cần tái hiện, hãy xin thông tin còn thiếu từ người phụ trách thay vì coi nhãn 1.4.2 là mã build đã xác nhận.
+
+Cùng quy tắc B02, nếu việc cần làm là xem câu chữ có nói rõ rằng **một trong hai điều kiện** đã đủ miễn phí hay không, bạn không cần chạy checkout. Đó là <Term term="Static Testing" gloss="kiểm thử tĩnh, xem xét mà không chạy đối tượng đang kiểm thử" locale="vi" />. Công cụ hỗ trợ rà soát cho phép người đọc gắn câu hỏi đúng vào dòng cần làm rõ.
+
+Còn khi dùng <Term term="Static Analysis" gloss="phân tích sản phẩm công việc mà không chạy đối tượng đang kiểm thử" locale="vi" />, công cụ có thể đọc mã theo các quy tắc đã cài đặt để chỉ ra vị trí đáng xem. Công cụ phân tích có chạy nhưng nó không chạy chức năng checkout. Cảnh báo từ mã không thay cho câu trả lời của người phụ trách nghiệp vụ về B02.
+
+Nếu tester tự thao tác trên checkout rồi ghi điều mình thấy vào công cụ quản lý hay bảng tính, phần **thực hiện** kiểm thử vẫn là thủ công. Công cụ có thể tự tổng hợp kết quả đã nhập; việc tự tổng hợp và việc tự chạy ca là hai việc khác nhau.
+
+## Từ dữ liệu chuẩn bị đến kết quả thực sự thu được
+
+### Chuẩn bị những gì để có thể chạy?
+
+Từ B02, bạn chọn hai giá trị tiền hàng sát ngưỡng miễn phí và hai trạng thái thành viên. Một công cụ hỗ trợ **thiết kế và triển khai kiểm thử** có thể kết hợp các giá trị đã chọn thành danh sách đầu vào. Bảng dưới đây chỉ bao gồm bốn tổ hợp của các giá trị này, không phải mọi trường hợp của checkout.
+
+| Khách trong tình huống | Tiền hàng của hai giỏ cần chuẩn bị |
+| ---------------------- | ---------------------------------- |
+| Thành viên             | 499.000 đồng hoặc 500.000 đồng     |
+| Không phải thành viên  | 499.000 đồng hoặc 500.000 đồng     |
+
+Danh sách gợi ra những tình huống có thể kiểm thử. Để biến một tình huống thành ca có thể chạy, nhóm còn cần chuẩn bị giỏ, cách thao tác và kết quả mong đợi. Muốn dùng lại đúng <Term term="Test Data" gloss="dữ liệu dùng để kiểm thử" locale="vi" />, nhóm có thể lưu bộ dữ liệu giả lập hoặc lưu đủ thông tin để tạo lại bộ dữ liệu.
+
+Trình tự thao tác cho người kiểm biết cần mở màn hình xem lại rồi quan sát phí trước khi xác nhận. Một công cụ ghi thao tác có thể giúp soạn trình tự ban đầu, nhưng tester vẫn cần xem lại các bước có đến đúng màn hình và quan sát đúng thông tin không.
+
+Hãy nhìn ô “không phải thành viên, 499.000 đồng”: bảng giúp bạn chọn đầu vào, còn mức mong đợi 30.000 đồng đến từ B02. Chuẩn bị giỏ và các bước chưa tạo ra một kết quả quan sát mới.
+
+### Một lần chạy, hai câu hỏi
+
+Công cụ **thực hiện kiểm thử** dùng các bước đã chuẩn bị, dữ liệu và môi trường phù hợp để thực hiện việc đã cấu hình. Ví dụ, một công cụ như Playwright Test có thể thực hiện ca kiểm thử qua trình duyệt và ghi kết quả những ca đã chạy.
+
+Công cụ **đo độ bao phủ** lại ghi nhận các mục đã đi qua và đếm theo tiêu chí đã chọn. Đây là hai chức năng trong cùng một nhóm công cụ; chúng có thể được dùng chung trong một lần chạy.
+
+Xét **lần chạy giả định A**, độc lập với TC05. Phần mã đang xét có hai điểm rẽ, mỗi điểm có hai hướng, và được thiết lập để ghi nhận những hướng đã đi qua. Khi tính <Term term="Test Coverage" gloss="cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét" locale="vi" />, mỗi hướng rẽ trong phần mã đó là một mục cần đếm.
+
+<Figure caption="Lần chạy A trả lời được hai câu hỏi khác nhau khi có cả báo cáo kết quả và dữ liệu đo độ bao phủ.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={runEvidenceWide}
+      width={640}
+      height={288}
+    />
+    <img
+      src={runEvidenceCompact}
+      width={288}
+      height={470}
+      alt="Lần chạy giả định A, độc lập với TC05. Hai ca đã chạy: TC-A1 đạt, TC-A2 không đạt. Ở điểm rẽ thứ nhất, lần chạy đi qua 2 trong 2 hướng; ở điểm thứ hai, đi qua 1 trong 2 hướng. Độ bao phủ hướng rẽ trong phần mã được đo là 3 ÷ 4 = 75%, không phải tỷ lệ ca đạt."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Đi qua một hướng lần nữa không làm tăng số hướng khác nhau đã đi qua. Vì vậy, 75% trong hình nói về **hướng rẽ**, không nói 75% ca đạt hay sản phẩm đã đáp ứng 75% yêu cầu. Muốn biết ca nào không đạt, hãy tìm dòng kết quả từng ca, kể cả khi hai báo cáo nằm trên cùng một màn hình.
+
+## Đo đặc tính, dựng môi trường và phối hợp
+
+Khi muốn biết một chức năng phản hồi thế nào dưới mức tải đã chọn, bạn cần thời gian phản hồi và số lỗi trong điều kiện đó. Nhưng số đo này không cho biết người dùng có tìm thấy và hiểu nút cần bấm hay không. Nếu đó mới là điều cần biết, hãy quan sát cách họ thực hiện nhiệm vụ.
+
+Công cụ hỗ trợ kiểm thử bảo mật có thể nêu dấu hiệu cần xác minh. Chỉ sử dụng công cụ trong phạm vi được phép; một cảnh báo chưa đủ để kết luận hệ thống có lỗi bảo mật.
+
+Khi nhóm làm rõ yêu cầu, lưu điều đã thống nhất ở nơi người liên quan được phép xem để họ tìm lại được.
+
+### Dấu xanh có cho biết ca bạn cần đã chạy?
+
+Công cụ DevOps giúp nhóm phát triển và vận hành phối hợp dựng, kiểm tra và đưa bản phần mềm vào sử dụng theo cấu hình.
+
+Trong <Term term="CI" gloss="Continuous Integration, tích hợp thay đổi thường xuyên và dùng kiểm tra tự động để phát hiện vấn đề sớm" locale="vi" />, nhóm có thể thiết lập công cụ dựng bản rồi gọi công cụ kiểm thử. Việc nào được gọi phụ thuộc vào cấu hình. Hãy đọc một hồ sơ giả định, không phải kết quả của TC05 hay lần chạy A:
+
+| Phần của hồ sơ            | Trạng thái đã ghi   |
+| ------------------------- | ------------------- |
+| Trạng thái chung          | Xanh                |
+| Dựng bản                  | Thành công          |
+| Kiểm tra trên trình duyệt | Skipped (đã bỏ qua) |
+
+Ở đây, bước kiểm tra trên trình duyệt được ghi rõ là bỏ qua. Không thể ghi ca đó là Đạt. Nếu hồ sơ không có trạng thái của bước và cũng không có báo cáo ca, riêng dấu xanh không cho bạn biết ca có chạy hay không. Có cấu hình cho phép một bước gặp lỗi mà việc chung vẫn báo thành công, như [cách GitHub Actions phân biệt kết quả gốc và kết luận của bước](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#steps-context).
+
+Để kiểm chứng, mở bước tương ứng và tìm kết quả từng ca gắn với đúng lần chạy hoặc bản phần mềm. Nếu cần biết đó có phải bản đang chạy trên TEST không, kiểm tra hồ sơ triển khai hoặc thông tin nhận diện bản mà bạn được phép xem. URL, nhãn phiên bản hay một mốc Git không tự trả lời được câu hỏi đó.
+
+### Cùng một gói phần mềm có đủ để tạo lại điều kiện?
+
+Docker là một ví dụ về cách chuẩn hóa điểm xuất phát. <Term term="Image" gloss="gói đóng sẵn để dùng lại khi dựng môi trường" locale="vi" /> chứa ứng dụng và các phần cần để khởi chạy. Có thể dùng cùng image để tạo nhiều <Term term="container" gloss="môi trường thực thi" locale="vi" />. <Term term="VM" gloss="Virtual Machine, máy ảo" locale="vi" /> cung cấp môi trường như một máy riêng.
+
+Cùng image không có nghĩa dùng cùng cấu hình, dữ liệu hay dịch vụ kết nối. Khi cần chạy lại trong cùng điều kiện, ghi đúng mã nhận diện image đã dùng cùng cấu hình, bộ dữ liệu và dịch vụ có liên quan. Dựng được môi trường không có nghĩa đã chạy kiểm thử hoặc đã chứng minh ứng dụng chịu được tải.
+
+## Chọn theo việc cần làm và người sẽ dùng kết quả
+
+Khi cân nhắc một công cụ, hãy nói trước **ai cần nhận được kết quả gì để làm việc tiếp theo**. Sau đó mới xét sản phẩm có hỗ trợ đúng nền tảng, giao thức và loại số đo hay không. Ví dụ, đo thời gian phản hồi của một yêu cầu HTTP (yêu cầu gửi tới máy chủ) khác với đo thời gian trình duyệt hiển thị trang, dù cả hai đều liên quan đến tốc độ.
+
+Một lựa chọn khả thi còn phụ thuộc vào cách nhóm làm việc. Người trực tiếp kiểm thử có đọc được phạm vi và đơn vị trong báo cáo, lần về đúng build và đưa phần được phép vào hồ sơ đang dùng không?
+
+Khi cân nhắc áp dụng, hãy tính chi phí bản quyền hoặc hạ tầng, thời gian thiết lập, học và bảo trì. Xem nhóm có tài liệu hoặc người hỗ trợ trong thời gian đó không. Kiểm tra quyền truy cập, dữ liệu nào được dùng và dữ liệu nào được chia sẻ trước khi đưa công cụ vào quy trình.
+
+Bây giờ hãy chọn trong tình huống tìm kiếm tài liệu giả lập. Ở bước đầu, chọn khả năng cần có. Sang bước sau, xét cùng nhu cầu đó nhưng lần này chính bạn phải giao kết quả đúng hạn. Chọn trước khi xem nhận xét; nếu đọc bản tĩnh, tự trả lời từng bước rồi mới mở phần tự kiểm.
+
+<InteractiveBlock definition={interaction} locale="vi" />
+
+Ngoài tình huống này, hai công cụ có thể cùng phù hợp nếu đều tạo được kết quả nhóm cần và đáp ứng các điều kiện đã thống nhất. Khi còn thiếu thông tin, một lần đánh giá nhỏ trong môi trường được phép có thể cho thấy tester có đọc, lần về đúng bản và chia sẻ kết quả đúng cách hay không, trước khi nhóm quyết định dùng lâu dài.
+
+<LearningBlock kind="takeaways" locale="vi" id="f06-01-takeaways">
+
+- Tên nhóm công cụ cho biết việc nó có thể hỗ trợ, không phải một bước cố định. Một sản phẩm có thể cung cấp chức năng thuộc nhiều nhóm công cụ. Cùng một việc có thể cần công cụ tạo kết quả và một công cụ khác giúp lưu hoặc chia sẻ kết quả đó.
+- Bản thiết kế cho biết điều định thử. Báo cáo từng ca cho biết việc nào đã chạy và kết quả gì; báo cáo độ bao phủ cho biết những mục nào đã đi qua theo một tiêu chí cụ thể.
+- Lựa chọn phù hợp là lựa chọn cho ra kết quả người trong nhóm có thể đọc, kiểm chứng và sử dụng trong các điều kiện thực có.
+
+</LearningBlock>

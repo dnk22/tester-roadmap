@@ -81,6 +81,7 @@ test("only authorized Draft profiles are selected; Published remains F02-only", 
   const f02 = { moduleId, sourceMode: "draft" };
   const f03 = { moduleId: "foundation-f03", sourceMode: "draft" };
   const f05 = { moduleId: "foundation-f05", sourceMode: "draft" };
+  const f06 = { moduleId: "foundation-f06", sourceMode: "draft" };
   const published = { moduleId, sourceMode: "published-refinement" };
   assert.deepEqual(quizPreviewTargets([]), []);
   assert.deepEqual(quizPreviewTargets([unit(moduleId)]), [f02]);
@@ -92,6 +93,8 @@ test("only authorized Draft profiles are selected; Published remains F02-only", 
     quizPreviewTargets([
       unit("foundation-f03", "published"),
       unit("foundation-f05", "published"),
+      unit("foundation-f06", "published"),
+      unit("foundation-f07"),
       unit("other-module"),
     ]),
     [],
@@ -102,10 +105,16 @@ test("only authorized Draft profiles are selected; Published remains F02-only", 
   );
   assert.deepEqual(
     quizPreviewTargets(
-      [unit("foundation-f05"), unit("foundation-f03"), unit(moduleId)],
+      [
+        unit("foundation-f06"),
+        unit("foundation-f05"),
+        unit("foundation-f06"),
+        unit("foundation-f03"),
+        unit(moduleId),
+      ],
       true,
     ),
-    [published, f03, f05],
+    [published, f03, f05, f06],
   );
   const projected = fixtureReleaseSource(source, lessonId);
   assert.equal(
@@ -275,6 +284,14 @@ test("prompt DTO allowlist excludes grading fields at base, translated and optio
     ...question,
     arbitrary: "cannot leak",
     options: [{ ...options[0], isCorrect: false }, options[1]],
+    translations: {
+      en: {
+        ...question.translations.en,
+        correctAnswers: ["b"],
+        arbitrary: "cannot leak from a translation",
+        options: [{ ...options[0], isCorrect: false }, options[1]],
+      },
+    },
   };
   const expected = {
     content: question.content,

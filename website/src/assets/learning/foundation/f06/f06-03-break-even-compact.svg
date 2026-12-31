@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="352" viewBox="0 0 288 352" role="img" aria-labelledby="figure-title figure-desc" xml:lang="vi">
+<title id="figure-title">Tổng công thủ công và tự động theo số lượt chạy</title>
+<desc id="figure-desc">Ví dụ quy ước cho cùng một bộ kiểm trong một đợt. Trục ngang là số lượt chạy hoàn chỉnh; trục dọc là tổng phút công của tester. Đường thủ công nét liền tính 8 phút mỗi lượt. Đường tự động nét đứt tính 72 phút công cố định và thêm 2 phút mỗi lượt. Ở 0 lượt, hai cách lần lượt cần 0 và 72 phút công; ở 10 lượt là 80 và 92. Hai đường gặp nhau ở 12 lượt, 96 phút công mỗi cách. Từ 13 lượt, tự động tốn ít công hơn. Ở 20 lượt, thủ công cần 160, tự động cần 112 phút công, chênh 48.</desc>
+<style>
+  svg { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+  .paper { fill: #ffffff; }
+  .label { fill: #142235; }
+  .tick-label { fill: #44566b; }
+  .grid { stroke: #d6e1ec; }
+  .axis, .guide, .leader { stroke: #556a81; }
+  .manual { stroke: #185482; }
+  .automatic { stroke: #22564a; }
+  .crossing { stroke: #142235; }
+  .grid, .axis, .guide, .leader, .manual, .automatic { fill: none; }
+  .axis, .guide, .leader, .crossing { stroke-width: 1.4; }
+  .guide { stroke-dasharray: 1 4; stroke-linecap: round; }
+  .manual, .automatic { stroke-width: 3; }
+  .automatic { stroke-dasharray: 8 5; }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #18212d; }
+    .label { fill: #f2f6fc; }
+    .tick-label { fill: #c1d0e2; }
+    .grid { stroke: #425468; }
+    .axis, .guide, .leader { stroke: #b2c5d8; }
+    .manual { stroke: #c9e8ff; }
+    .automatic { stroke: #bce7d7; }
+    .crossing { stroke: #f2f6fc; }
+  }
+  @media print {
+    .paper { fill: #ffffff; }
+    .label, .tick-label { fill: #111111; }
+    .grid { stroke: #d0d0d0; }
+    .axis, .guide, .leader { stroke: #444444; }
+    .manual, .automatic, .crossing { stroke: #151515; }
+  }
+</style>
+<rect class="paper" x="0" y="0" width="288" height="352" rx="12"/>
+<text id="y-title" class="label" x="42" y="27" font-size="16" font-weight="650">
+  <tspan x="42" y="27">Tổng công của tester</tspan>
+  <tspan x="42" y="47">(phút công)</tspan>
+</text>
+<!-- Axes and ticks share a linear scale for both series. -->
+<path class="grid" d="M42 158H262 M42 70H262"/>
+<path class="axis" d="M42 70V246H262 M42 246v5 M152 246v5 M174 246v5 M262 246v5 M37 246h5 M37 158h5 M37 70h5"/>
+<g class="tick-label" font-size="14">
+  <text id="y-0" x="32" y="251" text-anchor="end">0</text>
+  <text id="y-80" x="32" y="163" text-anchor="end">80</text>
+  <text id="y-160" x="32" y="75" text-anchor="end">160</text>
+  <text id="x-0" x="42" y="267" text-anchor="middle">0</text>
+  <text id="x-10" x="152" y="267" text-anchor="middle">10</text>
+  <text id="x-12" class="label" font-weight="700" x="174" y="267" text-anchor="middle">12</text>
+  <text id="x-20" x="262" y="267" text-anchor="middle">20</text>
+</g>
+<!-- The thin dotted guide is not a third series. -->
+<path id="equality-guide" class="guide" d="M174 140.4V246"/>
+<line id="manual-series" class="manual" x1="42" y1="246" x2="262" y2="70"/>
+<line id="automatic-series" class="automatic" x1="42" y1="166.8" x2="262" y2="122.8"/>
+<path id="intersection-leader" class="leader" d="M143 124L174 140.4"/>
+<circle id="intersection" class="paper crossing" cx="174" cy="140.4" r="4.25"/>
+<text id="annotation" class="label" x="53" y="95" font-size="16" font-weight="700">
+  <tspan x="53" y="95">12 lượt · 96 phút</tspan>
+  <tspan x="53" y="115">công mỗi cách</tspan>
+</text>
+<text id="x-title" class="label" x="152" y="288" text-anchor="middle" font-size="16" font-weight="650">Số lượt chạy hoàn chỉnh</text>
+<!-- Legend keys repeat the actual series patterns. -->
+<line id="manual-key" class="manual" x1="42" y1="311" x2="77" y2="311"/>
+<text id="manual-label" class="label" x="89" y="316" font-size="16" font-weight="650">Thủ công</text>
+<line id="automatic-key" class="automatic" x1="42" y1="333" x2="77" y2="333"/>
+<text id="automatic-label" class="label" x="89" y="338" font-size="16" font-weight="650">Tự động</text>
+</svg>

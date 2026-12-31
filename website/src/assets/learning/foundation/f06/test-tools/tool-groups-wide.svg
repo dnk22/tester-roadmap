@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="730" viewBox="0 0 640 730" role="img" aria-labelledby="tool-groups-title tool-groups-desc" xml:lang="vi" font-family="Be Vietnam Pro, system-ui, Noto Sans, sans-serif">
+  <title id="tool-groups-title">Việc cần làm và nhóm công cụ hỗ trợ</title>
+  <desc id="tool-groups-desc">Chín cặp việc cần làm và nhóm công cụ hỗ trợ. Mỗi mũi tên nối một việc với nhóm công cụ có thể hỗ trợ. Đây không phải thứ tự các bước; một công cụ có thể làm nhiều việc.</desc>
+  <style>
+    .paper{fill:#fff;stroke:#596a7c;stroke-opacity:.5}
+    .ink{fill:#182230}.muted{fill:#424f60}
+    .wire,.divider{fill:none;stroke:#596a7c;stroke-linecap:round;stroke-linejoin:round}
+    .wire{stroke-width:1.5}
+    svg{color-scheme:light dark}
+    @media screen and (prefers-color-scheme:dark){
+      .paper{fill:#171f2c;stroke:#aebcce}
+      .ink{fill:#f7f8fa}.muted{fill:#d1dae5}.wire,.divider{stroke:#aebcce}
+    }
+    @media print{
+      .paper{fill:#fff;stroke:#484848}.ink{fill:#111}.muted{fill:#292929}
+      .wire,.divider{stroke:#484848}
+    }
+  </style>
+  <rect class="paper" x=".5" y=".5" width="639" height="729" rx="12"/>
+    <text class="ink" x="22" y="34" font-size="18" font-weight="700">Việc cần làm</text>
+    <text class="ink" x="304" y="34" font-size="18" font-weight="700">Nhóm công cụ và kết quả</text>
+  <path class="divider" d="M22 58H618" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="22" y="86" font-size="18">Lần từ kết quả về ca,</text>
+    <text class="ink" x="22" y="106" font-size="18">yêu cầu hoặc lỗi đã ghi</text>
+    <path class="wire" d="M268 90H292M287 85l5 5-5 5" aria-hidden="true"/>
+    <text class="ink" x="304" y="87" font-size="18" font-weight="700">Quản lý kiểm thử</text>
+    <text class="muted" x="304" y="107" font-size="16">Hồ sơ liên kết để tra lại.</text>
+  </g>
+  <path class="divider" d="M22 122H618" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="22" y="155" font-size="18">Rà tài liệu hoặc mã mà</text>
+    <text class="ink" x="22" y="175" font-size="18">không chạy chức năng</text>
+    <path class="wire" d="M268 160H292M287 155l5 5-5 5" aria-hidden="true"/>
+    <text class="ink" x="304" y="149" font-size="18" font-weight="700">Kiểm thử tĩnh</text>
+    <text class="muted" x="304" y="169" font-size="16">Nhận xét rà soát hoặc</text>
+    <text class="muted" x="304" y="189" font-size="16">cảnh báo từ mã.</text>
+  </g>
+  <path class="divider" d="M22 198H618" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="22" y="227" font-size="18">Soạn ca, dữ liệu hoặc</text>
+    <text class="ink" x="22" y="247" font-size="18">trình tự chạy</text>
+    <path class="wire" d="M268 232H292M287 227l5 5-5 5" aria-hidden="true"/>
+    <text class="ink" x="304" y="229" font-size="18" font-weight="700">Thiết kế và triển khai kiểm thử</text>
+    <text class="muted" x="304" y="249" font-size="16">Ca, dữ liệu hoặc bước đã soạn.</text>
+  </g>
+  <path class="divider" d="M22 266H618" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="22" y="311" font-size="18">Chạy ca; tìm các mục</text>
+    <text class="ink" x="22" y="331" font-size="18">đã đi qua</text>
+    <path class="wire" d="M268 316H292M287 311l5 5-5 5" aria-hidden="true"/>
+    <text class="ink" x="304" y="293" font-size="18" font-weight="700">Thực hiện kiểm thử</text>
+    <text class="ink" x="304" y="313" font-size="18" font-weight="700">và đo độ bao phủ</text>
+    <text class="muted" x="304" y="333" font-size="16">Thực hiện: kết quả từng ca.</text>
+    <text class="muted" x="304" y="353" font-size="16">Đo: mục đã đi qua theo tiêu chí.</text>
+  </g>
+  <path class="divider" d="M22 366H618" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="22" y="393" font-size="18">Xem ứng dụng phản hồi</text>
+    <text class="ink" x="22" y="415" font-size="18">dưới mức tải đã định</text>
+    <path class="wire" d="M268 398H292M287 393l5 5-5 5" aria-hidden="true"/>
+    <text class="ink" x="304" y="394" font-size="18" font-weight="700">Kiểm thử phi chức năng</text>
+    <text class="muted" x="304" y="415" font-size="16">Thời gian phản hồi, số yêu cầu lỗi.</text>
+  </g>
+  <path class="divider" d="M22 430H618" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="22" y="467" font-size="18">Dựng bản, gọi kiểm tra</text>
+    <text class="ink" x="22" y="487" font-size="18">theo cấu hình</text>
+    <path class="wire" d="M268 468H292M287 463l5 5-5 5" aria-hidden="true"/>
+    <text class="ink" x="304" y="452" font-size="18" font-weight="700">DevOps</text>
+    <text class="muted" x="304" y="473" font-size="16">Gói phần mềm hoặc báo cáo</text>
+    <text class="muted" x="304" y="493" font-size="16">đã được tạo.</text>
+  </g>
+  <path class="divider" d="M22 506H618" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="22" y="543" font-size="18">Cùng làm rõ một yêu cầu</text>
+    <path class="wire" d="M268 537H292M287 532l5 5-5 5" aria-hidden="true"/>
+    <text class="ink" x="304" y="532" font-size="18" font-weight="700">Cộng tác</text>
+    <text class="muted" x="304" y="552" font-size="16">Ghi lại điều đã thống nhất.</text>
+  </g>
+  <path class="divider" d="M22 568H618" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="22" y="605" font-size="18">Dựng nhiều môi trường</text>
+    <text class="ink" x="22" y="625" font-size="18">cùng điểm xuất phát</text>
+    <path class="wire" d="M268 609H292M287 604l5 5-5 5" aria-hidden="true"/>
+    <text class="ink" x="304" y="596" font-size="18" font-weight="700">Chuẩn hóa và mở rộng</text>
+    <text class="ink" x="304" y="616" font-size="18" font-weight="700">môi trường</text>
+    <text class="muted" x="304" y="636" font-size="16">Máy ảo; container từ gói khởi tạo.</text>
+  </g>
+  <path class="divider" d="M22 650H618" aria-hidden="true"/>
+  <g>
+    <text class="ink" x="22" y="679" font-size="18">Gộp kết quả do</text>
+    <text class="ink" x="22" y="699" font-size="18">tester nhập</text>
+    <path class="wire" d="M268 683H292M287 678l5 5-5 5" aria-hidden="true"/>
+    <text class="ink" x="304" y="680" font-size="18" font-weight="700">Hỗ trợ khác</text>
+    <text class="muted" x="304" y="700" font-size="16">Bảng tính lọc, đếm và tổng hợp.</text>
+  </g>
+</svg>

@@ -1,0 +1,330 @@
+---
+kind: "lesson"
+id: "foundation-f06-test-automation-fundamentals"
+slug: "test-automation-fundamentals"
+title: "Nền tảng kiểm thử tự động"
+description: "Theo dõi một lần kiểm thử tự động từ lúc chuẩn bị đến lúc báo kết quả, tự đọc hai kết luận và nhận ra lợi ích, rủi ro khi dùng công cụ."
+order: 2
+moduleId: "foundation-f06"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, Chương 6: Công cụ kiểm thử và lợi ích, rủi ro của tự động hóa"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=59"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+  - title: "ISTQB CTAL-TA v4.0, §1.3.4: Test Oracle"
+    url: "https://istqb.org/?download_id=5745&sdm_process_download=1#page=19"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+---
+
+import Term from "../../../../../features/learning/Term.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import assertionFlowCompact from "../../../../../assets/learning/foundation/f06/f06-02-assertion-flow-compact.svg?url&no-inline";
+import assertionFlowWide from "../../../../../assets/learning/foundation/f06/f06-02-assertion-flow-wide.svg?url&no-inline";
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+
+Mỗi khi có bản mới trên TEST, nhóm Project B lại mở giỏ hàng, xem phí giao hàng rồi ghi kết quả. Một công cụ có thể làm các bước đó thay bạn. Nhưng muốn biết dòng Pass đáng tin đến đâu, trước hết hãy xem công cụ đã đọc được gì và lấy số nào để so.
+
+<LearningBlock id="f06-02-objectives" kind="objectives" locale="vi" label="Sau bài này, bạn làm được gì?">
+
+- Lần theo một phép kiểm tra tự động từ lúc chuẩn bị dữ liệu đến khi ghi kết quả; chỉ ra phần công cụ làm thay người.
+- Dự đoán riêng kết quả công cụ báo và việc phí hiển thị có đúng quy tắc hay không.
+- Nhận ra một lợi ích có thể đạt được và một rủi ro cần xem xét trước khi đưa công cụ vào dùng.
+
+</LearningBlock>
+
+## Từ giỏ hàng đến kết quả chạy
+
+Trong cửa hàng giả lập Project B, quy tắc B02 miễn phí giao hàng nếu khách là thành viên **hoặc** tiền hàng từ **500.000 đ** trở lên. Nếu không thỏa điều kiện nào, phí là **30.000 đ**. Nhóm muốn kiểm dòng “Phí giao hàng” ở trang xem lại đơn, không kiểm số tiền thực thu.
+
+Hãy theo dõi một <Term term="Test Case" gloss="mô tả cách kiểm thử một tình huống, gồm dữ liệu và kết quả mong đợi" locale="vi" /> với khách **không là thành viên**, tiền hàng **đúng 500.000 đ**. Trong ví dụ giả lập này, trang xem lại đơn hiển thị **0 đ**. Đó là <Term term="Actual Result" gloss="kết quả quan sát được khi thực hiện kiểm thử" locale="vi" /> mà ví dụ cung cấp.
+
+Trong ví dụ này, <Term term="Assertion" gloss="điều kiện mà phép kiểm tra được đặt để đánh giá" locale="vi" /> kiểm xem hai số có bằng nhau không. Một assertion khác có thể kiểm xem thông báo có xuất hiện hay không.
+
+<Figure caption="Cùng một số phí quan sát, nhưng mỗi phép so dùng một số mong đợi khác nguồn.">
+  <picture>
+    <source
+      media="(min-width: 748px) and (max-width: 1023px), (min-width: 1360px)"
+      srcSet={assertionFlowWide}
+      width={640}
+      height={498}
+    />
+    <img
+      src={assertionFlowCompact}
+      width={288}
+      height={849}
+      alt="Với giỏ 500.000 đ của khách không là thành viên, trang hiện phí 0 đ. Assertion so với số 0 đ đã đặt và báo Pass; đối chiếu riêng với mức 0 đ theo B02 cho thấy phí đúng quy tắc."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+Nhóm chuẩn bị giỏ trước rồi mở trang xem lại đơn. Công cụ chỉ có thể so phí khi đã đọc được số ở đúng ô. Khi lưu kết quả, hãy giữ cả số đã đọc lẫn số đặt trong phép kiểm tra; nếu báo cáo chỉ có chữ Pass, người khác sẽ không biết hai số đó là gì.
+
+Nếu trang đã mở nhưng ô phí chưa hiện số, hãy ghi rõ đã đến bước nào và thiếu dữ liệu gì. Bạn chưa có số để kiểm điều kiện bằng nhau; ô trống không phải **0 đ**.
+
+Bạn có thể tự mở giỏ, đọc phí, so số rồi ghi lại. Khi kiểm tự động, công cụ làm những bước đã được giao, nhưng vẫn cần người chọn dữ liệu, xác định điều cần kiểm và xem lại kết quả. Tự động hóa cũng có thể hỗ trợ những việc khác, như tạo dữ liệu hoặc tổng hợp kết quả, chứ không chỉ thao tác trên giao diện.
+
+### Cùng một số phí, hai câu hỏi
+
+**Assertion báo gì?** Nó dùng số đã đặt trong phép kiểm tra. Ở ví dụ trên, số hiển thị là 0 đ và số được đặt cũng là 0 đ nên phép so sánh cho Pass.
+
+**Phí hiển thị có đúng quy tắc không?** Hãy tự tính theo B02: khách không là thành viên nhưng đã đạt ngưỡng 500.000 đ, nên <Term term="Expected Result" gloss="kết quả mong đợi theo quy tắc" locale="vi" /> là 0 đ. So với 0 đ trên màn hình, phí đúng quy tắc ở ca này.
+
+B02 là <Term term="Test Oracle" gloss="căn cứ để xác định kết quả mong đợi hoặc đánh giá kết quả thực tế" locale="vi" /> cho lần đối chiếu này. Nó cho phép bạn tính phí mong đợi mà không nhìn trước số trên màn hình.
+
+Một assertion có thể tự động kiểm một điều kiện rút ra từ quy tắc. Tuy nhiên, việc hai số bằng nhau không tự chứng minh rằng số được đặt trong assertion đã lấy đúng từ quy tắc. Nếu cần kiểm lại, hãy lần từ số được đặt về yêu cầu đang áp dụng và xác nhận công cụ đọc đúng ô phí, đúng giỏ, đúng bản chạy.
+
+## Dự đoán cả hai kết luận
+
+Bây giờ giữ nguyên khách không là thành viên nhưng hạ tiền hàng xuống **499.000 đ**. Theo B02, mức phí đúng là **30.000 đ** và không đổi trong cả bốn tình huống. Mỗi lần, dùng **cùng một số phí hiển thị** để làm hai phép so: với số đặt trong assertion và với số theo B02. Hãy chọn cả hai kết luận rồi xác nhận. Nếu đang đọc dạng tĩnh, hãy ghi lựa chọn trước khi mở phần tự kiểm của từng tình huống.
+
+<InteractiveBlock
+  locale="vi"
+  definition={{
+    id: "predict-assertion-and-fee",
+    engineKey: "scenario-choice",
+    engineVersion: 1,
+    config: {
+      title: "Cùng một phí, hai kết luận",
+      steps: [
+        {
+          id: "fee-check-1",
+          context:
+            "Tình huống 1: Khách không là thành viên, tiền hàng 499.000 đ. Bạn đang đọc dòng Phí giao hàng ở trang xem lại đơn. Theo B02, phí của giỏ này là 30.000 đ.",
+          prompt: "Assertion sẽ báo gì? Phí ở ca này có đúng quy tắc không?",
+          records: [
+            {
+              label: "Phí hiển thị",
+              text: "30.000 đ",
+            },
+            {
+              label: "Phí đặt trong assertion",
+              text: "30.000 đ",
+            },
+            {
+              label: "Phí theo B02",
+              text: "30.000 đ",
+            },
+          ],
+          options: [
+            {
+              id: "pass-sai",
+              label: "Pass · Phí sai quy tắc",
+              feedback:
+                "Chưa đúng. Bạn đọc đúng chữ Pass vì phí hiển thị 30.000 đ bằng 30.000 đ đã đặt. Phí cũng đúng B02 vì quy tắc yêu cầu 30.000 đ.",
+            },
+            {
+              id: "fail-dung",
+              label: "Fail · Phí đúng quy tắc",
+              feedback:
+                "Chưa đúng. Bạn xác định đúng rằng phí hiển thị khớp quy tắc: 30.000 đ theo B02 và 30.000 đ trên màn hình. Assertion báo Pass vì số hiển thị đó bằng 30.000 đ đã đặt.",
+            },
+            {
+              id: "pass-dung",
+              label: "Pass · Phí đúng quy tắc",
+              feedback:
+                "Đúng. Phí hiển thị 30.000 đ bằng 30.000 đ đã đặt nên assertion báo Pass. Số hiển thị cũng bằng 30.000 đ theo B02, nên phí đúng quy tắc.",
+            },
+            {
+              id: "fail-sai",
+              label: "Fail · Phí sai quy tắc",
+              feedback:
+                "Chưa đúng. Phí hiển thị 30.000 đ khớp 30.000 đ đã đặt nên assertion báo Pass. Số này cũng khớp 30.000 đ theo B02, nên phí đúng quy tắc.",
+            },
+          ],
+        },
+        {
+          id: "fee-check-2",
+          context:
+            "Tình huống 2: Khách không là thành viên, tiền hàng 499.000 đ. Bạn đang đọc dòng Phí giao hàng ở trang xem lại đơn. Theo B02, phí của giỏ này là 30.000 đ.",
+          prompt: "Assertion sẽ báo gì? Phí ở ca này có đúng quy tắc không?",
+          records: [
+            {
+              label: "Phí hiển thị",
+              text: "30.000 đ",
+            },
+            {
+              label: "Phí đặt trong assertion",
+              text: "0 đ",
+            },
+            {
+              label: "Phí theo B02",
+              text: "30.000 đ",
+            },
+          ],
+          options: [
+            {
+              id: "pass-dung",
+              label: "Pass · Phí đúng quy tắc",
+              feedback:
+                "Chưa đúng. Bạn xác định đúng rằng phí hiển thị khớp quy tắc: 30.000 đ theo B02 và 30.000 đ trên màn hình. Assertion báo Fail vì số hiển thị khác 0 đ đã đặt.",
+            },
+            {
+              id: "fail-dung",
+              label: "Fail · Phí đúng quy tắc",
+              feedback:
+                "Đúng. Assertion báo Fail vì phí hiển thị 30.000 đ khác 0 đ đã đặt. B02 yêu cầu 30.000 đ nên phí hiển thị vẫn đúng quy tắc.",
+            },
+            {
+              id: "fail-sai",
+              label: "Fail · Phí sai quy tắc",
+              feedback:
+                "Chưa đúng. Bạn đọc đúng chữ Fail vì phí hiển thị 30.000 đ khác 0 đ đã đặt. Phí vẫn đúng B02 vì quy tắc yêu cầu 30.000 đ.",
+            },
+            {
+              id: "pass-sai",
+              label: "Pass · Phí sai quy tắc",
+              feedback:
+                "Chưa đúng. Phí hiển thị 30.000 đ khác 0 đ đã đặt nên assertion báo Fail. Phí lại khớp mức 30.000 đ theo B02, nên không sai quy tắc.",
+            },
+          ],
+        },
+        {
+          id: "fee-check-3",
+          context:
+            "Tình huống 3: Khách không là thành viên, tiền hàng 499.000 đ. Bạn đang đọc dòng Phí giao hàng ở trang xem lại đơn. Theo B02, phí của giỏ này là 30.000 đ.",
+          prompt: "Assertion sẽ báo gì? Phí ở ca này có đúng quy tắc không?",
+          records: [
+            {
+              label: "Phí hiển thị",
+              text: "0 đ",
+            },
+            {
+              label: "Phí đặt trong assertion",
+              text: "0 đ",
+            },
+            {
+              label: "Phí theo B02",
+              text: "30.000 đ",
+            },
+          ],
+          options: [
+            {
+              id: "pass-sai",
+              label: "Pass · Phí sai quy tắc",
+              feedback:
+                "Đúng. Phí hiển thị 0 đ bằng 0 đ đã đặt nên assertion báo Pass. Phí đó sai B02 vì quy tắc yêu cầu 30.000 đ.",
+            },
+            {
+              id: "fail-sai",
+              label: "Fail · Phí sai quy tắc",
+              feedback:
+                "Chưa đúng. Bạn xác định đúng rằng phí hiển thị sai quy tắc: màn hình hiện 0 đ, còn B02 yêu cầu 30.000 đ. Assertion vẫn báo Pass vì số hiển thị bằng 0 đ đã đặt.",
+            },
+            {
+              id: "pass-dung",
+              label: "Pass · Phí đúng quy tắc",
+              feedback:
+                "Chưa đúng. Bạn đọc đúng chữ Pass vì phí hiển thị 0 đ bằng 0 đ đã đặt. Hai số đó bằng nhau, nhưng phí hiển thị sai B02 vì quy tắc yêu cầu 30.000 đ.",
+            },
+            {
+              id: "fail-dung",
+              label: "Fail · Phí đúng quy tắc",
+              feedback:
+                "Chưa đúng. Phí hiển thị 0 đ bằng 0 đ đã đặt nên assertion báo Pass. Số hiển thị lại khác 30.000 đ theo B02, nên phí sai quy tắc.",
+            },
+          ],
+        },
+        {
+          id: "fee-check-4",
+          context:
+            "Tình huống 4: Khách không là thành viên, tiền hàng 499.000 đ. Bạn đang đọc dòng Phí giao hàng ở trang xem lại đơn. Theo B02, phí của giỏ này là 30.000 đ.",
+          prompt: "Assertion sẽ báo gì? Phí ở ca này có đúng quy tắc không?",
+          records: [
+            {
+              label: "Phí hiển thị",
+              text: "0 đ",
+            },
+            {
+              label: "Phí đặt trong assertion",
+              text: "30.000 đ",
+            },
+            {
+              label: "Phí theo B02",
+              text: "30.000 đ",
+            },
+          ],
+          options: [
+            {
+              id: "fail-dung",
+              label: "Fail · Phí đúng quy tắc",
+              feedback:
+                "Chưa đúng. Bạn đọc đúng chữ Fail vì phí hiển thị 0 đ khác 30.000 đ đã đặt. Phí cũng sai B02 vì quy tắc yêu cầu 30.000 đ.",
+            },
+            {
+              id: "pass-sai",
+              label: "Pass · Phí sai quy tắc",
+              feedback:
+                "Chưa đúng. Bạn xác định đúng rằng phí hiển thị sai quy tắc: màn hình hiện 0 đ, còn B02 yêu cầu 30.000 đ. Assertion cũng báo Fail vì số hiển thị khác 30.000 đ đã đặt.",
+            },
+            {
+              id: "pass-dung",
+              label: "Pass · Phí đúng quy tắc",
+              feedback:
+                "Chưa đúng. Phí hiển thị 0 đ khác 30.000 đ đã đặt nên assertion báo Fail. Số hiển thị cũng khác 30.000 đ theo B02, nên phí sai quy tắc.",
+            },
+            {
+              id: "fail-sai",
+              label: "Fail · Phí sai quy tắc",
+              feedback:
+                "Đúng. Phí hiển thị 0 đ khác 30.000 đ đã đặt nên assertion báo Fail. Phí cũng sai B02 vì quy tắc yêu cầu 30.000 đ.",
+            },
+          ],
+        },
+      ],
+    },
+  }}
+/>
+
+Khi chỉ sửa số đặt trong assertion, công cụ có thể báo khác đi dù màn hình vẫn hiển thị đúng số cũ. Khi chỉ số trên màn hình đổi, hãy làm lại cả hai phép so. Đây là cách tìm chỗ cần rà tiếp thay vì bắt đầu bằng việc đoán ai gây lỗi. Các số dùng để luyện cách đọc kết quả, không phải bốn lượt chạy tự động hay bốn giao dịch thật.
+
+## Tự động hóa giúp gì khi nhóm phải kiểm đi kiểm lại?
+
+Sau mỗi bản mới, nhóm có thể để công cụ nhập lại dữ liệu, chạy và so phí theo cùng một cách. Người kiểm thử bớt việc lặp tay, các lần chạy nhất quán hơn và ít gặp nhầm lẫn như gõ sai số.
+
+Nếu tái tạo được giỏ và tin được phép so, nhóm có thể phát hiện sai lệch sớm hơn và bắt đầu tìm hiểu ngay khi nhận kết quả.
+
+Nếu nhóm muốn đo <Term term="Test Coverage" gloss="cho biết bộ test đã bao phủ bao nhiêu mục cần kiểm thử theo tiêu chí đang xét" locale="vi" />, hãy xác định trước những mục cần kiểm. Với hai loại khách và hai mức tiền hàng 499.000/500.000 đ, nhóm có bốn tổ hợp. Báo cáo có thể cho biết trong bốn tổ hợp đó, nhóm đã kiểm được những tổ hợp nào.
+
+Công cụ phù hợp cũng có thể thu được số đo khó ghi tay, như thời gian phản hồi của nhiều yêu cầu. Kết quả được ghi theo cùng một cách giúp người phụ trách xem nhanh việc nào đã chạy và việc nào cần xem tiếp; bản thân báo cáo không làm sản phẩm tốt hơn.
+
+Nếu bớt thời gian nhập giỏ và so số, tester có thể dùng thời gian đó để tìm thêm tình huống, như xem khách có hiểu vì sao phí vừa thay đổi không. Công cụ làm đều những gì đã được chỉ định; nó không thay người quyết định câu hỏi kiểm thử có đáng đặt hay không.
+
+### Trước khi đưa công cụ vào dùng
+
+| Xem lại điều gì?                 | Vì sao đáng kiểm tra?                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Khả năng thực tế                 | Đừng giả định công cụ dễ dùng hay làm được mọi việc chỉ vì bản demo chạy tốt.                                                        |
+| Công đưa vào và duy trì          | Tính cả lúc cài đặt, học cách dùng, sửa phép kiểm khi hệ thống đổi và điều chỉnh cách nhóm làm việc.                                 |
+| Phần việc nên giao cho người     | Một đánh giá cần hỏi người dùng và đổi hướng theo câu trả lời chưa chắc phù hợp với một chuỗi bước cố định.                          |
+| Mức độ tin vào báo cáo           | Dữ liệu sai, môi trường khác, cách đọc ô phí sai hoặc số mong đợi bị đặt nhầm đều có thể làm kết quả đánh lạc hướng.                 |
+| Nguồn công cụ và hỗ trợ          | Nhà cung cấp có thể đổi hoặc ngừng hỗ trợ. Dự án mã nguồn mở cũng có thể ngừng duy trì hoặc cần công cập nhật thường xuyên.          |
+| Tương thích và điều kiện sử dụng | Kiểm xem công cụ có chạy được với nền tảng phát triển và TEST không, đồng thời xem các yêu cầu an toàn hoặc quy định áp dụng nếu có. |
+
+Giả sử nhóm muốn chạy lại bộ kiểm phí sau mỗi bản. Nhóm chưa xác nhận công cụ tương thích với TEST và chưa có người duy trì khi trang đổi. Trước khi xem gợi ý, hãy nói một lợi ích bạn kỳ vọng và một điều bạn muốn xác minh trước.
+
+<details>
+<summary>Xem gợi ý khi đã chọn</summary>
+
+Nếu giỏ được chuẩn bị và phép kiểm chạy ổn định, nhóm có thể bớt nhập lại dữ liệu và nhận kết quả sớm hơn sau mỗi bản. Trước khi tính đến lợi ích đó, hãy thử khả năng tương thích trên TEST. Cũng cần chốt ai sẽ sửa và kiểm lại cách đọc phí khi màn hình thay đổi, nếu không nhóm dễ tiếp tục dựa vào một kết quả không còn đáng tin.
+
+</details>
+
+<LearningBlock id="f06-02-takeaways" kind="takeaways" locale="vi" label="Điều nên nhớ">
+
+- Công cụ chỉ so được số phí sau khi đọc được nó. Muốn kết quả đáng tin, cần đúng dữ liệu, thao tác, ô phí và số mong đợi.
+- Khi đọc Pass hoặc Fail, hãy hỏi công cụ đã so với số nào. Muốn biết phí đúng quy tắc hay không, tự xác định số phải có từ B02 rồi so với phí đã đọc.
+- Tự động hóa có ích khi nó giảm việc lặp và cho thông tin đáng tin, sau khi tính đến việc đưa vào dùng và duy trì. Bài sau sẽ dùng các điều kiện đó để chọn phần nào đáng làm tự động.
+
+</LearningBlock>

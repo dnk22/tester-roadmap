@@ -1,0 +1,499 @@
+[
+  {
+    "question": {
+      "id": "f06-03-q01",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ tổng hợp điện năng cần được kiểm lại sau mỗi bản mới. Quy tắc và cột cần đối chiếu đã rõ. Trong đợt này, tester có đủ thời gian và quyền đọc đúng nguồn để kiểm thủ công; tài khoản chạy tự động chưa có quyền đó. Nhóm nên làm gì để có kết quả cho bản hiện tại?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tự động kiểm trên bộ dữ liệu phụ rồi dùng kết quả cho cả nguồn chính."
+        },
+        {
+          "id": "b",
+          "content": "Hoãn đối chiếu cột này để chờ đủ quyền cho lần chạy tự động."
+        },
+        {
+          "id": "c",
+          "content": "Đối chiếu thủ công từ nguồn được phép và ghi điều kiện cần có để tự động hóa sau."
+        },
+        {
+          "id": "d",
+          "content": "Kiểm quy trình chuẩn bị dữ liệu trước và dùng kết quả đó thay cho việc đối chiếu cột."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Việc cần kiểm nhiều lần không làm tài khoản tự động có đủ quyền. Tester có thể đối chiếu đúng cột qua nguồn được phép ngay trong đợt này; quyền đọc nguồn chính vẫn là điều kiện cần trước khi tự động hóa. Kiểm dữ liệu phụ hay khâu chuẩn bị không thay thế kết quả của cột cần đối chiếu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q02",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm chỉ cần kiểm hai trường trong tệp kết xuất hành trình xe đạp. Giao diện chọn hành trình thường đổi. Nhóm có một cách chạy thử được phép, không qua giao diện, thiết lập cùng trạng thái ban đầu và xuất đúng loại tệp cần kiểm; đã có người duy trì. Cách nào vẫn giữ đúng phạm vi mà ít phụ thuộc vào giao diện đang đổi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng cách chạy thử đã có và đọc hai trường trong chính tệp xuất ra."
+        },
+        {
+          "id": "b",
+          "content": "Qua giao diện như trước, rồi thay cách tìm nút mỗi khi màn hình đổi."
+        },
+        {
+          "id": "c",
+          "content": "Dùng cách chạy thử đã có, nhưng so hai trường trong bản xem trước thay cho tệp xuất."
+        },
+        {
+          "id": "d",
+          "content": "Đọc hai trường trong dữ liệu nguồn rồi dùng chúng làm kết quả của lần kết xuất."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Mục tiêu là nội dung của tệp xuất, không phải đường đi qua màn hình. Cách chạy thử được phép tái tạo cùng trạng thái và tạo đúng tệp; nhóm vẫn đối chiếu hai trường ở đầu ra cần kiểm mà bớt lệ thuộc vào giao diện. Bản xem trước và dữ liệu nguồn không cho biết hai trường thực sự được ghi vào tệp như thế nào.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q03",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "SINGLE_CHOICE",
+      "content": "Trước khi chuyển kho lưu trữ âm thanh, nhóm cần đối chiếu một lần vài nghìn mã bản thu với danh sách chuẩn đã được kiểm. Hai danh sách được phép sử dụng, có thể nạp lại và có quy tắc xác định mã lệch. Nhận định nào phù hợp khi nhóm chưa đo công chuẩn bị và chạy?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nên đối chiếu thủ công vì công chuẩn bị công cụ chỉ có ích khi việc này lặp lại."
+        },
+        {
+          "id": "b",
+          "content": "Đáng thử dùng công cụ đối chiếu vì số lượng lớn, rồi so tổng công trước khi chọn."
+        },
+        {
+          "id": "c",
+          "content": "Nên chọn tự động hóa vì số lượng lớn đã đủ để kết luận cách này tốn ít công hơn."
+        },
+        {
+          "id": "d",
+          "content": "Nên dùng công cụ lấy danh sách dài hơn làm chuẩn để giảm việc xác nhận dữ liệu."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Một công việc chỉ thực hiện một lần vẫn có thể hưởng lợi từ việc đối chiếu hàng nghìn mã bằng công cụ. Nhóm đã có danh sách chuẩn và cách nhận ra sai lệch nên có cơ sở thử, nhưng chưa đủ dữ kiện để khẳng định tốn ít công hơn. Độ dài của danh sách cũng không xác định đâu là nguồn chuẩn.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q04",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm muốn tìm hiểu người xem có hiểu thứ tự một câu chuyện sau khi kéo đổi ảnh hay không. Nhóm chưa có tiêu chí chấm mức độ hiểu và không biết trước người xem sẽ kéo ảnh theo cách nào. Công cụ hiện có được phép dựng lại bộ ảnh mẫu và ghi thao tác. Chọn tất cả nhận định phù hợp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có thể dùng công cụ dựng lại bộ ảnh mẫu trước khi người xem bắt đầu lượt thử."
+        },
+        {
+          "id": "b",
+          "content": "Có thể lấy việc kéo ảnh đúng vị trí trong bản ghi làm kết luận người xem hiểu câu chuyện."
+        },
+        {
+          "id": "c",
+          "content": "Có thể dùng bản ghi để xem lại thứ tự thao tác, còn người kiểm thử hỏi lý do và giải thích quan sát."
+        },
+        {
+          "id": "d",
+          "content": "Có thể chỉ chạy lại những đường kéo đã chuẩn bị rồi dùng kết quả để kết luận về thao tác người xem tự chọn."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Công cụ hỗ trợ chuẩn bị bộ ảnh và ghi lại những gì người xem làm. Việc kéo đúng một vị trí chưa cho biết họ hiểu câu chuyện ra sao, nên người kiểm thử vẫn cần quan sát và hỏi. Chạy lại các đường kéo định sẵn cũng không thay thế việc tìm hiểu những cách người xem tự chọn.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q05",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm dự kiến chạy đủ 9 lượt của cùng một bộ kiểm gói hồ sơ trong đợt này. Làm tay cần 11 phút công mỗi lượt. Cách tự động cần 36 phút công thiết lập một lần, 9 phút công bảo trì cho cả đợt và 4 phút công mỗi lượt. So tổng công hai cách trong đợt, kết quả nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thủ công 99 phút, tự động 72 phút; tự động ít hơn 27 phút."
+        },
+        {
+          "id": "b",
+          "content": "Thủ công 99 phút, tự động 153 phút; thủ công ít hơn 54 phút."
+        },
+        {
+          "id": "c",
+          "content": "Thủ công 99 phút, tự động 36 phút; tự động ít hơn 63 phút."
+        },
+        {
+          "id": "d",
+          "content": "Thủ công 99 phút, tự động 81 phút; tự động ít hơn 18 phút."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Thủ công: 11 × 9 = 99 phút công. Tự động: 36 + 9 + 4 × 9 = 81 phút công, ít hơn 18 phút công. Phần thiết lập và bảo trì trong đề chỉ tính một lần cho cả đợt; 36 phút của 9 lượt chạy tự động chưa phải tổng công.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q06",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "SINGLE_CHOICE",
+      "content": "Để kiểm tệp sơ đồ phòng tập, nhóm dùng cùng một bộ kiểm cho mọi lượt hoàn chỉnh trong một đợt. Thủ công cần 7 phút công mỗi lượt; tự động cần 25 phút công thiết lập, 10 phút công bảo trì cho cả đợt và 2 phút công mỗi lượt. Tại bao nhiêu lượt thì hai tổng bằng nhau, và số lượt nguyên nhỏ nhất để tổng công tự động thấp hơn tổng công thủ công là bao nhiêu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bằng nhau ở 5 lượt; tự động ít công hơn từ 6 lượt."
+        },
+        {
+          "id": "b",
+          "content": "Bằng nhau ở 7 lượt; tự động ít công hơn từ 7 lượt."
+        },
+        {
+          "id": "c",
+          "content": "Bằng nhau ở 7 lượt; tự động ít công hơn từ 8 lượt."
+        },
+        {
+          "id": "d",
+          "content": "Bằng nhau ở 8 lượt; tự động ít công hơn từ 9 lượt."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Mỗi lượt bù 7 − 2 = 5 phút vào phần công cố định 25 + 10 = 35 phút. Hai tổng bằng nhau tại 35 ÷ 5 = 7 lượt, cùng là 49 phút công. Với 8 lượt, tự động cần 35 + 2 × 8 = 51 phút, thấp hơn 56 phút của cách thủ công. Đây là hai tổng lũy kế, không phải công của riêng lượt thứ 8.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q07",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai cách chạy cùng một bộ kiểm và cùng số lượt trong một đợt. Nhóm ghi tổng phút công của tester khi làm tay. Với cách tự động, nhóm chỉ ghi số phút từ lúc bắt đầu chạy đến lúc nhận báo cáo; có lúc máy chạy mà không cần người. Cần bổ sung dữ kiện nào để so tổng công của hai cách?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Số phút máy chạy ở mỗi lượt và số phút chờ báo cáo lâu nhất."
+        },
+        {
+          "id": "b",
+          "content": "Số phút tester dùng để thiết lập, bảo trì, theo dõi lượt chạy và xem kết quả trong đợt."
+        },
+        {
+          "id": "c",
+          "content": "Số phút kể từ lượt tự động đầu tiên đến lúc hoàn thành lượt cuối cùng của đợt."
+        },
+        {
+          "id": "d",
+          "content": "Số phút tester theo dõi khi máy chạy, không tính các công việc trước và sau lượt chạy."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Thời gian đến khi nhận báo cáo có thể gồm lúc máy chạy một mình, nhưng lại không nói tester đã mất bao nhiêu công chuẩn bị và kiểm tra kết quả. Muốn so tổng công, hãy cộng các phần việc người thực sự làm cho cùng phạm vi và cùng đợt ở cả hai cách.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q08",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "SINGLE_CHOICE",
+      "content": "Hệ thống giả lập tạo bảng chỉ dẫn từ dữ liệu có ba hướng rẽ hợp lệ. Yêu cầu là bảng xuất ra có ba dòng dữ liệu. Log của đúng bản và dữ liệu thử cho thấy công cụ đã xuất bảng, đếm toàn bộ các dòng dữ liệu trong bảng vừa xuất và ghi tổng số là hai. Công cụ đã so sánh kết quả đếm với giá trị mong đợi được đặt là ba dòng. Nhận định nào được bằng chứng hỗ trợ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Bảng xuất ở ca này thiếu một dòng theo yêu cầu; chưa đủ bằng chứng xác định vì sao."
+        },
+        {
+          "id": "b",
+          "content": "Ca này chưa chạy xong vì thiếu một dòng, nên chưa có kết quả để đối chiếu với yêu cầu."
+        },
+        {
+          "id": "c",
+          "content": "Dữ liệu đầu vào không hợp lệ ở ca này, vì bảng chỉ xuất ra hai dòng chỉ dẫn."
+        },
+        {
+          "id": "d",
+          "content": "Bộ kết xuất đã bỏ mất hướng rẽ trong lúc xử lý, nên nhóm có thể xác định ngay nơi gây lỗi."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Công cụ đếm tất cả các dòng dữ liệu trong bảng vừa xuất: tổng là hai dòng, trong khi yêu cầu và giá trị mong đợi trong phép so sánh đều là ba dòng. Như vậy, bảng thiếu một dòng trong ca này và phép so sánh đã được thực hiện. Kết quả chưa cho biết sai lệch phát sinh ở đâu; nên giữ dữ kiện lần chạy và thử tái hiện trước khi kết luận nguyên nhân.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q09",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiên kiểm thử trình phát đồng hồ báo Fail khi khởi tạo đồng hồ thử. Công cụ chưa gửi lệnh bắt đầu, chưa đọc số đếm và chưa so với giá trị mong đợi. Nhóm nên ghi kết quả cho việc kiểm số đếm như thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi hành vi đếm Fail vì phiên tự động đã trả kết quả Fail."
+        },
+        {
+          "id": "b",
+          "content": "Ghi hành vi đếm Pass vì phiên chạy chưa thấy số đếm nào bị lệch."
+        },
+        {
+          "id": "c",
+          "content": "Ghi số đếm thực tế là 0 vì thao tác bắt đầu chưa được gửi."
+        },
+        {
+          "id": "d",
+          "content": "Ghi chưa kiểm được hành vi đếm; ghi lý do dừng ở bước thiết lập rồi chuẩn bị lại."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Fail ở đây là nhãn của phiên bị dừng trong khâu thiết lập. Công cụ chưa yêu cầu đồng hồ chạy, chưa đọc số và chưa so nên chưa có kết quả Pass hay Fail cho hành vi đếm. Không có số đọc cũng không có nghĩa đã quan sát thấy số 0.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q10",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Bộ xuất bảng màu mẫu phải tạo 8 dòng. Cả bốn lần thử đều so số dòng đọc được với giá trị 8 đã đặt trong assertion (điều kiện kiểm tra). Log ghi lần lượt 8, 7, 7 và 8 dòng, ứng với Pass, Fail, Fail và Pass. Cùng bản và cấu hình dự kiến, nhưng chưa xác nhận trạng thái ban đầu và thời điểm đọc giống nhau. Chọn tất cả nhận định phù hợp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng lần Pass cuối làm bằng chứng vấn đề đã hết vì vẫn cùng bản chạy."
+        },
+        {
+          "id": "b",
+          "content": "Giữ cả bốn bản ghi kèm số dòng, kết quả so và điều kiện quan sát được."
+        },
+        {
+          "id": "c",
+          "content": "Kết luận công cụ đọc quá sớm vì cấu hình dự kiến không đổi giữa bốn lần."
+        },
+        {
+          "id": "d",
+          "content": "Xác nhận cùng trạng thái ban đầu khi thử lại, rồi thay đổi riêng thời điểm đọc để đối chiếu."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Cùng so với 8, hai lần đọc 7 cho kết quả Fail, còn hai lần đọc 8 cho kết quả Pass. Lần Pass cuối không phủ nhận hai lần khác. Giữ cả bốn bản ghi và đổi từng điều kiện một khi thử lại giúp khoanh vùng, nhưng chuỗi hiện tại không chứng minh thời điểm đọc hay một thành phần cụ thể là nguyên nhân.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-03-q11",
+      "lessonId": "foundation-f06-automation-decisions",
+      "type": "SINGLE_CHOICE",
+      "content": "Ứng dụng lọc tranh vừa thay đổi cách kết hợp bộ lọc chủ đề và chất liệu. Log ghi hai ca: chỉ bật chủ đề và chỉ bật chất liệu. Phép so của cả hai ca đều Pass; chưa thử bật cả hai. Đợt này ưu tiên xác minh chính phần kết hợp đã thay đổi. Nên báo gì và kiểm gì tiếp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hai bộ lọc đã Pass cả khi dùng chung; bổ sung một ca không bật bộ lọc để đối chiếu."
+        },
+        {
+          "id": "b",
+          "content": "Hai ca riêng đã Pass; chạy lại ca chủ đề trước để xác nhận phần kết hợp mới."
+        },
+        {
+          "id": "c",
+          "content": "Hai phép so của từng bộ lọc riêng đã Pass; lần tới thử bật cả hai và đối chiếu danh sách."
+        },
+        {
+          "id": "d",
+          "content": "Tổ hợp hai bộ lọc đã Fail vì chưa có trong log; trước hết tạo lỗi cho tổ hợp đó."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Hai dòng Pass chỉ nói các phép so trong hai ca dùng riêng đã đạt. Chúng không chứng minh ca kết hợp đã chạy, cũng không biến ca chưa chạy thành Fail. Vì thay đổi nằm ở phần dùng chung, hãy thử bật cả hai và kiểm danh sách thu được theo yêu cầu của ca đó.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Lựa chọn phạm vi kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/automation-decisions/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

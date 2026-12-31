@@ -1,0 +1,544 @@
+[
+  {
+    "question": {
+      "id": "f06-02-q01",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Tester chuẩn bị một danh sách tài liệu trống và ba tệp mẫu. Công cụ nhập ba tệp, mở danh sách, đọc bộ đếm “Số tệp đã nhập” là 3, so với số 3 đã đặt sẵn và lưu dòng Pass. Mô tả nào phân biệt đúng công việc chuẩn bị với phần công cụ thực hiện?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tester chuẩn bị và nhập tệp; công cụ đọc bộ đếm rồi ghi số cấu hình vào báo cáo."
+        },
+        {
+          "id": "b",
+          "content": "Tester chuẩn bị và đối chiếu số tệp; công cụ nhập tệp rồi ghi kết luận do tester đưa ra."
+        },
+        {
+          "id": "c",
+          "content": "Tester chuẩn bị danh sách và tệp; công cụ nhập, đọc bộ đếm, so hai số rồi ghi kết quả."
+        },
+        {
+          "id": "d",
+          "content": "Tester chuẩn bị danh sách; công cụ dùng số cấu hình làm kết quả đọc và ghi lại trạng thái."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Tester cung cấp trạng thái ban đầu và tệp mẫu. Trong lần này, công cụ thực hiện thao tác nhập, đọc 3 từ bộ đếm, so với 3 đã đặt rồi mới ghi Pass. Hai giá trị bằng nhau, nhưng số đọc được là quan sát, còn số đặt sẵn là kỳ vọng của phép kiểm tra.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q02",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Khi kiểm thử màn hình đặt chỗ, công cụ đã mở trang cần kiểm nhưng ô “Số chỗ còn lại” chưa hiển thị số. Phép kiểm tra được đặt để so với 0, và hồ sơ chưa có giá trị đọc được từ ô đó. Nên ghi nhận gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã mở trang; chưa đọc được số nên chưa thể kết luận phép so với 0."
+        },
+        {
+          "id": "b",
+          "content": "Đã mở trang; ô chưa có số nên ghi 0 và kết luận phép so cho Pass."
+        },
+        {
+          "id": "c",
+          "content": "Đã mở trang; ô trống khác 0 nên ghi phép so hai số đã cho Fail."
+        },
+        {
+          "id": "d",
+          "content": "Đã mở trang; dùng số 0 đã đặt làm kết quả đọc tạm và ghi Pass."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Mở được trang chưa có nghĩa công cụ đã đọc được giá trị. Ô chưa hiện số không phải số 0; cũng không phải một số khác 0 để đánh giá điều kiện bằng nhau. Hãy ghi bước đã thực hiện và thông tin còn thiếu, thay vì dùng kỳ vọng như một quan sát.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q03",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở màn hình chia sẻ thư mục thử nghiệm, Test Case yêu cầu đọc dòng “Số lời mời đang chờ” và so với 6. Công cụ lại đọc dòng “Tổng số lời mời”, được 6 rồi ghi Pass. Hồ sơ không ghi giá trị từ dòng cần kiểm. Nhận xét nào phù hợp với bằng chứng này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Có thể giữ kết luận cho ca này vì số công cụ đọc trùng với số 6 đã đặt."
+        },
+        {
+          "id": "b",
+          "content": "Có thể lấy tổng số lời mời là 6 để suy ra số lời mời đang chờ cũng là 6."
+        },
+        {
+          "id": "c",
+          "content": "Có thể kết luận số lời mời đang chờ sai vì công cụ đã chọn nhầm dòng."
+        },
+        {
+          "id": "d",
+          "content": "Phép so đã dùng số từ dòng khác; chưa đủ bằng chứng về số lời mời đang chờ."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Lần chạy có thao tác, có giá trị và có kết quả so sánh, nhưng giá trị đó thuộc “Tổng số lời mời”. Cần đọc đúng dòng mà Test Case yêu cầu. Pass trên số ở dòng khác không xác nhận ca này đạt, và việc đọc nhầm dòng cũng không tự chứng minh chức năng bị lỗi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q04",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Sau mỗi bản mới của hệ thống quản lý tài liệu, nhóm chạy lại những thao tác kiểm tra đã thống nhất. Dữ liệu thử có thể tái tạo và nhóm đã xác minh công cụ đọc đúng kết quả. Lợi ích nào đáng kỳ vọng khi giao các bước lặp này cho công cụ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giảm công chọn kết quả mong đợi vì công cụ lặp lại đúng các bước đã giao."
+        },
+        {
+          "id": "b",
+          "content": "Giảm việc nhập lại bằng tay và giúp các lần thực hiện nhất quán hơn."
+        },
+        {
+          "id": "c",
+          "content": "Đánh giá được các tình huống mới ngoài danh sách nhờ chạy lại nhiều lần."
+        },
+        {
+          "id": "d",
+          "content": "Ít cần kiểm tra điều kiện thử hơn vì cùng một bộ thao tác được dùng lại."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "Công cụ có thể nhập và thực hiện lại các bước theo cùng cách, giảm thao tác lặp và một số nhầm lẫn khi làm tay. Lợi ích đó có điều kiện: dữ liệu và phép kiểm tra phải phù hợp. Chạy lặp không tự chọn kỳ vọng, bổ sung tình huống mới hay xác nhận môi trường vẫn như trước.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q05",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Một nhóm xác định trước danh sách định dạng tệp cần kiểm. Sau mỗi đợt chạy, công cụ có thể lưu tên định dạng đã thử, số đo của từng lần và các mục bị bỏ qua. Báo cáo như vậy có thể giúp việc gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Suy ra kết quả của định dạng bị bỏ qua từ số đo của những định dạng tương tự."
+        },
+        {
+          "id": "b",
+          "content": "Dùng số dòng trong báo cáo để kết luận mức độ bao phủ mà không cần danh sách ban đầu."
+        },
+        {
+          "id": "c",
+          "content": "Đối chiếu từng định dạng với danh sách cần kiểm để biết phần đã đo và phần cần xem tiếp."
+        },
+        {
+          "id": "d",
+          "content": "Xem các mục có số đo là các mục đã đạt mà không cần đối chiếu tiêu chí."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Danh sách định dạng đã xác định là căn cứ để đọc phạm vi. Báo cáo có cấu trúc giúp tìm số đo và phân biệt mục đã thử với mục bị bỏ qua. Nó không điền bằng chứng cho các mục chưa chạy và không cho biết Đạt chỉ vì có số đo.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q06",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm định dùng một công cụ để kiểm cả bộ biểu mẫu trên TEST. Demo chạy được một biểu mẫu trên TEST, và nhóm đã xác nhận tester có quyền mở báo cáo của công cụ. Dự toán mới cộng giờ chạy, chưa tính công học và sửa phép kiểm khi biểu mẫu thay đổi. Nhận định nào nêu rủi ro có căn cứ? Chọn tất cả phương án phù hợp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phạm vi nhóm định giao cho công cụ rộng hơn những gì demo đã chứng minh."
+        },
+        {
+          "id": "b",
+          "content": "Công cụ chưa được xác nhận chạy trên TEST vì demo chỉ dùng một biểu mẫu."
+        },
+        {
+          "id": "c",
+          "content": "Quyền xem báo cáo vẫn chưa rõ vì demo mới xuất kết quả cho một biểu mẫu."
+        },
+        {
+          "id": "d",
+          "content": "Tổng công áp dụng có thể cao hơn dự toán dù số giờ chạy không đổi."
+        }
+      ],
+      "correctAnswers": [
+        "a",
+        "d"
+      ],
+      "explanation": "Demo cho thấy công cụ chạy được trên TEST với biểu mẫu đã thử, chứ chưa cho thấy nó kiểm được các mẫu còn lại. Quyền mở báo cáo đã được xác nhận riêng, không phụ thuộc vào số mẫu trong demo. Dù số giờ chạy đúng như dự toán, nhóm vẫn cần công học cách dùng và sửa phép kiểm khi biểu mẫu thay đổi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q07",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Trang đặt chỗ có dòng “Giữ chỗ đến 17:00”. Công cụ đối chiếu vị trí dòng chữ với vùng thông báo và ghi Pass. Nhóm định dùng kết quả đó để kết luận rằng thông báo đủ rõ cho người nhận. Bản ghi nào sẽ trả lời trực tiếp phần mà phép kiểm vị trí chưa đo được?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kết quả các lượt chạy lại cùng phép kiểm vị trí của dòng chữ."
+        },
+        {
+          "id": "b",
+          "content": "Ảnh đánh dấu vùng thông báo và vị trí dòng chữ trong báo cáo."
+        },
+        {
+          "id": "c",
+          "content": "Thời điểm dòng thông báo xuất hiện trong nhật ký mỗi lượt chạy."
+        },
+        {
+          "id": "d",
+          "content": "Cách người nhận hiểu 17:00: hạn thanh toán hay hạn có mặt."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Pass chỉ cho biết dòng chữ nằm đúng vùng. Chạy lại cho thêm kết quả về vị trí; ảnh giúp đối chiếu chỗ hiển thị; nhật ký cho biết lúc dòng chữ xuất hiện. Các bằng chứng đó không cho biết người nhận hiểu 17:00 là hạn thanh toán hay hạn có mặt. Nếu dùng chúng để kết luận thông báo đủ rõ, nhóm đã tin vào báo cáo ngoài phạm vi phép kiểm.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q08",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhóm ghi lại ba kết quả trên TEST. **A:** Bộ ca chạy được; nhà cung cấp sẽ ngừng hỗ trợ phiên bản duy nhất chạy được trên TEST. **B:** Cách chạy cần gửi dữ liệu sang dịch vụ ngoài; quy định không cho gửi bộ dữ liệu này, kể cả bản giả lập đã duyệt. **C:** Báo cáo nội bộ đúng định dạng và tester có quyền mở. Nhận định nào có căn cứ? Chọn tất cả phương án phù hợp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "A có vấn đề tương thích ngay hiện tại vì phiên bản dùng trên TEST sắp mất hỗ trợ."
+        },
+        {
+          "id": "b",
+          "content": "A có rủi ro duy trì khi phiên bản dùng được trên TEST không còn được hỗ trợ."
+        },
+        {
+          "id": "c",
+          "content": "B vướng điều kiện sử dụng vì cách chạy yêu cầu gửi dữ liệu ra ngoài."
+        },
+        {
+          "id": "d",
+          "content": "C vướng quyền xem vì hạn chế gửi dữ liệu cũng chặn mở báo cáo nội bộ."
+        }
+      ],
+      "correctAnswers": [
+        "b",
+        "c"
+      ],
+      "explanation": "A đã chạy được trên TEST, nên thông báo ngừng hỗ trợ là tín hiệu rủi ro duy trì, không phải bằng chứng không tương thích ở hiện tại. B cần gửi bộ dữ liệu mà nhóm không được phép gửi; việc bộ dữ liệu giả lập đã được duyệt không gỡ hạn chế này. C dùng báo cáo nội bộ và tester đã có quyền mở. Lệnh cấm gửi dữ liệu ra ngoài không cho thấy quyền đó bị chặn.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q09",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong hai ca giả lập Project B, cả hai khách đều không là thành viên. Quy tắc B02 miễn phí giao hàng khi khách là thành viên hoặc tiền hàng từ 500.000 đ trở lên; nếu không, phí là 30.000 đ. Giỏ A có 500.000 đ tiền hàng, giỏ B có 498.000 đ. Công cụ đọc đúng ô phí trên trang xem lại: cả hai hiện 30.000 đ. Assertion (điều kiện kiểm tra) so số đọc được với 30.000 đ đã đặt cho mỗi ca. Cặp kết luận nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A: Pass, phí sai B02. B: Pass, phí đúng B02."
+        },
+        {
+          "id": "b",
+          "content": "A: Fail, phí sai B02. B: Pass, phí đúng B02."
+        },
+        {
+          "id": "c",
+          "content": "A: Pass, phí đúng B02. B: Pass, phí đúng B02."
+        },
+        {
+          "id": "d",
+          "content": "A: Pass, phí đúng B02. B: Pass, phí sai B02."
+        }
+      ],
+      "correctAnswers": [
+        "a"
+      ],
+      "explanation": "Công cụ so 30.000 đ đọc được với 30.000 đ đã đặt trong cả hai ca nên đều Pass. Tính riêng theo B02: A đạt đúng ngưỡng nên phí phải là 0 đ; B dưới ngưỡng và khách không là thành viên nên phí phải là 30.000 đ. Vì vậy chỉ B có phí hiển thị đúng yêu cầu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q10",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong một ca giả lập Project B, khách là thành viên và tiền hàng là 380.000 đ. B02 miễn phí giao hàng nếu khách là thành viên hoặc tiền hàng từ 500.000 đ trở lên; các trường hợp còn lại chịu phí 30.000 đ. Công cụ đọc đúng ô phí giao hàng ở trang xem lại đơn, thấy 30.000 đ. Assertion (điều kiện kiểm tra) so số này với 0 đ đã đặt. Hai kết luận nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Assertion Fail; phí hiển thị đúng B02."
+        },
+        {
+          "id": "b",
+          "content": "Assertion Fail; phí hiển thị sai B02."
+        },
+        {
+          "id": "c",
+          "content": "Assertion Pass; phí hiển thị sai B02."
+        },
+        {
+          "id": "d",
+          "content": "Assertion Pass; phí hiển thị đúng B02."
+        }
+      ],
+      "correctAnswers": [
+        "b"
+      ],
+      "explanation": "30.000 đ khác 0 đ đã đặt nên assertion Fail. Tư cách thành viên tự nó đã đủ để miễn phí theo B02, dù tiền hàng dưới ngưỡng. Giá trị 30.000 đ vì vậy cũng sai yêu cầu ở trang xem lại; ca này không cho biết số tiền thực thu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q11",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong một ca giả lập, yêu cầu hiện hành quy định biểu tượng máy chiếu phải có trạng thái “Sẵn sàng” khi kết nối xong. Bản ghi quan sát đúng biểu tượng sau khi kết nối cho thấy trạng thái “Sẵn sàng”, kèm nhãn văn bản. Phép kiểm tra cũ vẫn so nhãn đọc được với “Chờ”. Nếu dùng chính bản ghi này và chỉ đổi nhãn đã đặt trong phép so thành “Sẵn sàng”, hai kết luận thay đổi thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Phép so vẫn Fail; trạng thái đang đúng theo yêu cầu."
+        },
+        {
+          "id": "b",
+          "content": "Phép so chuyển sang Pass; trạng thái trước đó sai và nay mới đúng."
+        },
+        {
+          "id": "c",
+          "content": "Phép so chuyển từ Fail sang Pass; trạng thái đúng theo yêu cầu ở cả hai phép so."
+        },
+        {
+          "id": "d",
+          "content": "Phép so chuyển từ Pass sang Fail; trạng thái đúng theo yêu cầu ở cả hai phép so."
+        }
+      ],
+      "correctAnswers": [
+        "c"
+      ],
+      "explanation": "Với quan sát “Sẵn sàng”, so với “Chờ” thì khác nhau nên phép cũ Fail; so với “Sẵn sàng” thì bằng nhau nên phép mới Pass. Yêu cầu hiện hành và bản ghi không đổi, vì vậy trạng thái phù hợp ở cả hai phép so. Đây là dự đoán trên cùng quan sát, không phải bằng chứng sản phẩm đã được sửa.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f06-02-q12",
+      "lessonId": "foundation-f06-test-automation-fundamentals",
+      "type": "SINGLE_CHOICE",
+      "content": "Với cùng một bộ dữ liệu giả lập, yêu cầu quy định bản tóm tắt tài liệu dài 4 trang. Phép kiểm tra lại đặt kỳ vọng là 5 trang. Xét hai quan sát giả định, đều đọc đúng trường “Số trang”: quan sát A là 5, quan sát B là 4. Không thay đổi yêu cầu hay kỳ vọng của phép so. Hai cặp kết luận nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A: Pass, đúng yêu cầu. B: Fail, sai yêu cầu."
+        },
+        {
+          "id": "b",
+          "content": "A: Fail, sai yêu cầu. B: Pass, đúng yêu cầu."
+        },
+        {
+          "id": "c",
+          "content": "A: Pass, sai yêu cầu. B: Pass, đúng yêu cầu."
+        },
+        {
+          "id": "d",
+          "content": "A: Pass, sai yêu cầu. B: Fail, đúng yêu cầu."
+        }
+      ],
+      "correctAnswers": [
+        "d"
+      ],
+      "explanation": "Ở A, 5 bằng số đặt 5 nhưng khác 4 theo yêu cầu. Ở B, 4 khác số đặt 5 nhưng bằng 4 theo yêu cầu. Chỉ thay giá trị quan sát nên mỗi kết luận phải được tính lại bằng số đối chiếu riêng. Hai quan sát giả định không đủ để nói một thay đổi cụ thể đã làm hỏng hay sửa sản phẩm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Nền tảng kiểm thử tự động",
+          "url": "/learn/foundation/test-tools-automation-fundamentals/test-automation-fundamentals/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
