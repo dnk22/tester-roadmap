@@ -15,6 +15,8 @@
 
 ## Resume / next action
 
+- Claim (2027-01-01 ICT): verified origin/dev `bd21925383244368bda6a07bf16d217a82c92e36`; exclusive Mít parent, branch `content/f07` to be created from this verified claim. Actual queue projection: F07 only; predecessor F06 source and publication terminal INTEGRATED. Exact admission Website CI [53013426284](https://github.com/dnk22/tester-roadmap/actions/runs/53013426284) scope/validate success; other lanes skipped for metadata-only admission. No open PR or existing content/f07 from connector search; no other live child. First checkpoint CP-01 rules/component research, no product edits yet. Requested model GPT-6.2 Sol Ultra; actual child launch/identity/effort not yet observed. Dev publication excluded.
+
 Reconcile actual dev, exclusive ownership/worker status, exact admission CI, verify blueprint and current policies, claim once via ES, then scope CP-01 and graph roles with coherent shared contracts. Check actual source/gallery, asset/template delivery and allowed static serving feasibility; identify concrete gaps and follow existing approval route before any expanded engineering. Parallelize eligible disjoint work under one parent; no duplicate queue/PR or self-review. Produce complete candidate, evidence and PO review request. No synthetic claims of execution, QA or publication.
 
 ## Checkpoints
