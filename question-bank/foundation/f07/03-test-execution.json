@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "f07-03-q01",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "SINGLE_CHOICE",
+      "content": "Lúc 09:10 (UTC+07), bạn tạo lượt CK-R04 để chạy CK-TC02 v2. Màn hình xác nhận chế độ Tập, bản CK-B2 và bộ dữ liệu CK-F3 đúng với ca. Mục công việc nói CK-B3 sẽ lên vào buổi chiều. Phần đầu nhật ký chạy nên ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "CK-R04 · 09:10 UTC+07 · Tập · CK-B3 · CK-F3 · CK-TC02 v2."
+        },
+        {
+          "id": "b",
+          "content": "CK-R04 · 09:10 UTC+07 · Tập · CK-B2 · chưa ghi bộ dữ liệu · CK-TC02 v2."
+        },
+        {
+          "id": "c",
+          "content": "CK-R04 · 09:10 UTC+07 · Tập · CK-B2 · CK-F3 · CK-TC02 v1."
+        },
+        {
+          "id": "d",
+          "content": "CK-R04 · 09:10 UTC+07 · Tập · CK-B2 · CK-F3 · CK-TC02 v2."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Test Run (lượt kiểm thử trong phạm vi xác định) ghi bản, chế độ, dữ liệu và bản ca thật sự dùng cùng mã lượt, thời điểm. CK-B3 chỉ là kế hoạch. Bỏ bộ dữ liệu hoặc đổi bản ca làm mất điều kiện để người khác đọc lại kết quả.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-03-q02",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca đếm kiện PC-TC04 v2 cần bộ dữ liệu PC-F2 có 2 kiện mở. Bạn mở đúng bản PC-B3 nhưng thấy mã PC-F1 và số 0 trên bản xem trước. Ca chưa bắt đầu. Nên ghi gì cho PC-TC04 v2?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi thực tế 0, Fail vì bản PC-B3 không hiện 2 kiện."
+        },
+        {
+          "id": "b",
+          "content": "Chưa chạy do sai bộ dữ liệu; giữ quan sát PC-F1 ngoài kết quả ca này."
+        },
+        {
+          "id": "c",
+          "content": "Ghi thực tế 0, Not Run vì thao tác riêng của ca chưa bắt đầu."
+        },
+        {
+          "id": "d",
+          "content": "Đổi mong đợi thành 0 để dùng bộ PC-F1 trên bản PC-B3."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Đúng bản thôi chưa đủ: PC-F1 không phải trạng thái ban đầu của PC-TC04. Ghi thiếu điều kiện dữ liệu và chưa có kết quả thực tế của ca. Số 0 là quan sát từ bản xem trước khác, không phải lý do để đổi mong đợi 2.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-03-q03",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca EV-TC06 v3 yêu cầu bảng đánh giá ở chế độ Đối chiếu, bản EV-B2 và dữ liệu EV-F4. Trình duyệt đang mở chế độ Minh họa, bản EV-B2; chưa đọc được mã dữ liệu. Trước thao tác đầu tiên, lựa chọn nào đủ để xác nhận đúng bối cảnh?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đọc EV-B2 và EV-TC06 v3, giữ chế độ Minh họa vì cùng ứng dụng."
+        },
+        {
+          "id": "b",
+          "content": "Đổi sang Đối chiếu và đọc EV-B2; coi EV-F4 đã có vì tên ca không đổi."
+        },
+        {
+          "id": "c",
+          "content": "Mở Đối chiếu, kiểm EV-B2 và EV-F4 đang dùng, đối chiếu với EV-TC06 v3."
+        },
+        {
+          "id": "d",
+          "content": "Mở Đối chiếu, đọc EV-F4 rồi lấy số bản từ mục công việc đã đóng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cần biết chế độ, bản, bộ dữ liệu thật sự đang mở và ca đúng phiên bản trước khi thao tác. Cùng một số bản có thể chạy nhiều chế độ hoặc bộ dữ liệu, còn trạng thái mục công việc không thay cho thông tin đang hiển thị.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-03-q04",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca kiểm vé vào cửa quy định vé đã thu hồi phải bị từ chối và hiện “Vé đã thu hồi”. Trên đúng bản và dữ liệu, tester quét vé ấy; cổng từ chối và hiện đúng thông báo này. Dòng nào mô tả kết quả?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thực tế: từ chối và hiện “Vé đã thu hồi”; Pass."
+        },
+        {
+          "id": "b",
+          "content": "Thực tế: từ chối và hiện “Vé đã thu hồi”; Fail."
+        },
+        {
+          "id": "c",
+          "content": "Thực tế: từ chối và hiện “Vé đã thu hồi”; Blocked."
+        },
+        {
+          "id": "d",
+          "content": "Thực tế: chưa xác định vì không vào được; Not Run."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Điều đã thấy đúng với cả hành vi và thông báo trong mong đợi, nên ca Pass. Cổng từ chối là kết quả cần kiểm chứ không phải trở ngại khiến ca không thực hiện.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-03-q05",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca kiểm đường dẫn điều hướng BD-TC03 mong đợi nhãn “Tài liệu” sau khi mở mục Tài liệu từ một dữ liệu đã chuẩn bị. Trên đúng bản, bạn đã mở mục đó và quan sát nhãn “Bản tin” (ảnh BD-E03). Nên ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mong đợi đổi thành “Bản tin”; ghi Pass theo nhãn đang hiển thị."
+        },
+        {
+          "id": "b",
+          "content": "Giữ mong đợi “Tài liệu”; ghi Blocked vì nhãn bị đổi sau thao tác."
+        },
+        {
+          "id": "c",
+          "content": "Giữ mong đợi “Tài liệu”; ghi Fail do dịch vụ điều hướng gán sai mã."
+        },
+        {
+          "id": "d",
+          "content": "Giữ mong đợi “Tài liệu”; ghi thực tế “Bản tin”, Fail, dẫn ảnh BD-E03."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Đã chạy đúng điều kiện và nhìn thấy nhãn khác mong đợi, nên ghi Fail và dẫn ảnh. Ảnh giúp người khác xem điểm lệch, nhưng không cho biết lớp nào của hệ thống gây ra lỗi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-03-q06",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong lượt xem nhãn, ca LV-TC11 cần tệp mẫu riêng nhưng tệp chưa có nên không bắt đầu. Ca LV-TC12 đã đủ điều kiện, vẫn nằm trong kế hoạch nhưng không bắt đầu vì hết giờ. Cả hai chưa có quan sát. Nên ghi trạng thái nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "LV-TC11 Not Run do thiếu tệp; LV-TC12 Blocked do hết giờ."
+        },
+        {
+          "id": "b",
+          "content": "Hai ca Blocked; giữ hai lý do ở cột ghi chú và để trống thực tế."
+        },
+        {
+          "id": "c",
+          "content": "LV-TC11 Blocked do thiếu tệp; LV-TC12 Not Run do hết giờ."
+        },
+        {
+          "id": "d",
+          "content": "Hai ca Not Run; giữ hai lý do ở cột ghi chú và để trống thực tế."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "LV-TC11 thiếu điều kiện thiết yếu, nên Blocked. LV-TC12 đã sẵn sàng nhưng chưa được thực hiện vì thời gian của lượt, nên Not Run. Ghi lý do từng dòng và không điền kết quả thực tế cho cả hai.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-03-q07",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Lượt xem huy hiệu HB-R9 dùng bản HB-B2. Ca 01 đã chạy đúng điều kiện, mong đợi huy hiệu Bạc và thấy Bạc. Ca 02 đã chạy đúng điều kiện, mong đợi Vàng nhưng thấy Đồng. Ca 03 thiếu bộ dữ liệu nên chưa chạy; ca 04 đã đủ điều kiện nhưng chưa bắt đầu vì hết giờ. Chọn tất cả dòng thực tế và trạng thái được ghi đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ca 01: thấy Bạc, Not Run vì không có khác biệt cần báo."
+        },
+        {
+          "id": "b",
+          "content": "Ca 02: thấy Đồng, Fail vì khác mong đợi Vàng."
+        },
+        {
+          "id": "c",
+          "content": "Ca 03: thấy bộ dữ liệu trống, Fail vì không hiện huy hiệu."
+        },
+        {
+          "id": "d",
+          "content": "Ca 04: không có thực tế, Not Run vì hết giờ."
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Ca 02 đã chạy và thấy Đồng thay vì Vàng nên Fail. Ca 04 chưa chạy dù điều kiện đã đủ, nên Not Run. Ca 01 là Pass vì đã thấy Bạc, còn ca 03 là Blocked: thiếu dữ liệu trước khi chạy, không có quan sát huy hiệu để chấm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-03-q08",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "SINGLE_CHOICE",
+      "content": "Có hai dòng đã chạy của ca BC-TC08. Lượt BC-R1 dùng bản A, ca v1, dữ liệu F1 và ảnh E01 ghi bộ đếm 4. Lượt BC-R2 dùng bản B, ca v2, dữ liệu F2 và ảnh E08 ghi bộ đếm 5. Khi dẫn bằng chứng cho kết quả ở bản B, nên ghi dòng nào và giữ E01 ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "BC-R2 · v2 · F2 · thấy 5, dẫn E08; E01 vẫn ở BC-R1."
+        },
+        {
+          "id": "b",
+          "content": "BC-R2 · v2 · F2 · thấy 5, dẫn E01; E08 đưa vào dòng BC-R1."
+        },
+        {
+          "id": "c",
+          "content": "BC-R2 · v1 · F2 · thấy 5, dẫn E08; E01 vẫn ở BC-R1."
+        },
+        {
+          "id": "d",
+          "content": "BC-R2 · v2 · F1 · thấy 4, dẫn E01; E08 làm ảnh bổ sung."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Cùng mã ca nhưng khác lượt, bản ca và bộ dữ liệu. Kết quả 5 của bản B thuộc đúng bộ liên kết BC-R2/v2/F2/E08. E01 là quan sát khác trên bản A, không phải bằng chứng thay thế chỉ vì dùng cùng mã ca.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-03-q09",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "SINGLE_CHOICE",
+      "content": "Lượt SC-R1 ở bản SC-A có ghi nhận thẻ “Đã đồng bộ” và ảnh E17 mang mã SC-R1/SC-A. Ảnh được tải lên lúc 16:40, sau khi nhóm đã lên kế hoạch SC-R2 trên SC-B lúc 16:00. SC-R2 chưa chạy. Nếu đồng nghiệp hỏi SC-B hiện gì, nên trả lời và dẫn ảnh thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "SC-B hiện “Đã đồng bộ”, dẫn E17 vì giờ tải ảnh muộn hơn lúc tạo SC-R2."
+        },
+        {
+          "id": "b",
+          "content": "SC-B dự kiến hiện “Đã đồng bộ”, gắn E17 làm thực tế tạm thời của SC-R2."
+        },
+        {
+          "id": "c",
+          "content": "SC-B chưa có kết quả, nhưng chuyển E17 sang SC-R2 để dễ theo dõi."
+        },
+        {
+          "id": "d",
+          "content": "SC-B chưa có quan sát; giữ E17 ở SC-R1/SC-A theo mã trên ảnh."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Giờ tải ảnh không đổi bối cảnh mà ảnh ghi lại. E17 chứng minh điều đã thấy ở SC-R1/SC-A; SC-R2 là kế hoạch chưa có quan sát. Giữ ảnh với lượt cũ và chờ bằng chứng riêng về SC-B.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-03-q10",
+      "lessonId": "foundation-f07-test-execution",
+      "type": "SINGLE_CHOICE",
+      "content": "Hai lượt thật của ca xem bảng màu CP-TC10 dùng cùng bản CP-B4. Lượt CP-R6 dùng ca v1, bộ CP-F1 và ảnh E06 hiện màu Cam. Lượt CP-R7 dùng ca v2, bộ CP-F2 và ảnh E07 hiện màu Tím. Bạn được hỏi riêng bản CP-B4 với CP-F2 đã hiện gì. Dòng nào trả lời chính xác?",
+      "options": [
+        {
+          "id": "a",
+          "content": "CP-R6 · ca v1 · CP-F1 · màu Cam, vì R6 và R7 có cùng bản CP-B4."
+        },
+        {
+          "id": "b",
+          "content": "CP-R7 · ca v2 · CP-F2 · màu Tím, dẫn E07 và giữ R6 là lượt riêng."
+        },
+        {
+          "id": "c",
+          "content": "CP-R7 · ca v1 · CP-F2 · màu Tím, dẫn E07 vì tên ca không thay đổi."
+        },
+        {
+          "id": "d",
+          "content": "CP-R6 · ca v1 · CP-F2 · màu Cam, dẫn E06 để bổ sung bối cảnh R7."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Câu hỏi chỉ tới CP-F2, nên dùng bản ghi có đúng bộ dữ liệu ấy: CP-R7, v2, E07. Bản CP-B4 giống nhau không làm hai bộ dữ liệu hoặc hai bản ca tương đương. Không ghép màu quan sát ở R6 vào dòng R7.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thực hiện kiểm thử và ghi nhận kết quả",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-execution/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

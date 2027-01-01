@@ -1,0 +1,475 @@
+[
+  {
+    "question": {
+      "id": "f07-05-q01",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc BM-AC07 r4: mục đánh dấu đã lưu phải trở lại sau khi bấm Hoàn tác thao tác xóa. Ca BM-T04 v2, bản A7, bộ MỤC-LƯU đã đặt lại: mở mục 07, bấm Xóa rồi Hoàn tác; trong BM-R04, ảnh BM-E04 cho thấy mục vẫn vắng.\n\nẢnh BM-E09 cũng không thấy mục 07 nhưng lấy từ bộ RỖNG. Báo lỗi nào giúp đồng đội thử lại sai lệch?",
+      "options": [
+        {
+          "id": "a",
+          "content": "A7 chưa khôi phục mục 07: dùng bộ RỖNG, bấm Xóa rồi Hoàn tác; mong mục trở lại, ảnh BM-E09 cho thấy vẫn vắng."
+        },
+        {
+          "id": "b",
+          "content": "A7, MỤC-LƯU đã đặt lại: mở 07, Xóa, Hoàn tác; mong mục trở lại, ảnh BM-E04 của BM-R04 ghi vẫn vắng (BM-T04 v2 / BM-AC07 r4)."
+        },
+        {
+          "id": "c",
+          "content": "A7 báo lỗi Hoàn tác do lưu trữ: mở mục 07, xóa rồi hoàn tác; BM-E04 cho thấy dữ liệu đã bị xóa khỏi nơi lưu."
+        },
+        {
+          "id": "d",
+          "content": "A7 có thể không khôi phục mục 07: chỉ cần gửi cả BM-E04 và BM-E09 để đồng đội chọn dữ liệu tái hiện."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "BM-R04 và BM-E04 thuộc đúng ca v2, đúng bản và có mục đã lưu trước khi xóa. Hai vế mong đợi–quan sát cho biết cần tái hiện sai lệch nào. BM-E09 thuộc bộ không có sẵn mục và ảnh không xác định được nguyên nhân trong lưu trữ.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q02",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc CN-AC02 r3 yêu cầu Khôi phục đưa thông báo đã lưu trở về tủ. Sau khi đặt lại đúng bộ TỦ-LƯU của ca CN-T07 v1, N7 ở trạng thái đã lưu và sẵn sàng để bấm Khôi phục. Trên bản A4, CN-R11 với đúng dữ liệu ghi “Không tìm thấy”; ảnh CN-E11 khớp.\n\nCN-R12 sau đó dùng bộ TỦ-RỖNG cũng báo “Không tìm thấy”, có ảnh CN-E12 rõ hơn. Hồ sơ nào đủ căn cứ báo lỗi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng CN-R12/CN-E12 với TỦ-RỖNG; lời báo và ảnh rõ hơn nên thay được lần thử đầu."
+        },
+        {
+          "id": "b",
+          "content": "Dùng điều kiện TỦ-LƯU và mong đợi từ CN-AC02 r3, nhưng dẫn CN-E12 làm ảnh quan sát của CN-R11."
+        },
+        {
+          "id": "c",
+          "content": "Dẫn cả hai ảnh như hai lần tái hiện lỗi, ghi bộ dữ liệu có thể là TỦ-LƯU hoặc TỦ-RỖNG."
+        },
+        {
+          "id": "d",
+          "content": "A4, TỦ-LƯU: đặt lại, khôi phục N7; mong thông báo trở về, CN-R11/CN-E11 ghi “Không tìm thấy”."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "CN-R11 có đủ điều kiện của quy tắc, nên lời báo trái với mong đợi. TỦ-RỖNG không có thông báo đã lưu để khôi phục. Ảnh đẹp hơn không làm CN-R12 có cùng điều kiện, và không được gán CN-E12 cho Run khác.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q03",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "SINGLE_CHOICE",
+      "content": "Một báo lỗi về chọn tiết học dẫn TT-T03 v1 và ảnh TT-E09. Căn cứ đã duyệt là TT-AC08 r5: tiết S4 đã kín không được chọn.\n\nTrên bản A9, bộ mẫu TIẾT-KÍN, TT-R42 ghi ca TT-T03 v2: mở S4 rồi bấm Chọn; ảnh TT-E42 cùng dòng ghi “Đã chọn”. TT-E09 thuộc ca khác mở S5 còn chỗ. Cách sửa phần căn cứ và bằng chứng nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nối TT-AC08 r5 → TT-T03 v2 → TT-R42/TT-E42; ghi điều kiện S4 đã kín, mong từ chối, quan sát “Đã chọn”."
+        },
+        {
+          "id": "b",
+          "content": "Nối TT-AC08 r5 → TT-T03 v1 → TT-R42/TT-E42; giữ phiên bản ca cũ để lịch sử báo lỗi không đổi."
+        },
+        {
+          "id": "c",
+          "content": "Nối TT-AC08 r5 → TT-T03 v2 → TT-R42/TT-E09; cả hai ảnh cùng có lời “Đã chọn”."
+        },
+        {
+          "id": "d",
+          "content": "Giữ TT-T03 v1 và TT-E09; thêm ghi chú mức ảnh hưởng cho tiết S4 để người đọc biết cần kiểm ở đâu."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Phiên bản ca v2, điều kiện S4 kín và cặp TT-R42/TT-E42 đều thuộc lần quan sát đang báo. Kết quả “Đã chọn” ở S5 còn chỗ không chứng minh sai lệch ở S4. Bảo toàn lưu vết không có nghĩa giữ liên kết sai trong báo lỗi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q04",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc GL-AC04 r2 nêu: nếu lưu bộ lọc ảnh Xám, sau khi đóng và mở lại thư viện phải thấy Xám vẫn được chọn. Với bộ ẢNH-MẪU trên bản A3, người thử chọn Xám, bấm Lưu rồi đóng và mở lại; GL-R18 và ảnh GL-E18 cho thấy giá trị về Tất cả. Mục báo lỗi nào phù hợp nhất với lần thử này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "“Thư viện mất dữ liệu sau khi mở lại”: mở thư viện và quan sát Tất cả; ảnh GL-E18 cho thấy ảnh đã mất."
+        },
+        {
+          "id": "b",
+          "content": "“A3 đưa bộ lọc về Tất cả”: chọn Xám rồi mở lại để thấy sai lệch; không cần thực hiện bước Lưu."
+        },
+        {
+          "id": "c",
+          "content": "“A3 không giữ lọc Xám đã lưu”: chọn Xám, lưu, đóng rồi mở lại; mong Xám, GL-R18/GL-E18 ghi Tất cả."
+        },
+        {
+          "id": "d",
+          "content": "“A3 ghi sai cấu hình bộ lọc”: chọn Xám, lưu, đóng rồi mở lại; ảnh GL-E18 cho thấy nơi lưu đã ghi sai."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Tiêu đề và bước thử cần nêu bộ lọc đã lưu, vì đó là điều kiện của GL-AC04 r2. GL-E18 cho thấy giá trị đang hiển thị, không xác định mất ảnh hay nơi lưu có lỗi. Ghi phạm vi cụ thể giúp người nhận thử đúng hành vi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q05",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "SINGLE_CHOICE",
+      "content": "Báo lỗi RA-B03: với hóa đơn mẫu có địa chỉ cũ, sau đổi địa chỉ giao, biên nhận vẫn hiện địa chỉ cũ. Thẻ lỗi ghi Fixed và bản sửa RA-B9. Trang thử vẫn hiện bản RA-A8. Ca gốc yêu cầu đặt lại bộ HÓA-ĐƠN-CŨ; bộ địa chỉ mới dùng cho một ca liên quan là độc lập. Kế hoạch nào tạo được bằng chứng kiểm bản sửa có thể dùng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Chạy lại ca gốc trên RA-A8 sau khi đặt lại; ghi Run đó là xác nhận vì thẻ lỗi đã nêu RA-B9."
+        },
+        {
+          "id": "b",
+          "content": "Đợi trang hiện RA-B9 rồi thử bộ địa chỉ mới, dùng kết quả ca này cho cả báo lỗi lẫn hồi quy."
+        },
+        {
+          "id": "c",
+          "content": "Xác minh trang đang phục vụ RA-B9, đặt lại HÓA-ĐƠN-CŨ và chạy ca gốc; ghi ca địa chỉ mới theo mục hồi quy riêng của Run B."
+        },
+        {
+          "id": "d",
+          "content": "Xác minh trang hiện RA-B9 rồi chạy ca gốc trên dữ liệu còn lại; nếu đầu vào hợp lệ, xem như tương đương với bộ đã đặt lại."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Trạng thái Fixed không xác nhận bản đã được phục vụ. Cần đúng RA-B9 và trạng thái dữ liệu đủ để kiểm lại cùng ca gốc. Ca địa chỉ mới kiểm hành vi khác; ghi riêng theo mục đích để không dùng nó thay cho bằng chứng xác nhận.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q06",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Báo lỗi PN-B12 dẫn PN-R-A và ảnh PN-E-A: trên A, ghim hội thoại X rồi mở lại danh sách nhưng X biến mất khỏi vùng Ghim. Quy tắc còn yêu cầu hội thoại chưa ghim Y chỉ xuất hiện trong danh sách thường.\n\nB đang được phục vụ và có thể đặt lại hai bộ mẫu. Chọn tất cả việc đúng để kiểm bản sửa và giữ bằng chứng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Trong Run B, lặp lại ca ghim X rồi mở lại danh sách; dùng kết quả của chính X để xác nhận."
+        },
+        {
+          "id": "b",
+          "content": "Dùng kết quả của Y làm xác nhận thứ hai cho PN-B12, vì X và Y đều được quan sát trên B."
+        },
+        {
+          "id": "c",
+          "content": "Trong Run B, kiểm riêng Y chưa ghim vẫn ở danh sách thường, để tìm tác động ngoài ý muốn."
+        },
+        {
+          "id": "d",
+          "content": "Giữ PN-R-A/PN-E-A làm bằng chứng phát hiện; liên kết Run B và ảnh mới vào cùng báo lỗi."
+        }
+      ],
+      "correctAnswers": ["a", "c", "d"],
+      "explanation": "Ca X là xác nhận vì thử lại đúng điều kiện từng sai. Ca Y kiểm quy tắc liên quan nhưng khác điều kiện nên là hồi quy có mục tiêu. Hồ sơ phát hiện trên A vẫn giữ nguyên; Run B bổ sung bằng chứng, không thay thế lịch sử.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q07",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên B6 đã có bản sửa lỗi không hiện dấu trang cho bộ lọc đã lưu P-CŨ. Ca xác nhận BV-T03 v2 cần đặt lại đúng bộ P-CŨ, nhưng bản sao bộ này chưa cấp nên ca chưa chạy.\n\nTrên cùng B6, BV-T08 v1 dùng bộ P-MỚI đã chạy và ảnh BV-E08 ghi dấu trang hiện đúng. Bạn nên ghi vào Run B thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Gắn BV-E08 vào BV-T03 như kết quả tạm của ca xác nhận, ghi P-MỚI ở chú thích dữ liệu."
+        },
+        {
+          "id": "b",
+          "content": "Ghi BV-T03 chưa chạy vì thiếu P-CŨ, không điền kết quả quan sát; gắn BV-E08 vào BV-T08 với P-MỚI."
+        },
+        {
+          "id": "c",
+          "content": "Ghi BV-T03 Không đạt vì chưa đặt lại P-CŨ; gắn BV-E08 riêng vào BV-T08 như kết quả của P-MỚI."
+        },
+        {
+          "id": "d",
+          "content": "Tạo một dòng chung cho hai ca: B6 đã hiện dấu trang, nhưng còn cần kiểm lại bộ P-CŨ."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "BV-E08 có giá trị cho BV-T08, không phải cho BV-T03. Thiếu bộ P-CŨ khiến lần xác nhận chưa thực hiện, không phải một kết quả Không đạt hay Đạt. Hai dòng cho người đọc thấy chính xác hành vi đã kiểm và phần còn thiếu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q08",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên bản A2, ca AG-T04 mở chương trình họp không có mục nào nhưng bảng lại hiện một dòng trắng. Quy tắc AG-AC06 r1: danh sách trống hiện “Chưa có mục”, danh sách có mục hiện đúng các dòng của mục. B2 đang chạy và cả hai bộ mẫu có thể đặt lại. Chọn hai phép thử và mục đích phù hợp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Xác nhận với bộ có hai mục, mong hiện hai dòng; hồi quy với bộ trống, mong “Chưa có mục”."
+        },
+        {
+          "id": "b",
+          "content": "Xác nhận với bộ trống, mong không có dòng trắng; dùng lại chính ca trống lần nữa làm ca hồi quy."
+        },
+        {
+          "id": "c",
+          "content": "Xác nhận với bộ trống, mong “Chưa có mục”; hồi quy với bộ hai mục, cũng mong bảng chỉ hiện “Chưa có mục”."
+        },
+        {
+          "id": "d",
+          "content": "Xác nhận với bộ trống, mong “Chưa có mục”; hồi quy với bộ hai mục, mong đúng hai dòng của hai mục đó."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Ca trống là ca từng sai, nên chạy lại trên B2 để xác nhận. Ca hai mục kiểm một nhánh có liên quan, tìm tác động ngoài ý muốn lên bảng có dữ liệu. Mỗi ca có mong đợi riêng từ AG-AC06 r1; hai ca không đại diện mọi hành vi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q09",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy ước của nhóm: người phụ trách kho xem xét đóng IV-B05 khi ca gốc lọc Ngừng bán và ca liên quan xóa bộ lọc đều đạt trên đúng bản sửa. IV-R-A, ảnh IV-E-A ghi lỗi ban đầu.\n\nTrên đúng B11 với dữ liệu đã đặt lại, IV-R-B ghi cả hai ca đạt và có ảnh riêng cho mỗi ca; chưa kiểm bộ lọc Hết hàng. Cách bàn giao nào đáp ứng quy ước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ IV-R-A/IV-E-A; gửi IV-R-B kèm ảnh để người phụ trách xem xét đóng theo hai ca đạt, ghi Hết hàng chưa kiểm."
+        },
+        {
+          "id": "b",
+          "content": "Ghi đã đóng IV-B05 và bàn giao phát hành vì các ca trong quy ước đều đạt trên B11."
+        },
+        {
+          "id": "c",
+          "content": "Giữ IV-B05 chờ xác nhận cho đến khi chạy Hết hàng, dù quy ước đóng chỉ nêu hai ca đã chạy."
+        },
+        {
+          "id": "d",
+          "content": "Thay ảnh IV-E-A bằng ảnh đạt của ca gốc trên B11 để báo lỗi chỉ còn trạng thái mới nhất."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Hai ca trên B11 đáp ứng điều kiện đề nghị xem xét đóng đã nêu. Không tự thay quyền quyết định hoặc suy ra đủ điều kiện phát hành. Hết hàng chưa kiểm là giới hạn cần nói rõ; Run A và bằng chứng lúc phát hiện vẫn có giá trị lịch sử.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q10",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "SINGLE_CHOICE",
+      "content": "ZB-B09 từng ghi trên A: sau chuyển từ khu Bắc sang Nam, nhãn vẫn ghi Bắc (ZB-R-A/ZB-E-A). Nhóm chỉ xem xét đóng sau khi ca gốc và ca giữ bộ lọc sau chuyển khu đều đạt.\n\nTrong ZB-R-B trên đúng bản sửa, ZB-E-B1 ghi nhãn Nam đúng; ZB-E-B2 ghi bộ lọc Loại 2 bị xóa dù quy tắc yêu cầu giữ. Bản bàn giao nào phân biệt đúng hai kết quả?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi ZB-B09 vẫn tái hiện vì lần kiểm B có một ca Fail; dùng ZB-E-B2 làm bằng chứng nhãn còn sai."
+        },
+        {
+          "id": "b",
+          "content": "Dẫn ZB-E-B1 cho xác nhận đạt, ZB-E-B2 cho hồi quy không đạt; giữ hồ sơ A và chuyển người phụ trách xem xét."
+        },
+        {
+          "id": "c",
+          "content": "Ghi ca nhãn đạt từ ZB-E-B1, đề nghị đóng ZB-B09 và bàn giao riêng ZB-E-B2 cho nhóm phụ trách bộ lọc."
+        },
+        {
+          "id": "d",
+          "content": "Dùng ZB-E-B1 thay ZB-E-A, mở báo lỗi bộ lọc riêng rồi xem điều kiện đóng ZB-B09 đã đạt."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ảnh ZB-E-B1 xác nhận hiện tượng nhãn cũ không còn trong ca gốc; ZB-E-B2 cho thấy sai lệch khác ở hành vi liên quan. Quy ước cần cả hai ca đạt, nên chưa thể đề nghị đóng như đã thỏa điều kiện. Giữ vết A và ghi riêng nguồn của từng kết quả B.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-05-q11",
+      "lessonId": "foundation-f07-defect-workflow-retesting",
+      "type": "MULTIPLE_CHOICE",
+      "content": "MI-B06 dẫn MI-R-A/MI-E-A: nhập tệp mẫu hợp lệ nhưng bản A không hiện dấu mốc. Nhóm cho phép đề nghị mở lại nếu ca gốc tiếp tục sai trên đúng bản sửa; nếu chưa chạy được ca gốc thì để chờ.\n\nXét hai khả năng độc lập trên đúng B4: (I) MI-R-B1 có bộ mẫu đã đặt lại, chạy đúng ca gốc, ảnh MI-E-B1 vẫn không có dấu mốc; (II) MI-R-B2 chưa được cấp tệp cần thiết, chưa chạy ca gốc và không có ảnh kết quả. Chọn tất cả nhận định phù hợp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Gộp hai khả năng thành một kết quả xác nhận: B4 có một lần không thấy dấu mốc và một lần chưa có ảnh."
+        },
+        {
+          "id": "b",
+          "content": "Với I, đề nghị mở lại MI-B06 và dẫn MI-R-B1/MI-E-B1 làm bằng chứng mới."
+        },
+        {
+          "id": "c",
+          "content": "Với II, giữ chờ xác nhận và ghi thiếu tệp; không điền kết quả quan sát của ca gốc."
+        },
+        {
+          "id": "d",
+          "content": "Trong từng khả năng, giữ MI-R-A/MI-E-A làm bằng chứng phát hiện, không sửa nó theo kết quả của B4."
+        }
+      ],
+      "correctAnswers": ["b", "c", "d"],
+      "explanation": "Hai khả năng thay thế nhau, không phải hai dòng của một lần kiểm. I có bằng chứng đúng ca trên bản sửa và sai lệch còn xảy ra. II chỉ có điều kiện chưa đủ; chưa biết bản sửa xử lý ca gốc ra sao. Giữ lịch sử A trong cả hai trường hợp.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Báo cáo lỗi và kiểm tra bản sửa",
+          "url": "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

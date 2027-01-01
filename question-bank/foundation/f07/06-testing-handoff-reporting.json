@@ -1,0 +1,522 @@
+[
+  {
+    "question": {
+      "id": "f07-06-q01",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Tính năng chọn lịch nhắc có hai lượt kiểm. Run LS-R21 trên bản LS-A, yêu cầu r2, dự định 8 ca: 4 Pass, 2 Fail, 1 Blocked trước khi chạy và 1 Not Run. Trên LS-B, Run LS-R22 chỉ cung cấp một kết quả Pass xác nhận ca LS-T05; không có danh sách ca dự định của bản B. Dòng bàn giao nào dùng đúng mẫu số và phạm vi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "LS-R21: đã chạy 6/8, đạt 4/8 trong số đã chạy. LS-R22: LS-T05 đạt xác nhận."
+        },
+        {
+          "id": "b",
+          "content": "LS-R21 và LS-R22: đã chạy 7/8, đạt 5/7 trong số đã chạy. LS-T05 đạt trên B."
+        },
+        {
+          "id": "c",
+          "content": "LS-R21: đã chạy 6/8, đạt 4/6 trong số đã chạy. LS-R22: LS-T05 đạt xác nhận."
+        },
+        {
+          "id": "d",
+          "content": "LS-R21: đã chạy 6/8, đạt 4/6 trong số đã chạy. LS-R22: bản B đạt 1/1 ca dự định."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Run LS-R21 có 6 ca đã chạy vì chỉ Pass và Fail có kết quả. Tỷ lệ thực thi là 6/8, còn tỷ lệ đạt trong số đã chạy là 4/6. Run LS-R22 chứng minh lần xác nhận LS-T05, nhưng không cho biết tổng số ca dự định trên B. Không cộng lần xác nhận đó vào A.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q02",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Nhóm bàn giao hai Run của tính năng xem kho lưu trữ:\n\n- AV-R31, bản AV-A: 6 ca dự định; 3 Pass, 1 Fail, 1 Blocked trước khi chạy, 1 Not Run.\n- AV-R32, bản AV-B: 2 ca dự định; AV-T02 Pass, AV-T06 Not Run.\n\nBáo cáo cần ghi theo thứ tự **đã chạy/dự định; đạt/đã chạy** cho từng bản. Cặp dòng nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "AV-A: 4/6; 3/4. AV-B: 1/2; 1/1."
+        },
+        {
+          "id": "b",
+          "content": "AV-A: 4/6; 3/4. AV-B: 1/6; 1/1."
+        },
+        {
+          "id": "c",
+          "content": "AV-A: 4/6; 3/6. AV-B: 1/2; 1/2."
+        },
+        {
+          "id": "d",
+          "content": "AV-A: 4/6; 3/4. AV-B: 1/1; 1/1."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "AV-A có 4 ca đã chạy trên 6 ca dự định, trong đó 3 ca đạt. AV-B có 1 kết quả trên 2 ca dự định và kết quả đó đạt. Mẫu số 1 của tỷ lệ đạt trên B không xóa AV-T06 khỏi kế hoạch. Mẫu số 6 của A cũng không áp dụng cho B.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q03",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn đối chiếu báo cáo kiểm thử khung đọc theo yêu cầu r2:\n\n- RP-R17, bản RP-A: dự định RP-T01–04. T01 và T02 Pass; T03 Fail, có RP-BUG03 và RP-E17; T04 Not Run.\n- RP-R18, bản RP-B: dự định RP-T01–03. T01 và T03 Blocked trước khi chạy; T02 Not Run. Không có kết quả quan sát trên B.\n\nBản nháp ghép theo mã ca nên kéo ba kết quả từ RP-R17 sang RP-R18 và báo B đã chạy 3/3, đạt 2/3 ca đã chạy. Cách sửa nào khớp với hai Run?",
+      "options": [
+        {
+          "id": "a",
+          "content": "RP-A: đã chạy 3/4, đạt 2/3, giữ RP-BUG03/RP-E17. RP-B: giữ 3/3 và 2/3 vì các mã ca trùng với Run A."
+        },
+        {
+          "id": "b",
+          "content": "RP-A: đã chạy 3/4, đạt 2/3, giữ RP-BUG03/RP-E17. RP-B: giữ 3/3 nhưng bỏ 2/3 vì bản B chưa có bằng chứng đạt."
+        },
+        {
+          "id": "c",
+          "content": "RP-A: đã chạy 3/4, đạt 2/3, giữ RP-BUG03/RP-E17. RP-B: gỡ kết quả của A, ghi 0/3 và tỷ lệ đạt trong số đã chạy là 0%."
+        },
+        {
+          "id": "d",
+          "content": "RP-A: đã chạy 3/4, đạt 2/3, giữ RP-BUG03/RP-E17. RP-B: gỡ kết quả của A, ghi 0/3 và chưa tính tỷ lệ đạt trong số đã chạy."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Mã ca trùng không biến kết quả của RP-R17 thành quan sát của RP-R18. Trên A, 2 Pass và 1 Fail cho 3/4 thực thi, 2/3 đạt trong số đã chạy; RP-E17 thuộc lỗi trên A. Trên B, cả ba ca chưa chạy nên thực thi 0/3, tỷ lệ đạt trong số đã chạy không tính được. Chỉ đổi tên tỷ lệ hay bỏ tỷ lệ đạt vẫn để nguyên lỗi gán kết quả sai Run.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q04",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Run SG-R09 trên bản SG-A dự định 5 mã ca về màu biển chỉ dẫn. Báo cáo dùng lần hợp lệ mới nhất của mỗi mã trong chính Run này. SG-T01 Fail ở 09:00 rồi Pass ở 09:15; SG-T02 Pass, SG-T03 Fail, SG-T04 Blocked trước khi chạy và SG-T05 Not Run. Run SG-R10 trên SG-B ghi riêng SG-T03 Pass. Số liệu nào thuộc SG-R09?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đã chạy 4/5, đạt 2/4. Giữ cả hai lần SG-T01 trong số đếm của Run A."
+        },
+        {
+          "id": "b",
+          "content": "Đã chạy 3/5, đạt 2/3. Dùng lần SG-T01 lúc 09:15, không đưa Run B vào."
+        },
+        {
+          "id": "c",
+          "content": "Đã chạy 3/5, đạt 3/3. Dùng SG-T03 đạt trên B để cập nhật số đạt của A."
+        },
+        {
+          "id": "d",
+          "content": "Đã chạy 3/5, đạt 1/3. Dùng lần SG-T01 lúc 09:00 vì đây là kết quả ghi đầu tiên."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Theo quy ước của SG-R09, SG-T01 chỉ được đếm một lần và lấy kết quả lúc 09:15; không cần xóa dòng cũ. Sau khi chọn đúng các dòng, A có 2 Pass, 1 Fail và 2 ca chưa chạy: 3/5 đã chạy, 2/3 ca đã chạy đạt. SG-T03 đạt trong SG-R10 không đổi kết quả của A.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q05",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Bộ lọc chủ đề dùng yêu cầu TF-AC02 r3. Run TF-R04 trên TF-A: ca TF-T02 v2 với vai trò Biên tập viên Fail; TF-BUG04 trỏ tới ảnh TF-E04. Run TF-R07 trên TF-B: cùng ca, vai trò và bộ dữ liệu cho kết quả Pass tại TF-E07. Vai trò Độc giả chưa có lượt thử hợp lệ trên B. Ghi nhận nào dùng đúng hai ảnh?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ TF-E04 tại TF-R04; dùng TF-E07 xác nhận TF-T02 cho cả hai vai trò trên TF-B."
+        },
+        {
+          "id": "b",
+          "content": "Đổi TF-T02 trong TF-R04 thành Pass theo TF-E07; giữ TF-E04 để minh họa lỗi đã sửa."
+        },
+        {
+          "id": "c",
+          "content": "Giữ TF-E04 tại TF-R04; để TF-T02 trên TF-B chưa xác nhận cho cả hai vai trò."
+        },
+        {
+          "id": "d",
+          "content": "Giữ TF-E04 tại TF-R04; TF-E07 xác nhận ca của Biên tập viên, chưa nói về Độc giả."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "TF-E07 ghi đúng ca gốc, bộ dữ liệu và vai trò Biên tập viên trên bản B nên có thể dùng cho lần xác nhận trong phạm vi đó. TF-E04 vẫn ghi điều đã thấy trên A. Chưa có lượt hợp lệ của Độc giả, nhưng khoảng trống này không phủ nhận lượt đã đạt của Biên tập viên.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q06",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Theo SO-AC02 r3, khi hai hàng cùng hạng, bảng giữ nguyên thứ tự trước khi sắp xếp. SO-BUG07 dẫn đến SO-R08 trên SO-A: SO-T04 v2 dùng bộ MIX có hai hàng cùng hạng, mất thứ tự cũ (SO-E08). Trên SO-B có hai lượt Pass:\n\n- SO-R14: SO-T04 v1, các hàng khác hạng được xếp đúng (SO-E14).\n- SO-R15: SO-T06 v1, thứ tự giảm dần đúng yêu cầu của ca (SO-E15).\n\nBản nháp gọi cả hai lượt là xác nhận cho SO-BUG07. Dòng nào sửa đúng lời bàn giao?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ SO-E08 ở lần phát hiện trên A. Trên B, SO-E14 chứng minh ca khác hạng, SO-E15 chứng minh ca giảm dần; chưa có kết quả B khớp ca cùng hạng v2."
+        },
+        {
+          "id": "b",
+          "content": "Giữ SO-E08 ở lần phát hiện trên A. Trên B, SO-E14 xác nhận lỗi vì trùng mã SO-T04, SO-E15 xác nhận thêm cho trường hợp xếp giảm dần."
+        },
+        {
+          "id": "c",
+          "content": "Giữ SO-E08 ở lần phát hiện trên A. Loại cả SO-E14 và SO-E15 khỏi báo cáo B, vì không có lượt nào kiểm lại ca cùng hạng v2."
+        },
+        {
+          "id": "d",
+          "content": "Giữ SO-E08 ở lần phát hiện trên A. Ghi SO-E14 và SO-E15 theo phạm vi riêng; đánh dấu ca cùng hạng v2 trên B là Blocked vì chưa có ảnh."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "SO-E08, SO-E14 và SO-E15 đều có giá trị trong đúng Run của chúng. Trùng mã SO-T04 không đủ: phiên bản ca và điều kiện khác hạng ở SO-R14 không kiểm quy tắc giữ thứ tự khi cùng hạng. SO-R15 kiểm giảm dần, không thay thế ca gốc. Thiếu bằng chứng khớp chỉ cho phép ghi chưa biết kết quả xác nhận, không tự suy ra Blocked.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q07",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca về kích thước chữ trong thông báo yêu cầu toàn bộ nội dung phải nằm trong khung. Run NT-R04/NT-A ghi chữ cỡ nhỏ vừa khung (NT-E01), cỡ vừa bị cắt (NT-E02, NT-BUG02), cỡ lớn Not Run. Nhóm cũng mở NT-B nhưng chỉ kiểm cỡ nhỏ trong NT-R05, kết quả vừa khung (NT-E05). Nhận định nào có căn cứ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "NT-E05 chỉ xác nhận cỡ nhỏ trên B. Cỡ vừa và lớn chưa có kết quả ở B; NT-E02 vẫn ghi lỗi trên A."
+        },
+        {
+          "id": "b",
+          "content": "NT-E05 cho thấy B sửa lỗi ở cỡ vừa; cỡ nhỏ và cỡ vừa dùng cùng khung nên chỉ còn kiểm cỡ lớn trên B."
+        },
+        {
+          "id": "c",
+          "content": "NT-E05 cùng NT-E01 chứng minh hai cỡ nhỏ và vừa của B vừa khung; giữ NT-E02 như thông tin của A."
+        },
+        {
+          "id": "d",
+          "content": "NT-E02 đủ để ghi cỡ vừa Fail trên B. Với cỡ nhỏ và cỡ lớn, chỉ dùng dữ liệu của đúng Run đã ghi."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "NT-E05 chỉ ghi cỡ nhỏ trên NT-B. Không thể suy ra rằng cỡ vừa đã được xác nhận hay cỡ lớn đã được kiểm ở bản này. NT-E02 giúp người nhận tìm lại hiện tượng cỡ vừa trên NT-A, không phải kết quả của NT-B.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q08",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Bạn bàn giao tính năng lịch theo yêu cầu CL-AC05 r3:\n\n- CL-R20/CL-A: CL-T06 v2, sự kiện cả ngày, Fail do bản in thu nhỏ làm mất nhãn; ảnh CL-E20 trong CL-BUG12.\n- CL-R23/CL-B: cùng CL-T06 v2 và dữ liệu, nhãn in đầy đủ (CL-E23). Ca CL-T09 v1 trong cùng Run thấy phiếu in sự kiện theo giờ bị mất giờ bắt đầu (CL-E24). Hai ca kiểm tuần và kiểm múi giờ của Run B chưa chạy.\n\nNhững nhận định độc lập nào có căn cứ để đưa vào bàn giao? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "CL-E23 xác nhận nhãn ở CL-T06 v2 trên B; CL-E20 vẫn ghi lần lỗi trên A."
+        },
+        {
+          "id": "b",
+          "content": "CL-E24 chứng minh CL-BUG12 tái diễn trên B, vì cả hai ảnh đều liên quan đến bản in."
+        },
+        {
+          "id": "c",
+          "content": "CL-E24 là một quan sát khác trên B; ca kiểm tuần và múi giờ vẫn không có kết quả."
+        },
+        {
+          "id": "d",
+          "content": "Kết quả CL-E23 đủ để bỏ hai ca chưa chạy khỏi phần rủi ro về phạm vi in trên B."
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "CL-E23 trả lời ca gốc trong điều kiện đã thử, còn CL-E20 giữ lịch sử phát hiện. CL-E24 ghi một triệu chứng khác của ca theo giờ, nên cần báo riêng trên B chứ không dùng làm bằng chứng tái diễn CL-BUG12. Hai ca chưa chạy vẫn là phần chưa có bằng chứng.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q09",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Bàn giao tính năng trình đọc theo RR-AC04 r3. Run RR-R41 trên RR-A dự định 4 ca: 2 Pass, RR-T05 Fail (RR-BUG04/RR-E05), RR-T06 Blocked vì thiếu bộ mẫu phụ đề. Run RR-R42 trên RR-B chỉ có RR-T05 Pass xác nhận (RR-E42). An phụ trách bộ mẫu, Linh phụ trách chạy các ca còn thiếu, trưởng nhóm quyết định phát hành. Đoạn nào đủ để người nhận tìm bằng chứng và tiếp tục công việc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "RR-AC04 r3: RR-R41/A chạy 3/4, đạt 2/3; RR-BUG04 ở RR-E05. RR-R42/B xác nhận RR-T05 ở RR-E42. Linh cấp bộ mẫu cho An chạy RR-T06; trưởng nhóm quyết định."
+        },
+        {
+          "id": "b",
+          "content": "RR-AC04 r3: RR-R41/A chạy 3/4, đạt 2/3; RR-BUG04 ở RR-E05. RR-R42/B xác nhận RR-T05 ở RR-E42. An cấp mẫu, Linh kiểm RR-T06; trưởng nhóm quyết định."
+        },
+        {
+          "id": "c",
+          "content": "RR-AC04 r3: RR-R41/A và RR-R42/B chạy 4/4, đạt 3/4; RR-E05 và RR-E42 theo RR-BUG04. An cấp mẫu, Linh kiểm RR-T06; trưởng nhóm quyết định."
+        },
+        {
+          "id": "d",
+          "content": "RR-AC04 r3: RR-R41/A chạy 3/4, đạt 2/3. RR-R42/B có một Pass và chưa kiểm RR-T06. An cấp mẫu, Linh kiểm ca còn thiếu; trưởng nhóm quyết định."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Dòng RR-R41 giữ mẫu số, lỗi và RR-E05 trên A; RR-R42 ghi riêng lần xác nhận và RR-E42 trên B. An chuẩn bị điều kiện còn thiếu để Linh chạy RR-T06. Nếu chỉ nêu số và việc tiếp theo, người nhận vẫn chưa lần được từ bản bàn giao đến hai bằng chứng; gộp hai Run lại làm sai phạm vi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q10",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Tính năng làm mới bảng chỉ dẫn đang đối chiếu SD-AC03 r4. SD-R31/SD-A ghi SD-T08 Fail lúc đổi phòng; ảnh SD-E08 thuộc SD-BUG03. SD-R32/SD-B ghi SD-T08 đạt xác nhận (SD-E32); ca mất kết nối SD-T09 chưa thử vì chưa có bộ mẫu. Quyên phụ trách bộ mẫu, Khôi cung cấp phạm vi bản sửa, Vân chạy thử và báo cáo. Cặp yêu cầu nào phù hợp với người nhận và bằng chứng?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Quyên đối chiếu phạm vi bản sửa quanh SD-BUG03; Khôi chuẩn bị bộ mẫu mất kết nối để Vân chạy SD-T09."
+        },
+        {
+          "id": "b",
+          "content": "Quyên chuẩn bị bộ mẫu mất kết nối cho SD-T09; Khôi đối chiếu SD-E08 với SD-E32 rồi xác nhận luôn kết quả SD-T09."
+        },
+        {
+          "id": "c",
+          "content": "Quyên cấp bộ mẫu cho SD-T09; Khôi cung cấp phạm vi bản sửa để nhóm đối chiếu SD-BUG03 với SD-E32."
+        },
+        {
+          "id": "d",
+          "content": "Quyên chuẩn bị lại bộ mẫu cho SD-T08; Khôi dùng SD-E32 thay SD-E08 trong lần phát hiện để Vân cập nhật báo cáo."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Quyên giải quyết điều kiện còn thiếu cho SD-T09; Khôi cung cấp thông tin bản sửa để làm rõ căn cứ khi xem lại lỗi. SD-E32 xác nhận SD-T08 trong SD-R32, không nói SD-T09 sẽ cho kết quả gì. Vân chỉ ghi điều quan sát ở lượt riêng sau khi thử, và ảnh cũ SD-E08 vẫn thuộc SD-R31.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q11",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Bàn giao màn hình danh sách buổi thực hành theo WL-AC07 r2. WL-R51/WL-A dự định 5 ca: 2 Pass, WL-T03 Fail với WL-BUG11/WL-E51, WL-T04 Blocked vì thiếu mẫu lịch lặp, WL-T05 Not Run. WL-R52/WL-B chỉ ghi WL-T03 Pass xác nhận với WL-E52. Hòa phụ trách dữ liệu; Phúc là tester phụ trách đợt kiểm sau; trưởng nhóm quyết định phát hành. Những nội dung nào nên có trong bàn giao? Chọn tất cả đáp án đúng.",
+      "options": [
+        {
+          "id": "a",
+          "content": "WL-R51/A: tỷ lệ đạt 2/3 trong số đã chạy; cộng lượt xác nhận ở WL-R52/B để nâng tiến độ A lên 4/5."
+        },
+        {
+          "id": "b",
+          "content": "Hòa cấp mẫu lịch lặp, Phúc chạy WL-T04 và WL-T05 trên bản được giao rồi cập nhật kết quả vào đúng Run."
+        },
+        {
+          "id": "c",
+          "content": "WL-R51/A: đã chạy 3/5, đạt 2/3 trong số đã chạy, lỗi có WL-E51; WL-R52/B: xác nhận WL-T03, có WL-E52."
+        },
+        {
+          "id": "d",
+          "content": "Bàn giao phần chưa kiểm của WL-T04/T05 cho trưởng nhóm cân nhắc; chưa coi WL-E52 là quyết định phát hành."
+        },
+        {
+          "id": "e",
+          "content": "Do WL-T03 đạt xác nhận, chuyển hai ca còn lại sang đợt sau và báo phạm vi WL-AC07 r2 đã hoàn tất."
+        }
+      ],
+      "correctAnswers": ["b", "c", "d"],
+      "explanation": "Bản bàn giao cần giữ số đếm và các mã bằng chứng theo đúng Run. Hòa bổ sung điều kiện còn thiếu, Phúc thực hiện phần chưa kiểm và ghi kết quả của đúng bản. Trưởng nhóm xem cả lần xác nhận và phần chưa có bằng chứng trước khi quyết định phát hành. Một ca đạt trên B không làm tăng số ca đã chạy của A hay hoàn tất phạm vi còn lại.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-06-q12",
+      "lessonId": "foundation-f07-testing-handoff-reporting",
+      "type": "SINGLE_CHOICE",
+      "content": "Trước giờ chốt bản in tờ thông tin, nhóm cần bàn giao theo LF-AC09 r5. LF-R61/LF-A chạy 2/3 ca, có 1 Pass và LF-T06 Fail về lề bản in (LF-BUG06, LF-E61). Ca LF-T07 kiểm khổ gập Not Run vì hết giờ. LF-R62/LF-B chỉ xác nhận LF-T06 Pass (LF-E62). Quy định của đợt này: ca chưa kiểm phải được nêu khi bàn giao; Thư nhận việc thử tiếp, trưởng nhóm quyết định phát hành. Bản nào ghép được căn cứ, rủi ro còn lại và người xử lý?",
+      "options": [
+        {
+          "id": "a",
+          "content": "LF-AC09 r5: LF-R61/A chạy 2/3, giữ LF-E61; LF-R62/B xác nhận LF-T06 tại LF-E62. LF-T07 chưa thử, Thư ghi rủi ro rồi quyết định phát hành."
+        },
+        {
+          "id": "b",
+          "content": "LF-AC09 r5: LF-R61/A chạy 2/3, LF-E61 ghi lỗi lề; LF-R62/B xác nhận LF-T06 tại LF-E62. Đủ căn cứ cho cả khổ gập, trưởng nhóm quyết định phát hành."
+        },
+        {
+          "id": "c",
+          "content": "LF-AC09 r5: LF-R61/A và LF-R62/B chạy 3/3, LF-E61/LF-E62 ghi lỗi và kết quả. LF-T07 vẫn chưa thử; Thư kiểm tiếp, trưởng nhóm quyết định."
+        },
+        {
+          "id": "d",
+          "content": "LF-AC09 r5: LF-R61/A chạy 2/3, LF-BUG06 có LF-E61; LF-R62/B xác nhận LF-T06 tại LF-E62. LF-T07 chưa thử, Thư kiểm khổ gập; trưởng nhóm quyết định."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Bản bàn giao nối được LF-BUG06 và bằng chứng cũ với lần xác nhận mới mà vẫn giữ riêng A và B. Ca khổ gập còn thiếu kết quả; đây là việc cụ thể để Thư tiếp tục và là giới hạn cần báo trưởng nhóm. Đúng lề trong lượt xác nhận không chứng minh khổ gập, và việc tiếp tục thử không chuyển quyền quyết định phát hành cho tester.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Tổng hợp và bàn giao kết quả kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]
