@@ -31,3 +31,7 @@
 
 ## Closure
 Pending actual implementation and independent evidence. No RF item closed at approval; previous PASS remains historical and cannot certify modified candidate.
+
+## Admission CI recovery — 2027-01-01 ICT
+
+The original refinement metadata commit `bca8482e` accidentally appended a second link in the authoritative index Record column. The index was corrected to a single Task Record link at `1db1f6a5`; the refinement remains linked inside the Task Record. [Website CI 53155711835](https://github.com/dnk22/tester-roadmap/actions/runs/53155711835) failed the structural guard on the *previous* invalid baseline (`Invalid baseline index: Invalid record link: F07-DEVELOPMENT`), not the corrected index. This documentation-only follow-up records that failure and requires normal admission CI against the now-corrected baseline; no guardrail change, force-push, waiver, scope change, or product edit. Mít resumes the existing PR only after the exact admission CI passes.
