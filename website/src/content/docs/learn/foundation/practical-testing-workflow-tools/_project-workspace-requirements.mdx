@@ -1,0 +1,153 @@
+---
+kind: "lesson"
+id: "foundation-f07-project-workspace-requirements"
+slug: "project-workspace-requirements"
+title: "Tiếp nhận công việc và yêu cầu kiểm thử"
+description: "Tìm đúng căn cứ, hỏi điều còn thiếu và biến câu trả lời đã xác nhận thành kết quả mong đợi."
+order: 1
+moduleId: "foundation-f07"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1, mục 4.5: User Story và Acceptance Criteria"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+  - title: "IREB CPRE Foundation v3.3.0, mục 3.8: Chất lượng yêu cầu"
+    url: "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29"
+    provider: "IREB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+  - title: "Atlassian: Trang Confluence và lịch sử phiên bản"
+    url: "https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/"
+    provider: "Atlassian"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import projectCWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-workbook.xlsx?url&no-inline";
+
+Bạn nhận việc kiểm thử đăng ký khóa học ở Project C. Mục triển khai ghi “Giao diện đã sẵn sàng”, nhưng phần yêu cầu chỉ nói người học phải ở trong độ tuổi cho phép. Trước khi nhập tuổi 60 vào biểu mẫu, bạn cần tìm xem ai đã chốt giới hạn và có được tính đúng tuổi 60 không.
+
+<LearningBlock kind="objectives" locale="vi" id="f07-01-objectives" label="Sau bài này, bạn làm được gì?">
+
+- Tìm đúng yêu cầu, bản sửa đổi và mục công việc liên quan, rồi nói rõ từng mục cho biết điều gì.
+- Viết một câu hỏi đủ cụ thể để người phụ trách yêu cầu trả lời.
+- Giữ câu hỏi cũ, ghi câu trả lời đã xác nhận và dùng nó để xác định kết quả mong đợi.
+
+</LearningBlock>
+
+## Đọc ba hồ sơ, đừng suy ra ba lần cùng một điều
+
+**User Story** (mô tả nhu cầu và lợi ích của người dùng) giúp bạn hiểu vì sao biểu mẫu tồn tại. **Acceptance Criteria** (những điều kiện cần đáp ứng để chấp nhận yêu cầu) giúp quyết định biểu mẫu phải làm gì trong tình huống cụ thể. Mục triển khai giúp nhóm theo dõi công việc đã giao. Cùng nhắc đến một biểu mẫu không có nghĩa ba hồ sơ thay thế được nhau.
+
+| Hồ sơ Project C | Điều đang ghi | Có thể dùng để làm gì? |
+| --- | --- | --- |
+| C-ST01 | Đăng ký khóa học bằng liên hệ giả, tuổi và đồng ý. | Xác định phạm vi chức năng. |
+| Tiêu chí tuổi, r1 | Người đăng ký ở trong độ tuổi cho phép. | Tìm nơi còn thiếu giới hạn và cách tính hai đầu. |
+| Mục triển khai liên kết | Giao diện đã sẵn sàng. | Xem tình trạng công việc; chưa xác định bản nào đang phục vụ. |
+
+**Test Basis** (thông tin làm căn cứ để xác định cần kiểm thử những gì) ở ví dụ này gồm câu chuyện và tiêu chí đúng bản. Khi một tiêu chí còn mơ hồ, mục triển khai đã xong không bổ sung được phần nghĩa còn thiếu. Báo cáo lỗi là hồ sơ khác: nó mô tả điều đã quan sát và điểm lệch với mong đợi. Chưa có căn cứ về giới hạn thì chưa thể gọi cách biểu mẫu xử lý tuổi 60 là lỗi.
+
+<p>
+  <a href={projectCWorkbook} download="project-c-workbook.xlsx">
+    Tải bảng tính Project C (.xlsx)
+  </a>
+</p>
+
+Mở trang **Clarification Log** (Nhật ký yêu cầu và làm rõ). Tạo một dòng của bạn với mã làm rõ riêng, rồi ghi `C-ST01`, tiêu chí tuổi `r1`, điều chưa rõ và người cần hỏi. Nếu đang đọc bản giấy, chép các trường ấy ra nháp trước khi so với ví dụ.
+
+## Từ “độ tuổi cho phép” đến một câu hỏi trả lời được
+
+Để có câu trả lời dùng được, người phụ trách phải biết bạn đang hỏi quy tắc nào và muốn quyết định gì tại điểm sát giới hạn. “Tuổi có đúng không?” dễ được trả lời bằng “đúng”, nhưng khi đó bạn vẫn chưa biết cần mong đợi gì ở tuổi 60.
+
+**Dừng và viết câu hỏi của bạn.** Trong dòng `C-ST01 · r1`, hãy hỏi về cả hai giới hạn tuổi và cách xử lý đúng tại giới hạn. Ghi trạng thái đang chờ và đừng nhập kết quả mong đợi cho tuổi 60 cho đến khi đọc câu trả lời.
+
+<details>
+<summary>Xem một câu hỏi gửi người phụ trách</summary>
+
+“Tuổi đăng ký tính theo số nguyên từ bao nhiêu đến bao nhiêu? Có chấp nhận đúng tuổi nhỏ nhất và đúng tuổi lớn nhất không?”
+
+Câu hỏi nêu rõ quyết định cần xác nhận. Nếu bạn đã viết “Có nhận 60 không?”, đó là một điểm cần hỏi, nhưng vẫn phải biết giới hạn dưới và giới hạn trên nếu muốn thiết kế cả hai nhóm ca. Chưa có câu trả lời thì dòng r1 vẫn ở trạng thái chờ.
+
+</details>
+
+### Khi có câu trả lời, giữ lại cả hai bản
+
+Trong hồ sơ mẫu Project C, **người phụ trách yêu cầu** xác nhận bản **r2**: tuổi phải là số nguyên từ 18 đến 60, tính cả 18 và 60. Đây là xác nhận cho ví dụ này, không phải quy tắc tuổi chung của mọi khóa học.
+
+| Nhật ký mẫu | Quy tắc hoặc câu hỏi | Trạng thái |
+| --- | --- | --- |
+| C-ST01 · tiêu chí tuổi r1 | Hai giới hạn là bao nhiêu? Có tính đúng tại giới hạn không? | Câu hỏi đã gửi; giữ lại bản trước. |
+| C-ST01 · C03 r2 | Người phụ trách yêu cầu xác nhận: tuổi nguyên từ 18 đến 60, gồm cả hai đầu. | Đã xác nhận cho ca kiểm thử. |
+
+Thêm câu trả lời, vai trò người xác nhận, mã `C03` và bản `r2` vào nhật ký của bạn. Dùng mã làm rõ để giữ liên kết với dòng r1 thay vì sửa dòng cũ thành “đã rõ từ đầu”. Người chuẩn bị ca sau đó có thể nhìn ra vì sao kết quả mong đợi dùng r2.
+
+### Đọc quy tắc đã chốt
+
+| Mã | Biểu mẫu Project C phải làm gì? |
+| --- | --- |
+| C01 | Phần trước `@` có ít nhất một ký tự và chỉ gồm chữ cái ASCII viết thường hoặc chữ số; phần sau là `example.test`. |
+| C02 | Từ chối email trùng một mục có sẵn trong bộ dữ liệu khởi tạo đang dùng. |
+| C03 | Tuổi là số nguyên từ 18 đến 60, tính cả 18 và 60. |
+| C04 | Chỉ chấp nhận khi người dùng đã đồng ý. |
+| C05 | Chấp nhận khi cả C01–C04 đều đạt. Nếu không, hiển thị phản hồi phù hợp với điều kiện không đạt. |
+
+Đây là quy ước nhập dữ liệu của biểu mẫu tập, không phải cách kiểm tra mọi địa chỉ email thật. Ví dụ sau giữ nguyên `learner01@example.test` trong bộ dữ liệu mà địa chỉ ấy chưa có sẵn, giữ ô đồng ý đã chọn và chỉ thay tuổi. Nếu đổi cả email lẫn tuổi, bạn sẽ không còn tách được tác động riêng của tuổi.
+
+| Đầu vào tuổi | Kết quả mong đợi theo r2 | Lý do |
+| --- | --- | --- |
+| 60 | Chấp nhận | Tuổi ở đúng giới hạn trên, các điều kiện khác đều đạt. |
+| 61 | Từ chối | Vượt giới hạn trên, dù các điều kiện khác đều đạt. |
+
+Bạn vừa suy ra **Expected Result** (kết quả mong đợi dựa trên quy tắc), chứ chưa quan sát biểu mẫu chạy. Bài tiếp theo dùng các giá trị này để viết ca có thể lặp lại.
+
+## Thử lại cách làm với một lịch hẹn
+
+Trong ví dụ khác, `AP-ST12` nói người dùng có thể hủy trước giờ hẹn. Tiêu chí liên kết `AP-AC01` r1 không ghi hạn chót. Mục `AP-T18` nói “UI ready”, không có thông tin triển khai. PO hoặc BA là người được giao xác nhận yêu cầu ở ví dụ này.
+
+Ghi nguồn và bản đang đọc, điều còn thiếu và người cần hỏi. Viết câu hỏi đủ rõ để người đó cho biết phải hủy trước ít nhất bao lâu và có chấp nhận đúng tại giới hạn không. Giữ trạng thái chờ trước khi mở câu trả lời.
+
+<details>
+<summary>Mở câu trả lời của người phụ trách lịch hẹn</summary>
+
+“AP-AC01 r2 đã được duyệt: hủy ít nhất 24 giờ trước giờ hẹn; đúng 24 giờ được hủy.”
+
+</details>
+
+Cuộc hẹn lúc **10:00 ngày 12 tháng 1**. Dùng cùng múi giờ cho mọi thời điểm. Sau khi đã đọc xác nhận, giữ câu hỏi và nguồn r1, thêm bản r2 vào nhật ký, rồi ghi hai kết quả mong đợi cho **10:00** và **10:01 ngày 11 tháng 1**. Chưa có dữ liệu chạy.
+
+<details>
+<summary>Đối chiếu nhật ký và hai kết quả mong đợi</summary>
+
+Dòng trước xác nhận cần có `AP-ST12`, `AP-AC01 r1`, câu hỏi về thời gian tối thiểu và việc có tính đúng điểm giới hạn hay không. PO hoặc BA là người cần hỏi. `AP-T18` cho biết tình trạng việc triển khai; nó không thiết lập hạn chót và cũng không chứng minh giao diện này đã được đưa lên bản bạn đang xem.
+
+Sau khi nhận câu trả lời, thêm người xác nhận, nội dung và `AP-AC01 r2`. Hủy lúc 10:00 ngày 11 tháng 1 là **đúng 24 giờ**, nên được phép. Lúc 10:01 chỉ còn **23 giờ 59 phút**, nên không được phép. Nếu bạn ghi hai dòng là kết quả đã quan sát, hãy chuyển chúng về cột mong đợi. Bài toán chỉ cung cấp quy tắc, không có lượt chạy.
+
+</details>
+
+## Nếu nhóm lưu yêu cầu trên Jira hoặc Confluence
+
+Chỉ dùng một không gian tập mà bạn đã được cấp quyền. Trong Jira, mở mục công việc theo mã rồi theo liên kết đến tiêu chí hoặc tài liệu yêu cầu. Ghi mã và bản nguồn đọc được, không lấy trạng thái trên bảng làm nội dung tiêu chí.
+
+Nếu tiêu chí nằm trên một trang Confluence có lịch sử, mở **More actions → Version history**, chọn hai bản để so. Tìm dòng tiêu chí đã thay đổi và kiểm tra riêng xác nhận của người có trách nhiệm. Lịch sử chỉnh sửa cho biết nội dung đã đổi, không tự chứng minh bản mới đã được duyệt. Dùng hai dòng r1/r2 ở trên để luyện cùng thao tác mà không cần quyền truy cập công cụ.
+
+<LearningBlock kind="takeaways" locale="vi" id="f07-01-takeaways" label="Điều nên nhớ">
+
+- Câu chuyện giải thích nhu cầu; tiêu chí đúng bản cho biết phải mong đợi gì. Trạng thái việc triển khai không trả lời thay hai hồ sơ ấy.
+- Một câu hỏi tốt cho phép người phụ trách chốt điều kiện còn thiếu. Giữ câu hỏi, người xác nhận và bản đã chốt để người viết ca dùng đúng căn cứ.
+- Có kết quả mong đợi không có nghĩa đã thực hiện kiểm thử.
+
+</LearningBlock>

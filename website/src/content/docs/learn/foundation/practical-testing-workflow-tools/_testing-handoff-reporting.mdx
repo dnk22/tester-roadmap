@@ -1,0 +1,161 @@
+---
+kind: "lesson"
+id: "foundation-f07-testing-handoff-reporting"
+slug: "testing-handoff-reporting"
+title: "Tổng hợp và bàn giao kết quả kiểm thử"
+description: "Bàn giao kết quả theo từng bản, phần chưa được kiểm và việc tiếp theo của mỗi người."
+order: 6
+moduleId: "foundation-f07"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1: Theo dõi, kiểm soát và báo cáo kiểm thử"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+  - title: "Google Sheets: Sắp xếp và lọc dữ liệu"
+    url: "https://support.google.com/docs/answer/3540681"
+    provider: "Google"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import projectCWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-workbook.xlsx?url&no-inline";
+
+Bạn nhắn “83,3% đạt”, người nhận hỏi: “Bao nhiêu ca, trên bản nào? Còn gì chưa thử?”. Nếu người khác phải mở toàn bộ workbook để đoán câu trả lời, con số chưa làm được việc của nó. Khi bàn giao, bạn giúp nhóm biết kết quả nào dùng được để ra quyết định và chỗ nào còn thiếu bằng chứng.
+
+<LearningBlock kind="objectives" locale="vi" id="f07-06-objectives" label="Sau bài này, bạn làm được gì?">
+
+- Tính số ca đã chạy và tỷ lệ đạt với mẫu số rõ ràng cho từng bản.
+- Nối kết quả xác nhận lỗi với lần phát hiện, đồng thời chỉ ra phạm vi chưa được kiểm lại.
+- Viết bàn giao ngắn để từng người biết cần làm gì tiếp theo.
+
+</LearningBlock>
+
+## Bắt đầu bằng phạm vi, không phải tỷ lệ
+
+Chọn một Run hoặc một tập ca đã định rõ trên **cùng bản chạy**. Trước khi đếm, ghi Run ID, bản, phiên bản yêu cầu/ca và những mã ca được tính. Bộ lọc của bảng tính giúp tìm các dòng, nhưng các dòng đang hiện không nhất thiết là cả phạm vi. Ví dụ, nếu lọc chỉ còn Pass, số dòng nhìn thấy không còn là số ca dự định.
+
+Trong quy ước của bài này, **Pass** và **Fail** có lần thử đã cho kết quả; **Blocked** là chưa chạy được vì thiếu điều kiện, còn **Not Run** là đã dự định nhưng chưa thực hiện. Cả Blocked lẫn Not Run vẫn thuộc kế hoạch nếu bạn đã đưa chúng vào phạm vi ngay từ đầu. Một tiêu chí liên quan khác là **Test Coverage** (mức độ bao phủ các mục cần kiểm thử theo tiêu chí đã chọn). Tỷ lệ đạt và tỷ lệ thực thi không tự cho biết bạn đã bao phủ bao nhiêu quy tắc hay tình huống rủi ro.
+
+### Đọc mẫu Project C trước khi viết báo cáo riêng
+
+Bảng dưới là **mẫu tham chiếu được cung cấp**, không phải kết quả của bạn. Teaching A dự định chạy tám ca C-TC01 đến C-TC08; Teaching B ở bài trước chỉ có phạm vi kiểm lại đã chọn. Đặt hai phạm vi cạnh nhau để đọc, không cộng chúng thành một lần thử.
+
+| Phạm vi | Kết quả hoặc giới hạn của mẫu |
+| --- | --- |
+| Teaching A, C-TC01–08 | 5 Pass, 1 Fail, 1 Blocked, 1 Not Run. |
+| Ca sai trên A | C-TC04: mẫu ghi người 60 tuổi bị từ chối dù mong đợi chấp nhận. |
+| Ca chưa có kết quả trên A | C-TC07 thiếu bộ dữ liệu trùng trong Run mẫu; C-TC08 chưa thử vì hết thời gian. |
+| Teaching B | Phạm vi kiểm lại gồm C-TC04 và hai ca hồi quy C-TC03/05. Kết quả B phải lấy từ Run B, không điền bằng số của A. |
+
+Từ mẫu A, 5 Pass cộng 1 Fail là **6 ca đã chạy**. Nếu muốn biết tiến độ, lấy 6 chia 8 ca dự định, được **75% đã chạy**. Nếu muốn biết tỷ lệ đạt trong số ca đã chạy, lấy 5 chia 6, khoảng **83,3%**. Cùng 5 ca đạt, chia cho 8 ca dự định thì ra **5/8 = 62,5% đạt trên kế hoạch**. Phép tính thứ ba không sai, nhưng trả lời câu hỏi khác. Ghi cả phân số lẫn tên tỷ lệ để người nhận đọc được ý nghĩa.
+
+Nếu chưa chạy ca nào, chưa có tỷ lệ đạt *trong số đã chạy*; đó không phải là 0%. Tương tự, khi phạm vi chưa có ca dự định, không tính phần trăm thực thi.
+
+### Tự tính từ Run của mình
+
+<p>
+  <a href={projectCWorkbook} download="project-c-workbook.xlsx">
+    Tải bảng tính Project C (.xlsx)
+  </a>
+</p>
+
+Nếu bạn đã có bản làm việc, hãy dùng tệp đó.
+
+Trong workbook, dùng bộ lọc ở trang **Test Run** để xem lần Teaching A bạn đã ghi. Trước khi đếm, đối chiếu các mã với phạm vi dự định. Nếu cùng một ca xuất hiện qua nhiều lần thử, xác định rõ bạn đang báo về lần nào; đừng tính những dòng lặp như các ca khác nhau.
+
+1. Tạo dòng trong **Test Summary** (Tóm tắt và bàn giao), ghi mã tóm tắt, bản, Run ID và phiên bản căn cứ. Liệt kê phạm vi nếu chỉ chạy một phần C-TC01–08.
+2. Đếm bốn trạng thái của đúng phạm vi, ghi số đã chạy trên số dự định và số đạt trên số đã chạy. Ca chưa chạy để đúng trạng thái và lý do. Dùng số của bạn ngay cả khi khác mẫu bên trên.
+3. Lặp lại cho B trong dòng khác, hoặc ghi riêng phạm vi và kết quả đã quan sát ở B nếu bạn chỉ cần bàn giao lần xác nhận và hồi quy. Không dùng B để phủ kín các ca còn bỏ ngỏ trên A.
+
+Bạn có thể dùng bảng mẫu được đánh dấu là dữ liệu tham chiếu nếu đang học cách đọc báo cáo mà chưa có Run của mình. Khi tự làm, ghi đúng dòng đã thử; số trong mẫu chỉ để đối chiếu phép tính.
+
+## Một ca đạt lại không trả lời mọi câu hỏi
+
+Hãy mở lại C-BUG01 và hai dòng Run liên quan. Nếu C-TC04 trên B đạt, kết luận đúng là ca gốc đã đạt trên B với điều kiện bạn ghi. Trong dòng tóm tắt, dẫn từ C-BUG01 về Run A và mã ảnh cũ, rồi dẫn tới Run B và bằng chứng mới. Bạn không cần xóa hay đổi trạng thái Fail của lần phát hiện để ghi nhận lần xác nhận.
+
+| Điều cần nói | Tìm căn cứ ở đâu? |
+| --- | --- |
+| Lỗi ban đầu đã quan sát thế nào? | C-BUG01 nối tới C-TC04, Run A và mã bằng chứng. |
+| B đã kiểm lại điều gì? | Run B tách ca xác nhận và những ca hồi quy thực sự đã chạy. |
+| Điều gì còn chưa biết? | Dòng Blocked/Not Run và phạm vi hồi quy chưa có bằng chứng. |
+
+Trước khi bàn giao, viết hai câu: một câu về điều Run B cho phép khẳng định và một câu về điều Run B chưa trả lời. Nếu bạn chưa có kết quả mới, hãy viết thẳng “chưa xác nhận trên Teaching B” với lý do. Người đọc sẽ biết cần tìm bản sửa, chuẩn bị lại dữ liệu hay làm tiếp một ca, thay vì hiểu nhầm đây là việc đã xong.
+
+## Viết để người nhận biết việc tiếp theo
+
+Bản bàn giao cần đủ ngắn để người nhận quyết định bắt đầu ở đâu. Trước khi xem ví dụ, tự viết một đoạn về A và B của bạn: chỉ rõ phạm vi, một kết quả đáng chú ý, chỗ chưa kiểm và ai nên xử lý. Sau đó dùng các mã trong đoạn vừa viết để tìm lại dòng gốc.
+
+<details>
+<summary>Đọc ví dụ bàn giao từ mẫu Project C</summary>
+
+“Teaching A: Run tham chiếu gồm C-TC01–08, đã chạy 6/8; 5/6 ca đã chạy đạt. Mẫu ghi C-TC04 bị từ chối ở tuổi 60, liên quan C-BUG01. C-TC07 chưa có dữ liệu phù hợp; C-TC08 chưa được thử. Teaching B có phạm vi xác nhận C-TC04 và chọn kiểm hồi quy C-TC03/05; xem riêng dòng Run B để biết kết quả thực tế, không suy từ số của A. Đề nghị người phụ trách dữ liệu chuẩn bị bộ dữ liệu cần thiết, người kiểm thử chạy các ca còn thiếu và nhóm xử lý báo lỗi đối chiếu kết quả kiểm lại trước khi quyết định trạng thái.”
+
+Đoạn này dùng **số liệu mẫu**, không thay cho Run của bạn. Trong báo cáo thật của bài tập, thêm Run ID, phiên bản yêu cầu/ca, mã bằng chứng thực có và ai chịu trách nhiệm quyết định theo quy trình. Nếu B mới chỉ xác nhận một ca, ghi đúng một ca, dù bảng A đã đầy.
+
+</details>
+
+Ghi đoạn bàn giao vào workbook, lưu thành bản của bạn rồi mở lại. Thử lần từ dòng tóm tắt tới Run, từ Run về ca và ảnh, rồi tới báo lỗi. Nếu một mã chỉ tới dòng khác bản hoặc không tìm lại được, hãy sửa liên kết trước khi đưa cho người nhận.
+
+## Thử áp dụng: bàn giao tính năng tải tài liệu
+
+Dữ liệu dưới đây được cung cấp để bạn luyện đọc báo cáo, không phải lần thử của bạn. Phạm vi yêu cầu là r2.
+
+| Nguồn | Bằng chứng có sẵn |
+| --- | --- |
+| DL-R01 / DL-A | Dự định 10 ca: 6 Pass; DL-T07 Fail vì tải sai tài liệu, có DL-BUG1 và DL-E07. |
+| Chưa chạy trên DL-A | DL-T08 Blocked vì thiếu bộ dữ liệu quyền truy cập; DL-T09 và DL-T10 Not Run vì hết thời gian. |
+| DL-R02 / DL-B | Chỉ có một kết quả xác nhận Pass cho DL-T07; chưa có kết quả hồi quy hay kết quả mới của các ca bỏ ngỏ. |
+
+Giả sử bạn bàn giao công việc này cho trưởng nhóm. Hãy viết bản bàn giao ngắn, có thể dùng bảng gồm hai dòng cho kết quả của hai bản và một đoạn cho đề nghị. Trước khi mở phần đối chiếu, kiểm tra rằng bản nháp trả lời đủ bốn câu hỏi sau:
+
+1. **Phạm vi và số liệu:** Đang báo cáo yêu cầu ở phiên bản nào, Run và bản nào? Nêu số dự định và số ca theo từng trạng thái của DL-A; tính số đã chạy trên số dự định và số đạt trên số đã chạy. Ghi riêng phạm vi và kết quả có sẵn của DL-B.
+2. **Lỗi và lần xác nhận:** Người nhận có thể lần từ ca từng sai tới đúng báo lỗi và bằng chứng cũ, rồi tìm thấy kết quả xác nhận mới bằng những mã nào?
+3. **Điều còn bỏ ngỏ:** Liệt kê toàn bộ ca hoặc phần kiểm thử chưa có bằng chứng mới, lý do và ảnh hưởng đến kết luận về bản sửa.
+4. **Việc tiếp theo và người quyết định:** Nêu việc của người phụ trách dữ liệu, tester và nhóm phát triển/nhóm xử lý lỗi; phân biệt đề nghị của bạn với quyền quyết định phát hành.
+
+Ở tình huống này, người phụ trách dữ liệu cung cấp bộ dữ liệu quyền; tester chạy kiểm thử còn thiếu và báo cáo; nhóm phát triển cung cấp thông tin bản sửa; trưởng nhóm quyết định phát hành.
+
+<details>
+<summary>Đối chiếu số đếm, giới hạn và bước tiếp theo</summary>
+
+Một bản bàn giao có thể viết như sau:
+
+- **Yêu cầu r2, bản DL-A, Run DL-R01:** dự định 10 ca, 6 Pass, 1 Fail, 1 Blocked, 2 Not Run. Đã chạy **7/10 = 70%**; trong số đã chạy, **6/7 ≈ 85,7%** đạt. DL-T07 tải sai tài liệu, được ghi trong DL-BUG1 với bằng chứng DL-E07.
+- **Bản DL-B, Run DL-R02:** chỉ có một kết quả xác nhận Pass cho DL-T07. Liên kết lần xác nhận này với DL-BUG1 và giữ nguyên dòng phát hiện DL-E07 trên DL-A. Chưa có phạm vi hoặc kết quả đủ để tính tỷ lệ cho toàn bộ 10 ca trên B.
+- **Giới hạn:** chưa có bằng chứng hồi quy; DL-T08 chưa có bộ dữ liệu quyền phù hợp để thử, DL-T09 và DL-T10 chưa được thực hiện vì hết thời gian. Chưa biết những hành vi đó trên B có đúng hay không, nên chưa đủ căn cứ kết luận mọi vấn đề đã xử lý hoặc bản mới sẵn sàng phát hành.
+
+Đề nghị tiếp tục theo việc còn thiếu:
+
+| Người phụ trách | Việc tiếp theo |
+| --- | --- |
+| Dữ liệu | Cung cấp bộ dữ liệu quyền cần cho DL-T08. |
+| Tester | Thử các ca còn bỏ ngỏ và hồi quy đã chọn trên đúng bản, giữ Run riêng và cập nhật bằng chứng. |
+| Nhóm phát triển/nhóm xử lý lỗi | Đối chiếu thông tin bản sửa với lần xác nhận và xem xét trạng thái DL-BUG1 theo bằng chứng. |
+| Trưởng nhóm | Xem phạm vi và rủi ro còn lại trước khi quyết định phát hành. |
+
+Tự kiểm bản nháp của bạn theo bốn câu hỏi trên. Bản nháp đạt mục đích bàn giao khi có đủ hai phạm vi và mẫu số, chuỗi liên kết lỗi và lần xác nhận, tất cả phần chưa kiểm cùng đề nghị cho từng người. Một phép tính đúng hoặc một lời đề nghị chung như “kiểm tra thêm” vẫn chưa đủ. Có thể dùng cách viết khác mà giữ được các thông tin này.
+
+Nếu bạn đếm 8/10 là “đã chạy”, xem lại dòng Blocked: thiếu dữ liệu làm ca chưa chạy được, không cung cấp kết quả. Phân số 6/10 chỉ dùng được khi gọi đúng là số đạt trên số dự định. Nếu viết “bản mới sẵn sàng”, hãy chỉ ra bằng chứng cho phần ngoài DL-T07; đề bài chưa cung cấp bằng chứng đó.
+
+</details>
+
+**Project Lab** là bước thực hành tiếp theo của chương. Khi làm Lab, bắt đầu từ mẫu trống và bộ dữ liệu riêng để tự làm lại chuỗi từ yêu cầu đến bàn giao. Giữ workbook Teaching làm tài liệu tham khảo cách ghi; đừng chép kết quả hoặc dùng nó thay bằng chứng cho một bản khác.
+
+<LearningBlock kind="takeaways" locale="vi" id="f07-06-takeaways" label="Điều nên nhớ">
+
+- Hai tỷ lệ có chung số ca đạt chưa chắc có cùng ý nghĩa: hãy ghi mẫu số và phạm vi.
+- Bản sửa có thể xác nhận một ca mà nhiều ca khác vẫn chưa biết. Đọc Run và bằng chứng theo từng bản.
+- Bàn giao tốt giúp người nhận mở đúng dòng, hiểu điều còn thiếu và biết ai làm gì tiếp theo.
+
+</LearningBlock>

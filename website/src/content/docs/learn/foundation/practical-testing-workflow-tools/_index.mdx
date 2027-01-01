@@ -1,0 +1,67 @@
+---
+kind: "module"
+id: "foundation-f07"
+domainId: "foundation"
+slug: "practical-testing-workflow-tools"
+title: "Quy trình và công cụ kiểm thử thực tế"
+description: "Từ câu hỏi về yêu cầu đến lần kiểm thử có bằng chứng và bản bàn giao mà người khác dùng được."
+order: 7
+status: "draft"
+locale: "vi"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import projectCWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-workbook.xlsx?url&no-inline";
+
+Nhóm vừa giao bạn kiểm thử biểu mẫu đăng ký một khóa học. Bạn có một yêu cầu ngắn và một bản để thử. Cuối buổi, người nhận bàn giao muốn biết bản nào đã được kiểm, bạn đã thấy gì, và việc nào còn phải làm. Chỉ gửi ảnh màn hình hoặc nói “đa số ca đã ổn” thì họ chưa thể tiếp tục từ chỗ bạn dừng.
+
+Trong Project C, bạn sẽ làm việc với một biểu mẫu giả lập và giữ các ghi chép trong cùng một bảng tính. Bạn có thể làm lại một ca từ dữ liệu ban đầu, đọc phản hồi trên màn hình và so sánh hai bản của biểu mẫu. Đây là nơi thực hành kiểm thử, không phải dịch vụ đăng ký khóa học thật.
+
+<LearningBlock kind="objectives" locale="vi" id="f07-module-objectives" label="Sau chương này, bạn làm được gì?">
+
+- Tìm đúng yêu cầu, hỏi rõ chỗ chưa xác định và giữ câu trả lời đã được xác nhận.
+- Viết ca kiểm thử có dữ liệu, cách làm và kết quả mong đợi; kiểm tra dữ liệu đã sẵn sàng chưa.
+- Chạy ca trên bản đã nhận diện và ghi điều quan sát được, kể cả những việc chưa làm được.
+- Thu ảnh hoặc đọc yêu cầu tải dữ liệu trong trình duyệt, rồi ghi mỗi bằng chứng cho biết gì.
+- Viết báo cáo lỗi có thể thử lại và phân biệt kiểm tra bản sửa với kiểm tra tác động lân cận.
+- Bàn giao kết quả theo từng bản, nêu giới hạn và chỉ rõ ai có thể làm gì tiếp theo.
+
+</LearningBlock>
+
+## Mỗi bài để lại một thứ cho bài sau
+
+Các hồ sơ nối với nhau bằng mã, không phải bằng vị trí của dòng. Lọc hay sắp xếp bảng tính xong, bạn vẫn có thể lần từ một kết quả về đúng ca và quy tắc đã dùng.
+
+| Bạn cần quyết định gì? | Hồ sơ giữ lại | Việc tiếp theo dùng hồ sơ ấy |
+| --- | --- | --- |
+| Nhóm muốn biểu mẫu làm gì? | Nhật ký yêu cầu và làm rõ | Viết kết quả mong đợi |
+| Dùng ca và dữ liệu nào để kiểm? | Ca và dữ liệu | Chuẩn bị đúng đầu vào khi chạy |
+| Đã làm gì trên bản nào? | Nhật ký chạy | Cất ảnh và dữ liệu quan sát cùng đúng ca |
+| Có gì để người khác kiểm lại? | Nhật ký bằng chứng | Liên kết trong báo cáo lỗi |
+| Bản sửa xác nhận được đến đâu? | Báo cáo lỗi và lượt kiểm lại riêng | Tách phần đã có bằng chứng khỏi phần còn thiếu |
+| Nhóm nên làm gì tiếp? | Tóm tắt và bàn giao | Người nhận biết việc mình cần làm |
+
+Đây không phải sáu bước chỉ đi một chiều. Khi chuẩn bị dữ liệu, bạn có thể phát hiện quy tắc còn thiếu và quay lại hỏi. Khi chạy, bạn có thể thấy mình đã mở nhầm bản và phải chuẩn bị lại, thay vì sửa kết quả cho khớp với bản định kiểm.
+
+## Chuẩn bị chỗ để làm thử
+
+<p>
+  <a href={projectCWorkbook} download="project-c-workbook.xlsx">
+    Tải bảng tính Project C (.xlsx)
+  </a>
+</p>
+
+1. Lấy bảng tính Project C, mở bằng Excel, LibreOffice Calc hoặc trình chỉnh sửa bảng tính tương thích. Chọn **Lưu thành** để giữ một bản làm việc riêng, rồi mở lại bản vừa lưu. Kiểm tra xem các mã trong bảng vẫn còn nguyên.
+2. Giữ bản mẫu riêng với bản bạn điền. Nếu vào giữa chương, dùng hồ sơ tiền nhiệm có nhãn **mẫu** để hiểu đầu vào. Khi bàn giao, phân biệt phần bạn dùng lại với phần thực sự đã làm.
+3. Dùng trình duyệt để chạy biểu mẫu Project C. Đến bài thu bằng chứng, dùng công cụ chụp màn hình của thiết bị và **DevTools** (bộ công cụ của trình duyệt để xem trang và hoạt động tải dữ liệu) trên máy tính.
+
+Các bảng trong bài có thể đọc và chép lại nếu bạn chưa mở được bảng tính. Tương tự, nếu thiết bị không có DevTools phù hợp, bạn có thể tập đọc bằng chứng mẫu. Đọc mẫu giúp bạn luyện cách suy luận, nhưng không thay cho việc đã sửa một bảng tính hoặc tự quan sát một yêu cầu tải dữ liệu.
+
+Hướng dẫn Jira, Confluence, TestRail và Postman dành cho người đã có môi trường tập phù hợp. Công việc chính làm được với bảng tính, trình duyệt và dữ liệu giả. Bạn không cần tạo tài khoản, gửi tệp của mình lên mạng hay chứng minh đã dùng các công cụ này để học tiếp.
+
+Sau bài cuối, bước tiếp theo của chương là Project Lab. Khi làm Lab, bắt đầu với bản mẫu trống và bộ dữ liệu riêng. Giữ kết quả của mình trước khi xem phần tự đối chiếu.
+
+## Đọc thêm
+
+- [ISTQB CTFL v4.0.1: Hoạt động, sản phẩm công việc và truy vết kiểm thử](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)
+- [LibreOffice Calc: Mở và lưu bảng tính với định dạng Excel](https://help.libreoffice.org/latest/ug/text/shared/guide/ms_user.html?DbPAR=BASIC&System=UNIX)

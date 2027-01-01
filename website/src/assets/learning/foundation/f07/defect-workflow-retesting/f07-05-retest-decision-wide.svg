@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="584" viewBox="0 0 640 584" role="img" aria-labelledby="title desc" xml:lang="vi">
+<title id="title">Từ sai khác trên A đến đề nghị xử lý</title>
+<desc id="desc">Lần theo C03, C-TC04, Run A và ảnh để viết C-BUG01. Nếu chưa có đúng Teaching B và dữ liệu, chờ rồi kiểm lại. Khi sẵn sàng, xác nhận bằng ca gốc C-TC04; kiểm tra hồi quy có mục tiêu bằng C-TC03 và C-TC05. Đọc bằng chứng riêng của Run B. Ca gốc vẫn sai: đề nghị mở lại. Ca gốc đạt và đủ bằng chứng trong phạm vi: đề nghị đóng. Chưa đủ bằng chứng: chờ. Nếu ca hồi quy sai thì ghi nhận và xem xét riêng.</desc>
+<style>
+:root { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+.paper { fill: #ffffff; }
+.box { fill: #f1f5f9; stroke: #64748b; }
+.focus { fill: #fbf4f0; stroke: #9a3412; }
+.text { fill: #1e293b; }
+.secondary { fill: #475569; }
+.flow { fill: none; stroke: #475569; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.loop { stroke-dasharray: 4 3; }
+.arrow { fill: #475569; }
+@media (prefers-color-scheme: dark) {
+  .paper { fill: #111318; }
+  .box { fill: #22262e; stroke: #9ca3af; }
+  .focus { fill: #28201c; stroke: #fb923c; }
+  .text { fill: #e5e7eb; }
+  .secondary { fill: #cbd5e1; }
+  .flow { stroke: #cbd5e1; }
+  .arrow { fill: #cbd5e1; }
+}
+@media print {
+  .paper { fill: #fff; }
+  .box, .focus { fill: #f3f3f3; stroke: #444; }
+  .text, .secondary { fill: #151515; }
+  .flow { stroke: #363636; }
+  .arrow { fill: #363636; }
+}
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7.1" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" class="arrow"/></marker></defs>
+<rect x="0" y="0" rx="12" width="640" height="584" class="paper"/>
+<path d="M239 43H270" class="flow" marker-end="url(#arrow)"/>
+<path d="M431 69V86H312V105" class="flow" marker-end="url(#arrow)"/>
+<path d="M425 160H487" class="flow" marker-end="url(#arrow)"/>
+<path d="M553 129V103H388V142" class="flow loop" marker-end="url(#arrow)"/>
+<path d="M312 215V250" class="flow" marker-end="url(#arrow)"/>
+<path d="M312 250H160V270" class="flow" marker-end="url(#arrow)"/>
+<path d="M312 250H464V270" class="flow" marker-end="url(#arrow)"/>
+<path d="M160 325V350H464V325" class="flow"/>
+<path d="M312 350V368" class="flow" marker-end="url(#arrow)"/>
+<path d="M312 412V432" class="flow"/>
+<path d="M312 432H107V448" class="flow" marker-end="url(#arrow)"/>
+<path d="M312 432V448" class="flow" marker-end="url(#arrow)"/>
+<path d="M312 432H517V448" class="flow" marker-end="url(#arrow)"/>
+<path d="M107 491V507" class="flow" marker-end="url(#arrow)"/>
+<path d="M312 491V507" class="flow" marker-end="url(#arrow)"/>
+<path d="M517 491V507" class="flow" marker-end="url(#arrow)"/>
+<rect x="40" y="20" width="199" height="46" rx="22" class="box" stroke-width="1.35"/>
+<text x="139.5" y="49" text-anchor="middle" font-size="19" font-weight="700" class="text">Sai khác trên A</text>
+<rect x="270" y="16" width="322" height="53" rx="8" class="box" stroke-width="1.35"/>
+<text x="431" y="38" text-anchor="middle" font-size="19" font-weight="700" class="text">Báo lỗi có bằng chứng</text>
+<text x="431" y="59" text-anchor="middle" font-size="15" font-weight="550" class="secondary">C03 → C-TC04 → Run A / ảnh → C-BUG01</text>
+<polygon points="312,105 425,160 312,215 199,160" class="focus" stroke-width="1.5"/>
+<text x="312" y="157" text-anchor="middle" font-size="18" font-weight="700" class="text">Đúng Teaching B</text>
+<text x="312" y="178" text-anchor="middle" font-size="18" font-weight="700" class="text">và dữ liệu?</text>
+<text x="456" y="149" text-anchor="middle" font-size="16" font-weight="650" class="text">Chưa</text>
+<text x="326" y="238" text-anchor="middle" font-size="16" font-weight="650" class="text">Có</text>
+<rect x="487" y="129" width="133" height="67" rx="8" class="box" stroke-width="1.35"/>
+<text x="553.5" y="150" text-anchor="middle" font-size="16.5" font-weight="700" class="text">Chờ bản</text>
+<text x="553.5" y="170" text-anchor="middle" font-size="16.5" font-weight="700" class="text">hoặc dữ liệu</text>
+<text x="553.5" y="189" text-anchor="middle" font-size="14" font-weight="550" class="secondary">Rồi kiểm lại</text>
+<rect x="46" y="270" width="228" height="55" rx="8" class="focus" stroke-width="1.35"/>
+<rect x="350" y="270" width="228" height="55" rx="8" class="box" stroke-width="1.35"/>
+<text x="160" y="293" text-anchor="middle" font-size="19" font-weight="700" class="text">Xác nhận</text>
+<text x="160" y="315" text-anchor="middle" font-size="16" font-weight="550" class="secondary">Ca gốc C-TC04</text>
+<text x="464" y="293" text-anchor="middle" font-size="19" font-weight="700" class="text">Hồi quy</text>
+<text x="464" y="315" text-anchor="middle" font-size="16" font-weight="550" class="secondary">Ca C-TC03/05</text>
+<rect x="191" y="368" width="242" height="44" rx="8" class="box" stroke-width="1.35"/>
+<text x="312" y="397" text-anchor="middle" font-size="18" font-weight="700" class="text">Đọc bằng chứng Run B</text>
+<rect x="18" y="448" width="178" height="43" rx="8" class="box" stroke-width="1.35"/>
+<rect x="223" y="448" width="178" height="43" rx="8" class="box" stroke-width="1.35"/>
+<rect x="428" y="448" width="178" height="43" rx="8" class="box" stroke-width="1.35"/>
+<text x="107" y="475" text-anchor="middle" font-size="16" font-weight="650" class="text">Ca gốc vẫn sai</text>
+<text x="312" y="466" text-anchor="middle" font-size="16" font-weight="650" class="text">Ca gốc đạt,</text>
+<text x="312" y="483" text-anchor="middle" font-size="16" font-weight="650" class="text">đủ bằng chứng</text>
+<text x="517" y="475" text-anchor="middle" font-size="15.5" font-weight="650" class="text">Chưa đủ bằng chứng</text>
+<rect x="18" y="507" width="178" height="43" rx="8" class="box" stroke-width="1.35"/>
+<rect x="223" y="507" width="178" height="43" rx="8" class="box" stroke-width="1.35"/>
+<rect x="428" y="507" width="178" height="43" rx="8" class="box" stroke-width="1.35"/>
+<text x="107" y="534" text-anchor="middle" font-size="17" font-weight="700" class="text">Đề nghị mở lại</text>
+<text x="312" y="525" text-anchor="middle" font-size="17" font-weight="700" class="text">Đề nghị đóng</text>
+<text x="312" y="543" text-anchor="middle" font-size="14" font-weight="550" class="secondary">trong phạm vi đã kiểm</text>
+<text x="517" y="534" text-anchor="middle" font-size="17" font-weight="700" class="text">Chờ</text>
+<text x="312" y="574" text-anchor="middle" font-size="15.5" font-weight="650" class="text">Nếu ca hồi quy sai, ghi nhận và xem xét riêng.</text>
+</svg>
