@@ -55,10 +55,53 @@ Bạn đã có quy tắc tuổi của Project C. Trong bảng hiện có một c
 
 Ở bản quy tắc r2, email phải có phần trước dấu `@` không rỗng, chỉ gồm chữ cái ASCII viết thường hoặc chữ số, với phần sau là `example.test` (C01). Email không được trùng dữ liệu đã có (C02). Tuổi phải là số nguyên từ 18 đến 60, tính cả hai đầu (C03), và người dùng phải đồng ý (C04). Chỉ chấp nhận khi cả bốn điều kiện đều đạt (C05).
 
-- **C-TC01:** Email mới đúng định dạng, 30 tuổi, đã đồng ý → mong đợi chấp nhận. Ca này kiểm một trường hợp hợp lệ với nhiều điều kiện cùng đạt.
-- **C-TC06:** Chỉ đổi sang email sai định dạng, giữ tuổi 30 và đã đồng ý → mong đợi từ chối. Ca này phân biệt tác động của C01 khi các điều kiện khác vẫn đạt.
+### So sánh hai ca đang có
+
+Đặt dữ liệu và mong đợi cạnh nhau để xem mỗi ca thực sự giúp kiểm điều gì. Nếu phần bên phải chưa hiện đủ, cuộn ngang trong bảng.
+
+<div class="lc-table-scroll lc-table-scroll--matrix lc-table-scroll--matrix-compact" role="region" aria-label="So sánh C-TC01 và C-TC06, có thể cuộn ngang" tabIndex="0">
+
+<table aria-label="Dữ liệu, mong đợi và ý nghĩa của hai ca">
+  <thead>
+    <tr>
+      <th scope="col">Mã ca</th>
+      <th scope="col">Dữ liệu, mong đợi và ý nghĩa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <code>C-TC01</code>
+      </th>
+      <td>
+        Email mới đúng định dạng, 30 tuổi, đã đồng ý.
+        <br />
+        <strong>Mong đợi:</strong> Chấp nhận.
+        <br />
+        <strong>Giúp kiểm:</strong> Một ca hợp lệ với nhiều điều kiện cùng đạt.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>C-TC06</code>
+      </th>
+      <td>
+        Chỉ đổi sang email sai định dạng, giữ tuổi 30 và đã đồng ý.
+        <br />
+        <strong>Mong đợi:</strong> Từ chối.
+        <br />
+        <strong>Giúp kiểm:</strong> Tác động của C01 khi các điều kiện khác vẫn
+        đạt.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
 
 Đây là hai **định nghĩa ca**, không phải kết quả chạy. Một ca có thể liên quan đến nhiều quy tắc, như ca C-TC01. Một quy tắc cũng thường cần nhiều ca: chấp nhận ở tuổi 30 không cho bạn biết biểu mẫu có từ chối tuổi 61 hay không.
+
+### Chọn điều kiện còn thiếu
 
 Mở bản r2 trong Nhật ký yêu cầu và làm rõ, hoặc dùng bảng quy tắc mẫu nếu bạn vào từ bài này. Trong trang **Ca và dữ liệu** của bảng tính, ghi điều kiện tuổi còn thiếu và nối nó với `C03` cùng bản r2. Trước khi viết ca, chọn hai giá trị để phân biệt hành vi ngay ở và ngoài giới hạn trên.
 
@@ -79,18 +122,35 @@ Tuổi **60** và **61** tạo được hai mong đợi khác nhau với cùng e
 
 Mở trang **Test Cases & Data** (Ca và dữ liệu kiểm thử) trong bản làm việc của bạn.
 
-Hãy mô tả việc cần làm như khi giao cho một người chưa mở biểu mẫu. Ghi tên chế độ hướng dẫn, bộ dữ liệu khởi tạo cần có, điều kiện sẵn sàng và cách đưa biểu mẫu về trạng thái ban đầu. **Fixture** ở đây là bộ dữ liệu và trạng thái đã chuẩn bị để mỗi lần thử bắt đầu từ một chỗ xác định.
+Hãy mô tả ca như khi giao cho một người chưa mở biểu mẫu. Người đó cần biết chuẩn bị dữ liệu, thực hiện thao tác và mong đợi phản hồi nào.
 
-Với hai ca dưới đây, cần bộ dữ liệu hướng dẫn trong đó `learner01@example.test` chưa có sẵn. Trước **mỗi** ca, đặt lại biểu mẫu và xác nhận đúng bộ dữ liệu. Ghi mã bộ dữ liệu thật sự hiển thị khi có lượt chạy; không lấy mã của một lần khác điền trước. Sau đó nhập email này, tuổi của từng ca bên dưới và chọn đồng ý, gửi biểu mẫu trong demo rồi đọc phản hồi.
+### Chuẩn bị dữ liệu và cách đặt lại
 
-Cả hai ca đều dựa trên C03 r2 và C05:
+**Fixture** là bộ dữ liệu và trạng thái đã chuẩn bị để mỗi lần thử bắt đầu từ một chỗ xác định. Ghi vào điều kiện chuẩn bị của hai ca:
+
+1. Dùng chế độ hướng dẫn và bộ dữ liệu khởi tạo trong đó `learner01@example.test` chưa có sẵn.
+2. Trước mỗi lần chạy trên demo, đặt lại biểu mẫu rồi xác nhận đúng chế độ và bộ dữ liệu. Khi thực sự chạy, ghi mã bộ dữ liệu đang hiển thị; không chép sẵn mã của một lần khác.
+
+### Viết hai ca có thể dùng lại
+
+Cả hai ca đều dựa trên C03 r2 và C05. Giữ email mẫu hợp lệ chưa có sẵn và trạng thái đã đồng ý, chỉ thay tuổi:
 
 - **C-TC04:** Tuổi 60, mong đợi chấp nhận.
 - **C-TC05:** Tuổi 61, mong đợi từ chối do tuổi ngoài giới hạn.
 
-Điểm khác nhau có chủ đích là tuổi. Nếu bạn vừa nhập tuổi 61 vừa bỏ chọn đồng ý, việc bị từ chối không giúp phân biệt biểu mẫu đã áp dụng quy tắc tuổi hay quy tắc đồng ý. Khi cần đổi nội dung một ca dùng lại, giữ mã nhận diện và ghi bản ca theo cách nhóm theo dõi. Người chạy sau đó phải biết họ đã dùng nội dung nào.
+Điểm khác nhau có chủ đích là tuổi. Nếu bạn vừa nhập tuổi 61 vừa bỏ chọn đồng ý, việc bị từ chối không giúp phân biệt biểu mẫu đã áp dụng quy tắc tuổi hay quy tắc đồng ý.
 
-Điền hai dòng vào bản bảng tính của bạn: mã và bản ca, mã yêu cầu và bản quy tắc, điều kiện chuẩn bị, dữ liệu, các bước và mong đợi. Cất điều kiện dùng chung một lần nếu hai dòng đều trỏ được tới nó. Chưa điền điều quan sát hay trạng thái như thể đã chạy. Lưu bảng tính dưới tên của bạn, mở lại và kiểm xem hai mã ca vẫn dẫn về C03 r2.
+Điền hai dòng trong bản bảng tính của bạn:
+
+1. Ghi mã và bản ca, mã yêu cầu và bản quy tắc tương ứng. Cả hai phải dẫn được về C03 r2.
+2. Điền điều kiện chuẩn bị và dữ liệu từng ca. Có thể cất điều kiện dùng chung một lần nếu cả hai dòng đều trỏ được tới nó.
+3. Ghi các bước để người chạy làm được: nhập email mẫu, nhập tuổi của từng ca, chọn đồng ý, gửi biểu mẫu trong demo rồi đọc phản hồi. Điền mong đợi riêng cho từng ca, chưa điền quan sát hay trạng thái như thể đã chạy.
+
+### Kiểm tra bản vừa lưu
+
+Khi cần đổi nội dung một ca dùng lại, giữ mã nhận diện và ghi bản ca theo cách nhóm theo dõi. Người chạy sau đó phải biết họ đã dùng nội dung nào.
+
+Lưu bảng tính dưới tên của bạn rồi mở lại. Kiểm tra hai mã ca vẫn dẫn về C03 r2, hai mong đợi khác nhau ở tuổi 60 và 61, và người đọc có đủ bước để chạy từng ca.
 
 ## Dữ liệu chưa sẵn sàng thì sửa dòng nào?
 
