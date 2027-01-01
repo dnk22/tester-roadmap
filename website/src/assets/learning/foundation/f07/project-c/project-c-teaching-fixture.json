@@ -1,0 +1,12 @@
+{
+  "id": "C-TEACHING-01",
+  "mode": "teaching",
+  "storyId": "C-ST01",
+  "requirementRevision": "r2",
+  "baseline": {
+    "email": "learner01@example.test",
+    "age": 30,
+    "consent": true
+  },
+  "existingEmails": ["existing@example.test"]
+}
