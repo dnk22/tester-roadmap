@@ -34,7 +34,7 @@ Trong sáu bài, bạn sẽ kiểm thử một biểu mẫu đăng ký khóa h�
 
 <h2 id="chuoi-ho-so-heading">Một kết quả lần được về đúng yêu cầu</h2>
 
-<Figure caption="Nối bằng mã, không theo số dòng. Khi kiểm lại trên B, thêm bằng chứng mới thay vì sửa Fail của A.">
+<Figure caption="Nối bằng mã, không theo số dòng. Nếu phát hiện sai lệch trên A, giữ kết quả cũ và thêm lượt kiểm lại trên B.">
   <picture>
     <source
       media="screen and (min-width: 748px) and (max-width: 1023px), screen and (min-width: 1360px)"
@@ -46,19 +46,19 @@ Trong sáu bài, bạn sẽ kiểm thử một biểu mẫu đăng ký khóa h�
       src={traceCompact}
       width={328}
       height={652}
-      alt="Chuỗi bảy bước từ yêu cầu đến bàn giao và Project Lab. Các mã và quan hệ có trong phần chữ ngay sau hình."
+      alt="Chuỗi bảy bước từ yêu cầu đến bàn giao và Project Lab. Từng bước và hồ sơ chuyển tiếp có trong phần chữ ngay sau hình."
       decoding="async"
     />
   </picture>
 </Figure>
 
-1. **Yêu cầu:** Nhật ký làm rõ lưu bản C-ST01 r2 và quy tắc C03.
-2. **Ca và dữ liệu:** C-TC04 v1 dùng quy tắc đó để đặt kết quả mong đợi.
-3. **Nhật ký chạy (Test Run):** C-R-A04 ghi ca đã thử trên Teaching A.
-4. **Bằng chứng:** C-E-A04 là ảnh nối với đúng lần thử đó.
-5. **Báo lỗi và kiểm lại:** C-BUG01 dẫn về ảnh A. Ghi lượt B dưới mã C-R-B04, giữ Fail của A.
+1. **Yêu cầu:** Nhật ký làm rõ giữ mã yêu cầu, phiên bản và tiêu chí đã xác nhận.
+2. **Ca và dữ liệu:** Dùng tiêu chí đó để viết kết quả mong đợi và chọn dữ liệu cho từng ca.
+3. **Nhật ký chạy (Test Run):** Ghi mã ca, bản chạy và điều đã quan sát.
+4. **Bằng chứng:** Gắn mã ảnh hoặc tệp với đúng lần thử đó.
+5. **Báo lỗi và kiểm lại:** Nếu thấy sai lệch, nối báo lỗi về lượt và bằng chứng cũ. Thêm lượt riêng khi kiểm lại để giữ kết quả trước đó.
 6. **Bàn giao:** Dùng các lượt và bằng chứng để nói riêng từng bản: đã thử gì, còn gì chưa biết, ai làm tiếp.
-7. **Lab độc lập:** Sau Bài 6, dùng bảng trống và bộ dữ liệu khác để làm chuỗi của bạn. Kết quả Teaching không phải kết quả Lab.
+7. **Lab độc lập:** Sau Bài 6, bạn có thể dùng bảng trống và bộ dữ liệu khác để thử làm chuỗi của mình. Kết quả Teaching không phải kết quả Lab.
 
 </section>
 

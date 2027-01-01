@@ -924,9 +924,57 @@ async function overviewDiagram(page, url, output, width) {
     "Lab độc lập",
   ].entries())
     assert.ok(trace[index].includes(label), label);
-  assert.match(trace[4], /C-BUG01.*C-R-B04.*Fail của A/u);
+  // The Overview is the artifact map, not a pre-answer to the later
+  // Teaching observation. Verify the retest relationship without naming that
+  // case or disclosing its outcome before the learner reaches the exercise.
+  assert.match(trace[4], /nối báo lỗi[^.]*lượt[^.]*bằng chứng cũ/iu);
+  assert.match(trace[4], /lượt riêng[^.]*kiểm lại[^.]*giữ kết quả trước đó/iu);
+  const caption = await figure.locator("figcaption").innerText();
+  assert.match(
+    caption,
+    /sai lệch trên A[^.]*giữ kết quả cũ[^.]*lượt kiểm lại trên B/iu,
+  );
+
+  const prematureTraceIds =
+    /\b(?:C-ST01|C-TC04|C-R-A04|C-E-A04|C-BUG01|C-R-B04)\b/u;
+  const learnerOverview = page.locator(".learning-overview");
+  assert.equal(await learnerOverview.count(), 1);
+  assert.doesNotMatch(
+    await learnerOverview.innerHTML(),
+    prematureTraceIds,
+    "Overview reveals the Teaching case/Run/Bug chain before the exercise",
+  );
+
+  // Both responsive source files are learner-visible. The current viewport
+  // selects only one, so inspect bytes from both actual emitted URLs as well.
+  const picture = figure.locator("picture");
+  const traceAssets = [];
+  for (const [variant, locator, attribute] of [
+    ["compact", picture.locator("img"), "src"],
+    ["wide", picture.locator("source"), "srcset"],
+  ]) {
+    assert.equal(await locator.count(), 1, variant);
+    const path = await locator.getAttribute(attribute);
+    assert.match(
+      path,
+      /^\/_astro\/f07-trace-chain-(?:compact|wide)\.[\w-]+\.svg$/u,
+    );
+    assert.ok(basename(path).startsWith("f07-trace-chain-" + variant + "."));
+    const response = await fetch(url + path, {
+      redirect: "error",
+      signal: AbortSignal.timeout(8_000),
+    });
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get("content-type"), /^image\/svg\+xml\b/iu);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    const svg = bytes.toString("utf8");
+    assert.match(svg, /<svg\b/u, path);
+    assert.doesNotMatch(svg, prematureTraceIds, path);
+    traceAssets.push({ variant, path, sha256: sha256(bytes) });
+  }
+  assert.ok(traceAssets.some(({ path }) => path === geometry.source));
   const capture = await shot(output, "overview-trace-diagram-" + width, figure);
-  return { width, geometry, capture };
+  return { width, geometry, traceAssets, capture };
 }
 
 async function rfMobileLayout(page, url, width, includeLab) {

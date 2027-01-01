@@ -62,13 +62,15 @@ Bạn thử đăng ký một khóa học trong Project C và thấy biểu mẫu
 
 Trong Project C, thao tác tải trang và thao tác gửi biểu mẫu cần hai dòng bằng chứng riêng. Trang có thể tải một tệp JSON chứa **fixture** (bộ dữ liệu chuẩn bị sẵn cho lần thử). Khi bạn bấm gửi, biểu mẫu tự tính kết quả giả lập ngay trong trình duyệt. Việc tệp được tải không đồng nghĩa với việc biểu mẫu gửi yêu cầu đăng ký.
 
+Trong Network, **Request** là yêu cầu trình duyệt gửi đi; **Response** là phản hồi nhận được. **GET** là cách yêu cầu lấy tài nguyên. Với tệp JSON, hãy đọc phản hồi để biết lần tải đã trả về gì.
+
 - **Tải lại trang → Network.** Tìm dòng tải tệp JSON để biết trình duyệt lấy bộ dữ liệu nào.
 - **Thử biểu mẫu → ảnh màn hình.** Ghi thông báo mà biểu mẫu hiện sau khi thực hiện ca.
 - **Có thông báo liên quan → Console.** Đọc trong đúng trang để bổ sung chi tiết khi cần.
 
-Chẳng hạn, trong Teaching A (Build A ở chế độ hướng dẫn), bạn có thể thử ca C-TC04 với `learner01@example.test`, 60 tuổi và đã đồng ý. Quy tắc C03 cho phép tuổi từ 18 đến 60, tính cả hai đầu. Nếu màn hình từ chối, ảnh giữ lại thông báo và các điều kiện liên quan giúp người khác thấy điểm cần kiểm tra. Hãy chép lời thông báo từ màn hình bạn vừa xem, thay vì chọn trước một câu “lỗi” để điền.
+### Áp dụng hai loại bằng chứng cho ca C-TC04
 
-Trong Network, **Request** là yêu cầu trình duyệt gửi đi; **Response** là phản hồi nhận được. **GET** là cách yêu cầu lấy tài nguyên. Với tệp JSON, hãy đọc phản hồi để biết lần tải đã trả về gì.
+Chẳng hạn, trong Teaching A (Build A ở chế độ hướng dẫn), bạn có thể thử ca C-TC04 với `learner01@example.test`, 60 tuổi và đã đồng ý. Quy tắc C03 cho phép tuổi từ 18 đến 60, tính cả hai đầu. Nếu màn hình từ chối, ảnh giữ lại thông báo và các điều kiện liên quan giúp người khác thấy điểm cần kiểm tra. Hãy chép lời thông báo từ màn hình bạn vừa xem, thay vì chọn trước một câu “lỗi” để điền.
 
 Dòng GET không giải thích vì sao C-TC04 bị từ chối. Một dòng POST đăng ký trong ví dụ HTTP cũng không phải yêu cầu thật của biểu mẫu Project C.
 
