@@ -5531,14 +5531,14 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-project-workspace-requirements:vi",
   "mode": "lesson",
-  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
-  "source": "7e8b3ca8957c4f759b8ed8208b70acc98f40def42fd3441f0a51c8e95501889c",
+  "candidate": "cbbb8fc0bc5e8b6415a991b3e606e50ed6be87a2",
+  "source": "59251e737796efe3005f4ade11372c2487c26442106f23c143d9c24b29d03fde",
   "summary": "3ea967b039e66fc013c3e2a3ea4c0ea016ad268cbaf654ddb60500c42ff8e1de",
-  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
+  "product": "bc3514c4bd2bdc04c0ee372c46a0b67d9e8e1041c64730f58d3dde9fc7dafee1",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53161985610/artifacts/18410976222",
   "rendered": {
-    "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/": "b92afa3b5402a11f92a0e583c473be32144589413b9f4c1fba1bfee666f22738",
-    "/en/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/": "b92afa3b5402a11f92a0e583c473be32144589413b9f4c1fba1bfee666f22738"
+    "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/": "aa6a962009b0a3d4c9f17abe5906238988a526d7067ae65edd873d09a908d816",
+    "/en/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/": "aa6a962009b0a3d4c9f17abe5906238988a526d7067ae65edd873d09a908d816"
   },
   "producers": [
     "f07_cp03_ar02",
@@ -5548,45 +5548,50 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
     "f07_cp06_ar05",
     "f07_cp07_lessons_ar05",
     "f07_cp07_resources_ar05",
-    "f07_fixture_ar05"
+    "f07_fixture_ar05",
+    "f07_rf_ar02_design",
+    "f07_rf_ar04_feasibility",
+    "f07_rf_ar05_lessons",
+    "f07_rf_ar05_lab_route",
+    "f07_rf_ar05_fixture"
   ],
   "reviews": {
     "CP-03": {
-      "reviewer": "f07_cp03_ar06",
+      "reviewer": "f07_rf_design_ar06",
       "result": "PASS",
-      "observation": "Revision/authority before judgment; pending clarification then retained approved revision with independent concealed feedback."
+      "observation": "Independent RF-DESIGN-QA-AR06-R0 CP03 100/100 scoped per-lesson design; R1 PP04 answer-seam correction verified separately. Preserved approved 18 outcomes and original CP03 input/knowledge. r1/r2 authority and AP-AC01 equality; 60/61 native paired headers and separate requirement revision."
     },
     "CP-04": {
-      "reviewer": "f07_cp04_a_ar06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "99.2; verified source/task r1→r2 and 60/61, AP independent hidden 24h/23h59m; Summary independently intelligible."
+      "observation": "Independent scoped CP04 98.30/100; RF CP08 R0/R1 receipt libfile_85d3255103248191a34b0e19d41fe7ce / libfile_9d0a47f76c608191b40606113e026d34. r1/r2 authority and AP-AC01 equality; 60/61 native paired headers and separate requirement revision; six Summary sources identical from accepted R1 to exact R2. Four unaffected scores explicitly retained by source/Summary identity; .04/.06 reverified after RETRY."
     },
     "CP-05": {
-      "reviewer": "f07_cp05_ar06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "Native clarification before reveal and stable ID; CP05 R0 inspected approved presentation matrix 18 KU."
+      "observation": "Original independent CP05 design retained at immutable prior record (reviewer f07_cp05_ar06); affected RF03/04 visual design independently confirmed in CP03/R1 educational and actual CP08 scoped render, including mobile, feedback and retained meaningful representation. r1/r2 authority and AP-AC01 equality; 60/61 native paired headers and separate requirement revision. R2 independent actual body/representation/interaction hashes equal R1."
     },
     "CP-06": {
-      "reviewer": "f07_cp06_ar07",
+      "reviewer": "f07_rf_feasibility_ar07",
       "result": "PASS",
-      "observation": "Actual synthetic static owner asset binding plus native clarification and downloadable workbook feasibility verified; no new shared engine."
+      "observation": "Independent CP06/PP05 R1 scoped design feasibility PASS, no shared component or engine change; original CP06 component contracts retained at historical pins. r1/r2 authority and AP-AC01 equality; 60/61 native paired headers and separate requirement revision; subsequent exact R2 independent technical native/browser checks confirmed contracts, route/guide draft isolation, printable Lab with existing marker."
     },
     "CP-08": {
-      "reviewer": "F07-CP08-R0-AR06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "Observed exact C-ST01 r1/r2 and workbook clarification, AP source/task discrimination, pending equality question, then 24h eligible/23h59m excluded in three closed/revealed states. Standalone PDF retains authority, inclusive boundary and expected vs actual."
+      "observation": "Independent CP08 98.00/100 (R0 and affected R1 review), all 18 outcomes, 65/261/7 assessment parity, 381/381 targeted R1 assertions; r1/r2 authority and AP-AC01 equality; 60/61 native paired headers and separate requirement revision. Prior R0 .04 density and .06 representation failure superseded by actual R1 review. All lesson body and Summary inputs same at R2; source print-only Lab marker/fixture checks independently reverified by AR07. No fresh learner/PP07 grade claim."
     },
     "CP-09": {
       "result": "PASS",
-      "reviewer": "F07-CP08-R1-AR07",
-      "observation": "Existing independent CP-09 evidence applicable: exact current/prior MDX, Summary and VI/EN body digests match. Same shared runtime/fixture, new official browser outcome/capture hash bindings independently confirmed."
+      "reviewer": "RF-TECH-QA-AR07-R2",
+      "observation": "Independent exact R2 source/Summary/resource/both locale body and actual native machine representations/actions matched verified current CI capture, all browser outcomes PASS, no density diagnostics. R1 independent complete visual/interaction evidence retained by identical lesson source/bodies and unchanged runtime; current local targeted desktop/mobile 320/375/390, keyboard and guide retest PASS. R2 actual native Lab print reproduction fixed (30 A4 pages across six contexts, complete readable fallback); exact current Project C 22/22 and Quiz4/4 fixture. Scope technical only; no hosted or learner claim."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "a3fccd090d0391bfb035e4810a8c4e8ccb6531f533bad22e4b17b7b3e71a5317",
-    "observation": "Retained independent CP08 R0 reviewed Summary/PDF: latest CI artifact both A4 pages visually pixel-identical at 72dpi and selectable text byte-identical to original independently reviewed artifact; refreshed PDF byte digest (creation timestamp changed). Technical review: Current actual 2 A4 pages match previous independently reviewed PDF page pixels, text and URI lists exactly and serving resource unchanged, despite new generated metadata and PDF bundle hash. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
+    "observation": "RF-TECH-QA-AR07-R2 verified actual downloaded VI/v1 two A4 page text and raster exact parity to R1 official and independent visually reviewed R0 PDFs, current emitted Summary resource bytes and manifest file SHA verified. No changed summary content, missing text or clipped glyphs.",
+    "sha256": "3708f0fbee95a46b836ab7bec364f5aa4693b4e8672079e61424d95896841c44"
   }
 }
 ```
@@ -5595,14 +5600,14 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-test-case-test-data-management:vi",
   "mode": "lesson",
-  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
-  "source": "fc6c37a59d12e646a85f2c338c1d4cf3dcf616ce5668b5f80b762fa53b5fe261",
-  "summary": "262fe050bc4fe8c4948b8cfe6da628690d53264c66b19e18038f66eeb57d981c",
-  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
+  "candidate": "cbbb8fc0bc5e8b6415a991b3e606e50ed6be87a2",
+  "source": "be77aac6c84483ae0f4a27eac4f50fb1e7b6e3121cdd250d842394787c7e4fe2",
+  "summary": "ecf1a614571e13e58b11e72f78b71a91aa0c0463b1f8511c74bd22e86ee1417e",
+  "product": "bc3514c4bd2bdc04c0ee372c46a0b67d9e8e1041c64730f58d3dde9fc7dafee1",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53161985610/artifacts/18410976222",
   "rendered": {
-    "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/": "afdf24de3d994432c84f8e6afdc9eb10b7f9bd30f39f1725e684ebd286373d96",
-    "/en/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/": "afdf24de3d994432c84f8e6afdc9eb10b7f9bd30f39f1725e684ebd286373d96"
+    "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/": "49d5848970ac94359525ed85e88854eda61caf500c09631acdf038c09c717bce",
+    "/en/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/": "49d5848970ac94359525ed85e88854eda61caf500c09631acdf038c09c717bce"
   },
   "producers": [
     "f07_cp03_ar02",
@@ -5612,45 +5617,50 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
     "f07_cp06_ar05",
     "f07_cp07_lessons_ar05",
     "f07_cp07_resources_ar05",
-    "f07_fixture_ar05"
+    "f07_fixture_ar05",
+    "f07_rf_ar02_design",
+    "f07_rf_ar04_feasibility",
+    "f07_rf_ar05_lessons",
+    "f07_rf_ar05_lab_route",
+    "f07_rf_ar05_fixture"
   ],
   "reviews": {
     "CP-03": {
-      "reviewer": "f07_cp03_ar06",
+      "reviewer": "f07_rf_design_ar06",
       "result": "PASS",
-      "observation": "Expected-only 2MB case, inclusive controlled 5/6MB contrast and missing fixture readiness not expectation."
+      "observation": "Independent RF-DESIGN-QA-AR06-R0 CP03 100/100 scoped per-lesson design; R1 PP04 answer-seam correction verified separately. Preserved approved 18 outcomes and original CP03 input/knowledge. C-TC01/06 native meaningful contrast, expected vs actual, preserved boundary and fixture readiness."
     },
     "CP-04": {
-      "reviewer": "f07_cp04_a_ar06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "99.5; controlled 5/6MB, missing fixture readiness, expected-only case and reusable TestRail definition; Summary independent."
+      "observation": "Independent scoped CP04 99.00/100; RF CP08 R0/R1 receipt libfile_85d3255103248191a34b0e19d41fe7ce / libfile_9d0a47f76c608191b40606113e026d34. C-TC01/06 native meaningful contrast, expected vs actual, preserved boundary and fixture readiness; six Summary sources identical from accepted R1 to exact R2. Four unaffected scores explicitly retained by source/Summary identity; .04/.06 reverified after RETRY."
     },
     "CP-05": {
-      "reviewer": "f07_cp05_ar06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "Controlled variants, expected/readiness contrast and native feedback; CP05 R0 all17 hashes reviewed."
+      "observation": "Original independent CP05 design retained at immutable prior record (reviewer f07_cp05_ar06); affected RF03/04 visual design independently confirmed in CP03/R1 educational and actual CP08 scoped render, including mobile, feedback and retained meaningful representation. C-TC01/06 native meaningful contrast, expected vs actual, preserved boundary and fixture readiness. R2 independent actual body/representation/interaction hashes equal R1."
     },
     "CP-06": {
-      "reviewer": "f07_cp06_ar07",
+      "reviewer": "f07_rf_feasibility_ar07",
       "result": "PASS",
-      "observation": "Actual named XLSX download/edit/save/reopen and existing native case table/feedback fit verified."
+      "observation": "Independent CP06/PP05 R1 scoped design feasibility PASS, no shared component or engine change; original CP06 component contracts retained at historical pins. C-TC01/06 native meaningful contrast, expected vs actual, preserved boundary and fixture readiness; subsequent exact R2 independent technical native/browser checks confirmed contracts, route/guide draft isolation, printable Lab with existing marker."
     },
     "CP-08": {
-      "reviewer": "F07-CP08-R0-AR06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "Observed native C-TC01/C-TC06 comparison and valid 60/61 controlled case pair, save/reopen instruction, C-TC07 fixture-only readiness, closed/revealed 5MB acceptance and 6MB rejection/readiness transfer without actual. Standalone PDF preserves case/fixture criteria."
+      "observation": "Independent CP08 99.00/100 (R0 and affected R1 review), all 18 outcomes, 65/261/7 assessment parity, 381/381 targeted R1 assertions; C-TC01/06 native meaningful contrast, expected vs actual, preserved boundary and fixture readiness. Prior R0 .04 density and .06 representation failure superseded by actual R1 review. All lesson body and Summary inputs same at R2; source print-only Lab marker/fixture checks independently reverified by AR07. No fresh learner/PP07 grade claim."
     },
     "CP-09": {
       "result": "PASS",
-      "reviewer": "F07-CP08-R1-AR07",
-      "observation": "Existing independent CP-09 evidence applicable: exact current/prior MDX, Summary and VI/EN body digests match. Same shared runtime/fixture, new official browser outcome/capture hash bindings independently confirmed."
+      "reviewer": "RF-TECH-QA-AR07-R2",
+      "observation": "Independent exact R2 source/Summary/resource/both locale body and actual native machine representations/actions matched verified current CI capture, all browser outcomes PASS, no density diagnostics. R1 independent complete visual/interaction evidence retained by identical lesson source/bodies and unchanged runtime; current local targeted desktop/mobile 320/375/390, keyboard and guide retest PASS. R2 actual native Lab print reproduction fixed (30 A4 pages across six contexts, complete readable fallback); exact current Project C 22/22 and Quiz4/4 fixture. Scope technical only; no hosted or learner claim."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "3e7862f8fbb4b1ee248a9475e97b2e3d7875dd9b8d9d9f498ceb0129a7fbc38f",
-    "observation": "Retained independent CP08 R0 reviewed Summary/PDF: latest CI artifact both A4 pages visually pixel-identical at 72dpi and selectable text byte-identical to original independently reviewed artifact; refreshed PDF byte digest (creation timestamp changed). Technical review: Current actual 2 A4 pages match previous independently reviewed PDF page pixels, text and URI lists exactly and serving resource unchanged, despite new generated metadata and PDF bundle hash. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
+    "observation": "RF-TECH-QA-AR07-R2 verified actual downloaded VI/v1 two A4 page text and raster exact parity to R1 official and independent visually reviewed R0 PDFs, current emitted Summary resource bytes and manifest file SHA verified. No changed summary content, missing text or clipped glyphs.",
+    "sha256": "2e47d77a9541666bccda06ae9ec7f1f662e4dda238d4661c45c8e18d5d71296c"
   }
 }
 ```
@@ -5659,14 +5669,14 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-test-execution:vi",
   "mode": "lesson",
-  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
-  "source": "6214f7a5e2b437c1e9ae71f35c150e95dd7b961ecc8138756ad941dd4f2c6434",
+  "candidate": "cbbb8fc0bc5e8b6415a991b3e606e50ed6be87a2",
+  "source": "96d07af192f99daa8e7215b6be98ee6e2c25a8050e3a5c46a2c946058b1c9cdd",
   "summary": "fd054064191fc6ce830c69934adae4d996e6d74d5812e00da284c4952e9d8ae2",
-  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
+  "product": "bc3514c4bd2bdc04c0ee372c46a0b67d9e8e1041c64730f58d3dde9fc7dafee1",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53161985610/artifacts/18410976222",
   "rendered": {
-    "/learn/foundation/practical-testing-workflow-tools/test-execution/": "1f1ea6a5d6978a173ab3f3aba6b065b76443458d589728b3c5fe80d68d6dec0d",
-    "/en/learn/foundation/practical-testing-workflow-tools/test-execution/": "1f1ea6a5d6978a173ab3f3aba6b065b76443458d589728b3c5fe80d68d6dec0d"
+    "/learn/foundation/practical-testing-workflow-tools/test-execution/": "3f22f47864afbf4ff503ef2cc73d5c28fa7c21186d471c92b88a66dcecbefade",
+    "/en/learn/foundation/practical-testing-workflow-tools/test-execution/": "3f22f47864afbf4ff503ef2cc73d5c28fa7c21186d471c92b88a66dcecbefade"
   },
   "producers": [
     "f07_cp03_ar02",
@@ -5676,45 +5686,50 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
     "f07_cp06_ar05",
     "f07_cp07_lessons_ar05",
     "f07_cp07_resources_ar05",
-    "f07_fixture_ar05"
+    "f07_fixture_ar05",
+    "f07_rf_ar02_design",
+    "f07_rf_ar04_feasibility",
+    "f07_rf_ar05_lessons",
+    "f07_rf_ar05_lab_route",
+    "f07_rf_ar05_fixture"
   ],
   "reviews": {
     "CP-03": {
-      "reviewer": "f07_cp03_ar06",
+      "reviewer": "f07_rf_design_ar06",
       "result": "PASS",
-      "observation": "A build/case/data/reset before operation; observed vs supplied vs absent, separate EX-B statuses."
+      "observation": "Independent RF-DESIGN-QA-AR06-R0 CP03 100/100 scoped per-lesson design; R1 PP04 answer-seam correction verified separately. Preserved approved 18 outcomes and original CP03 input/knowledge. separate EX-A status observations, Blocked/Not Run and no invented B results."
     },
     "CP-04": {
-      "reviewer": "f07_cp04_a_ar06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "99.3; actual Teaching A and mode/build/fixture/reset, actual vs supplied vs absent, separate EX-B."
+      "observation": "Independent scoped CP04 98.90/100; RF CP08 R0/R1 receipt libfile_85d3255103248191a34b0e19d41fe7ce / libfile_9d0a47f76c608191b40606113e026d34. separate EX-A status observations, Blocked/Not Run and no invented B results; six Summary sources identical from accepted R1 to exact R2. Four unaffected scores explicitly retained by source/Summary identity; .04/.06 reverified after RETRY."
     },
     "CP-05": {
-      "reviewer": "f07_cp05_ar06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "Actual teaching mode/reset and separate EX statuses; CP05 R0 presentation gate."
+      "observation": "Original independent CP05 design retained at immutable prior record (reviewer f07_cp05_ar06); affected RF03/04 visual design independently confirmed in CP03/R1 educational and actual CP08 scoped render, including mobile, feedback and retained meaningful representation. separate EX-A status observations, Blocked/Not Run and no invented B results. R2 independent actual body/representation/interaction hashes equal R1."
     },
     "CP-06": {
-      "reviewer": "f07_cp06_ar07",
+      "reviewer": "f07_rf_feasibility_ar07",
       "result": "PASS",
-      "observation": "Actual static served demo GET, binding and reset feasibility; existing components unchanged."
+      "observation": "Independent CP06/PP05 R1 scoped design feasibility PASS, no shared component or engine change; original CP06 component contracts retained at historical pins. separate EX-A status observations, Blocked/Not Run and no invented B results; subsequent exact R2 independent technical native/browser checks confirmed contracts, route/guide draft isolation, printable Lab with existing marker."
     },
     "CP-08": {
-      "reviewer": "F07-CP08-R0-AR06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "Observed Project C A actual-action and true reference separation, exact run/fixture/revision context, all four statuses with no invented actual for non-runs, separate EX-R02/EX-B. PDF independently teaches four states with a lock case."
+      "observation": "Independent CP08 98.50/100 (R0 and affected R1 review), all 18 outcomes, 65/261/7 assessment parity, 381/381 targeted R1 assertions; separate EX-A status observations, Blocked/Not Run and no invented B results. Prior R0 .04 density and .06 representation failure superseded by actual R1 review. All lesson body and Summary inputs same at R2; source print-only Lab marker/fixture checks independently reverified by AR07. No fresh learner/PP07 grade claim."
     },
     "CP-09": {
       "result": "PASS",
-      "reviewer": "F07-CP08-R1-AR07",
-      "observation": "Existing independent CP-09 evidence applicable: exact current/prior MDX, Summary and VI/EN body digests match. Same shared runtime/fixture, new official browser outcome/capture hash bindings independently confirmed."
+      "reviewer": "RF-TECH-QA-AR07-R2",
+      "observation": "Independent exact R2 source/Summary/resource/both locale body and actual native machine representations/actions matched verified current CI capture, all browser outcomes PASS, no density diagnostics. R1 independent complete visual/interaction evidence retained by identical lesson source/bodies and unchanged runtime; current local targeted desktop/mobile 320/375/390, keyboard and guide retest PASS. R2 actual native Lab print reproduction fixed (30 A4 pages across six contexts, complete readable fallback); exact current Project C 22/22 and Quiz4/4 fixture. Scope technical only; no hosted or learner claim."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "1a4a8edeb88bc9b18d034377f4902503254e4c344b1bcd25902eb8c160b6ec97",
-    "observation": "Retained independent CP08 R0 reviewed Summary/PDF: latest CI artifact both A4 pages visually pixel-identical at 72dpi and selectable text byte-identical to original independently reviewed artifact; refreshed PDF byte digest (creation timestamp changed). Technical review: Current actual 2 A4 pages match previous independently reviewed PDF page pixels, text and URI lists exactly and serving resource unchanged, despite new generated metadata and PDF bundle hash. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
+    "observation": "RF-TECH-QA-AR07-R2 verified actual downloaded VI/v1 two A4 page text and raster exact parity to R1 official and independent visually reviewed R0 PDFs, current emitted Summary resource bytes and manifest file SHA verified. No changed summary content, missing text or clipped glyphs.",
+    "sha256": "718237596e14b3153e0bf3ee9c482814148a64e0c06f5be47d25c0e070999704"
   }
 }
 ```
@@ -5723,14 +5738,14 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-technical-evidence-collection:vi",
   "mode": "lesson",
-  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
-  "source": "da48488db53eef7031fe3d86a4b4862e941f1fbe0ee28caadb725478f6f956f0",
-  "summary": "7950bcc2092a1f200e896f371678368473700a952afb0789969a3f57cce3e753",
-  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
+  "candidate": "cbbb8fc0bc5e8b6415a991b3e606e50ed6be87a2",
+  "source": "62deecbd2c1978ac724c9397abbc92f6aacf1b3bf37607e44bc338ea64a97295",
+  "summary": "2a2b7503c9e0067f11b901c747e678036306f47e47e6ff1eabdc59ad2f72aa66",
+  "product": "bc3514c4bd2bdc04c0ee372c46a0b67d9e8e1041c64730f58d3dde9fc7dafee1",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53161985610/artifacts/18410976222",
   "rendered": {
-    "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/": "4f7d62a2dd141583ec2a0f1223882a09a67a32532c73ecca622c3987df6e8e1b",
-    "/en/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/": "4f7d62a2dd141583ec2a0f1223882a09a67a32532c73ecca622c3987df6e8e1b"
+    "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/": "157c348c1d1f94a5e13c601509c103e6783bdd92ded48a16122c1a100a86f942",
+    "/en/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/": "157c348c1d1f94a5e13c601509c103e6783bdd92ded48a16122c1a100a86f942"
   },
   "producers": [
     "f07_cp03_ar02",
@@ -5741,45 +5756,50 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
     "f07_cp07_lessons_ar05",
     "f07_cp07_resources_ar05",
     "f07_fixture_ar05",
-    "f07_cp08_r1_ar05"
+    "f07_cp08_r1_ar05",
+    "f07_rf_ar02_design",
+    "f07_rf_ar04_feasibility",
+    "f07_rf_ar05_lessons",
+    "f07_rf_ar05_lab_route",
+    "f07_rf_ar05_fixture"
   ],
   "reviews": {
     "CP-03": {
-      "reviewer": "f07_cp03_ar06",
+      "reviewer": "f07_rf_design_ar06",
       "result": "PASS",
-      "observation": "Actual screenshot and distinct fixture GET; EX simulated evidence/redaction and native alternative, implemented and independently rechecked at R1."
+      "observation": "Independent RF-DESIGN-QA-AR06-R0 CP03 100/100 scoped per-lesson design; R1 PP04 answer-seam correction verified separately. Preserved approved 18 outcomes and original CP03 input/knowledge. semantic new H3 and Request/Response/GET prerequisite before worked C-TC04; two prior density IDs absent; original Inspector feedback and real-vs-simulated distinction preserved."
     },
     "CP-04": {
-      "reviewer": "F07-CP08-R1-AR06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "R1 99.50; MDX75–82/123, Summary15–32 actual labeled GET/UI records, accurate fallback and cause limits."
+      "observation": "Independent scoped CP04 99.60/100; RF CP08 R0/R1 receipt libfile_85d3255103248191a34b0e19d41fe7ce / libfile_9d0a47f76c608191b40606113e026d34. semantic new H3 and Request/Response/GET prerequisite before worked C-TC04; two prior density IDs absent; original Inspector feedback and real-vs-simulated distinction preserved; six Summary sources identical from accepted R1 to exact R2. Four unaffected scores explicitly retained by source/Summary identity; .04/.06 reverified after RETRY."
     },
     "CP-05": {
-      "reviewer": "f07_cp05_ar06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "Actual distinct GET/UI pair; original Inspector/paired payload unchanged, neutral singles/wrong pair and native alternative. Current R1 recheck retained fit."
+      "observation": "Original independent CP05 design retained at immutable prior record (reviewer f07_cp05_ar06); affected RF03/04 visual design independently confirmed in CP03/R1 educational and actual CP08 scoped render, including mobile, feedback and retained meaningful representation. semantic new H3 and Request/Response/GET prerequisite before worked C-TC04; two prior density IDs absent; original Inspector feedback and real-vs-simulated distinction preserved. R2 independent actual body/representation/interaction hashes equal R1."
     },
     "CP-06": {
-      "reviewer": "f07_cp06_ar07",
+      "reviewer": "f07_rf_feasibility_ar07",
       "result": "PASS",
-      "observation": "Actual GET200, 7 invalid bindings rejected, existing Inspector semantics and native fallback verified; unchanged imports/props/asset ownership."
+      "observation": "Independent CP06/PP05 R1 scoped design feasibility PASS, no shared component or engine change; original CP06 component contracts retained at historical pins. semantic new H3 and Request/Response/GET prerequisite before worked C-TC04; two prior density IDs absent; original Inspector feedback and real-vs-simulated distinction preserved; subsequent exact R2 independent technical native/browser checks confirmed contracts, route/guide draft isolation, printable Lab with existing marker."
     },
     "CP-08": {
-      "reviewer": "F07-CP08-R1-AR06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "CP08-01 closed. Exact .04 L75–82 and L123 show labeled C-E-N01 GET /_astro/project-c-teaching-fixture.B4A_Tx-j.json, status 200 and id C-TEACHING-01, independently matched to original and current Project C teaching network observations. Separate C-E-A04 quote and conditions match actual Teaching A screenshot; valid evidence read without DevTools, not learner operation or registration POST. Existing EX transfer supports O4.1–3 with safe redaction and bounded cause, not altered. Both 1440/390 shells and 320 no-JS checked."
+      "observation": "Independent CP08 99.65/100 (R0 and affected R1 review), all 18 outcomes, 65/261/7 assessment parity, 381/381 targeted R1 assertions; semantic new H3 and Request/Response/GET prerequisite before worked C-TC04; two prior density IDs absent; original Inspector feedback and real-vs-simulated distinction preserved. Prior R0 .04 density and .06 representation failure superseded by actual R1 review. All lesson body and Summary inputs same at R2; source print-only Lab marker/fixture checks independently reverified by AR07. No fresh learner/PP07 grade claim."
     },
     "CP-09": {
       "result": "PASS",
-      "reviewer": "F07-CP08-R1-AR07",
-      "observation": "Verified distinct visible supplied Project C GET 200/path/JSON id and Teaching A C-TC04 UI outcome, no implied registration POST, wrapping contained at 320/390/1440. Separate EX retained; exact ArtifactInspector positive/wrong/reset/no-JS evidence. Independent native disclosure keyboard conceal/reveal in both shells."
+      "reviewer": "RF-TECH-QA-AR07-R2",
+      "observation": "Independent exact R2 source/Summary/resource/both locale body and actual native machine representations/actions matched verified current CI capture, all browser outcomes PASS, no density diagnostics. R1 independent complete visual/interaction evidence retained by identical lesson source/bodies and unchanged runtime; current local targeted desktop/mobile 320/375/390, keyboard and guide retest PASS. R2 actual native Lab print reproduction fixed (30 A4 pages across six contexts, complete readable fallback); exact current Project C 22/22 and Quiz4/4 fixture. Scope technical only; no hosted or learner claim."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "613623b10c9a86402083e7b9c2f531c3a67beca3951c69e950605e771ccb4f09",
-    "observation": "Both official A4 pages individually rasterized and read, selectable text and two unique working link annotations. Page 1 keeps complete labeled GET/UI example; correct adjacent page continuation in Chrome cache procedure; page 2 retains distinct Evidence Log rows, redaction and bounded conclusion, no clipped identifiers. Technical review: Both official A4 pages inspected. GET path wraps at hyphen without missing characters. Supplied records together on p1, operational list continues p2; no-DevTools method and two clickable source references. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
+    "observation": "RF-TECH-QA-AR07-R2 verified actual downloaded VI/v1 two A4 page text and raster exact parity to R1 official and independent visually reviewed R0 PDFs, current emitted Summary resource bytes and manifest file SHA verified. No changed summary content, missing text or clipped glyphs.",
+    "sha256": "37a5c49c18cc3dd7c5c2fe3bdb92bc629aac0dd43e3d99b6235ddc93d37f1e1a"
   }
 }
 ```
@@ -5788,14 +5808,14 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-defect-workflow-retesting:vi",
   "mode": "lesson",
-  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
-  "source": "7bc2e182b01f285610c70b5f2ee062504644dd69958e087002f94123e5481982",
-  "summary": "f79d952bc45689a3c6132d184efeb0db5f380105c1f72d5251f889d2a73fefd7",
-  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
+  "candidate": "cbbb8fc0bc5e8b6415a991b3e606e50ed6be87a2",
+  "source": "27ddf8d1137afd8ce8e507b06d23aed2386c044dc1fb01cd705adb093ce1e0b1",
+  "summary": "3f719cb0f95b60b6d0e433cfdea38d5f5d00f1a273c3ab2dced01c2a19e2d675",
+  "product": "bc3514c4bd2bdc04c0ee372c46a0b67d9e8e1041c64730f58d3dde9fc7dafee1",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53161985610/artifacts/18410976222",
   "rendered": {
-    "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/": "95209baa9bc8aa3ff3e5efe1e83e1c7ffbf2180c65ffeb87ecf1ea428d3475f8",
-    "/en/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/": "95209baa9bc8aa3ff3e5efe1e83e1c7ffbf2180c65ffeb87ecf1ea428d3475f8"
+    "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/": "6d98e10ce3ae242f70a0737448bd0e303c7afcb7246380296fabf8bb542f3098",
+    "/en/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/": "6d98e10ce3ae242f70a0737448bd0e303c7afcb7246380296fabf8bb542f3098"
   },
   "producers": [
     "f07_cp03_ar02",
@@ -5807,45 +5827,50 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
     "f07_cp07_resources_ar05",
     "f07_fixture_ar05",
     "f07_r4_ar05",
-    "f07_cp08_r1_ar05"
+    "f07_cp08_r1_ar05",
+    "f07_rf_ar02_design",
+    "f07_rf_ar04_feasibility",
+    "f07_rf_ar05_lessons",
+    "f07_rf_ar05_lab_route",
+    "f07_rf_ar05_fixture"
   ],
   "reviews": {
     "CP-03": {
-      "reviewer": "f07_cp03_ar06",
+      "reviewer": "f07_rf_design_ar06",
       "result": "PASS",
-      "observation": "Reproducible defect, readiness fork, distinct confirmation/regression and bounded disposition; R1 exact trace chain verified."
+      "observation": "Independent RF-DESIGN-QA-AR06-R0 CP03 100/100 scoped per-lesson design; R1 PP04 answer-seam correction verified separately. Preserved approved 18 outcomes and original CP03 input/knowledge. present defect-case/Run/Evidence links and independent B confirmation/regression; existing decision figure intact."
     },
     "CP-04": {
-      "reviewer": "F07-CP08-R1-AR06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "R1 99.30; MDX79–95/159–177, Summary15–35 traceable provided case/Run/Evidence/Bug/A+B and distinct regression, no invented workbook rows."
+      "observation": "Independent scoped CP04 98.90/100; RF CP08 R0/R1 receipt libfile_85d3255103248191a34b0e19d41fe7ce / libfile_9d0a47f76c608191b40606113e026d34. present defect-case/Run/Evidence links and independent B confirmation/regression; existing decision figure intact; six Summary sources identical from accepted R1 to exact R2. Four unaffected scores explicitly retained by source/Summary identity; .04/.06 reverified after RETRY."
     },
     "CP-05": {
-      "reviewer": "f07_cp05_ar06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "Compact/wide Figure geometry and all eight corrected compact exports reviewed R1; nearest label clearance 0.36→10.72 px; new native disclosure after action and assets unchanged."
+      "observation": "Original independent CP05 design retained at immutable prior record (reviewer f07_cp05_ar06); affected RF03/04 visual design independently confirmed in CP03/R1 educational and actual CP08 scoped render, including mobile, feedback and retained meaningful representation. present defect-case/Run/Evidence links and independent B confirmation/regression; existing decision figure intact. R2 independent actual body/representation/interaction hashes equal R1."
     },
     "CP-06": {
-      "reviewer": "f07_cp06_ar07",
+      "reviewer": "f07_rf_feasibility_ar07",
       "result": "PASS",
-      "observation": "Existing Figure/picture compact and wide plus native fallback actual fit; no change to component or asset contract in R1."
+      "observation": "Independent CP06/PP05 R1 scoped design feasibility PASS, no shared component or engine change; original CP06 component contracts retained at historical pins. present defect-case/Run/Evidence links and independent B confirmation/regression; existing decision figure intact; subsequent exact R2 independent technical native/browser checks confirmed contracts, route/guide draft isolation, printable Lab with existing marker."
     },
     "CP-08": {
-      "reviewer": "F07-CP08-R1-AR06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "CP08-02 .05 closed. .05 L159–177 renders closed-until-activated traceable C-TC04 v1/C-ST01 r2→C-R-A04/C-E-A04→C-BUG01→C-R-B04/C-E-B04; age18 and age61 targeted regressions described separately and independently checked against official outcomes. Sample IDs explicitly assigned for example and missing from workbook, learner rows remain empty. R4 six native labels intact at 320 both shells; official current manifest has no contextual density diagnostics, no stale IDs carried. SR own report, readiness, confirmation/regression/disposition probes O5.1–3 and closed feedback preserved."
+      "observation": "Independent CP08 98.90/100 (R0 and affected R1 review), all 18 outcomes, 65/261/7 assessment parity, 381/381 targeted R1 assertions; present defect-case/Run/Evidence links and independent B confirmation/regression; existing decision figure intact. Prior R0 .04 density and .06 representation failure superseded by actual R1 review. All lesson body and Summary inputs same at R2; source print-only Lab marker/fixture checks independently reverified by AR07. No fresh learner/PP07 grade claim."
     },
     "CP-09": {
       "result": "PASS",
-      "reviewer": "F07-CP08-R1-AR07",
-      "observation": "Six source report fields remain visibly intact at 320 in both shells, no overflow. All five native disclosures hid answers until activated by keyboard, reclosed, and ran without JS. Worked IDs lead to independent A/B and align with unchanged teaching fixture. Both former .05 prose-run IDs absent on official renders and independent exact local inspection, zero new diagnostics."
+      "reviewer": "RF-TECH-QA-AR07-R2",
+      "observation": "Independent exact R2 source/Summary/resource/both locale body and actual native machine representations/actions matched verified current CI capture, all browser outcomes PASS, no density diagnostics. R1 independent complete visual/interaction evidence retained by identical lesson source/bodies and unchanged runtime; current local targeted desktop/mobile 320/375/390, keyboard and guide retest PASS. R2 actual native Lab print reproduction fixed (30 A4 pages across six contexts, complete readable fallback); exact current Project C 22/22 and Quiz4/4 fixture. Scope technical only; no hosted or learner claim."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "589ee6c2d663b1a27dbb4722484ed8d1fedb28f1cc032d596ea8f4861c5069be",
-    "observation": "Both official A4 pages rasterized/read; complete C-E-B04 appears on page 1, quote continues naturally onto page 2 without split across pages or clipping. .05 expected values and A/B provenance, table, complete scoped disposition, CTFL and Jira links selectable/clickable. Technical review: Both official A4 pages inspected. Confirmation table remains on p1 with C-R-B04/C-E-B04 intact; quote continuation at top p2, complete disposition and clickable references. Repeated C-E-A04 wraps inside p1 with first instance whole; no split page or clipping. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
+    "observation": "RF-TECH-QA-AR07-R2 verified actual downloaded VI/v1 two A4 page text and raster exact parity to R1 official and independent visually reviewed R0 PDFs, current emitted Summary resource bytes and manifest file SHA verified. No changed summary content, missing text or clipped glyphs.",
+    "sha256": "456c3b52885a030f4af49856f92bfb3870d78f4f4484f20f762d97492211f631"
   }
 }
 ```
@@ -5854,14 +5879,14 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-testing-handoff-reporting:vi",
   "mode": "lesson",
-  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
-  "source": "6f25ccd1e241c8082312184fc331b5f83e600bfa18248d8df68430b8065c592c",
+  "candidate": "cbbb8fc0bc5e8b6415a991b3e606e50ed6be87a2",
+  "source": "216db7138acdff54c7a7aa65b17221eb4dabc3bbde3e79cf0d30ae5b24e940d3",
   "summary": "4fd8d32f7fe47fa96c1e426d5c896f28156824e9eb111a0f115d995aff07932a",
-  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
+  "product": "bc3514c4bd2bdc04c0ee372c46a0b67d9e8e1041c64730f58d3dde9fc7dafee1",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53161985610/artifacts/18410976222",
   "rendered": {
-    "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/": "acf2e52fe12a92ead8b0b136cb85f86b60d0bc7fa0c8281aa80d5ad8d540d745",
-    "/en/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/": "acf2e52fe12a92ead8b0b136cb85f86b60d0bc7fa0c8281aa80d5ad8d540d745"
+    "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/": "1b960ddeb1a923dd8986e6c63ee4daf4a090ad2c72ba95277735bb078cf65083",
+    "/en/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/": "2b77459591ba9ce1ed72b62f43fc03406a451ef1eaa65eabfb3d24e129ffa75b"
   },
   "producers": [
     "f07_cp03_ar02",
@@ -5872,45 +5897,50 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
     "f07_cp07_lessons_ar05",
     "f07_cp07_resources_ar05",
     "f07_fixture_ar05",
-    "f07_cp08_r1_ar05"
+    "f07_cp08_r1_ar05",
+    "f07_rf_ar02_design",
+    "f07_rf_ar04_feasibility",
+    "f07_rf_ar05_lessons",
+    "f07_rf_ar05_lab_route",
+    "f07_rf_ar05_fixture"
   ],
   "reviews": {
     "CP-03": {
-      "reviewer": "f07_cp03_ar06",
+      "reviewer": "f07_rf_design_ar06",
       "result": "PASS",
-      "observation": "Build-specific denominators and outstanding work, no pooled pass/release; handoff owner and R1 exact links verified."
+      "observation": "Independent RF-DESIGN-QA-AR06-R0 CP03 100/100 scoped per-lesson design; R1 PP04 answer-seam correction verified separately. Preserved approved 18 outcomes and original CP03 input/knowledge. actual native Teaching 8/5/1/1/1 table restores meaningful CP-QG03; correct denominators and DL A/B feedback remain concealed until learner action."
     },
     "CP-04": {
-      "reviewer": "F07-CP08-R1-AR06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "R1 99.45; MDX88–117 Summary25–34 linked IDs, sample scope numerators vs real UI, bounded owner/remaining scope, no mixed builds."
+      "observation": "Independent scoped CP04 98.90/100; RF CP08 R0/R1 receipt libfile_85d3255103248191a34b0e19d41fe7ce / libfile_9d0a47f76c608191b40606113e026d34. actual native Teaching 8/5/1/1/1 table restores meaningful CP-QG03; correct denominators and DL A/B feedback remain concealed until learner action; six Summary sources identical from accepted R1 to exact R2. Four unaffected scores explicitly retained by source/Summary identity; .04/.06 reverified after RETRY."
     },
     "CP-05": {
-      "reviewer": "f07_cp05_ar06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "Separate build scopes/counts and trace views; existing reveal/cross-link actual both locales, new teaching fragment preserves CP05 intent."
+      "observation": "Original independent CP05 design retained at immutable prior record (reviewer f07_cp05_ar06); affected RF03/04 visual design independently confirmed in CP03/R1 educational and actual CP08 scoped render, including mobile, feedback and retained meaningful representation. actual native Teaching 8/5/1/1/1 table restores meaningful CP-QG03; correct denominators and DL A/B feedback remain concealed until learner action. R2 independent actual body/representation/interaction hashes equal R1."
     },
     "CP-06": {
-      "reviewer": "f07_cp06_ar07",
+      "reviewer": "f07_rf_feasibility_ar07",
       "result": "PASS",
-      "observation": "Existing native disclosure/list/link and Summary route, standalone artifact fit; no changed runtime ownership."
+      "observation": "Independent CP06/PP05 R1 scoped design feasibility PASS, no shared component or engine change; original CP06 component contracts retained at historical pins. actual native Teaching 8/5/1/1/1 table restores meaningful CP-QG03; correct denominators and DL A/B feedback remain concealed until learner action; subsequent exact R2 independent technical native/browser checks confirmed contracts, route/guide draft isolation, printable Lab with existing marker."
     },
     "CP-08": {
-      "reviewer": "F07-CP08-R1-AR06",
+      "reviewer": "f07_rf_cp08_ar06",
       "result": "PASS",
-      "observation": "CP08-02 .06 closed. .06 L104–115 clearly distinguishes A supplied 6/8 and 5/6 scope counts from observed A/B UI statements and B bounded confirmation/regression; C-BUG01 links exact example A/B evidence IDs and next owners, not existing workbook rows. Independently followed actual Bài 5 anchor in six VI/EN responsive/JS contexts; sample hidden until own attempt. DL transfer retained; O6.1–3 through separate denominators, no assumed reruns and actionable handoff."
+      "observation": "Independent CP08 99.05/100 (R0 and affected R1 review), all 18 outcomes, 65/261/7 assessment parity, 381/381 targeted R1 assertions; actual native Teaching 8/5/1/1/1 table restores meaningful CP-QG03; correct denominators and DL A/B feedback remain concealed until learner action. Prior R0 .04 density and .06 representation failure superseded by actual R1 review. All lesson body and Summary inputs same at R2; source print-only Lab marker/fixture checks independently reverified by AR07. No fresh learner/PP07 grade claim."
     },
     "CP-09": {
       "result": "PASS",
-      "reviewer": "F07-CP08-R1-AR07",
-      "observation": "Native handoff example hidden by default, keyboard open/link/Enter reached exact .05 Unicode anchor and Back in both shells, JS and no-JS at 320/390/1440. Scoped A/B sample IDs readable and correlate to unchanged fixture, illustrated totals clearly separate."
+      "reviewer": "RF-TECH-QA-AR07-R2",
+      "observation": "Independent exact R2 source/Summary/resource/both locale body and actual native machine representations/actions matched verified current CI capture, all browser outcomes PASS, no density diagnostics. R1 independent complete visual/interaction evidence retained by identical lesson source/bodies and unchanged runtime; current local targeted desktop/mobile 320/375/390, keyboard and guide retest PASS. R2 actual native Lab print reproduction fixed (30 A4 pages across six contexts, complete readable fallback); exact current Project C 22/22 and Quiz4/4 fixture. Scope technical only; no hosted or learner claim."
     }
   },
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "53e52297cfcb76aac015aee95478988cdeabe336f188290b4aaafbcf97e0f1c7",
-    "observation": "Both official A4 pages rasterized/read; selection, clickable CTFL and Sheets refs, named denominators and separate A/B IDs preserved. Sentence continues naturally page 2; C-TC04 wraps at its existing hyphen within p1. No clipped text/data or broad release conclusion. Technical review: Both official A4 pages inspected. Teaching A/B separate and all primary IDs intact on p1, readable continuation, actionable ownership and clickable references on p2; no clipping or references-only tail. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
+    "observation": "RF-TECH-QA-AR07-R2 verified actual downloaded VI/v1 two A4 page text and raster exact parity to R1 official and independent visually reviewed R0 PDFs, current emitted Summary resource bytes and manifest file SHA verified. No changed summary content, missing text or clipped glyphs.",
+    "sha256": "0eabc52d8aba9cc143a7ae26db153f675bc393b60b75294a05f36d40c3a2c812"
   }
 }
 ```
@@ -6070,3 +6100,15 @@ H4sIAAAAAAACA72VXWvbMBSG7/MrjK9nV5Zky+nd+rGuY4VBS9dtjKGPo9iJEhtbbgul/31SGqcuawtu
 
 **Actual independent final verdict:** Product PASS; ER-05 PASS; ER-06 evidence/readiness PASS, only source acceptance scope. Independent receipt libfile_f979656814a0819185ac114dc435287f v0 13684B SHA308af07d8b47f2cf3ba0669eabc48095e42ee5582d005e9e8e222ea987f4eafe, fresh readback byte-identical. Prior integrated AR06/07 + PP07 PASS, all CP/QP/PP maintained. Exact [Website CI53124057809](https://github.com/dnk22/tester-roadmap/actions/runs/53124057809) 7/7 SUCCESS incl validate164507403765; [Database CI53124057799](https://github.com/dnk22/tester-roadmap/actions/runs/53124057799) 4/4 SUCCESS incl browser164505618613. Native MACHINE_PASS 6/6, [official Preview Pack18394853290](https://github.com/dnk22/tester-roadmap/actions/runs/53124057809/artifacts/18394853290) 26641462B SHA4ab0ee1fbba892685a47dcf215ed7776ecb78b8311729896fb58192087410b73, 172 CRC entries/174 refs/170 files, 28 full lesson/overview, 12 narrow, 68 interactions, 4 Quiz/12 PNGs, 18 Project C groups, 6 PDFs/12 A4 text/raster parity. Retrieved as authenticated repository owner dnk22; PO opening unobserved. No blockers. Nonblocking P3 observation both Teaching/Lab email input maxlength120 silently truncates longer synthetic input (not specified C01; no effect on required representative A/B rule cases); clarify UI limit or improve input feedback separately, not new task/implementation or severity waiver. This append is mechanical receipt and pointer only; exact frozen prior prefix retained. Keep PR Draft until latest exact metadata-rebound CI; then PO review/merge only, no F07 publication/Hosted DB/PROD.
 
+
+
+## F07-REFINEMENT-R0 — RF-01–06 execution handoff (2027-01-01 ICT)
+
+- PO-approved refinement [exact scope](https://github.com/dnk22/tester-roadmap/blob/2ceb2aca57d7ceb06a2ff21aad17770f575209b3/execution/refinements/F07-DEVELOPMENT.md); original blueprint and approval retained. Old review/receipt evidence preserved at [immutable pre-refinement Task Record](https://github.com/dnk22/tester-roadmap/blob/2ceb2aca57d7ceb06a2ff21aad17770f575209b3/execution/tasks/active/F07-DEVELOPMENT.md), blob 59ac73b781ed3de97d730236b0c92bf752ae55ff, SHA256 30ab04f197954456a60dc8cbccd4eeff332dba77801d0b1aeea0201909646c0f. Old final review is historical, not current approval. Admission recovered without guard bypass; exact Website53155993251 scope/validate green.
+- Actual RF source/capture R0/R1/R2: #156 current cbbb8fc0bc5e8b6415a991b3e606e50ed6be87a2, actual tested merge c3d43562f447543ec1cbd3f5acf2f6b5be96c684, source tree b560ea26ff4e832c4f5a9c67a3ae9b4048473f04, product bc3514c4bd2bdc04c0ee372c46a0b67d9e8e1041c64730f58d3dde9fc7dafee1. Exact independent RF01–06 closure evidence and assignments compact history libfile_f794541d8ecc81919b358e87d4fd9acc v3 SHA c78f6bcc8f9d6d3600b93a511b0417b4547c5c12b57031c98b5821283eecd84e; further final independent receipts below. R0 / R1 actual Website5/7 failures retained; no relabels or skipped gates. R1 fixed exact material ED-RF-01/CP-QG05/CP-QG03, R2 fixed independently reproduced native Lab print chrome overlap using existing class, no shared CSS or business logic change.
+- Independent design: RF-DESIGN-QA-AR06-R0 CP03 and PP02 PASS; PP04 R0 RETRY due guide href in initial HTML even closed details; actual AR02/AR04 amended R1, independent RF-DESIGN-QA-AR06-R1 PP04 PASS100 and RF-FEASIBILITY-QA-AR07-R0 CP06/PP05 design PASS. Real selected route Lab and neutral post-attempt self-check, no guide in first-attempt source/JS/network, no added lesson/progress. Independent scoped CP04/CP08 R0 + R1 educational receipts libfile_85d3255103248191a34b0e19d41fe7ce; libfile_60d871f725708191a84ae1fc89849e1e (actual R0 .04 density finding); libfile_9d0a47f76c608191b40606113e026d34 12965B SHA e00efd2a9e24b3ce7d3c6daf4fb2badf004084e0870f047cfb74732627ae0dc1; evidence ZIP libfile_715daa1794c481919ca725297794fbe2 1922907B SHA ac5418123057bb1dc695ee14a4700692050cfb735e434e9c2727e46f01470eab. 381/381 actual assertions 35 contexts, all 18 outcomes, unchanged 65 questions/261 choices/7 configs; R2 exact lesson/summary/guide content unchanged and actual print-only class verified technically.
+- Independent RF-TECH-QA-AR07-R2 exact technical PASS, current official [artifact18410976222](https://github.com/dnk22/tester-roadmap/actions/runs/53161985610/artifacts/18410976222) 34,766,553B SHA9326f8ebe094f456a49775e4c2b1d5a44436ea6d0f5ff576fc2cab98fa8e4d5e, CRC196/198 refs/194 unique. Current machine-binding input local actual SHA78fa02f53b5d06fa1bf1d93db7cbb1fc0f589d56aca57881253a0479c6e1542c independently provided. Six native sources/Summaries/resources, 12 rendered body and representations/actions exact local/CI, no density diagnostics, all 12 actual Summary PDF text/raster parity, Quiz4/4 and Project C22/22 actual incl print-media regression. Independent native R2 witness libfile_add56670b7d88191b5e0b0aa4bff562c 1129091B SHA2bf0657aa4bc6052a9ef9aefdafe0f150cd2073c8bce9cdd311c1a4429805367, 6 true native PDFs/30 pages, exact prior 390 midscroll focus overlap now gone, all fields legible and screen unchanged; optional nonmaterial print pagination last page just Draft Quiz note. Historical R0/R1 technical RETRY receipts libfile_44bf5ad7dd548191a3481e5d87b37465 / libfile_e5d0e24f84348191a2dcd7104bd1a247 / libfile_960c32689a5481918ca5681b340ffeae. Current exact Website5/7 failed only stale native receipt bindings; DB53161985616 4/4 PASS. Six current native blocks mechanically rebound to exact official product source/render/PDF and actual independent review identities, no self-issued PASS. Re-run exact CI after metadata update.
+- PP07: fresh fork-none learner CONTAMINATED/NOT_VERIFIED because historical answers were injected; stopped before workbook write/A2/Run/guide. PO expressly approved NON-BLIND internal actual workbook verification (2027-01-01 22:47:38 ICT Sentinel_f43c614cea988191b1b0dfb522951120 to exact scope card Sentinel_5d7773f559608191bfdbc5e79da9af8a). Actual nonauthor AR06 practitioner RF-PP07-INTERNAL-AR06-R0 completed new Lab A 11/11 (10 Pass/1 Fail I-TC04 v1/C02 duplicate), B8/8 same case confirmation + seven scoped regressions. A raw libfile_69741257da8c8191bcac248741b24f41; A frozen workbook libfile_40236a48a71c8191be34c12319273df4; B raw libfile_7db637d7ff648191be92059d0b5adc14; final first-attempt six-sheet workbook libfile_53064e633ea08191ad1d22275d6e204d SHA9b842787e00ab971039db93bc43a84b8b48d5d1affcfda08833dba12ce09c27c; freeze receipt libfile_57ddf2eec83881918548887fa380b4f6; post-guide archive libfile_f1bde82e309c81918aa2503726289df9. Independent distinct AR06 RF-PP07-INTERNAL-VERIFY-AR06-R0 VERIFIED bounded nonblind evidence, no material gap, receipt libfile_6d6d050d46888191896fd7c02a13ec75 8613B SHA ae7e67a319468d1272b68b100968142d843946fcde4d522f988b726dbeb3f4b5. All six original Library SHA pins, 19 actual Run and 21 Evidence rows, actual A/B counts, A preserved, setup-only NOT_RUN excluded, freeze precedes sole intentional guide GET, same workbook bytes after; exact R1→R2 print marker and fixture-only 3 path delta, same four emitted Lab asset hashes. Historical original PP07 PASS retained separately; no Blind PASS, new learner score, enforcement, strict context isolation claim, or Hosted acceptance.
+- Current remaining gates: exact-candidate CI with current machine rebind, final independent AR08 Product/ER-05/06 frozen scope and PO merge. R0/R1/R2 original assignments actual and source/producer evidence retained; Mít only mechanical Git/CI/evidence orchestration, all actual model/effort UNKNOWN, Sol Ultra requested. No merge/publication/Hosted DEV/PROD; no new task or parent.
+
+- Independent technical final receipt libfile_3d0a5f9d4c5881918a5831c2d026db65 10801B SHA a76e5f19ddb1877d7f470caf29ae9c6148785e2eed75be788dc6fa4035f98d79; durable machine binding libfile_2bb9e23d8efc8191a5eba5a52e5f7dca 27343B SHA 78fa02f53b5d06fa1bf1d93db7cbb1fc0f589d56aca57881253a0479c6e1542c. Actual CP09 independent PASS all six on exact R2 key. Workbook independent nonblind exception receipt VERIFIED, no material gap. Final AR08 not yet dispatched until CI-bound evidence is available.
