@@ -1,185 +1,399 @@
 <!doctype html>
 <html lang="vi" data-pagefind-ignore="all">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'" />
-  <title>Project C · Demo đăng ký lớp thực hành</title>
-  <style>
-    :root { color-scheme: light dark; --bg: #f4f7fa; --card: #fff; --ink: #182735; --muted: #415669; --edge: #708396; --accent: #124869; --button: #124869; --button-ink: #fff; --soft: #e6f1f8; font: 1rem/1.55 system-ui, sans-serif; }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); }
-    main { width: min(100%, 48rem); margin-inline: auto; padding: clamp(0.75rem, 3vw, 1.5rem); }
-    h1 { font-size: clamp(1.35rem, 5vw, 2rem); line-height: 1.2; margin: .15rem 0 .75rem; }
-    p { margin: 0 0 .75rem; }
-    .mode, dt, legend, label { font-weight: 700; }
-    .mode, .hint { color: var(--muted); }
-    dl, fieldset { margin: .75rem 0; border: 1px solid var(--edge); border-radius: .5rem; padding: .75rem; background: var(--card); min-inline-size: 0; }
-    dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
-    .seed { grid-column: 1 / -1; }
-    dd { margin: 0; overflow-wrap: anywhere; }
-    fieldset label:not(.choice) { display: block; margin-top: .75rem; }
-    .choice { display: flex; align-items: start; gap: .5rem; margin: 1rem 0; }
-    .choice input { flex: none; width: 1.25rem; height: 1.25rem; margin: .2rem 0 0; }
-    :is(input:not([type="checkbox"]), select, button) { font: inherit; color: inherit; border: 1px solid var(--edge); border-radius: .35rem; padding: .45rem .65rem; min-height: 2.75rem; background: var(--card); }
-    input:not([type="checkbox"]), select { width: min(100%, 24rem); }
-    button { cursor: pointer; }
-    button[type="submit"] { color: var(--button-ink); background: var(--button); border-color: var(--button); }
-    :disabled { cursor: not-allowed; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .actions { display: flex; flex-wrap: wrap; gap: .55rem; }
-    .hint { font-size: .94rem; margin: .3rem 0 .1rem; }
-    #result:not(:empty), #status { padding: .55rem .75rem; background: var(--soft); border-radius: .35rem; }
-    #result:not(:empty) { margin-top: .75rem; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #101722; --card: #172435; --ink: #f0f5fa; --muted: #b8c7d6; --edge: #a0b2c2; --accent: #a6dcff; --button: #a6dcff; --button-ink: #091b2c; --soft: #203349; } }
-  </style>
-</head>
-<body>
-  <main data-pagefind-ignore="all">
-    <p class="mode">Project C · Chế độ hướng dẫn (Teaching)</p>
-    <h1>Đăng ký lớp thực hành</h1>
-    <p>Chỉ dùng dữ liệu giả lập, không nhập tên, email hoặc thông tin thật. Demo không lưu, gửi hay tạo đăng ký.</p>
-    <dl aria-label="Thông tin lượt thử">
-      <div><dt>Chế độ</dt><dd>Teaching</dd></div>
-      <div><dt>Bản chạy</dt><dd id="build-label">Teaching A</dd></div>
-      <div><dt>Mã dữ liệu</dt><dd id="fixture-label">Chưa tải</dd></div>
-      <div><dt>Yêu cầu</dt><dd id="requirement-label">Chưa tải</dd></div>
-      <div class="seed"><dt>Email đã có trong dữ liệu mẫu</dt><dd id="existing-label">Chưa tải</dd></div>
-    </dl>
-    <p id="status" role="status" aria-live="polite" hidden>Đang chờ dữ liệu mẫu.</p>
-    <noscript><p>Demo cần JavaScript để tải bộ dữ liệu và chạy biểu mẫu. Bạn vẫn có thể đọc mô tả và dùng bảng tương đương trong bài học; việc đọc không được tính là một lượt chạy.</p></noscript>
-    <form id="demo" novalidate autocomplete="off">
-      <fieldset id="controls" disabled>
-        <legend>Dữ liệu cho một lượt thử</legend>
-        <label for="build">Chọn bản chạy</label>
-        <select id="build">
-          <option value="A">Teaching A</option>
-          <option value="B">Teaching B</option>
-        </select>
-        <label for="email">Email mẫu</label>
-        <input id="email" type="text" inputmode="email" autocomplete="off" maxlength="120" spellcheck="false" aria-describedby="synthetic-email" />
-        <p class="hint" id="synthetic-email">Chỉ dùng địa chỉ giả có đuôi @example.test.</p>
-        <label for="age">Tuổi</label>
-        <input id="age" type="text" inputmode="numeric" autocomplete="off" maxlength="12" />
-        <label class="choice" for="consent"><input id="consent" type="checkbox" /> Đồng ý với điều kiện đăng ký giả lập</label>
-        <div class="actions">
-          <button type="submit">Thử đăng ký</button>
-          <button type="button" id="reset">Đặt lại ca</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <title>Project C · Demo đăng ký lớp thực hành</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f7fa;
+        --card: #fff;
+        --ink: #182735;
+        --muted: #415669;
+        --edge: #708396;
+        --accent: #124869;
+        --button: #124869;
+        --button-ink: #fff;
+        --soft: #e6f1f8;
+        font:
+          1rem/1.55 system-ui,
+          sans-serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      main {
+        width: min(100%, 48rem);
+        margin-inline: auto;
+        padding: clamp(0.75rem, 3vw, 1.5rem);
+      }
+      h1 {
+        font-size: clamp(1.35rem, 5vw, 2rem);
+        line-height: 1.2;
+        margin: 0.15rem 0 0.75rem;
+      }
+      p {
+        margin: 0 0 0.75rem;
+      }
+      .mode,
+      dt,
+      legend,
+      label {
+        font-weight: 700;
+      }
+      .mode,
+      .hint {
+        color: var(--muted);
+      }
+      dl,
+      fieldset {
+        margin: 0.75rem 0;
+        border: 1px solid var(--edge);
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+        background: var(--card);
+        min-inline-size: 0;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.6rem;
+      }
+      .seed {
+        grid-column: 1 / -1;
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      fieldset label:not(.choice) {
+        display: block;
+        margin-top: 0.75rem;
+      }
+      .choice {
+        display: flex;
+        align-items: start;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+      .choice input {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0.2rem 0 0;
+      }
+      :is(input:not([type="checkbox"]), select, button) {
+        font: inherit;
+        color: inherit;
+        border: 1px solid var(--edge);
+        border-radius: 0.35rem;
+        padding: 0.45rem 0.65rem;
+        min-height: 2.75rem;
+        background: var(--card);
+      }
+      input:not([type="checkbox"]),
+      select {
+        width: min(100%, 24rem);
+      }
+      button {
+        cursor: pointer;
+      }
+      button[type="submit"] {
+        color: var(--button-ink);
+        background: var(--button);
+        border-color: var(--button);
+      }
+      :disabled {
+        cursor: not-allowed;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+      .hint {
+        font-size: 0.94rem;
+        margin: 0.3rem 0 0.1rem;
+      }
+      #result:not(:empty),
+      #status {
+        padding: 0.55rem 0.75rem;
+        background: var(--soft);
+        border-radius: 0.35rem;
+      }
+      #result:not(:empty) {
+        margin-top: 0.75rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101722;
+          --card: #172435;
+          --ink: #f0f5fa;
+          --muted: #b8c7d6;
+          --edge: #a0b2c2;
+          --accent: #a6dcff;
+          --button: #a6dcff;
+          --button-ink: #091b2c;
+          --soft: #203349;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main data-pagefind-ignore="all">
+      <p class="mode">Project C · Chế độ hướng dẫn (Teaching)</p>
+      <h1>Đăng ký lớp thực hành</h1>
+      <p>
+        Chỉ dùng dữ liệu giả lập, không nhập tên, email hoặc thông tin thật.
+        Demo không lưu, gửi hay tạo đăng ký.
+      </p>
+      <dl aria-label="Thông tin lượt thử">
+        <div>
+          <dt>Chế độ</dt>
+          <dd>Teaching</dd>
         </div>
-      </fieldset>
-    </form>
-    <div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
-  </main>
-  <script>
-    (() => {
-      "use strict";
+        <div>
+          <dt>Bản chạy</dt>
+          <dd id="build-label">Teaching A</dd>
+        </div>
+        <div>
+          <dt>Mã dữ liệu</dt>
+          <dd id="fixture-label">Chưa tải</dd>
+        </div>
+        <div>
+          <dt>Yêu cầu</dt>
+          <dd id="requirement-label">Chưa tải</dd>
+        </div>
+        <div class="seed">
+          <dt>Email đã có trong dữ liệu mẫu</dt>
+          <dd id="existing-label">Chưa tải</dd>
+        </div>
+      </dl>
+      <p id="status" role="status" aria-live="polite" hidden>
+        Đang chờ dữ liệu mẫu.
+      </p>
+      <noscript
+        ><p>
+          Demo cần JavaScript để tải bộ dữ liệu và chạy biểu mẫu. Bạn vẫn có thể
+          đọc mô tả và dùng bảng tương đương trong bài học; việc đọc không được
+          tính là một lượt chạy.
+        </p></noscript
+      >
+      <form id="demo" novalidate autocomplete="off">
+        <fieldset id="controls" disabled>
+          <legend>Dữ liệu cho một lượt thử</legend>
+          <label for="build">Chọn bản chạy</label>
+          <select id="build">
+            <option value="A">Teaching A</option>
+            <option value="B">Teaching B</option>
+          </select>
+          <label for="email">Email mẫu</label>
+          <input
+            id="email"
+            type="text"
+            inputmode="email"
+            autocomplete="off"
+            maxlength="120"
+            spellcheck="false"
+            aria-describedby="synthetic-email"
+          />
+          <p class="hint" id="synthetic-email">
+            Chỉ dùng địa chỉ giả có đuôi @example.test.
+          </p>
+          <label for="age">Tuổi</label>
+          <input
+            id="age"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="12"
+          />
+          <label class="choice" for="consent"
+            ><input id="consent" type="checkbox" /> Đồng ý với điều kiện đăng ký
+            giả lập</label
+          >
+          <div class="actions">
+            <button type="submit">Thử đăng ký</button>
+            <button type="button" id="reset">Đặt lại ca</button>
+          </div>
+        </fieldset>
+      </form>
+      <div
+        id="result"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </main>
+    <script>
+      (() => {
+        "use strict";
 
-      const byId = (id) => document.getElementById(id);
-      const build = byId("build");
-      const controls = byId("controls");
-      const email = byId("email");
-      const age = byId("age");
-      const consent = byId("consent");
-      const status = byId("status");
-      const result = byId("result");
-      const allowedFixturePath = /^\/_astro\/project-c-teaching-fixture\.[A-Za-z0-9_-]+\.json$/;
-      const syntheticEmail = /^[a-z0-9]+@example\.test$/;
-      const wholeAge = /^[0-9]+$/;
-      let fixture;
-      status.hidden = false;
+        const byId = (id) => document.getElementById(id);
+        const build = byId("build");
+        const controls = byId("controls");
+        const email = byId("email");
+        const age = byId("age");
+        const consent = byId("consent");
+        const status = byId("status");
+        const result = byId("result");
+        const allowedFixturePath =
+          /^\/_astro\/project-c-teaching-fixture\.[A-Za-z0-9_-]+\.json$/;
+        const syntheticEmail = /^[a-z0-9]+@example\.test$/;
+        const wholeAge = /^[0-9]+$/;
+        let fixture;
+        status.hidden = false;
 
-      function readFixtureUrl() {
-        const params = new URLSearchParams(window.location.search);
-        const values = params.getAll("fixture");
-        if (window.location.hash || values.length !== 1 || [...params.keys()].length !== 1) return null;
-        const raw = values[0];
-        if (!allowedFixturePath.test(raw)) return null;
-        const url = new URL(raw, window.location.origin);
-        if (url.origin !== window.location.origin || url.pathname !== raw || url.search || url.hash) return null;
-        return url;
-      }
-
-      function validFixture(value) {
-        return value !== null && typeof value === "object"
-          && value.id === "C-TEACHING-01" && value.mode === "teaching"
-          && value.storyId === "C-ST01" && value.requirementRevision === "r2"
-          && value.baseline?.email === "learner01@example.test"
-          && value.baseline.age === 30 && value.baseline.consent === true
-          && Array.isArray(value.existingEmails) && value.existingEmails.length === 1
-          && value.existingEmails[0] === "existing@example.test";
-      }
-
-      function restoreCase() {
-        byId("build-label").textContent = build.value === "B" ? "Teaching B" : "Teaching A";
-        email.value = fixture.baseline.email;
-        age.value = String(fixture.baseline.age);
-        consent.checked = fixture.baseline.consent;
-        result.textContent = "";
-        for (const input of [email, age, consent]) input.removeAttribute("aria-invalid");
-      }
-
-      function refuse(input, message) {
-        input.setAttribute("aria-invalid", "true");
-        result.textContent = message;
-      }
-
-      byId("demo").addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (!fixture) return;
-        for (const input of [email, age, consent]) input.removeAttribute("aria-invalid");
-        if (!syntheticEmail.test(email.value)) {
-          refuse(email, "Không chấp nhận: email mẫu không đúng định dạng.");
-          return;
+        function readFixtureUrl() {
+          const params = new URLSearchParams(window.location.search);
+          const values = params.getAll("fixture");
+          if (
+            window.location.hash ||
+            values.length !== 1 ||
+            [...params.keys()].length !== 1
+          )
+            return null;
+          const raw = values[0];
+          if (!allowedFixturePath.test(raw)) return null;
+          const url = new URL(raw, window.location.origin);
+          if (
+            url.origin !== window.location.origin ||
+            url.pathname !== raw ||
+            url.search ||
+            url.hash
+          )
+            return null;
+          return url;
         }
-        if (fixture.existingEmails.includes(email.value)) {
-          refuse(email, "Không chấp nhận: email mẫu đã có.");
-          return;
-        }
-        const maxAge = build.value === "A" ? 59 : 60;
-        const number = Number(age.value);
-        if (!wholeAge.test(age.value) || !Number.isSafeInteger(number) || number < 18 || number > maxAge) {
-          refuse(age, "Không chấp nhận: giá trị tuổi không hợp lệ.");
-          return;
-        }
-        if (!consent.checked) {
-          refuse(consent, "Không chấp nhận: chưa đồng ý với điều kiện đăng ký giả lập.");
-          return;
-        }
-        result.textContent = "Chấp nhận đăng ký mẫu. Kết quả này chỉ hiển thị ở lượt thử hiện tại.";
-      });
 
-      byId("reset").addEventListener("click", restoreCase);
-      build.addEventListener("change", restoreCase);
-      window.addEventListener("hashchange", () => window.location.reload());
+        function validFixture(value) {
+          return (
+            value !== null &&
+            typeof value === "object" &&
+            value.id === "C-TEACHING-01" &&
+            value.mode === "teaching" &&
+            value.storyId === "C-ST01" &&
+            value.requirementRevision === "r2" &&
+            value.baseline?.email === "learner01@example.test" &&
+            value.baseline.age === 30 &&
+            value.baseline.consent === true &&
+            Array.isArray(value.existingEmails) &&
+            value.existingEmails.length === 1 &&
+            value.existingEmails[0] === "existing@example.test"
+          );
+        }
 
-      async function initialize() {
-        const resource = readFixtureUrl();
-        if (resource === null) throw new Error("Missing or invalid teaching fixture binding");
-        const response = await fetch(resource, {
-          method: "GET", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer"
+        function restoreCase() {
+          byId("build-label").textContent =
+            build.value === "B" ? "Teaching B" : "Teaching A";
+          email.value = fixture.baseline.email;
+          age.value = String(fixture.baseline.age);
+          consent.checked = fixture.baseline.consent;
+          result.textContent = "";
+          for (const input of [email, age, consent])
+            input.removeAttribute("aria-invalid");
+        }
+
+        function refuse(input, message) {
+          input.setAttribute("aria-invalid", "true");
+          result.textContent = message;
+        }
+
+        byId("demo").addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (!fixture) return;
+          for (const input of [email, age, consent])
+            input.removeAttribute("aria-invalid");
+          if (!syntheticEmail.test(email.value)) {
+            refuse(email, "Không chấp nhận: email mẫu không đúng định dạng.");
+            return;
+          }
+          if (fixture.existingEmails.includes(email.value)) {
+            refuse(email, "Không chấp nhận: email mẫu đã có.");
+            return;
+          }
+          const maxAge = build.value === "A" ? 59 : 60;
+          const number = Number(age.value);
+          if (
+            !wholeAge.test(age.value) ||
+            !Number.isSafeInteger(number) ||
+            number < 18 ||
+            number > maxAge
+          ) {
+            refuse(age, "Không chấp nhận: giá trị tuổi không hợp lệ.");
+            return;
+          }
+          if (!consent.checked) {
+            refuse(
+              consent,
+              "Không chấp nhận: chưa đồng ý với điều kiện đăng ký giả lập.",
+            );
+            return;
+          }
+          result.textContent =
+            "Chấp nhận đăng ký mẫu. Kết quả này chỉ hiển thị ở lượt thử hiện tại.";
         });
-        const mime = response.headers.get("content-type");
-        if (!response.ok || !mime || mime.split(";")[0].trim().toLowerCase() !== "application/json") {
-          throw new Error("Unexpected teaching fixture response");
-        }
-        const candidate = await response.json();
-        if (!validFixture(candidate)) throw new Error("Unexpected teaching fixture data");
-        fixture = candidate;
-        byId("fixture-label").textContent = fixture.id;
-        byId("requirement-label").textContent = fixture.storyId + " " + fixture.requirementRevision;
-        byId("existing-label").textContent = fixture.existingEmails[0];
-        build.value = "A";
-        restoreCase();
-        controls.disabled = false;
-        status.textContent = "Đã tải dữ liệu mẫu. Đặt lại ca trước mỗi lượt thử.";
-      }
 
-      initialize().catch(() => {
-        status.textContent = "Không tải được bộ dữ liệu mẫu. Hãy mở lại demo từ liên kết trong bài học hoặc dùng bảng tương đương để phân tích; chưa có lượt chạy.";
-      });
-    })();
-  </script>
-</body>
+        byId("reset").addEventListener("click", restoreCase);
+        build.addEventListener("change", restoreCase);
+        window.addEventListener("hashchange", () => window.location.reload());
+
+        async function initialize() {
+          const resource = readFixtureUrl();
+          if (resource === null)
+            throw new Error("Missing or invalid teaching fixture binding");
+          const response = await fetch(resource, {
+            method: "GET",
+            credentials: "omit",
+            redirect: "error",
+            referrerPolicy: "no-referrer",
+          });
+          const mime = response.headers.get("content-type");
+          if (
+            !response.ok ||
+            !mime ||
+            mime.split(";")[0].trim().toLowerCase() !== "application/json"
+          ) {
+            throw new Error("Unexpected teaching fixture response");
+          }
+          const candidate = await response.json();
+          if (!validFixture(candidate))
+            throw new Error("Unexpected teaching fixture data");
+          fixture = candidate;
+          byId("fixture-label").textContent = fixture.id;
+          byId("requirement-label").textContent =
+            fixture.storyId + " " + fixture.requirementRevision;
+          byId("existing-label").textContent = fixture.existingEmails[0];
+          build.value = "A";
+          restoreCase();
+          controls.disabled = false;
+          status.textContent =
+            "Đã tải dữ liệu mẫu. Đặt lại ca trước mỗi lượt thử.";
+        }
+
+        initialize().catch(() => {
+          status.textContent =
+            "Không tải được bộ dữ liệu mẫu. Hãy mở lại demo từ liên kết trong bài học hoặc dùng bảng tương đương để phân tích; chưa có lượt chạy.";
+        });
+      })();
+    </script>
+  </body>
 </html>
