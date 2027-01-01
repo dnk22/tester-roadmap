@@ -1,0 +1,12 @@
+{
+  "id": "C-LAB-01",
+  "mode": "lab",
+  "storyId": "C-ST01",
+  "requirementRevision": "r2",
+  "baseline": {
+    "email": "labentry27@example.test",
+    "age": 30,
+    "consent": true
+  },
+  "existingEmails": ["labseat14@example.test"]
+}

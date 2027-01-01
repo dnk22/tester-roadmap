@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="vi" data-pagefind-ignore="all">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Tự đối chiếu sau Project Lab</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      body {
+        margin: 0;
+        background: Canvas;
+        color: CanvasText;
+      }
+      main {
+        max-inline-size: 55rem;
+        margin-inline: auto;
+        padding: 1rem;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.3;
+      }
+      h2 {
+        margin-block-start: 2.25rem;
+      }
+      h3 {
+        margin-block-start: 1.75rem;
+      }
+      ul,
+      ol {
+        padding-inline-start: 1.5rem;
+      }
+      li + li {
+        margin-block-start: 0.65rem;
+      }
+      nav ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+      nav li + li {
+        margin: 0;
+      }
+      nav a {
+        display: flex;
+        align-items: center;
+        min-block-size: 44px;
+      }
+      a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+      }
+      table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        margin-block: 1.5rem;
+      }
+      caption {
+        font-weight: 700;
+        text-align: start;
+        margin-block-end: 0.5rem;
+      }
+      th,
+      td {
+        padding: 0.5rem;
+        border: 1px solid GrayText;
+        text-align: start;
+        vertical-align: top;
+      }
+      .cell-label {
+        display: none;
+      }
+      @media (max-width: 45rem) {
+        table,
+        caption,
+        tbody,
+        tr,
+        td {
+          display: block;
+        }
+        thead {
+          position: absolute;
+          inline-size: 1px;
+          block-size: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+        tbody tr {
+          border: 1px solid GrayText;
+          margin-block: 0.5rem;
+          padding: 0.35rem 0.5rem;
+        }
+        tbody td {
+          display: grid;
+          grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+          gap: 0.5rem;
+          padding: 0.25rem 0;
+          border: 0;
+        }
+        .cell-label {
+          display: inline;
+          font-weight: 700;
+        }
+      }
+      @media print {
+        nav {
+          display: none;
+        }
+        main {
+          max-inline-size: none;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+        tr {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Tự đối chiếu sau Project Lab</h1>
+      <nav aria-label="Nội dung hướng dẫn">
+        <ul>
+          <li><a href="#so-voi-ban-da-giu">So với bản bạn đã giữ</a></li>
+          <li><a href="#bay-nhom-tu-doi-chieu">Bảy nhóm tự đối chiếu</a></li>
+          <li>
+            <a href="#vi-du-noi-den-tung-dong">Ví dụ nối đến từng dòng</a>
+          </li>
+          <li>
+            <a href="#bang-doi-chieu-dieu-kien">Bảng đối chiếu điều kiện</a>
+          </li>
+        </ul>
+      </nav>
+      <h2 id="so-voi-ban-da-giu">So với bản bạn đã giữ</h2>
+      <p>
+        Mở bản mình đã lưu. Với mỗi mục, lần theo ít nhất một mã từ bảng này
+        sang bảng khác. Ghi <strong>điều bạn làm được</strong>,
+        <strong>mã dòng hoặc tệp chứng minh</strong>, và
+        <strong>một việc có thể sửa</strong>. Nếu muốn tính điểm, chọn đúng một
+        mốc trong từng dấu hiệu dưới đây; cộng các mốc trong nhóm, rồi cộng bảy
+        nhóm. Không cần tính điểm nếu nhận xét đã đủ hữu ích. Không có ngưỡng
+        đạt, không gửi gì lên hệ thống và không cần làm giống bảng mẫu.
+      </p>
+      <ul>
+        <li>
+          <strong>Mốc 0</strong> nghĩa là chưa tìm thấy bằng chứng, hoặc bằng
+          chứng không chứng minh điều bạn ghi. Nếu chỉ thiếu một phần, giữ số
+          điểm của phần thực sự có; đừng điền thêm kết quả để lấy điểm. Nếu
+          không thể thực hiện do môi trường, ghi
+          <strong>chưa chứng minh</strong> hoặc lý do cụ thể để biết cần thử lại
+          gì. Mốc dưới đây vẫn cho điểm riêng cho kế hoạch hoặc cách phân tích
+          thấy được.
+        </li>
+        <li>
+          <strong>Kết quả thực tế</strong> là điều bạn quan sát ở đúng phiên bản
+          và dữ liệu. Dòng được cung cấp, kế hoạch, suy luận và ảnh ví dụ phải
+          ghi đúng nguồn; không bao giờ thay cho lần chạy hay ảnh bạn tự thu.
+          Không tự cho điểm quan sát nếu chỉ xem tài liệu. Không trừ điểm chỉ vì
+          dùng LibreOffice, bảng tự tạo có cùng trường, cửa sổ nhỏ, hay mã ca
+          khác; điểm bám điều đã làm và bằng chứng.
+        </li>
+        <li>
+          Nếu có vài lần thử một ca, giữ tất cả dòng cần bàn giao. Ghi trước
+          cách chọn dòng đại diện cho phạm vi báo cáo theo
+          <strong>mã ca + bản ca trong một lượt</strong>. Lần thử lại để tái
+          hiện không tự sinh thêm ca dự định hoặc xóa lần Fail. Nếu cần thống kê
+          theo lần thử, trình bày riêng và gọi đúng là lần thử; không thay số ca
+          bằng số lần nhấp.
+        </li>
+        <li>
+          Đọc kết quả theo từng nhóm, không so điểm giữa hai lượt có phạm vi
+          khác nhau. Lỗi chính tả không làm mất điểm nếu thông tin kiểm được;
+          sai bản, lẫn nguồn hoặc kết luận vượt bằng chứng thì sửa ngay ở dòng
+          liên quan.
+        </li>
+      </ul>
+      <h2 id="bay-nhom-tu-doi-chieu">Bảy nhóm tự đối chiếu</h2>
+      <p>
+        Chấm các dấu hiệu nhỏ riêng. Điểm giữa là một mức cụ thể theo phần quan
+        sát được, không nội suy hay chấm theo số dòng. Các mức cao nhất cộng
+        đúng trọng số của nhóm.
+      </p>
+      <h3 id="1-làm-rõ-yêu-cầu--10-điểm">1. Làm rõ yêu cầu · 10 điểm</h3>
+      <ul>
+        <li>
+          [L1a max=3] <strong>Xác định căn cứ (O1.1):</strong> 0 nếu thiếu hoặc
+          lấy mục “giao diện đã sẵn sàng” làm tiêu chí; 1 nếu ghi đúng C-ST01 r1
+          nhưng chưa tách vai trò của C-LAB-W01; 3 nếu dẫn đúng cả hai hồ sơ và
+          nói rõ mục triển khai không quyết định điều kiện tuổi hoặc bản chạy.
+        </li>
+        <li>
+          [L1b max=3] <strong>Hỏi trước khi chạy (O1.2):</strong> 0 nếu đã gán
+          mong đợi ở r1 mà không có căn cứ; 1 nếu hỏi độ tuổi nhưng chưa nêu rõ
+          cả hai mốc và việc tính đúng hai đầu hoặc thiếu tình trạng chờ; 3 nếu
+          hỏi mốc dưới, mốc trên, bao gồm mỗi đầu và ghi chờ xác nhận từ người
+          có thẩm quyền. Có thể hỏi thêm yêu cầu số nguyên nếu còn thiếu.
+        </li>
+        <li>
+          [L1c max=4] <strong>Ghi quyết định mới (O1.3):</strong> 0 nếu chép
+          ngưỡng mà không có nguồn/phiên bản; 2 nếu có r2 và đúng khoảng tuổi
+          nhưng thiếu mắt xích tới dòng r1, người xác nhận hoặc C03; 4 nếu giữ
+          nguyên dòng r1, thêm dòng liên kết nguồn C-LAB-REQ-R2 và vai trò xác
+          nhận, ghi C03 số nguyên 18–60 gồm hai đầu, suy ra mong đợi mà không
+          gọi đó là kết quả chạy.
+        </li>
+      </ul>
+      <p>
+        <strong>Sửa trước:</strong> nếu bạn đã sửa đè dòng cũ, phục hồi r1 và
+        thêm dòng r2 có nguồn. Hỏi “tuổi bao nhiêu?” chưa đủ để quyết định ca
+        ngay tại mốc.
+      </p>
+      <h3 id="2-ca-và-dữ-liệu--20-điểm">2. Ca và dữ liệu · 20 điểm</h3>
+      <ul>
+        <li>
+          [L2a max=4] <strong>Nêu phần chưa phân biệt được (O2.1):</strong> 0
+          nếu chỉ báo “đủ ca” hoặc đếm số hàng; 2 nếu chỉ ra một điều kiện chưa
+          kiểm nhưng không nói ca nào sẽ phân biệt được hai khả năng; 4 nếu gắn
+          quy tắc/r2 với khoảng trống và bổ sung đối chứng hoặc ghi phần hoãn
+          kèm lý do. Một ca hợp lệ không tự chứng minh việc từ chối ngay ngoài
+          biên.
+        </li>
+        <li>
+          [L2b max=5] <strong>Viết ca có thể chạy lại (O2.2):</strong> 0 nếu
+          người khác không biết nhập gì hoặc chép kết quả từ giao diện vào mong
+          đợi; 2 nếu có dữ liệu và mong đợi đúng nhưng thiếu bước, mã/bản ca,
+          tiêu chí hoặc điều kiện; 5 nếu các ca dùng để lập luận có mã/bản ca ổn
+          định, r2/C01–C05 liên quan, đầu vào, bước và mong đợi rõ ràng trước
+          khi chạy.
+        </li>
+        <li>
+          [L2c max=6] <strong>Chọn đối chứng có giá trị (O2.2):</strong> 0 nếu
+          không có cách kiểm đúng/sai độc lập; 3 nếu có đối chứng nhưng đổi
+          nhiều điều kiện cùng lúc hoặc chưa nhìn đến một rủi ro quan trọng; 6
+          nếu phạm vi có đường hợp lệ và đối chứng hợp lý với các quy tắc dùng
+          để kết luận, xét định dạng, trùng/không trùng, biên tuổi và đồng ý;
+          giữ điều kiện khác hợp lệ khi muốn biết tác động của một điều kiện.
+          Nếu hoãn một nhánh, nêu rủi ro và phép kiểm phân biệt sẽ dùng; không
+          tuyên bố đã bao phủ. Giá trị và số ca có thể khác mẫu.
+        </li>
+        <li>
+          [L2d max=5] <strong>Kiểm sẵn sàng riêng (O2.3):</strong> 0 nếu dữ liệu
+          thiếu làm đổi mong đợi hoặc được ghi thành Fail; 2 nếu có bước đặt
+          lại/kiểm mã dữ liệu nhưng không nối đủ sẵn sàng với ca hoặc không nêu
+          phần thiếu; 5 nếu ghi cách xác nhận đúng seed/giá trị, đặt lại và tình
+          trạng sẵn sàng theo ca; nếu thiếu thì nêu cần bổ sung gì trước khi
+          chạy, vẫn giữ mong đợi đã suy từ r2.
+        </li>
+      </ul>
+      <p>
+        <strong>Sửa trước:</strong> đọc hai ca trước khi chạm biểu mẫu. Nếu giữa
+        hai ca đồng thời đổi email, tuổi và ô đồng ý, hãy giữ hai điều kiện
+        giống nhau để biết điều nào tạo ra khác biệt.
+      </p>
+      <h3 id="3-thực-hiện-và-ghi-kết-quả--20-điểm">
+        3. Thực hiện và ghi kết quả · 20 điểm
+      </h3>
+      <ul>
+        <li>
+          [L3a max=5] <strong>Chứng minh bối cảnh lượt (O3.1):</strong> 0 nếu
+          không xác định được lần thử dùng Lab nào/dữ liệu nào; 2 nếu mới có kế
+          hoạch hoặc thiếu một phần nhãn, giờ, đặt lại, phiên bản hoặc mối nối;
+          5 nếu Run ghi nhãn thực thấy Lab A/B, C-LAB-01, C-ST01 r2, mã lượt,
+          giờ/múi giờ, ca/bản, thủ tục xác nhận sẵn sàng và đặt lại trước các
+          ca.
+        </li>
+        <li>
+          [L3b max=7]
+          <strong>Ghi đúng Actual Result và trạng thái (O3.2):</strong> 0 nếu
+          dùng mẫu/kế hoạch làm Actual, làm giả quan sát hoặc cho Pass/Fail khi
+          chưa chạy; 3 nếu chỉ lập kế hoạch đúng hoặc ghi trung thực các ca
+          Blocked/Not Run kèm lý do mà chưa có Actual, hoặc đã có quan sát nhưng
+          thiếu bối cảnh, căn cứ đối chiếu hay lý do cho một phần dòng; 7 nếu có
+          ít nhất một lần thử do bạn thực hiện, quan sát Actual và đối chiếu
+          đúng mong đợi trong bối cảnh đã xác nhận, đồng thời tất cả trạng thái
+          tự báo có căn cứ: Pass/Fail đều có quan sát và so với mong đợi đúng
+          bối cảnh; Blocked là thiếu điều kiện cản ca, Not Run là đã dự định
+          nhưng chưa bắt đầu, cả hai không có Actual và có lý do. Không tạo dòng
+          Blocked/Not Run giả khi không gặp.
+        </li>
+        <li>
+          [L3c max=5] <strong>Giữ vết giữa các bản (O3.3):</strong> 0 nếu lấy
+          kết quả A gán cho B hoặc ghi đè; 2 nếu có mã riêng nhưng thiếu nối
+          ca/bản ca/tệp, hoặc B chỉ mới có kế hoạch được đánh dấu rõ; 5 nếu giữ
+          nguyên A, mở mã Run riêng cho B và kết quả nào cũng truy được về đúng
+          ca/bản/vai trò quan sát của lượt đó.
+        </li>
+        <li>
+          [L3d max=3]
+          <strong>Người khác đọc lại được một lượt (O3.1/3):</strong> 0 nếu
+          không lần được từ dòng Run về đầu vào/mong đợi; 1 nếu phải đoán một
+          mắt xích hoặc chỉ có đường dẫn dự kiến; 3 nếu lần từ Run về đúng
+          ca/bản và thông tin chuẩn bị bằng mã ổn định, giữ dòng thử lại mà
+          không đổi kết quả lịch sử.
+        </li>
+      </ul>
+      <p>
+        <strong>Sửa trước:</strong> đọc Expected rồi đọc Actual theo đúng dòng.
+        Nếu bạn chỉ thấy “B sẵn sàng” ở ghi chú, đừng điền kết quả của B; giữ đó
+        là thông tin chuẩn bị.
+      </p>
+      <h3 id="4-bằng-chứng--15-điểm">4. Bằng chứng · 15 điểm</h3>
+      <ul>
+        <li>
+          [L4a max=6] <strong>Hai bản ghi có nguồn riêng (O4.1):</strong> 0 nếu
+          không có bản ghi dùng được hoặc gọi GET khởi tạo là request gửi form;
+          3 nếu có ảnh UI tự chụp đúng ca nhưng GET chỉ là bản trích được cung
+          cấp có nhãn riêng, hoặc chỉ có một loại bằng chứng tự thu; 6 nếu có cả
+          ảnh của lần thử (mã ca/bản, Run/bản, bộ dữ liệu, thời điểm và kết quả)
+          và quan sát Network thực tế (GET, đường dẫn thực, trạng thái thực, mã
+          phản hồi và thời điểm, gắn Run khởi tạo, không gắn như request ca).
+          Chế độ thiếu DevTools có thể đạt mục phân tích dưới đây nhưng không
+          biến 3 điểm thành 6 bằng cách gọi bản trích là ảnh/lượt tự thu.
+        </li>
+        <li>
+          [L4b max=5] <strong>Vết dễ dùng và đủ an toàn (O4.2):</strong> 0 nếu
+          lộ thông tin riêng hoặc không ghép được với nguồn; 2 nếu có mã và
+          ảnh/bản trích nhưng thiếu ngữ cảnh quan trọng hoặc ghi chú đã lược; 5
+          nếu giữ thông tin cần dùng để người nhận khớp bản/ca/giờ và nội dung,
+          không chép cookie, header xác thực, URL nhạy cảm hay màn hình thừa;
+          ghi đã lược gì hoặc xác nhận không có trường cần che nếu đúng. Trích
+          đoạn được cung cấp vẫn có thể chứng minh cách đọc và chuẩn bị tài liệu
+          an toàn nếu nguồn ghi trung thực.
+        </li>
+        <li>
+          [L4c max=4] <strong>Nêu giới hạn và bước tiếp (O4.3):</strong> 0 nếu
+          quy nguyên nhân hoặc khẳng định có lưu dữ liệu/POST từ ảnh hay GET; 2
+          nếu nói được mỗi nguồn cho thấy gì nhưng thiếu điều còn chưa biết hoặc
+          bước kiểm tiếp theo; 4 nếu tách “GET cho thấy tải fixture nào” và “ảnh
+          cho thấy phản hồi của đúng lần thử”, nói không đủ để kết luận nguyên
+          nhân/lưu/đăng ký thật, đề xuất một việc có thể làm trong phạm vi cho
+          phép (ví dụ tái hiện trên đúng bản và bộ dữ liệu rồi so ảnh/mã Run).
+        </li>
+      </ul>
+      <p>
+        <strong>Sửa trước:</strong> che phần không cần thiết thay vì xóa định
+        danh khiến người nhận không dùng được bằng chứng. Nếu không thấy GET
+        trên thiết bị, giữ ảnh giao diện do bạn chụp và ghi nguồn bản trích hoặc
+        thiếu chứng cứ; đừng tự điền trạng thái 200.
+      </p>
+      <h3 id="5-bug-report--15-điểm">5. Bug Report · 15 điểm</h3>
+      <p>
+        Chọn <strong>một</strong> đường đi phù hợp với dữ liệu của bạn. Đường A
+        áp dụng khi bạn đã có sai lệch trong bối cảnh đúng. Đường B áp dụng khi
+        chưa quan sát sai lệch; nó chấm việc ghi nhận và ra quyết định có căn
+        cứ, không tuyên bố bạn đã tái hiện một lỗi. Nếu chỉ lập kế
+        hoạch/Blocked, lấy phần thực sự thể hiện được, không nhận mức cao nhất
+        cho thao tác chưa làm.
+      </p>
+      <ul>
+        <li>
+          [L5a max=4]
+          <strong>Tiêu đề hoặc kết luận có phạm vi (O5.1):</strong> 0 nếu đặt
+          tên nguyên nhân hoặc báo lỗi không có quan sát; 2 nếu tóm tắt hiện
+          tượng A hoặc “chưa thấy lệch” B nhưng thiếu điều kiện/bản; 4 nếu A có
+          tiêu đề nêu điều kiện và lệch quan sát cụ thể, hoặc B nêu chính xác
+          bản/phạm vi đã quan sát và nói chưa có lệch đủ căn cứ để báo.
+        </li>
+        <li>
+          [L5b max=6] <strong>Bản ghi tái hiện/kiểm lại được (O5.1):</strong> 0
+          nếu không có bước hay quan sát, hoặc điền giả; 3 nếu có thiết lập/đầu
+          vào, bước, mong đợi hoặc vết thực tế nhưng thiếu một mắt xích cần để
+          người khác thử lại; 6 nếu A người khác có thể tái hiện với các bước,
+          đặt lại, đầu vào, mong đợi theo r2/Cxx và Actual cụ thể; hoặc B cung
+          cấp một ca đã thử rõ như vậy, giao đúng bản và nói thêm điều kiện nào
+          chưa được thử/đáng thử. Khả năng tái hiện <strong>bản ghi</strong> ở B
+          không phải tái hiện lỗi.
+        </li>
+        <li>
+          [L5c max=5] <strong>Nối câu nói với bằng chứng (O5.1/3):</strong> 0
+          nếu chỉ có tên trạng thái mà không có đường vết; 2 nếu có một phần mã
+          ca/bản/lượt/ảnh mà chưa tìm lại đủ, hoặc đã ghi thiếu chứng cứ và việc
+          cần thu; 5 nếu liên kết ca+bản ca, Run/bản, fixture, yêu cầu/r2 và
+          bằng chứng xem được cho kết luận đã ghi, nêu giới hạn và không đoán
+          mức độ nghiêm trọng, nguyên nhân hay kết quả B chưa thử.
+        </li>
+      </ul>
+      <p>
+        <strong>Sửa trước:</strong> từ tiêu đề, người tiếp nhận phải biết sai
+        khác ở đâu. Nếu chưa đủ điều kiện mới thì để chờ; một lượt không phát
+        hiện lệch vẫn có thể bàn giao có ích, nhưng không cần tạo Bug Report
+        giả.
+      </p>
+      <h3 id="6-xác-nhận-và-hồi-quy--10-điểm">
+        6. Xác nhận và hồi quy · 10 điểm
+      </h3>
+      <ul>
+        <li>
+          [L6a max=4] <strong>So cùng ca trên đúng bản (O5.2):</strong> 0 nếu
+          gọi một ca khác hoặc lời báo “Fixed” là xác nhận; 2 nếu đã nhận diện
+          ca gốc và điều kiện B phải có nhưng chưa thể thử, hoặc không có lỗi để
+          xác nhận và ghi rõ lý do; 4 nếu có sai lệch thì thực sự kiểm cùng
+          ca/bản, đầu vào có liên quan trên B sau khi xác nhận dữ liệu đặt lại,
+          ghi quan sát riêng; nếu không có sai lệch để xác nhận, có kiểm B phù
+          hợp thực sự và ghi đúng là so sánh/kiểm đã chọn, không biến thành “đã
+          sửa”.
+        </li>
+        <li>
+          [L6b max=3] <strong>Chọn kiểm hồi quy có lý do (O5.2):</strong> 0 nếu
+          chỉ lặp ca lỗi và gọi đó là hồi quy; 1 nếu đề xuất phép kiểm có lý do
+          nhưng chưa chạy hoặc thiếu kết quả; 3 nếu phép kiểm đã thực hiện nhắm
+          tới tác động hợp lý, nêu vì sao chọn, ghi kết quả và vết riêng. Có thể
+          dùng đường hợp lệ khác, lỗi định dạng hoặc một điều kiện liền kề còn
+          có rủi ro; không nhất thiết dùng đúng hai ca mẫu.
+        </li>
+        <li>
+          [L6c max=3] <strong>Đề nghị xử lý có căn cứ (O5.3):</strong> 0 nếu tự
+          đóng lỗi, suy ra “sẵn sàng phát hành” hoặc sửa lịch sử A từ lời báo
+          sẵn sàng; 1 nếu giữ A và nêu còn chờ nhưng chưa nói dựa trên điều
+          gì/ai kiểm tiếp; 3 nếu giữ A, nối bằng chứng riêng của B (hoặc lý do
+          chưa có), đề nghị đóng phạm vi ca gốc khi xác nhận hợp lệ, mở lại nếu
+          ca gốc vẫn sai, hoặc chờ nếu bằng chứng chưa đủ. Một ca hồi quy Fail
+          phải ghi riêng ảnh hưởng mới và báo phạm vi chưa an toàn; không gộp
+          với trạng thái xác nhận lỗi gốc. Nếu chưa có lỗi quan sát, không tự
+          tạo hay chuyển trạng thái lỗi.
+        </li>
+      </ul>
+      <p>
+        <strong>Sửa trước:</strong> viết vì sao phép kiểm này khác phép xác
+        nhận. Ghi rõ bằng chứng giúp bạn thay đổi đề nghị và phần nào vẫn chưa
+        được kiểm.
+      </p>
+      <h3 id="7-bàn-giao--10-điểm">7. Bàn giao · 10 điểm</h3>
+      <ul>
+        <li>
+          [L7a max=4] <strong>Đếm và đặt tên mẫu số (O6.1):</strong> 0 nếu trộn
+          A/B, dùng tỷ lệ để khẳng định Test Coverage, hoặc nhập Actual giả; 2
+          nếu có số riêng nhưng thiếu mã ca/phạm vi, cách chọn dòng đại diện,
+          hay một mẫu số; 4 nếu nêu ca trong từng Run/bản và quy ước đếm nhất
+          quán, kiểm <code>dự định = Pass + Fail + Blocked + Not Run</code>,
+          <code>đã chạy = Pass + Fail</code>; ghi cả phân số “đã chạy / dự định”
+          và “Pass / đã chạy”, mỗi mẫu số 0 ghi không xác định. Nếu B chưa có kế
+          hoạch xác định, ghi chưa có phạm vi, không bịa tỷ lệ hoặc lấy tỷ lệ A.
+        </li>
+        <li>
+          [L7b max=3] <strong>Vết từ rủi ro về đúng dòng (O6.2):</strong> 0 nếu
+          chỉ viết “đạt” hoặc không có phạm vi chưa thử; 1 nếu có nêu lỗ hổng
+          nhưng thiếu đường vết hoặc không phân biệt kết quả cũ và mới; 3 nếu
+          nối đúng vấn đề/ca/Lab A với lần thử B nếu có, ghi những gì vẫn chưa
+          thử/chưa biết và rủi ro liên quan. Không giả “đã kiểm lại cả bộ”.
+        </li>
+        <li>
+          [L7c max=3]
+          <strong>Nêu bước tiếp và người chịu trách nhiệm (O6.3):</strong> 0 nếu
+          giao việc mơ hồ hoặc tự tuyên bố phát hành; 1 nếu có việc và người phù
+          hợp nhưng thiếu điểm bàn giao hoặc tách quyền quyết định; 3 nếu xác
+          định việc tiếp theo từ rủi ro, người phụ trách (tester, người chuẩn bị
+          dữ liệu, dev hoặc người phụ trách nghiệp vụ theo việc), nói ai quyết
+          định xử lý/phát hành và dữ liệu nào cần có. Mở lại bản đã lưu, thử một
+          đường vết Summary → Bug/Run → Evidence → ca/r2; nếu không có lỗi, đi
+          qua Run.
+        </li>
+      </ul>
+      <p>
+        <strong>Sửa trước:</strong> viết lại “B đạt 100%” thành “ba trên ba ca
+        đã chạy trong phạm vi B, chỉ gồm…”, ghi phần B chưa kiểm và người nhận
+        việc. Một tỷ lệ không chứng minh mức bao phủ hoặc quyền phát hành.
+      </p>
+      <h2 id="vi-du-noi-den-tung-dong">Ví dụ làm mẫu nối được đến từng dòng</h2>
+      <p>
+        <strong
+          >Ví dụ giả định để đọc cách ghi. Không phải ảnh, request, lượt chạy
+          của bạn hay bằng chứng QA.</strong
+        >
+        Mã, giờ và quy mô là giả định. Cột “A theo thiết kế” và “B theo thiết
+        kế” ở bảng tiếp theo chỉ là <strong>dự đoán hành vi của demo</strong>,
+        chưa ghi vào cột Actual nào. Khi mở Lab, bạn ghi đúng phản hồi thấy
+        được, không chép con số hoặc thông báo của ví dụ. Nếu phần hiển thị hoặc
+        request khác so với dự đoán, giữ bằng chứng và nêu giới hạn; không sửa
+        quan sát của mình cho giống hướng dẫn.
+      </p>
+      <ol type="1">
+        <li>
+          <strong>Làm rõ.</strong> <code>ML-CL01</code>: C-ST01 r1, C-LAB-W01
+          chỉ là mục triển khai; hỏi người phụ trách yêu cầu tuổi sớm nhất/muộn
+          nhất, tính đúng mức nào và có phải số nguyên không; Chờ xác nhận.
+          <code>ML-CL02</code>: nối ML-CL01; C-ST01 r2/C-LAB-REQ-R2, người phụ
+          trách yêu cầu xác nhận C03 số nguyên 18–60, gồm hai đầu. Mong đợi suy
+          từ r2, không có Actual.
+        </li>
+        <li>
+          <strong>Ca/dữ liệu.</strong> C-LAB-01, reset, email mặc định
+          <code>labentry27@example.test</code>, 30, đồng ý.
+          <code>ML-T03 v1</code> kiểm C02/C05: khác ca hợp lệ chỉ ở email
+          <code>labseat14@example.test</code> vốn có trong seed; C-ST01 r2 mong
+          đợi <strong>từ chối do trùng</strong>. Bước: mở đúng Lab/bản, kiểm
+          C-LAB-01/r2, đặt lại, nhập email trùng, giữ 30/đồng ý, bấm thử và ghi
+          màn hình. Chưa có dữ liệu đúng thì ghi không sẵn sàng; không đổi mong
+          đợi. Các mã <code>ML-T01</code> đến <code>ML-T11</code> ở đây chỉ nối
+          dòng mẫu; mã trong workbook riêng do bạn đặt.
+        </li>
+        <li>
+          <strong>Run.</strong> Chọn phạm vi A gồm ML-T01/02/03/05/07; B chỉ
+          ML-T03/01/02. Mỗi mã ca ở v1, giữ bản cách biệt và đặt lại trước từng
+          phép thử. Sau đây là
+          <strong>giả định “nếu nhìn thấy đúng các kết quả này”</strong>, để
+          luyện cách ghi trạng thái; không phải kết quả CI hoặc nghiệm thu.
+        </li>
+      </ol>
+      <table role="table">
+        <caption>
+          Kết quả theo từng ca trong Run mẫu
+        </caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Run mẫu</th>
+            <th scope="col" role="columnheader">Ca / mục đích</th>
+            <th scope="col" role="columnheader">Mong đợi r2</th>
+            <th scope="col" role="columnheader">
+              Nếu thấy phản hồi như giả định
+            </th>
+            <th scope="col" role="columnheader">Cách ghi</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RA / Lab A</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca / mục đích</span
+              ><span>ML-T01 · hợp lệ</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Nếu thấy phản hồi như giả định</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Cách ghi</span
+              ><span>Pass</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RA / Lab A</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca / mục đích</span
+              ><span>ML-T02 · sai định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Nếu thấy phản hồi như giả định</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Cách ghi</span
+              ><span>Pass</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RA / Lab A</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca / mục đích</span
+              ><span>ML-T03 · email đã có</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối trùng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Nếu thấy phản hồi như giả định</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Cách ghi</span
+              ><span>Fail; cần ảnh ML-E-UIA của chính lần thử</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RA / Lab A</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca / mục đích</span
+              ><span>ML-T05 · tuổi 18</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Nếu thấy phản hồi như giả định</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Cách ghi</span
+              ><span>Pass</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RA / Lab A</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca / mục đích</span
+              ><span>ML-T07 · tuổi 61</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối tuổi</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Nếu thấy phản hồi như giả định</span
+              ><span
+                >Không có quan sát: giả định ca dự định nhưng hết thời
+                gian</span
+              >
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Cách ghi</span
+              ><span>Not Run; để trống Actual</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RB / Lab B</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca / mục đích</span
+              ><span>ML-T03 · xác nhận ca gốc</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối trùng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Nếu thấy phản hồi như giả định</span
+              ><span>Từ chối trùng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Cách ghi</span
+              ><span>Pass; nối ảnh ML-E-UIB của chính lần thử</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RB / Lab B</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca / mục đích</span
+              ><span>ML-T01 · hồi quy đường hợp lệ</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Nếu thấy phản hồi như giả định</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Cách ghi</span
+              ><span>Pass; lý do: bảo vệ đường hợp lệ khi kiểm lại trùng</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RB / Lab B</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca / mục đích</span
+              ><span>ML-T02 · hồi quy định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Nếu thấy phản hồi như giả định</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Cách ghi</span
+              ><span>Pass; lý do: quy tắc định dạng vẫn cần phản hồi đúng</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <ol start="4" type="1">
+        <li>
+          <strong>Evidence Log.</strong> <code>ML-E-LOADA</code> là mã dự kiến
+          cho <strong>ảnh/trích Network mở trang</strong>, gắn Run ML-RA, Lab A,
+          C-LAB-01, giờ/múi giờ đo được. Sau khi thật sự nhìn Network, ghi GET,
+          đường dẫn và trạng thái quan sát, ID trong đoạn JSON cần thiết; ví dụ
+          này không gán sẵn URL, trạng thái hay giờ. Nếu dùng bản trích được
+          cung cấp, đổi nhãn nguồn cho đúng. <code>ML-E-UIA</code> là mã dự kiến
+          cho <strong>ảnh giao diện của ML-T03 v1</strong>, gắn ML-RA, Lab A, dữ
+          liệu, đầu vào, kết quả và giờ của ca. <code>ML-E-UIB</code> tương tự
+          gắn ML-RB/ML-T03 v1, không thay ảnh A. Các mã này không trỏ tới tệp có
+          sẵn. Mỗi ảnh thực tế đi kèm ghi chú đã cắt/lược gì. GET chỉ cho biết
+          tệp dữ liệu nào đã được tải; ảnh cho biết biểu mẫu hiển thị gì, không
+          chứng minh đăng ký thật, lưu hay nguyên nhân lỗi. Nếu cần chứng cứ
+          mạnh hơn, thử lặp cùng ca trên đúng bản/dữ liệu và ghi lần lặp riêng,
+          không gọi sang dịch vụ ngoài.
+        </li>
+        <li>
+          <strong>Bug Report.</strong> <code>ML-B01</code>
+          <em>nếu đã nhìn thấy như giả định</em>: “Lab A hiển thị chấp nhận
+          email đã có trong C-LAB-01.” Nối C-ST01 r2/C02 → ML-T03 v1 → ML-RA /
+          Lab A → ML-E-UIA. Tái hiện bằng đúng bước và đầu vào ghi ở trên; mong
+          đợi từ chối trùng, quan sát giả định chấp nhận. Không suy ra vì sao.
+          ML-RB tự có dòng ML-T03 v1/ML-E-UIB; kiểm ML-T01/02 là hồi quy riêng
+          có lý do. Nếu B có bằng chứng hợp lệ của ML-T03 đúng và không có vấn
+          đề trong phạm vi đã kiểm, đề nghị người phụ trách xem xét đóng
+          <strong>lỗi gốc trong phạm vi đó</strong>. Nếu ca gốc vẫn sai, đề nghị
+          mở lại. Nếu B chưa sẵn sàng, chưa có ảnh hoặc nhầm dữ liệu, ghi chưa
+          đủ chứng cứ/chờ. Nếu nhánh hồi quy sai, ghi riêng, không nói mọi thứ
+          đã ổn. Nếu không thấy sai ở các ca của bạn, ghi phạm vi và khả năng
+          còn bỏ ngỏ thay vì tạo ML-B01.
+        </li>
+        <li>
+          <strong>Test Summary.</strong> <code>ML-H01</code> giữ ML-RA, ML-RB và
+          vấn đề ML-B01 theo điều kiện giả định. Đếm một dòng kết quả đại diện
+          cho mỗi ca/bản trong từng Run, giữ lần thử lại trong lịch sử.
+          <code>ML-T07</code> còn Not Run ở A, không thuộc kế hoạch B; không có
+          bằng chứng cho toàn bộ nhánh tuổi/đồng ý ở B. Nêu người thử chạy phần
+          còn lại hoặc giải thích hoãn; nếu bị thiếu fixture, người phụ trách dữ
+          liệu xử lý trước rồi tester chạy; dev cung cấp thông tin bản/căn cứ
+          cần kiểm lại nếu chưa rõ; người được nhóm giao xử lý lỗi quyết định
+          disposition, người phụ trách phát hành quyết định phát hành. Lần lại
+          ML-H01 → ML-B01 → ML-RA/ML-RB → đúng ảnh ML-E-UIA/UIB → ML-T03 v1 →
+          quy tắc C-ST01 r2/C02 trong hồ sơ yêu cầu. ML-CL02 là dòng làm rõ C03
+          về tuổi, được giữ riêng, không phải căn cứ xác nhận quy tắc trùng
+          email. Nếu không có lỗi, bàn giao từ Summary qua Run và Evidence về
+          ca/r2.
+        </li>
+      </ol>
+      <table role="table">
+        <caption>
+          Số liệu theo từng Run mẫu
+        </caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Run mẫu</th>
+            <th scope="col" role="columnheader">Dự định</th>
+            <th scope="col" role="columnheader">Pass</th>
+            <th scope="col" role="columnheader">Fail</th>
+            <th scope="col" role="columnheader">Blocked</th>
+            <th scope="col" role="columnheader">Not Run</th>
+            <th scope="col" role="columnheader">Đã chạy / dự định</th>
+            <th scope="col" role="columnheader">Pass / đã chạy</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RA / Lab A</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Dự định</span
+              ><span>5</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Pass</span
+              ><span>3</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Fail</span
+              ><span>1</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Blocked</span
+              ><span>0</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Not Run</span
+              ><span>1</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Đã chạy / dự định</span
+              ><span>4/5 = 80%</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Pass / đã chạy</span
+              ><span>3/4 = 75%</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Run mẫu</span
+              ><span>ML-RB / Lab B</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Dự định</span
+              ><span>3</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Pass</span
+              ><span>3</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Fail</span
+              ><span>0</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Blocked</span
+              ><span>0</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Not Run</span
+              ><span>0</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true"
+                >Đã chạy / dự định</span
+              ><span>3/3 = 100%</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Pass / đã chạy</span
+              ><span>3/3 = 100%</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Các số chỉ trả lời về phạm vi cụ thể, không phải lô ca phải làm. Nếu có
+        3 ca dự định mà cả 3 chưa chạy, tỷ lệ đã chạy là 0/3 = 0%, tỷ lệ Pass/đã
+        chạy không xác định; không gọi mọi dòng chưa chạy là Blocked khi chưa
+        biết rõ lý do. Nếu chưa lập phạm vi, không mặc định có 3 ca. Không cộng
+        A với B để nói về B. Khi lặp ML-T03 để tái hiện, giữ quan sát lặp và nêu
+        quy ước dòng dùng để đếm, không thêm một Pass/Fail vào nhóm 5 mã ca.
+      </p>
+      <h2 id="bang-doi-chieu-dieu-kien">
+        Bảng đối chiếu điều kiện, không phải đáp án bắt buộc theo dòng
+      </h2>
+      <p>
+        Tất cả ca giữ dữ liệu mặc định và một thay đổi sau mỗi lần đặt lại độc
+        lập, trừ dòng “Không đổi”. Các cột A/B là dự báo
+        <strong>theo thiết kế</strong>, chưa chạy trong tài liệu này; đối chiếu
+        với chứng cứ của lần thao tác thật. Mong đợi từ r2 giống nhau ở A và B.
+      </p>
+      <table role="table">
+        <caption>
+          Điều kiện và dự đoán của các ca mẫu
+        </caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Ca ví dụ</th>
+            <th scope="col" role="columnheader">Đổi đầu vào</th>
+            <th scope="col" role="columnheader">Điều kiện</th>
+            <th scope="col" role="columnheader">Mong đợi r2</th>
+            <th scope="col" role="columnheader">A theo thiết kế</th>
+            <th scope="col" role="columnheader">B theo thiết kế</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T01</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span>Không đổi</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C01–C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Chấp nhận</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T02</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span><code>lab.entry27@example.test</code></span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C01/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Từ chối định dạng</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T03</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span><code>labseat14@example.test</code></span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C02/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối trùng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Từ chối trùng</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T04</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span>Tuổi 17</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C03/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối tuổi</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Từ chối tuổi</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Từ chối tuổi</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span>Tuổi 18</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C03/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Chấp nhận</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T06</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span>Tuổi 60</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C03/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Chấp nhận</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Chấp nhận</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T07</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span>Tuổi 61</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C03/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối tuổi</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Từ chối tuổi</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Từ chối tuổi</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T08</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span>Bỏ đồng ý</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C04/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối vì chưa đồng ý</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Từ chối vì chưa đồng ý</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Từ chối vì chưa đồng ý</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T09</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span>Tuổi 30.5</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C03/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối tuổi không nguyên</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Từ chối tuổi không nguyên</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Từ chối tuổi không nguyên</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T10</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span>Email trống</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C01/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Từ chối định dạng</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Ca ví dụ</span
+              ><span>ML-T11</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Đổi đầu vào</span
+              ><span><code>labentry27@other.example.test</code></span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Điều kiện</span
+              ><span>C01/C05</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">Mong đợi r2</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">A theo thiết kế</span
+              ><span>Từ chối định dạng</span>
+            </td>
+            <td role="cell">
+              <span class="cell-label" aria-hidden="true">B theo thiết kế</span
+              ><span>Từ chối định dạng</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Mốc 19 và 59, một địa chỉ hợp lệ chưa có trong seed khác, email sai vì
+        chữ hoa hoặc ký tự bị cấm, và từ chối do chưa đồng ý đều có thể là lựa
+        chọn hợp lý nếu giải thích cho phạm vi mình chọn. Với tuổi không nguyên,
+        kiểm đúng giá trị nhập nếu điều khiển hỗ trợ, ghi phản hồi/nút bị chặn
+        thật và không coi việc tự đổi thành 30 là kiểm được 30.5. Nếu thiết
+        bị/điều khiển không cho thực hiện, ghi giới hạn hoặc dùng ca khác để
+        kiểm ý cần học. Ngữ cảnh nhiều đầu vào không hợp lệ chỉ có thể kết luận
+        không chấp nhận, không tự đặt thứ tự phản hồi. Khi email hợp lệ mới được
+        chấp nhận, đó là phản hồi tập ở lượt hiện tại; kiểm lại sau reset không
+        được suy rằng email đó đã được thêm vào seed.
+      </p>
+      <p>
+        <strong>Một lần sửa có ích:</strong> chọn một mắt xích thiếu, chẳng hạn
+        ca xác nhận chưa có bản/fixture. Bổ sung điều kiện và chạy lại nếu có
+        môi trường phù hợp; ghi bằng chứng mới trong bản của mình, giữ cả bản
+        đầu để thấy thay đổi. Nếu chưa thao tác được, chỉ sửa kế hoạch và ghi
+        phần sẽ xác minh sau. Chấm hay không chấm không đổi quyền mở bài, học
+        tiếp hoặc lưu tệp của bạn.
+      </p>
+    </main>
+  </body>
+</html>

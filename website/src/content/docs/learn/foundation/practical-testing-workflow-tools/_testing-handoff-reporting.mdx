@@ -30,6 +30,10 @@ references:
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import projectCWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-workbook.xlsx?url&no-inline";
+import projectCLabReview from "../../../../../assets/learning/foundation/f07/project-c/project-c-lab-review.html?url&no-inline";
+import { projectCLabReviewHref } from "../../../../../assets/learning/foundation/f07/projectCLabLinks.ts";
+
+export const labReviewHref = projectCLabReviewHref(projectCLabReview);
 
 Bạn nhắn “83,3% đạt”, người nhận hỏi: “Bao nhiêu ca, trên bản nào? Còn gì chưa thử?”. Nếu người khác phải mở toàn bộ workbook để đoán câu trả lời, con số chưa làm được việc của nó. Khi bàn giao, bạn giúp nhóm biết kết quả nào dùng được để ra quyết định và chỗ nào còn thiếu bằng chứng.
 
@@ -160,6 +164,17 @@ Nếu bạn đếm 8/10 là “đã chạy”, xem lại dòng Blocked: thiếu 
 </details>
 
 **Project Lab** là bước thực hành tiếp theo của chương. Khi làm Lab, bắt đầu từ mẫu trống và bộ dữ liệu riêng để tự làm lại chuỗi từ yêu cầu đến bàn giao. Giữ workbook Teaching làm tài liệu tham khảo cách ghi; đừng chép kết quả hoặc dùng nó thay bằng chứng cho một bản khác.
+
+### Tự đối chiếu Project Lab
+
+Mở sau khi lưu bản làm của mình. Đây là ví dụ và cách tự nhận xét, không có nút nộp bài.
+
+{labReviewHref ? (
+
+  <p><a href={labReviewHref}>Mở hướng dẫn tự đối chiếu</a>.</p>
+) : (
+  <p>Hướng dẫn cần bản xem thử tĩnh đã phục vụ đúng tệp. Bản làm của bạn vẫn lưu ở máy.</p>
+)}
 
 <LearningBlock kind="takeaways" locale="vi" id="f07-06-takeaways" label="Điều nên nhớ">
 

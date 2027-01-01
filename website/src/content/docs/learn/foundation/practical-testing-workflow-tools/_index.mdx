@@ -12,6 +12,20 @@ locale: "vi"
 
 import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
 import projectCWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-workbook.xlsx?url&no-inline";
+import projectCLab from "../../../../../assets/learning/foundation/f07/project-c/project-c-lab.html?url&no-inline";
+import projectCLabFixture from "../../../../../assets/learning/foundation/f07/project-c/project-c-lab-fixture.json?url&no-inline";
+import projectCLabWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-lab-workbook.xlsx?url&no-inline";
+import {
+  projectCLabHref,
+  projectCLabWorkbookHref,
+} from "../../../../../assets/learning/foundation/f07/projectCLabLinks.ts";
+
+export const labHref = projectCLabHref(projectCLab, projectCLabFixture);
+export const labWorkbookHref = projectCLabWorkbookHref(projectCLabWorkbook);
+// The supplied observation applies only to the two emitted assets measured together.
+export const labInitializationSampleMatches =
+  projectCLab === "/_astro/project-c-lab.DfT7fuJj.html" &&
+  projectCLabFixture === "/_astro/project-c-lab-fixture.CPullbMG.json";
 
 Nhóm vừa giao bạn kiểm thử biểu mẫu đăng ký một khóa học. Bạn có một yêu cầu ngắn và một bản để thử. Cuối buổi, người nhận bàn giao muốn biết bản nào đã được kiểm, bạn đã thấy gì, và việc nào còn phải làm. Chỉ gửi ảnh màn hình hoặc nói “đa số ca đã ổn” thì họ chưa thể tiếp tục từ chỗ bạn dừng.
 
@@ -60,6 +74,125 @@ Các bảng trong bài có thể đọc và chép lại nếu bạn chưa mở �
 Hướng dẫn Jira, Confluence, TestRail và Postman dành cho người đã có môi trường tập phù hợp. Công việc chính làm được với bảng tính, trình duyệt và dữ liệu giả. Bạn không cần tạo tài khoản, gửi tệp của mình lên mạng hay chứng minh đã dùng các công cụ này để học tiếp.
 
 Sau bài cuối, bước tiếp theo của chương là Project Lab. Khi làm Lab, bắt đầu với bản mẫu trống và bộ dữ liệu riêng. Giữ kết quả của mình trước khi xem phần tự đối chiếu.
+
+## Project C Lab: Bàn giao một lượt kiểm thử đăng ký khóa học
+
+### Lưu bản riêng và ghi câu hỏi
+
+Bạn kiểm thử biểu mẫu dùng để đăng ký một khóa học trong Project C. Nhóm muốn nhận được một bảng tính đủ rõ để người khác thử lại, đọc kết quả và biết phần nào còn bỏ ngỏ. Đây là biểu mẫu tập dùng dữ liệu giả, không đăng ký khóa học thật.
+
+- **C-ST01 · r1:** Người học nhập email mẫu, tuổi và xác nhận đồng ý. Tiêu chí về tuổi ghi “người đăng ký ở trong độ tuổi cho phép”. Hồ sơ chưa nêu hai đầu khoảng tuổi và cách xử lý đúng tại giới hạn.
+- **C-LAB-W01 · Mục triển khai:** “Giao diện biểu mẫu đã sẵn sàng để kiểm tra.” Mục này liên kết C-ST01, nhưng không phải tiêu chí chấp nhận và không cho biết bản nào đang mở.
+
+Lab không bắt buộc. Bạn giữ bảng tính và ảnh trên máy mình; không cần tài khoản hay tải tệp lên.
+
+{labWorkbookHref ? (
+
+  <p>
+    <a href={labWorkbookHref} download="project-c-lab-workbook.xlsx">
+      Tải bảng tính Lab trống (.xlsx)
+    </a>
+  </p>
+) : (
+  <p>Bản xem hiện tại không có tệp bảng tính Lab để tải. Bạn có thể dùng các trường trống bên dưới để tạo bản riêng.</p>
+)}
+
+Lưu một bản bảng tính riêng cho mình. Trước khi đọc mục “Xác nhận từ người phụ trách yêu cầu”, hãy mở **Clarification Log** (Nhật ký yêu cầu và làm rõ). Tạo một dòng cho C-ST01 r1: ghi thông tin còn thiếu, người cần hỏi và một câu hỏi về mốc tuổi dưới, mốc tuổi trên và việc chấp nhận giá trị đúng tại từng mốc. Đánh dấu “Chờ xác nhận”; đừng điền câu trả lời hoặc kết quả mong đợi khi chưa có căn cứ. Có thể chép các trường tương ứng vào bảng tự tạo nếu không mở được tệp.
+
+<details>
+<summary>Đọc các trường trống của bảng tính Lab</summary>
+
+Chép các trường theo đúng thứ tự vào sáu trang tính hoặc bảng riêng. Tự đặt mã dòng; không dùng vị trí dòng làm mã. Nối ca với lượt chạy bằng mã ca và bản ca; nối bằng chứng bằng mã bằng chứng. Khi đổi bản chạy, tạo mã lượt mới. Tệp Teaching có dòng mẫu, không thay cho tệp Lab trống.
+
+**Clarification Log** (Nhật ký yêu cầu và làm rõ): Mã làm rõ; Yêu cầu; Bản yêu cầu; Nối tới dòng; Nguồn và vai trò; Điều cần hỏi; Trả lời đã xác nhận; Tiêu chí liên quan; Tình trạng.
+
+**Test Cases & Data** (Ca và dữ liệu): Mã ca; Bản ca; Yêu cầu / bản; Tiêu chí; Mã làm rõ; Chuẩn bị / mã dữ liệu / đặt lại; Đầu vào; Bước thử; Mong đợi; Dữ liệu sẵn sàng? / việc còn thiếu.
+
+**Test Run** (Nhật ký chạy): Mã lượt; Mã ca; Bản ca; Chế độ / bản chạy; Yêu cầu / bản; Mã dữ liệu; Chuẩn bị / đặt lại; Giờ và múi giờ; Mục đích; Mong đợi; Thực tế; Trạng thái; Lý do / ghi chú; Mã bằng chứng.
+
+**Evidence Log** (Nhật ký bằng chứng): Mã bằng chứng; Mã lượt; Mã ca / bản hoặc khởi tạo; Chế độ / bản; Mã dữ liệu; Giờ và múi giờ; Loại và mã tệp; Quan sát / nguồn; Giới hạn; Đã lược gì?.
+
+**Bug Report** (Báo cáo lỗi): Mã lỗi; Tiêu đề / phạm vi; Yêu cầu / bản; Ca / lượt phát hiện; Bản và dữ liệu; Bước tái hiện; Mong đợi; Thực tế; Mã bằng chứng cũ; Lượt / bản kiểm lại; Ca và mục đích kiểm lại; Mã bằng chứng mới; Đề nghị xử lý.
+
+**Test Summary** (Tóm tắt và bàn giao): Mã bàn giao; Phạm vi / yêu cầu; Bản / mã lượt; Mã ca trong phạm vi; Dự định; Đã chạy; Pass; Fail; Blocked; Not Run; Đã chạy / dự định; Pass / đã chạy; Lỗi và lần xác nhận; Phần chưa kiểm / rủi ro; Việc tiếp / người phụ trách; Người quyết định.
+
+</details>
+
+<details>
+<summary>Xác nhận từ người phụ trách yêu cầu</summary>
+
+Nguồn **C-LAB-REQ-R2**: người phụ trách yêu cầu Project C xác nhận cho C-ST01 **r2**. Tuổi phải là số nguyên từ 18 đến 60, tính cả 18 và 60. Lưu xác nhận thành dòng mới, ghi người xác nhận theo vai trò, dẫn về dòng r1 và nối tiêu chí C03. C01–C05 dưới đây là quy tắc của biểu mẫu tập, không phải quy tắc đăng ký chung.
+
+| Mã  | Quy tắc đã xác nhận cho C-ST01 r2                                                                                        |
+| --- | ------------------------------------------------------------------------------------------------------------------------ |
+| C01 | Phần email trước @ có ít nhất một ký tự; chỉ gồm chữ cái ASCII viết thường hoặc chữ số. Phần sau @ phải là example.test. |
+| C02 | Từ chối email trùng một địa chỉ đã có trong bộ dữ liệu khởi tạo đang dùng.                                               |
+| C03 | Tuổi là số nguyên từ 18 đến 60, tính cả hai đầu.                                                                         |
+| C04 | Chỉ nhận đăng ký khi ô đồng ý được chọn.                                                                                 |
+| C05 | Chỉ chấp nhận khi C01–C04 đều đạt. Nếu không, biểu mẫu phải hiển thị phản hồi phù hợp với điều kiện không đạt.           |
+
+**Bộ dữ liệu cho cả Lab A và Lab B:** C-LAB-01. Dữ liệu khởi tạo có một email: **labseat14@example.test**. Mỗi lần đặt lại, biểu mẫu chuẩn bị **labentry27@example.test**, tuổi **30**, đã chọn đồng ý. Dữ liệu chuẩn bị không phải kết quả đã chạy; bạn có thể thay đổi đầu vào bằng dữ liệu giả. Nhập tuổi bằng chữ số. Chỉ dùng dữ liệu giả, không gõ thông tin cá nhân hay địa chỉ email thật. Khi kiểm định dạng sai, bạn có thể tạo một chuỗi giả không đúng C01; biểu mẫu tập không gửi email.
+
+Trong **Test Cases & Data** (Ca và dữ liệu), chọn một phạm vi nhỏ nhưng đủ giúp người khác hiểu bạn đã kiểm gì. Đọc toàn bộ C01–C05 và nghĩ đến dữ liệu hợp lệ, khác biệt về định dạng, dữ liệu đã có và chưa có, các giá trị quanh giới hạn tuổi, cùng trường hợp chưa đồng ý. Khi đối chiếu một điều kiện, giữ các điều kiện còn lại hợp lệ. Chỉ ra một khác biệt mà danh sách đầu tiên chưa kiểm được, rồi bổ sung cách kiểm hoặc ghi rõ phần để lại. Với mỗi ca, ghi mã và bản ca, mã tiêu chí, điều kiện chuẩn bị, đầu vào, bước thao tác và **Expected Result** (kết quả mong đợi theo quy tắc). Tách trạng thái sẵn sàng của dữ liệu khỏi mong đợi. Không bắt buộc một số lượng ca hay một bộ giá trị duy nhất.
+
+</details>
+
+### Mở Lab A và ghi kết quả
+
+{labHref ? (
+
+  <p><a href={labHref}>Mở biểu mẫu Project C Lab</a>.</p>
+) : (
+  <p>Biểu mẫu cần bản xem thử đã phục vụ đúng tệp qua HTTP(S); chưa có lượt chạy. Bạn vẫn có thể lập kế hoạch với quy tắc và bảng trống.</p>
+)}
+
+Mở biểu mẫu qua bản được phục vụ bằng HTTP(S) và bật JavaScript. Trước ca đầu tiên, nhìn nhãn **Lab**, **Lab A**, **C-LAB-01** và **C-ST01 r2**; nếu chưa thấy bộ dữ liệu tải thành công thì chưa có điều kiện chạy ca. Điền mã lượt, bản chạy, bộ dữ liệu, phiên bản ca và giờ kèm múi giờ vào **Test Run** (Nhật ký chạy). Với mỗi ca đã chọn, đặt lại, xác nhận đúng bản và mã dữ liệu, nhập đầu vào đã chuẩn bị, bấm thử đăng ký rồi ghi điều bạn nhìn thấy. Mỗi lần thử bắt đầu từ cùng bộ dữ liệu: kết quả trước đó không thêm địa chỉ vào danh sách khởi tạo.
+
+Dùng **Actual Result** (kết quả bạn quan sát được) để so với mong đợi. Pass và Fail đều cần kết quả đã quan sát trong đúng điều kiện. Nếu ca không thể bắt đầu vì thiếu điều kiện cần, ghi Blocked và lý do; nếu đã dự định nhưng chưa bắt đầu, ghi Not Run và lý do. Hai trạng thái đó để trống kết quả thực tế. Không cần tạo đủ cả bốn trạng thái nếu lần chạy không gặp chúng.
+
+- Trong **Evidence Log** (Nhật ký bằng chứng), lưu ảnh bạn tự chụp cùng mã lượt, bản, dữ liệu, ca và thời điểm. Giữ phần màn hình giúp người khác nhận diện bối cảnh và kết quả; cắt bỏ thông tin không thuộc bài hoặc che phần không cần chia sẻ, rồi ghi đã lược gì.
+- Trên máy tính, mở Network trong DevTools trước khi tải lại Lab, rồi ghi GET của tệp JSON khởi tạo: phương thức, đường dẫn thật, trạng thái thật, mã dữ liệu trong phản hồi và lúc tải. Nếu cần, tải lại khi đã tắt cache trong DevTools. Đây là bằng chứng tải dữ liệu lúc khởi tạo, không phải request gửi biểu mẫu; ghi riêng với ảnh. Console chỉ giúp ghi nhận tình trạng thiết lập nếu có điều liên quan. Không ghi lại header, cookie hoặc dữ liệu riêng. Nêu mỗi nguồn cho biết gì, còn thiếu điều gì và bước kiểm tiếp theo trong phạm vi được giao.
+- Nếu thiết bị không có DevTools, đọc bản trích tải dữ liệu an toàn được cung cấp và ghi rõ đó là **bằng chứng được cung cấp, không phải lượt bạn thu**. Nếu biểu mẫu chạy được, vẫn có thể tự chụp kết quả giao diện. Nếu trang không được phục vụ qua HTTP(S), dữ liệu không tải hoặc JavaScript bị tắt, hãy dùng quy tắc và bảng tương đương để lập kế hoạch; đừng ghi một lần chạy chưa diễn ra. Không biến ảnh có sẵn thành ảnh mình đã chụp.
+
+Nếu thấy một kết quả lệch, kiểm tra lại điều kiện và ghi một **Bug Report** (báo cáo lỗi) đủ để người khác thử lại: tiêu đề, mã và bản yêu cầu, ca/lượt/bản/bộ dữ liệu, bước tái hiện, mong đợi, quan sát và mã bằng chứng. Nêu điều chưa biết thay vì đoán nguyên nhân. Nếu chưa quan sát được sai lệch trong phạm vi của mình, ghi điều đó cùng giới hạn; không tạo báo cáo lỗi giả.
+
+<details>
+<summary>Không xem được Network?</summary>
+
+{labInitializationSampleMatches ? (
+
+  <>
+    <p>
+      <strong>Bằng chứng được cung cấp, không phải lượt bạn thu.</strong> Bản
+      trích lấy lúc mở Lab A trên bản xem thử tĩnh, ngày 01/01/2027 lúc
+      08:11:37 UTC.
+    </p>
+    <ul>
+      <li>Phương thức: <code>GET</code>.</li>
+      <li>Đường dẫn: <code>{projectCLabFixture}</code>.</li>
+      <li>Trạng thái: <code>200</code>.</li>
+      <li>Mã dữ liệu trong phản hồi: <code>C-LAB-01</code>.</li>
+    </ul>
+    <p>Đây là lần tải tệp khởi tạo, không phải thao tác gửi biểu mẫu.</p>
+  </>
+) : (
+  <p>Bản xem này chưa có bản trích đã xác minh cho đúng tệp. Nếu biểu mẫu chạy được, bạn vẫn có thể chụp phản hồi của chính lần thử; ghi rõ nếu chưa có bằng chứng Network.</p>
+)}
+
+</details>
+
+Lưu kết quả A trước khi kiểm lại. Nếu chưa chạy được, giữ lý do và phần còn thiếu.
+
+<details>
+<summary>Ghi chú bàn giao bản B</summary>
+
+Nguồn **C-LAB-H02**, ghi chú gửi tester: “Bản Lab B đã sẵn sàng để kiểm lại trong demo. Yêu cầu vẫn là C-ST01 r2, dữ liệu vẫn là C-LAB-01. Hãy kiểm tra nhãn trên bản đang mở trước khi thao tác.”
+
+Giữ nguyên dòng bạn ghi ở Lab A. Mở Lab B và tạo mã lượt riêng. Nếu đã có sai lệch, thực hiện lại chính ca đã thấy sai: đây là **Confirmation Testing** (kiểm thử để xác nhận lỗi đã được sửa). Chọn thêm những ca có lý do đáng kiểm sau thay đổi và ghi lý do; đây là **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn). Giữ kết quả, bằng chứng và phạm vi của B tách khỏi A. Nếu chưa có ca sai để xác nhận thì đừng gọi một ca chưa biết lỗi là “xác nhận đã sửa”; ghi đúng loại kiểm thử bạn đã làm.
+
+Trong **Test Summary** (Tổng hợp kiểm thử), ghi riêng phạm vi từng bản: mã lượt, ca dự định, số đã chạy, Pass, Fail, Blocked và Not Run. Đặt đúng tên tỷ lệ “đã chạy / dự định” và “Pass / đã chạy”. Với từng tỷ lệ, nếu mẫu số bằng 0 thì ghi “không xác định” thay vì 0%. Nối báo cáo lỗi với bằng chứng trước và sau, nêu phần chưa kiểm, giới hạn và việc tiếp theo cho từng người. Kết quả của một số ca chưa thay mặt người phụ trách quyết định phát hành. Mở lại bản bảng tính đã lưu và thử lần từ tóm tắt về đúng bằng chứng, ca và yêu cầu. Khi đã giữ được bản làm đầu tiên, quay lại Bài 6 và xuống mục Tự đối chiếu Project Lab. Việc tự đối chiếu không đánh dấu hoàn thành bài.
+
+</details>
 
 ## Đọc thêm
 
