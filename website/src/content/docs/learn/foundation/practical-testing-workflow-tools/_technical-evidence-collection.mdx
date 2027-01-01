@@ -72,6 +72,15 @@ Chẳng hạn, trong Teaching A (Build A ở chế độ hướng dẫn), bạn 
 
 Một **GET** là yêu cầu lấy tài nguyên. Nếu Network ghi nhận một GET thực sự tới tệp JSON mẫu, bạn có thể nói trình duyệt đã yêu cầu tệp đó và mô tả phản hồi quan sát được. Không dùng dòng GET để giải thích vì sao C-TC04 bị từ chối. Một dòng POST đăng ký, nếu xuất hiện trong ví dụ minh họa về HTTP, cũng không phải yêu cầu thật của biểu mẫu Project C.
 
+### Đọc hai bản ghi đã thu
+
+Đây là bản chép lại từ một lần kiểm tra Project C trên bản xem thử qua HTTP. Bạn có thể đọc cả hai bản ghi ngay cả khi thiết bị không có DevTools.
+
+- **C-E-N01 · Mở trang.** Network ghi `GET` tới `/_astro/project-c-teaching-fixture.B4A_Tx-j.json`, trạng thái 200. Trường `id` trong JSON là `C-TEACHING-01`. Phần mã trong tên tệp có thể khác trên bản xem thử khác.
+- **C-E-A04 · Bấm Thử đăng ký.** Ảnh của C-TC04 trên Teaching A, bộ C-TEACHING-01, yêu cầu C-ST01 r2: `learner01@example.test`, 60 tuổi, đã đồng ý. Biểu mẫu hiện “Không chấp nhận: giá trị tuổi không hợp lệ.”
+
+Dòng đầu cho biết tệp dữ liệu đã được tải. Dòng sau cho biết biểu mẫu phản hồi gì khi thử ca. Hai dòng không phải hai bước của một yêu cầu đăng ký: biểu mẫu xử lý ngay trong trình duyệt.
+
 ## Lấy hai bản ghi cho Project C
 
 {demoHref ? (
@@ -111,7 +120,7 @@ Hai dòng có thể liên kết về cùng ngữ cảnh Project C, nhưng mỗi 
 | Ảnh biểu mẫu              | Mã ảnh và ca, bản chạy, dữ liệu, thao tác, lời thông báo.                                   |
 | Network của lần tải trang | Mã dòng riêng, thao tác tải lại, phương thức/đường dẫn, trạng thái và phần phản hồi đã xem. |
 
-Nếu không có DevTools trên thiết bị đang dùng, bạn vẫn có thể đọc bản mẫu có nhãn để tập ghép bằng chứng. Hãy ghi đó là dữ liệu được cung cấp, không phải lần tải bạn đã quan sát. Mở một tệp HTML trực tiếp qua `file://` cũng không thay thế cho lần tải tệp qua HTTP. Để thực hành thao tác Network, dùng bản được phục vụ trên trình duyệt máy tính khi có điều kiện.
+Nếu không có DevTools, hãy dùng C-E-N01 và C-E-A04 ở trên: tách chúng thành hai dòng Evidence Log, ghi nguồn “bản ghi được cung cấp”. Đọc mẫu hoặc mở HTML bằng `file://` không phải một lần quan sát HTTP. Khi có máy tính, dùng bản phục vụ qua HTTP(S) để thực hành Network.
 
 Nếu đã có Postman trên máy tính, có thể [dùng thêm công cụ này để đọc phản hồi](https://learning.postman.com/docs/use/send-requests/create-requests/request-basics) của chính tệp mẫu mà bài tập cho phép. Chọn **GET**, dán URL đầy đủ của tệp đó từ dòng Network, để trống thông tin xác thực và nội dung gửi, rồi bấm **Send** một lần để xem trạng thái và nội dung nhận được. Chỉ thực hiện nếu ứng dụng trên máy bạn truy cập được đúng URL đã cho phép; nếu không, dùng bản ghi Network. Không thay bằng một máy chủ khác và không thử yêu cầu đăng ký.
 

@@ -14,12 +14,10 @@ version: 1
 
 ### Ví dụ: Project C trên Teaching A
 
-Project C là biểu mẫu đăng ký giả lập, xử lý đầu vào trên trình duyệt. Ca C-TC04 dùng email hợp lệ chưa có trong bộ dữ liệu, tuổi 60 và đã đồng ý. C03 chấp nhận tuổi nguyên từ 18 đến 60, tính cả hai đầu. Trong mẫu tham chiếu, biểu mẫu từ chối đầu vào này. Đó là dữ liệu minh họa, không phải kết quả do người đọc vừa quan sát.
+Project C là biểu mẫu đăng ký giả lập, xử lý đầu vào trên trình duyệt. Ca C-TC04 dùng email hợp lệ chưa có trong bộ dữ liệu, tuổi 60 và đã đồng ý. C03 chấp nhận tuổi nguyên từ 18 đến 60, tính cả hai đầu. Hai bản ghi dưới đây được chép từ bản xem thử qua HTTP, không phải kết quả do bạn vừa quan sát:
 
-| Bằng chứng cần giữ riêng       | Điều nó trả lời                                          |
-| ------------------------------ | -------------------------------------------------------- |
-| Ảnh sau khi gửi C-TC04         | Biểu mẫu hiện thông báo nào cho ca và dữ liệu đã ghi?    |
-| Dòng tải tệp JSON khi mở trang | Trình duyệt đã lấy tài nguyên mẫu nào, nhận phản hồi gì? |
+- **C-E-N01 · Lúc mở trang:** Network ghi `GET` tới `/_astro/project-c-teaching-fixture.B4A_Tx-j.json`, trạng thái 200; trường `id` trong JSON là `C-TEACHING-01`. Phần mã trong tên tệp có thể khác trên bản xem thử khác.
+- **C-E-A04 · Lúc thử C-TC04:** Trên Teaching A / C-ST01 r2, bộ C-TEACHING-01, nhập `learner01@example.test`, 60 tuổi và đã đồng ý. Ảnh ghi “Không chấp nhận: giá trị tuổi không hợp lệ.”
 
 Ngay cả khi GET tải tệp mẫu thành công, nó không phải lần gửi biểu mẫu và không giải thích việc C-TC04 bị từ chối. Một ví dụ HTTP về đăng ký chỉ là mô phỏng nếu không có trao đổi thật. Tách bằng chứng trực tiếp, dữ liệu ví dụ và điều suy ra.
 
@@ -31,7 +29,7 @@ Ngay cả khi GET tải tệp mẫu thành công, nó không phải lần gửi 
 
 Một dòng chia sẻ có thể giữ mã yêu cầu, phương thức/đường dẫn, trạng thái và một mã lỗi cần thiết, nhưng bỏ giá trị Authorization. “Yêu cầu này trả 503 cùng lúc trang báo thất bại” có thể là quan sát phù hợp khi hai bản ghi liên kết được. “Máy chủ hỏng vì cơ sở dữ liệu” cần thêm bằng chứng. Bước tiếp theo có thể là tái hiện trong môi trường được phép và nhờ người phụ trách đối chiếu nhật ký theo mã yêu cầu.
 
-Nếu chỉ mở `file://` hoặc đọc ảnh được cung cấp vì thiết bị không có DevTools, hãy ghi rõ đó là thực hành đọc bằng chứng, không phải lần trao đổi HTTP bạn vừa thực hiện.
+Nếu không có DevTools, hãy đọc C-E-N01 và C-E-A04 rồi ghi hai dòng với nguồn “bản ghi được cung cấp”. Đọc mẫu hoặc mở `file://` không phải một lần quan sát trao đổi HTTP.
 
 ## Đọc thêm
 

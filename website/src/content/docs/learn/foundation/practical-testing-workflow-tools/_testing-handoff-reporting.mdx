@@ -87,7 +87,7 @@ Bạn có thể dùng bảng mẫu được đánh dấu là dữ liệu tham ch
 
 ## Một ca đạt lại không trả lời mọi câu hỏi
 
-Hãy mở lại C-BUG01 và hai dòng Run liên quan. Nếu C-TC04 trên B đạt, kết luận đúng là ca gốc đã đạt trên B với điều kiện bạn ghi. Trong dòng tóm tắt, dẫn từ C-BUG01 về Run A và mã ảnh cũ, rồi dẫn tới Run B và bằng chứng mới. Bạn không cần xóa hay đổi trạng thái Fail của lần phát hiện để ghi nhận lần xác nhận.
+Trong workbook của bạn, mở báo lỗi C-BUG01 và hai Run đã ghi, nếu có. Nếu chưa có đủ dòng, dùng phần mẫu sau khi tự viết nhận xét. Khi C-TC04 trên B đạt, chỉ kết luận cho ca gốc với điều kiện đã ghi. Trong dòng tóm tắt, dẫn từ C-BUG01 về Run A và mã ảnh cũ, rồi dẫn tới Run B và bằng chứng mới. Bạn không cần xóa hay đổi trạng thái Fail của lần phát hiện để ghi nhận lần xác nhận.
 
 | Điều cần nói                     | Tìm căn cứ ở đâu?                                           |
 | -------------------------------- | ----------------------------------------------------------- |
@@ -104,9 +104,13 @@ Bản bàn giao cần đủ ngắn để người nhận quyết định bắt �
 <details>
 <summary>Đọc ví dụ bàn giao từ mẫu Project C</summary>
 
-“Teaching A: Run tham chiếu gồm C-TC01–08, đã chạy 6/8; 5/6 ca đã chạy đạt. Mẫu ghi C-TC04 bị từ chối ở tuổi 60, liên quan C-BUG01. C-TC07 chưa có dữ liệu phù hợp; C-TC08 chưa được thử. Teaching B có phạm vi xác nhận C-TC04 và chọn kiểm hồi quy C-TC03/05; xem riêng dòng Run B để biết kết quả thực tế, không suy từ số của A. Đề nghị người phụ trách dữ liệu chuẩn bị bộ dữ liệu cần thiết, người kiểm thử chạy các ca còn thiếu và nhóm xử lý báo lỗi đối chiếu kết quả kiểm lại trước khi quyết định trạng thái.”
+Mẫu dùng C-ST01 r2 và bộ C-TEACHING-01. Các mã dưới đây trỏ tới [hai lượt và bằng chứng mẫu ở Bài 5](../defect-workflow-retesting/#mẫu-đối-chiếu-sau-lần-thử), không phải các dòng có sẵn trong workbook.
 
-Đoạn này dùng **số liệu mẫu**, không thay cho Run của bạn. Trong báo cáo thật của bài tập, thêm Run ID, phiên bản yêu cầu/ca, mã bằng chứng thực có và ai chịu trách nhiệm quyết định theo quy trình. Nếu B mới chỉ xác nhận một ca, ghi đúng một ca, dù bảng A đã đầy.
+- **Teaching A · Phạm vi tham chiếu C-TC01–08:** đã chạy 6/8; 5/6 ca đã chạy đạt. C-BUG01 dẫn tới C-R-A04 và ảnh C-E-A04: C-TC04 v1 bị từ chối ở tuổi 60. C-TC07 thiếu dữ liệu; C-TC08 chưa thử. Hai tỷ lệ là số liệu mẫu của phạm vi A, không phải số đếm từ ảnh.
+- **Teaching B · C-R-B04:** C-TC04 v1 đạt xác nhận, ảnh C-E-B04 ghi biểu mẫu chấp nhận. Hai ca hồi quy được chọn C-TC03/05 cũng khớp mong đợi. Không lấy chúng để lấp hai ca chưa chạy ở A.
+- **Việc tiếp theo:** người phụ trách dữ liệu chuẩn bị bộ dữ liệu trùng; tester thực hiện các ca còn thiếu trên bản được giao. Nhóm phụ trách báo lỗi xem lần xác nhận để quyết định trạng thái C-BUG01; trưởng nhóm quyết định phát hành.
+
+Khi tự bàn giao, dùng số và mã bằng chứng của bạn. Nếu B mới chỉ có kết quả xác nhận một ca, ghi đúng một ca.
 
 </details>
 
