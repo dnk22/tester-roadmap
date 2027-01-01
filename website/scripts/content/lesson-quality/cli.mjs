@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { createStaticFixture } from "../../../tests/fixtures/staticBuildFixture.mjs";
+import { captureF07ProjectCPreview } from "../../../tests/fixtures/lesson-quality/f07-project-c-preview.mjs";
 import { capturePracticePreview } from "../../../tests/fixtures/lesson-quality/practice-preview.mjs";
 import { captureQuizPreview } from "../../../tests/fixtures/lesson-quality/quiz-preview.mjs";
 import { quizPreviewTargets } from "../../../tests/fixtures/lesson-quality/quiz-preview-source.mjs";
@@ -60,6 +61,7 @@ const report = {
   units: [],
 };
 let fixture;
+let f07Preview;
 const servers = [];
 
 try {
@@ -188,6 +190,17 @@ try {
         overviews,
         new Map(draft.map(({ key, lesson }) => [key, lesson.body])),
       );
+      f07Preview = await captureF07ProjectCPreview({
+        fixture,
+        candidate,
+        sourceHead: report.sourceHead,
+        product: report.product,
+        units: draft,
+        normalDist: dist,
+        devDist: join(site, "dist"),
+        url: preview.url,
+        output,
+      });
       try {
         await capturePracticePreview({
           reader,
@@ -285,7 +298,10 @@ try {
   const practice = report.practicePreview
     ? `\nF05 Practice preview ${report.practicePreview.result} · ${report.practicePreview.captures.length} attempted journey(s)`
     : "";
-  const summary = heading + quiz + practice;
+  const projectC = f07Preview
+    ? `\nF07 Project C preview ${f07Preview.result} · f07-project-c-preview.json`
+    : "";
+  const summary = heading + quiz + practice + projectC;
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY)
     await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${summary}\n`);
@@ -299,6 +315,7 @@ function quizPreviews() {
 if (
   report.result === "FAIL" ||
   quizPreviews().some(({ result }) => result !== "PASS") ||
-  (report.practicePreview && report.practicePreview.result !== "PASS")
+  (report.practicePreview && report.practicePreview.result !== "PASS") ||
+  (f07Preview && f07Preview.result !== "PASS")
 )
   process.exitCode = 1;
