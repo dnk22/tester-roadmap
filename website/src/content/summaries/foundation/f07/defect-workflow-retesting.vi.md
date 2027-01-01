@@ -18,9 +18,9 @@ Báo lỗi mô tả **Expected Result** (kết quả mong đợi theo căn cứ)
 
 Lời “đã sửa” chưa thay cho kết quả thử lại. Trước khi chạy, xác minh bản chứa phần sửa đang được phục vụ, có đúng quy tắc/phiên bản ca, và có dữ liệu để lập lại tình huống độc lập. Chưa có điều kiện thì ghi lý do chờ, không lấy kết quả mong đợi điền vào cột quan sát.
 
-| Kiểm thử trên Teaching B | Dữ liệu và mong đợi |
-| --- | --- |
-| **Confirmation Testing** (xác nhận lỗi đã được sửa) | C-TC04: 60 tuổi. Mong đợi chấp nhận. |
+| Kiểm thử trên Teaching B                                        | Dữ liệu và mong đợi                                                     |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Confirmation Testing** (xác nhận lỗi đã được sửa)             | C-TC04: 60 tuổi. Mong đợi chấp nhận.                                    |
 | **Regression Testing** (tìm tác động ngoài ý muốn của thay đổi) | C-TC03: 18 tuổi, mong đợi chấp nhận. C-TC05: 61 tuổi, mong đợi từ chối. |
 
 Trong ba ca, giữ email mẫu và trạng thái đồng ý hợp lệ; đặt lại dữ liệu trước từng lần. Tuổi 18 thử đầu còn lại của khoảng hợp lệ; 61 thử giá trị ngay ngoài đầu mút được sửa. Thêm Run B với bản, mã ca, dữ liệu, quan sát và bằng chứng mới; không thay dòng A. Mong đợi trong bảng là thứ để so sánh, không phải bằng chứng các ca B đã đạt.

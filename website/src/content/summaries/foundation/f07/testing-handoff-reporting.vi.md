@@ -14,11 +14,11 @@ Ghi Run ID, bản chạy, phiên bản yêu cầu/ca và tập ca dự định t
 
 **Ví dụ tham chiếu, Project C:** Teaching A dự định chạy C-TC01–08, với 5 Pass, 1 Fail, 1 Blocked và 1 Not Run. Đây là số liệu được cung cấp, không phải của người đọc. Teaching B có phạm vi kiểm lại riêng: xác nhận C-TC04 và hồi quy đã chọn C-TC03/05. Kết quả B lấy ở Run B chứ không cộng vào số liệu của A.
 
-| Câu hỏi về Teaching A | Cách tính từ mẫu |
-| --- | --- |
-| Đã chạy bao nhiêu ca dự định? | (5 Pass + 1 Fail) / 8 = 6/8 = 75%. |
-| Trong số đã chạy, bao nhiêu ca đạt? | 5/6 ≈ 83,3%. |
-| Trong số dự định, bao nhiêu ca đạt? | 5/8 = 62,5%. |
+| Câu hỏi về Teaching A               | Cách tính từ mẫu                   |
+| ----------------------------------- | ---------------------------------- |
+| Đã chạy bao nhiêu ca dự định?       | (5 Pass + 1 Fail) / 8 = 6/8 = 75%. |
+| Trong số đã chạy, bao nhiêu ca đạt? | 5/6 ≈ 83,3%.                       |
+| Trong số dự định, bao nhiêu ca đạt? | 5/8 = 62,5%.                       |
 
 Mẫu số khác trả lời câu hỏi khác. Không có ca đã chạy thì chưa có tỷ lệ đạt trong số đã chạy. **Test Coverage** (mức độ bao phủ theo tiêu chí đã chọn) khác với các tỷ lệ này; muốn nói về bao phủ phải chỉ ra các mục cần kiểm và mục nào được kiểm.
 

@@ -18,12 +18,12 @@ Ví dụ, C-TC01 của biểu mẫu giả lập Project C dùng `learner01@examp
 
 Ví dụ độc lập dưới đây là hồ sơ **mẫu được cung cấp**, không phải kết quả chạy Project C. Lượt khóa tủ K-R01 dùng bản K-A và bản ca r1. Phạm vi gồm kiểm mở tủ và phản hồi giao diện trong bộ dữ liệu tập.
 
-| Mã, mong đợi | Điều đã thấy hoặc lý do chưa chạy | Trạng thái |
-| --- | --- | --- |
-| K-T01: Mã đúng mở tủ. | Nhập mã đúng, tủ mở. | Pass: khớp mong đợi. |
-| K-T02: Mã sai, tủ giữ khóa và báo lỗi. | Tủ giữ khóa nhưng không hiện thông báo. | Fail: thiếu phản hồi đã yêu cầu. |
+| Mã, mong đợi                               | Điều đã thấy hoặc lý do chưa chạy             | Trạng thái                        |
+| ------------------------------------------ | --------------------------------------------- | --------------------------------- |
+| K-T01: Mã đúng mở tủ.                      | Nhập mã đúng, tủ mở.                          | Pass: khớp mong đợi.              |
+| K-T02: Mã sai, tủ giữ khóa và báo lỗi.     | Tủ giữ khóa nhưng không hiện thông báo.       | Fail: thiếu phản hồi đã yêu cầu.  |
 | K-T03: Thẻ khách mở được tủ cấp cho khách. | Không có thẻ khách trong bộ dữ liệu cần dùng. | Blocked: chưa có quan sát của ca. |
-| K-T04: Hiển thị cảnh báo khi để cửa mở. | Ca đã lên kế hoạch nhưng chưa làm vì hết giờ. | Not Run: chưa có quan sát của ca. |
+| K-T04: Hiển thị cảnh báo khi để cửa mở.    | Ca đã lên kế hoạch nhưng chưa làm vì hết giờ. | Not Run: chưa có quan sát của ca. |
 
 Với một ca đã chạy đúng điều kiện, quyết định Pass hay Fail bằng cách so điều quan sát với mong đợi. Từ chối đầu vào sai có thể là Pass nếu đó là hành vi yêu cầu. Với Blocked hoặc Not Run như trên, để trống phần quan sát, ghi lý do thay vì chép mong đợi sang cột thực tế.
 

@@ -18,10 +18,10 @@ Một mục triển khai cho biết nhóm đang làm việc gì hoặc đã chuy
 
 Project C là biểu mẫu đăng ký khóa học giả lập. Câu chuyện C-ST01 yêu cầu liên hệ giả, tuổi và sự đồng ý. Hồ sơ mẫu cho thấy hai bản của tiêu chí tuổi:
 
-| Bản nguồn | Điều ghi nhận | Cách dùng |
-| --- | --- | --- |
-| r1 | “Ở độ tuổi cho phép”, chưa có giới hạn. | Hỏi người phụ trách: giới hạn dưới và trên là bao nhiêu, có tính đúng tại hai đầu không? |
-| r2 · C03 | Người phụ trách yêu cầu xác nhận tuổi nguyên từ 18 đến 60, tính cả hai đầu. | Dùng r2 để suy ra mong đợi. Giữ lại câu hỏi và bản r1 để lần về căn cứ. |
+| Bản nguồn | Điều ghi nhận                                                               | Cách dùng                                                                                |
+| --------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| r1        | “Ở độ tuổi cho phép”, chưa có giới hạn.                                     | Hỏi người phụ trách: giới hạn dưới và trên là bao nhiêu, có tính đúng tại hai đầu không? |
+| r2 · C03  | Người phụ trách yêu cầu xác nhận tuổi nguyên từ 18 đến 60, tính cả hai đầu. | Dùng r2 để suy ra mong đợi. Giữ lại câu hỏi và bản r1 để lần về căn cứ.                  |
 
 Điều kiện còn lại của biểu mẫu: email phải có phần trước `@` không rỗng và chỉ gồm chữ cái ASCII viết thường hoặc chữ số, với phần sau đúng là `example.test` (C01); email chưa có trong bộ dữ liệu khởi tạo (C02); người đăng ký đã đồng ý (C04). Chỉ khi cả C01–C04 đạt, biểu mẫu mới phải chấp nhận (C05). Đây là quy tắc của bài tập, không phải chuẩn email hay đăng ký chung.
 

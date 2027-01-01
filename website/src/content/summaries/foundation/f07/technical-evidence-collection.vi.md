@@ -16,9 +16,9 @@ version: 1
 
 Project C là biểu mẫu đăng ký giả lập, xử lý đầu vào trên trình duyệt. Ca C-TC04 dùng email hợp lệ chưa có trong bộ dữ liệu, tuổi 60 và đã đồng ý. C03 chấp nhận tuổi nguyên từ 18 đến 60, tính cả hai đầu. Trong mẫu tham chiếu, biểu mẫu từ chối đầu vào này. Đó là dữ liệu minh họa, không phải kết quả do người đọc vừa quan sát.
 
-| Bằng chứng cần giữ riêng | Điều nó trả lời |
-| --- | --- |
-| Ảnh sau khi gửi C-TC04 | Biểu mẫu hiện thông báo nào cho ca và dữ liệu đã ghi? |
+| Bằng chứng cần giữ riêng       | Điều nó trả lời                                          |
+| ------------------------------ | -------------------------------------------------------- |
+| Ảnh sau khi gửi C-TC04         | Biểu mẫu hiện thông báo nào cho ca và dữ liệu đã ghi?    |
 | Dòng tải tệp JSON khi mở trang | Trình duyệt đã lấy tài nguyên mẫu nào, nhận phản hồi gì? |
 
 Ngay cả khi GET tải tệp mẫu thành công, nó không phải lần gửi biểu mẫu và không giải thích việc C-TC04 bị từ chối. Một ví dụ HTTP về đăng ký chỉ là mô phỏng nếu không có trao đổi thật. Tách bằng chứng trực tiếp, dữ liệu ví dụ và điều suy ra.

@@ -53,11 +53,11 @@ Bạn nhận việc kiểm thử đăng ký khóa học ở Project C. Mục tri
 
 **User Story** (mô tả nhu cầu và lợi ích của người dùng) giúp bạn hiểu vì sao biểu mẫu tồn tại. **Acceptance Criteria** (những điều kiện cần đáp ứng để chấp nhận yêu cầu) giúp quyết định biểu mẫu phải làm gì trong tình huống cụ thể. Mục triển khai giúp nhóm theo dõi công việc đã giao. Cùng nhắc đến một biểu mẫu không có nghĩa ba hồ sơ thay thế được nhau.
 
-| Hồ sơ Project C | Điều đang ghi | Có thể dùng để làm gì? |
-| --- | --- | --- |
-| C-ST01 | Đăng ký khóa học bằng liên hệ giả, tuổi và đồng ý. | Xác định phạm vi chức năng. |
-| Tiêu chí tuổi, r1 | Người đăng ký ở trong độ tuổi cho phép. | Tìm nơi còn thiếu giới hạn và cách tính hai đầu. |
-| Mục triển khai liên kết | Giao diện đã sẵn sàng. | Xem tình trạng công việc; chưa xác định bản nào đang phục vụ. |
+| Hồ sơ Project C         | Điều đang ghi                                      | Có thể dùng để làm gì?                                        |
+| ----------------------- | -------------------------------------------------- | ------------------------------------------------------------- |
+| C-ST01                  | Đăng ký khóa học bằng liên hệ giả, tuổi và đồng ý. | Xác định phạm vi chức năng.                                   |
+| Tiêu chí tuổi, r1       | Người đăng ký ở trong độ tuổi cho phép.            | Tìm nơi còn thiếu giới hạn và cách tính hai đầu.              |
+| Mục triển khai liên kết | Giao diện đã sẵn sàng.                             | Xem tình trạng công việc; chưa xác định bản nào đang phục vụ. |
 
 **Test Basis** (thông tin làm căn cứ để xác định cần kiểm thử những gì) ở ví dụ này gồm câu chuyện và tiêu chí đúng bản. Khi một tiêu chí còn mơ hồ, mục triển khai đã xong không bổ sung được phần nghĩa còn thiếu. Báo cáo lỗi là hồ sơ khác: nó mô tả điều đã quan sát và điểm lệch với mong đợi. Chưa có căn cứ về giới hạn thì chưa thể gọi cách biểu mẫu xử lý tuổi 60 là lỗi.
 
@@ -88,29 +88,29 @@ Câu hỏi nêu rõ quyết định cần xác nhận. Nếu bạn đã viết �
 
 Trong hồ sơ mẫu Project C, **người phụ trách yêu cầu** xác nhận bản **r2**: tuổi phải là số nguyên từ 18 đến 60, tính cả 18 và 60. Đây là xác nhận cho ví dụ này, không phải quy tắc tuổi chung của mọi khóa học.
 
-| Nhật ký mẫu | Quy tắc hoặc câu hỏi | Trạng thái |
-| --- | --- | --- |
-| C-ST01 · tiêu chí tuổi r1 | Hai giới hạn là bao nhiêu? Có tính đúng tại giới hạn không? | Câu hỏi đã gửi; giữ lại bản trước. |
-| C-ST01 · C03 r2 | Người phụ trách yêu cầu xác nhận: tuổi nguyên từ 18 đến 60, gồm cả hai đầu. | Đã xác nhận cho ca kiểm thử. |
+| Nhật ký mẫu               | Quy tắc hoặc câu hỏi                                                        | Trạng thái                         |
+| ------------------------- | --------------------------------------------------------------------------- | ---------------------------------- |
+| C-ST01 · tiêu chí tuổi r1 | Hai giới hạn là bao nhiêu? Có tính đúng tại giới hạn không?                 | Câu hỏi đã gửi; giữ lại bản trước. |
+| C-ST01 · C03 r2           | Người phụ trách yêu cầu xác nhận: tuổi nguyên từ 18 đến 60, gồm cả hai đầu. | Đã xác nhận cho ca kiểm thử.       |
 
 Thêm câu trả lời, vai trò người xác nhận, mã `C03` và bản `r2` vào nhật ký của bạn. Dùng mã làm rõ để giữ liên kết với dòng r1 thay vì sửa dòng cũ thành “đã rõ từ đầu”. Người chuẩn bị ca sau đó có thể nhìn ra vì sao kết quả mong đợi dùng r2.
 
 ### Đọc quy tắc đã chốt
 
-| Mã | Biểu mẫu Project C phải làm gì? |
-| --- | --- |
+| Mã  | Biểu mẫu Project C phải làm gì?                                                                                   |
+| --- | ----------------------------------------------------------------------------------------------------------------- |
 | C01 | Phần trước `@` có ít nhất một ký tự và chỉ gồm chữ cái ASCII viết thường hoặc chữ số; phần sau là `example.test`. |
-| C02 | Từ chối email trùng một mục có sẵn trong bộ dữ liệu khởi tạo đang dùng. |
-| C03 | Tuổi là số nguyên từ 18 đến 60, tính cả 18 và 60. |
-| C04 | Chỉ chấp nhận khi người dùng đã đồng ý. |
-| C05 | Chấp nhận khi cả C01–C04 đều đạt. Nếu không, hiển thị phản hồi phù hợp với điều kiện không đạt. |
+| C02 | Từ chối email trùng một mục có sẵn trong bộ dữ liệu khởi tạo đang dùng.                                           |
+| C03 | Tuổi là số nguyên từ 18 đến 60, tính cả 18 và 60.                                                                 |
+| C04 | Chỉ chấp nhận khi người dùng đã đồng ý.                                                                           |
+| C05 | Chấp nhận khi cả C01–C04 đều đạt. Nếu không, hiển thị phản hồi phù hợp với điều kiện không đạt.                   |
 
 Đây là quy ước nhập dữ liệu của biểu mẫu tập, không phải cách kiểm tra mọi địa chỉ email thật. Ví dụ sau giữ nguyên `learner01@example.test` trong bộ dữ liệu mà địa chỉ ấy chưa có sẵn, giữ ô đồng ý đã chọn và chỉ thay tuổi. Nếu đổi cả email lẫn tuổi, bạn sẽ không còn tách được tác động riêng của tuổi.
 
-| Đầu vào tuổi | Kết quả mong đợi theo r2 | Lý do |
-| --- | --- | --- |
-| 60 | Chấp nhận | Tuổi ở đúng giới hạn trên, các điều kiện khác đều đạt. |
-| 61 | Từ chối | Vượt giới hạn trên, dù các điều kiện khác đều đạt. |
+| Đầu vào tuổi | Kết quả mong đợi theo r2 | Lý do                                                  |
+| ------------ | ------------------------ | ------------------------------------------------------ |
+| 60           | Chấp nhận                | Tuổi ở đúng giới hạn trên, các điều kiện khác đều đạt. |
+| 61           | Từ chối                  | Vượt giới hạn trên, dù các điều kiện khác đều đạt.     |
 
 Bạn vừa suy ra **Expected Result** (kết quả mong đợi dựa trên quy tắc), chứ chưa quan sát biểu mẫu chạy. Bài tiếp theo dùng các giá trị này để viết ca có thể lặp lại.
 

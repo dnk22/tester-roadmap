@@ -60,6 +60,7 @@ Bạn gửi cho đồng đội một ảnh với lời nhắn “đăng ký khô
 ## Viết báo lỗi từ một khác biệt cụ thể
 
 {demoHref ? (
+
   <p><a href={demoHref}>Mở biểu mẫu Project C (chế độ hướng dẫn)</a>.</p>
 ) : (
   <p>Biểu mẫu không chạy trong bản xem thử này. Để thao tác thật, hãy dùng bản xem thử tĩnh được phục vụ qua HTTP(S). Bạn vẫn có thể đọc bằng chứng mẫu, nhưng không ghi đó là kết quả mình đã quan sát.</p>
@@ -77,14 +78,14 @@ Nếu bạn đã có bản làm việc, hãy dùng tệp đó.
 
 Trong **mẫu tham chiếu của Project C**, ca C-TC04 trên Teaching A dùng email hợp lệ chưa có trong bộ dữ liệu, tuổi 60 và đồng ý. Theo C03 của yêu cầu C-ST01 đã được làm rõ, 60 được phép. Các điều kiện còn lại cũng hợp lệ nhưng mẫu ghi biểu mẫu từ chối. Đây là một khác biệt có thể mô tả cụ thể, không phải ảnh hay kết quả do bạn vừa thu thập.
 
-| Trường | Ví dụ cách ghi từ mẫu tham chiếu |
-| --- | --- |
-| Tiêu đề | Teaching A từ chối người 60 tuổi dù các điều kiện còn lại hợp lệ. |
-| Căn cứ | C-ST01, quy tắc C03 trong bản làm rõ; ca C-TC04 và phiên bản ca. |
-| Điều kiện | Teaching A; đặt lại bộ dữ liệu độc lập; `learner01@example.test` chưa có trong bộ dữ liệu, đã đồng ý. |
-| Các bước | Nhập email, nhập tuổi 60, đánh dấu đồng ý rồi gửi biểu mẫu. |
-| Mong đợi và quan sát | Mong đợi chấp nhận; bản tham chiếu ghi bị từ chối. |
-| Đường dẫn tới bằng chứng | Bản mẫu dẫn về dòng C-TC04 trong Run tham chiếu; không có ảnh của lần thử của bạn. |
+| Trường                   | Ví dụ cách ghi từ mẫu tham chiếu                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Tiêu đề                  | Teaching A từ chối người 60 tuổi dù các điều kiện còn lại hợp lệ.                                     |
+| Căn cứ                   | C-ST01, quy tắc C03 trong bản làm rõ; ca C-TC04 và phiên bản ca.                                      |
+| Điều kiện                | Teaching A; đặt lại bộ dữ liệu độc lập; `learner01@example.test` chưa có trong bộ dữ liệu, đã đồng ý. |
+| Các bước                 | Nhập email, nhập tuổi 60, đánh dấu đồng ý rồi gửi biểu mẫu.                                           |
+| Mong đợi và quan sát     | Mong đợi chấp nhận; bản tham chiếu ghi bị từ chối.                                                    |
+| Đường dẫn tới bằng chứng | Bản mẫu dẫn về dòng C-TC04 trong Run tham chiếu; không có ảnh của lần thử của bạn.                    |
 
 Tiêu đề nói được điều kiện khiến hai lần thử khác nhau. Các bước còn cần bản chạy và bộ dữ liệu vì một email đã có sẵn cũng có thể bị từ chối, nhưng vì một lý do khác.
 
@@ -109,10 +110,10 @@ Kiểm tra Teaching B trên trang đang dùng và đúng bộ dữ liệu có th
 
 Khi đã xác định đúng bản, bạn có hai câu hỏi khác nhau:
 
-| Phép thử | Câu hỏi cần trả lời | Project C trên Teaching B |
-| --- | --- | --- |
-| **Confirmation Testing** | Kiểm thử để xác nhận lỗi đã được sửa: trường hợp ban đầu còn sai không? | C-TC04: 60 tuổi, mong đợi chấp nhận. |
-| **Regression Testing** | Kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi: các hành vi liên quan còn đúng không? | C-TC03: 18 tuổi, mong đợi chấp nhận. C-TC05: 61 tuổi, mong đợi từ chối. |
+| Phép thử                 | Câu hỏi cần trả lời                                                                             | Project C trên Teaching B                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Confirmation Testing** | Kiểm thử để xác nhận lỗi đã được sửa: trường hợp ban đầu còn sai không?                         | C-TC04: 60 tuổi, mong đợi chấp nhận.                                    |
+| **Regression Testing**   | Kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi: các hành vi liên quan còn đúng không? | C-TC03: 18 tuổi, mong đợi chấp nhận. C-TC05: 61 tuổi, mong đợi từ chối. |
 
 Giữ các điều kiện còn lại hợp lệ ở cả ba ca. Chọn tuổi 18 vì đây là đầu còn lại của khoảng được phép và tuổi 61 vì nằm ngay ngoài đầu mút được sửa. Nếu chỉ thử tuổi 60, bạn có bằng chứng về ca ban đầu, chứ chưa biết bản sửa có mở rộng khoảng cho phép quá mức hay không.
 
@@ -138,12 +139,12 @@ Giữ các điều kiện còn lại hợp lệ ở cả ba ca. Chọn tuổi 18
 
 Trong Project C, chọn Teaching B. Xác minh bản đang hiển thị và bộ dữ liệu mẫu, đặt lại trước từng ca, rồi thực hiện ba ca cần thiết. Trong **Test Run**, tạo Run mới cho B; giữ Run A như đã ghi. Chép điều màn hình thực sự hiện ra, đối chiếu từng ca với mong đợi và liên kết mã bằng chứng. Nếu một ca không chạy được, ghi đúng lý do thay vì lấy kết quả của A hoặc của mẫu.
 
-| Bản chạy | Ca / mục đích | Mong đợi | Nguồn kết quả |
-| --- | --- | --- | --- |
+| Bản chạy   | Ca / mục đích          | Mong đợi  | Nguồn kết quả                                           |
+| ---------- | ---------------------- | --------- | ------------------------------------------------------- |
 | Teaching A | C-TC04 / lần phát hiện | Chấp nhận | Dòng Run A và mã ảnh cũ; mẫu tham chiếu ghi bị từ chối. |
-| Teaching B | C-TC04 / xác nhận | Chấp nhận | Dòng Run B bạn điền sau khi thử. |
-| Teaching B | C-TC03 / hồi quy | Chấp nhận | Dòng Run B bạn điền sau khi thử. |
-| Teaching B | C-TC05 / hồi quy | Từ chối | Dòng Run B bạn điền sau khi thử. |
+| Teaching B | C-TC04 / xác nhận      | Chấp nhận | Dòng Run B bạn điền sau khi thử.                        |
+| Teaching B | C-TC03 / hồi quy       | Chấp nhận | Dòng Run B bạn điền sau khi thử.                        |
+| Teaching B | C-TC05 / hồi quy       | Từ chối   | Dòng Run B bạn điền sau khi thử.                        |
 
 Từ báo lỗi đã có liên kết, bước tiếp theo phụ thuộc vào bản và dữ liệu. Sau khi đủ điều kiện, hai nhánh kiểm thử trả lời hai câu hỏi riêng; bảng trên giữ từng kết quả để nhóm biết đề nghị cuối cùng dựa vào đâu.
 
@@ -174,6 +175,7 @@ Trước khi thử lại, cần xác định bản chứa phần sửa đang ch�
 Thử lại **S12 đã đặt** phải bị từ chối: đây là xác nhận vì tái hiện đúng điều kiện từng sai. Thử **S13 còn trống** phải được chấp nhận: đây là hồi quy đã chọn vì thay đổi có thể làm mất khả năng đặt ghế đúng. Hai kết quả mong đợi lấy từ r4, chưa phải kết quả đã quan sát.
 
 Sau đây là hai khả năng độc lập; không gộp chúng vào cùng một Run:
+
 1. S12 bị từ chối và S13 được chấp nhận.
 2. S12 vẫn hiện “Reserved”. Không có dữ kiện kết quả cho S13 ở nhánh này.
 

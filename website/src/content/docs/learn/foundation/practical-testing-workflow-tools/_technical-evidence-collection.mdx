@@ -62,11 +62,11 @@ Bạn thử đăng ký một khóa học trong Project C và thấy biểu mẫu
 
 Trong Project C, thao tác tải trang và thao tác gửi biểu mẫu cần hai dòng bằng chứng riêng. Trang có thể tải một tệp JSON chứa dữ liệu mẫu; biểu mẫu dùng logic chạy trong trình duyệt để hiện kết quả giả lập. Việc tệp được tải không đồng nghĩa với việc biểu mẫu gửi yêu cầu đăng ký.
 
-| Khi bạn làm gì? | Xem ở đâu? | Mục đích |
-| --- | --- | --- |
-| Tải lại Project C qua trang được phục vụ bằng HTTP(S) | Network, dòng tải tệp JSON mẫu | Xem trình duyệt lấy dữ liệu nào. |
-| Thực hiện một Test Case trên biểu mẫu | Màn hình kết quả, ảnh chụp | Ghi thông báo mà biểu mẫu thực sự hiện ra. |
-| Có thông báo liên quan đến thao tác đang xem | Console, đúng ngữ cảnh trang | Bổ sung chi tiết nếu nó giúp đối chiếu. |
+| Khi bạn làm gì?                                       | Xem ở đâu?                     | Mục đích                                   |
+| ----------------------------------------------------- | ------------------------------ | ------------------------------------------ |
+| Tải lại Project C qua trang được phục vụ bằng HTTP(S) | Network, dòng tải tệp JSON mẫu | Xem trình duyệt lấy dữ liệu nào.           |
+| Thực hiện một Test Case trên biểu mẫu                 | Màn hình kết quả, ảnh chụp     | Ghi thông báo mà biểu mẫu thực sự hiện ra. |
+| Có thông báo liên quan đến thao tác đang xem          | Console, đúng ngữ cảnh trang   | Bổ sung chi tiết nếu nó giúp đối chiếu.    |
 
 Chẳng hạn, trong Teaching A (Build A ở chế độ hướng dẫn), bạn có thể thử ca C-TC04 với `learner01@example.test`, 60 tuổi và đã đồng ý. Quy tắc C03 cho phép tuổi từ 18 đến 60, tính cả hai đầu. Nếu màn hình từ chối, ảnh giữ lại thông báo và các điều kiện liên quan giúp người khác thấy điểm cần kiểm tra. Hãy chép lời thông báo từ màn hình bạn vừa xem, thay vì chọn trước một câu “lỗi” để điền.
 
@@ -75,6 +75,7 @@ Một **GET** là yêu cầu lấy tài nguyên. Nếu Network ghi nhận một 
 ## Lấy hai bản ghi cho Project C
 
 {demoHref ? (
+
   <p><a href={demoHref}>Mở biểu mẫu Project C (chế độ hướng dẫn)</a>.</p>
 ) : (
   <p>Biểu mẫu không chạy trong bản xem thử này. Để thao tác thật, hãy dùng bản xem thử tĩnh được phục vụ qua HTTP(S). Bạn vẫn có thể đọc bằng chứng mẫu, nhưng không ghi đó là kết quả mình đã quan sát.</p>
@@ -105,9 +106,9 @@ Mở bản workbook bạn đang làm. Trong **Nhật ký chạy** (trang ghi cá
 
 Hai dòng có thể liên kết về cùng ngữ cảnh Project C, nhưng mỗi dòng giữ đúng nguồn:
 
-| Dòng bằng chứng | Mang theo khi bàn giao |
-| --- | --- |
-| Ảnh biểu mẫu | Mã ảnh và ca, bản chạy, dữ liệu, thao tác, lời thông báo. |
+| Dòng bằng chứng           | Mang theo khi bàn giao                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------- |
+| Ảnh biểu mẫu              | Mã ảnh và ca, bản chạy, dữ liệu, thao tác, lời thông báo.                                   |
 | Network của lần tải trang | Mã dòng riêng, thao tác tải lại, phương thức/đường dẫn, trạng thái và phần phản hồi đã xem. |
 
 Nếu không có DevTools trên thiết bị đang dùng, bạn vẫn có thể đọc bản mẫu có nhãn để tập ghép bằng chứng. Hãy ghi đó là dữ liệu được cung cấp, không phải lần tải bạn đã quan sát. Mở một tệp HTML trực tiếp qua `file://` cũng không thay thế cho lần tải tệp qua HTTP. Để thực hành thao tác Network, dùng bản được phục vụ trên trình duyệt máy tính khi có điều kiện.

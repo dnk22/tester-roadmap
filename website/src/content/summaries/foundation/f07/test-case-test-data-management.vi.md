@@ -20,10 +20,10 @@ Trong biểu mẫu giả lập Project C, quy tắc C03 r2 nhận tuổi nguyên
 
 Dùng chế độ hướng dẫn, đặt lại biểu mẫu trước mỗi ca. Dùng cùng bộ dữ liệu trong đó `learner01@example.test` chưa có sẵn. Nhập email ấy, tuổi chỉ định, chọn đồng ý, gửi biểu mẫu tập và đọc phản hồi. Hai ca dùng cùng thao tác và chỉ đổi tuổi:
 
-| Mã ca | Căn cứ | Tuổi | Mong đợi |
-| --- | --- | ---: | --- |
-| C-TC04 | C03 r2, C05 | 60 | Chấp nhận. |
-| C-TC05 | C03 r2, C05 | 61 | Từ chối vì ngoài giới hạn. |
+| Mã ca  | Căn cứ      | Tuổi | Mong đợi                   |
+| ------ | ----------- | ---: | -------------------------- |
+| C-TC04 | C03 r2, C05 |   60 | Chấp nhận.                 |
+| C-TC05 | C03 r2, C05 |   61 | Từ chối vì ngoài giới hạn. |
 
 Nếu đổi cả tuổi và ô đồng ý, phản hồi từ chối không còn cho biết riêng điều kiện tuổi có hoạt động đúng không. Các dòng trên mô tả mong đợi, không ghi biểu mẫu đã thực sự phản hồi ra sao.
 
