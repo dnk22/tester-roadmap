@@ -311,6 +311,160 @@ async function checkPreloads(page, guide) {
   );
 }
 
+// Exercise the existing lesson print-media policy on the Lab itself. This
+// checks the sticky-chrome regression, not native PDF pagination or pixels.
+export async function labPrintChrome(page, { url, open, binding }) {
+  const guideRequests = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === binding.guide)
+      guideRequests.push(request.method());
+  });
+  await open(page, url + labRoute);
+  await page.evaluate(() => document.fonts.ready);
+  const article = page.locator("article[data-f07-lab-page]");
+  assert.equal(await article.count(), 1);
+  assert.equal(
+    await article.evaluate((el) => el.classList.contains("lesson-layout")),
+    true,
+  );
+
+  const header = page.locator(".tester-shell .shell-header");
+  assert.equal(await header.count(), 1);
+  const headerState = () =>
+    header.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { display: style.display, position: style.position };
+    });
+  const screenRoot = () =>
+    page.evaluate(() => ({
+      width: document.documentElement.clientWidth,
+      fontSize: getComputedStyle(document.documentElement).fontSize,
+    }));
+  const screen = await screenRoot();
+  const initialHeader = await headerState();
+  assert.equal(await header.isVisible(), true);
+  assert.equal(initialHeader.position, "sticky");
+
+  const disclosures = await article.locator("details").all();
+  assert.equal(disclosures.length, 3);
+  for (const details of disclosures) {
+    assert.equal(await details.evaluate((el) => el.open), false);
+    const summary = details.locator(":scope > summary");
+    assert.equal(await summary.count(), 1);
+    await summary.focus();
+    assert.equal(
+      await summary.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await page.keyboard.press("Enter");
+    assert.equal(await details.evaluate((el) => el.open), true);
+  }
+  const last = disclosures.at(-1).locator(":scope > summary");
+  assert.equal(
+    await last.evaluate((el) => el === document.activeElement),
+    true,
+  );
+  const focusedDisclosure = await last.innerText();
+  assert.match(focusedDisclosure, /bàn giao bản B/iu);
+  const focusedScrollY = await page.evaluate(() => scrollY);
+  assert.ok(focusedScrollY > 0, "Keyboard journey must reach the scrolled Lab");
+  assert.equal(await header.isVisible(), true);
+
+  const printChrome = page.locator(
+    ".tester-shell :is(.shell-header, .content-toolbar, .sidebar-dock, .content-context, .no-js-nav, #site-menu)",
+  );
+  const chromeState = () =>
+    printChrome.evaluateAll((nodes) =>
+      nodes.map((el) => ({
+        element: el.id || el.className,
+        display: getComputedStyle(el).display,
+      })),
+    );
+  const screenChrome = await chromeState();
+  assert.ok(screenChrome.length > 0);
+  let printedChrome;
+  const fallbackGroups = [];
+  try {
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await page.evaluate(() => matchMedia("print").matches), true);
+    assert.equal((await headerState()).display, "none");
+    printedChrome = await chromeState();
+    assert.deepEqual(
+      printedChrome.map(({ element }) => element),
+      screenChrome.map(({ element }) => element),
+    );
+    assert.ok(printedChrome.every(({ display }) => display === "none"));
+    assert.equal(await article.isVisible(), true);
+    for (const details of disclosures) {
+      assert.equal(await details.evaluate((el) => el.open), true);
+      assert.equal(
+        await details.locator(":scope > p").first().isVisible(),
+        true,
+      );
+    }
+
+    const fallback = article.locator("#lab-truong-trong");
+    assert.equal(await fallback.isVisible(), true);
+    const headings = await article.locator("#lab-truong-trong ~ h3").all();
+    const expectedGroups = [
+      ["Clarification Log", /Mã làm rõ/u],
+      ["Test Cases & Data", /Mã ca/u],
+      ["Test Run", /Mã lượt/u],
+      ["Evidence Log", /Mã bằng chứng/u],
+      ["Bug Report", /Đề nghị xử lý/u],
+      ["Test Summary", /Mã bàn giao/u],
+    ];
+    assert.equal(headings.length, expectedGroups.length);
+    for (const [index, [name, field]] of expectedGroups.entries()) {
+      const heading = headings[index];
+      assert.ok((await heading.innerText()).startsWith(name), name);
+      assert.equal(await heading.isVisible(), true, name);
+      const fields = heading.locator("xpath=following-sibling::*[1]");
+      assert.equal(await fields.isVisible(), true, name);
+      assert.match(await fields.innerText(), field, name);
+      fallbackGroups.push(name);
+    }
+    const evidence = article
+      .locator("p")
+      .filter({ hasText: /Với mỗi dòng bằng chứng/u });
+    assert.equal(await evidence.count(), 1);
+    assert.equal(await evidence.isVisible(), true);
+    const guidance = (await evidence.innerText()).replace(/\s+/gu, " ");
+    assert.match(guidance, /điều nó cho biết.*chưa thể kết luận.*kiểm tiếp/u);
+    noGuideInInitialSource(await page.content(), binding.guide);
+    assert.deepEqual(
+      guideRequests,
+      [],
+      "Printing the Lab must not request the guide",
+    );
+  } finally {
+    await page.emulateMedia({ media: null });
+    assert.equal(await page.evaluate(() => matchMedia("screen").matches), true);
+    assert.equal(await header.isVisible(), true);
+    assert.deepEqual(await headerState(), initialHeader);
+    assert.deepEqual(await screenRoot(), screen);
+  }
+  await delay(400);
+  assert.deepEqual(
+    guideRequests,
+    [],
+    "Restoring screen media must not request the guide",
+  );
+  return {
+    mode: "print-media CSS regression only (not a native PDF)",
+    screen,
+    focusedDisclosure,
+    focusedScrollY,
+    openDisclosures: disclosures.length,
+    screenChrome,
+    printedChrome,
+    fallbackGroups,
+    evidenceGuidanceVisible: true,
+    guideRequests: guideRequests.length,
+    screenRestored: true,
+  };
+}
+
 export async function labGuideJourney(
   page,
   { url, binding, shot, output, width, scripted = true },

@@ -13,6 +13,7 @@ import {
   labMatrix,
   labNoJs,
   labOwners,
+  labPrintChrome,
   labRehashJourney,
   labRoute,
   labRoutes,
@@ -1692,6 +1693,13 @@ export async function captureF07ProjectCPreview({
             downloadLabWorkbook(page, { ...args, output }),
           ),
         );
+        await run("labPrintChrome", () =>
+          pageFor(
+            browser,
+            { ...mobile, colorScheme: "light", serviceWorkers: "block" },
+            (page) => labPrintChrome(page, args),
+          ),
+        );
         const exactGuide = await run("labGuideReveal", async () => {
           const results = [];
           for (const width of [...responsiveWidths, 1440]) {
@@ -1743,6 +1751,7 @@ export async function captureF07ProjectCPreview({
           "labInvalidBindings",
           "labNoJs",
           "labBlankWorkbook",
+          "labPrintChrome",
           "labGuideReveal",
           "labEmittedNameVariants",
         ])
