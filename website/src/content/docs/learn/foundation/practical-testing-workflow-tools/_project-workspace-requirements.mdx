@@ -97,13 +97,11 @@ Thêm câu trả lời, vai trò người xác nhận, mã `C03` và bản `r2` 
 
 ### Đọc quy tắc đã chốt
 
-| Mã  | Biểu mẫu Project C phải làm gì?                                                                                   |
-| --- | ----------------------------------------------------------------------------------------------------------------- |
-| C01 | Phần trước `@` có ít nhất một ký tự và chỉ gồm chữ cái ASCII viết thường hoặc chữ số; phần sau là `example.test`. |
-| C02 | Từ chối email trùng một mục có sẵn trong bộ dữ liệu khởi tạo đang dùng.                                           |
-| C03 | Tuổi là số nguyên từ 18 đến 60, tính cả 18 và 60.                                                                 |
-| C04 | Chỉ chấp nhận khi người dùng đã đồng ý.                                                                           |
-| C05 | Chấp nhận khi cả C01–C04 đều đạt. Nếu không, hiển thị phản hồi phù hợp với điều kiện không đạt.                   |
+- **C01 (định dạng email).** Phần trước `@` có ít nhất một ký tự, chỉ gồm chữ cái ASCII viết thường hoặc chữ số. Phần sau là `example.test`.
+- **C02 (email trùng).** Từ chối email trùng một mục có sẵn trong bộ dữ liệu khởi tạo đang dùng.
+- **C03 (tuổi).** Tuổi là số nguyên từ 18 đến 60, tính cả 18 và 60.
+- **C04 (đồng ý).** Chỉ chấp nhận khi người dùng đã đồng ý.
+- **C05 (kết quả).** Chấp nhận khi cả C01–C04 đều đạt. Nếu không, hiển thị phản hồi phù hợp với điều kiện không đạt.
 
 Đây là quy ước nhập dữ liệu của biểu mẫu tập, không phải cách kiểm tra mọi địa chỉ email thật. Ví dụ sau giữ nguyên `learner01@example.test` trong bộ dữ liệu mà địa chỉ ấy chưa có sẵn, giữ ô đồng ý đã chọn và chỉ thay tuổi. Nếu đổi cả email lẫn tuổi, bạn sẽ không còn tách được tác động riêng của tuổi.
 

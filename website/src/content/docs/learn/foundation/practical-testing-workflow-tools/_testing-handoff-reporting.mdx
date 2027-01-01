@@ -49,14 +49,19 @@ Trong quy ước của bài này, **Pass** và **Fail** có lần thử đã cho
 
 ### Đọc mẫu Project C trước khi viết báo cáo riêng
 
-Bảng dưới là **mẫu tham chiếu được cung cấp**, không phải kết quả của bạn. Teaching A dự định chạy tám ca C-TC01 đến C-TC08; Teaching B ở bài trước chỉ có phạm vi kiểm lại đã chọn. Đặt hai phạm vi cạnh nhau để đọc, không cộng chúng thành một lần thử.
+Hai phạm vi dưới đây là **mẫu tham chiếu được cung cấp**, không phải kết quả của bạn. Teaching A dự định chạy tám ca C-TC01 đến C-TC08; Teaching B ở bài trước chỉ có phạm vi kiểm lại đã chọn. Đặt hai phạm vi cạnh nhau để đọc, không cộng chúng thành một lần thử.
 
-| Phạm vi                   | Kết quả hoặc giới hạn của mẫu                                                                                   |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Teaching A, C-TC01–08     | 5 Pass, 1 Fail, 1 Blocked, 1 Not Run.                                                                           |
-| Ca sai trên A             | C-TC04: mẫu ghi người 60 tuổi bị từ chối dù mong đợi chấp nhận.                                                 |
-| Ca chưa có kết quả trên A | C-TC07 thiếu bộ dữ liệu trùng trong Run mẫu; C-TC08 chưa thử vì hết thời gian.                                  |
-| Teaching B                | Phạm vi kiểm lại gồm C-TC04 và hai ca hồi quy C-TC03/05. Kết quả B phải lấy từ Run B, không điền bằng số của A. |
+**Teaching A:**
+
+- Dự định tám ca C-TC01 đến C-TC08, gồm 5 Pass, 1 Fail, 1 Blocked, 1 Not Run.
+- C-TC04: mẫu ghi người 60 tuổi bị từ chối dù mong đợi chấp nhận.
+- C-TC07: thiếu bộ dữ liệu trùng trong Run mẫu.
+- C-TC08: chưa thử vì hết thời gian.
+
+**Teaching B:**
+
+- Phạm vi kiểm lại gồm C-TC04 và hai ca hồi quy C-TC03/05.
+- Kết quả B phải lấy từ Run B, không điền bằng số của A.
 
 Từ mẫu A, 5 Pass cộng 1 Fail là **6 ca đã chạy**. Nếu muốn biết tiến độ, lấy 6 chia 8 ca dự định, được **75% đã chạy**. Nếu muốn biết tỷ lệ đạt trong số ca đã chạy, lấy 5 chia 6, khoảng **83,3%**. Cùng 5 ca đạt, chia cho 8 ca dự định thì ra **5/8 = 62,5% đạt trên kế hoạch**. Phép tính thứ ba không sai, nhưng trả lời câu hỏi khác. Ghi cả phân số lẫn tên tỷ lệ để người nhận đọc được ý nghĩa.
 

@@ -89,11 +89,20 @@ Trong **mẫu tham chiếu của Project C**, ca C-TC04 trên Teaching A dùng e
 
 Tiêu đề nói được điều kiện khiến hai lần thử khác nhau. Các bước còn cần bản chạy và bộ dữ liệu vì một email đã có sẵn cũng có thể bị từ chối, nhưng vì một lý do khác.
 
-**Làm trên workbook của bạn.** Mở Test Run và Evidence Log của lần thử Teaching A. Nếu cần thử lại, đặt lại đúng dữ liệu rồi chạy C-TC04 trên A với các điều kiện trên. Chép mã bản chạy, mã dữ liệu, Run ID, mã ca/phiên bản và mã ảnh thực sự ghi nhận. Viết dòng **C-BUG01** trong trang **Bug Report** khi có sai khác. Nếu lượt của bạn chưa tái hiện được, ghi kết quả đã thấy và điều kiện còn cần đối chiếu; đừng thay bằng kết quả trong bảng mẫu.
+**Làm trên workbook của bạn.**
+
+1. Mở Test Run và Evidence Log của lần thử Teaching A. Tìm đúng dòng của C-TC04 và các bằng chứng liên quan.
+2. Nếu cần thử lại, đặt lại đúng bộ dữ liệu rồi chạy C-TC04 trên A. Dùng email mẫu hợp lệ chưa có sẵn, tuổi 60 và đã đồng ý.
+3. Ghi điều đã quan sát, mã bản chạy, mã dữ liệu, Run ID, mã ca và phiên bản ca. Nối với mã ảnh thực sự thu được.
+4. Khi có sai khác với mong đợi, viết dòng **C-BUG01** trong trang **Bug Report**. Nếu chưa tái hiện được, giữ kết quả đã thấy và điều kiện còn cần đối chiếu, không thay bằng kết quả của mẫu.
 
 Một tác động có thể ghi nếu tái hiện được là “người đủ điều kiện ở tuổi 60 chưa đi tiếp được trong mô phỏng”. Không cần tự gán độ nghiêm trọng chính thức hay suy ra nguyên nhân từ một tuổi bị từ chối.
 
-Nếu có quyền trong không gian Jira dành riêng cho huấn luyện, mở công việc C-ST01 đã được thiết lập ở đó. Dùng **Create** để tạo mục **Bug** nếu loại này được hỗ trợ, nhập báo cáo với dữ liệu mẫu đã lược bỏ thông tin không cần thiết và dùng hành động liên kết để nối tới công việc liên quan. Mở lại mục vừa tạo để xem mã và liên kết thực tế. Chỉ chuyển trạng thái khi vai trò và quy trình của nhóm cho phép. Không có không gian hoặc quyền phù hợp thì giữ báo lỗi và liên kết trong workbook; bạn vẫn làm được phần quan trọng của bài.
+### Nếu có không gian Jira huấn luyện
+
+Mở công việc C-ST01 đã được thiết lập trong không gian tập mà bạn có quyền sử dụng. Dùng **Create** để tạo mục **Bug** nếu loại này được hỗ trợ. Nhập báo cáo với dữ liệu mẫu đã lược bỏ thông tin không cần thiết, rồi dùng hành động liên kết với công việc liên quan.
+
+Mở lại mục vừa tạo để kiểm tra mã và liên kết thực tế. Chỉ chuyển trạng thái khi vai trò và quy trình của nhóm cho phép. Không có không gian hoặc quyền phù hợp thì giữ báo lỗi và liên kết trong workbook.
 
 ## Đã báo sửa, vậy kiểm thử trên bản nào?
 
@@ -110,10 +119,8 @@ Kiểm tra Teaching B trên trang đang dùng và đúng bộ dữ liệu có th
 
 Khi đã xác định đúng bản, bạn có hai câu hỏi khác nhau:
 
-| Phép thử                 | Câu hỏi cần trả lời                                                                             | Project C trên Teaching B                                               |
-| ------------------------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| **Confirmation Testing** | Kiểm thử để xác nhận lỗi đã được sửa: trường hợp ban đầu còn sai không?                         | C-TC04: 60 tuổi, mong đợi chấp nhận.                                    |
-| **Regression Testing**   | Kiểm thử để phát hiện tác động ngoài ý muốn của thay đổi: các hành vi liên quan còn đúng không? | C-TC03: 18 tuổi, mong đợi chấp nhận. C-TC05: 61 tuổi, mong đợi từ chối. |
+- **Confirmation Testing** (kiểm thử xác nhận): Kiểm tra lỗi đã được sửa hay chưa, tức trường hợp ban đầu còn sai không. Trên Teaching B, thử C-TC04 ở tuổi 60, mong đợi chấp nhận.
+- **Regression Testing** (kiểm thử hồi quy): Tìm tác động ngoài ý muốn của thay đổi lên các hành vi liên quan. Trên Teaching B, thử C-TC03 ở tuổi 18, mong đợi chấp nhận, và C-TC05 ở tuổi 61, mong đợi từ chối.
 
 Giữ các điều kiện còn lại hợp lệ ở cả ba ca. Chọn tuổi 18 vì đây là đầu còn lại của khoảng được phép và tuổi 61 vì nằm ngay ngoài đầu mút được sửa. Nếu chỉ thử tuổi 60, bạn có bằng chứng về ca ban đầu, chứ chưa biết bản sửa có mở rộng khoảng cho phép quá mức hay không.
 
@@ -139,14 +146,19 @@ Giữ các điều kiện còn lại hợp lệ ở cả ba ca. Chọn tuổi 18
 
 Trong Project C, chọn Teaching B. Xác minh bản đang hiển thị và bộ dữ liệu mẫu, đặt lại trước từng ca, rồi thực hiện ba ca cần thiết. Trong **Test Run**, tạo Run mới cho B; giữ Run A như đã ghi. Chép điều màn hình thực sự hiện ra, đối chiếu từng ca với mong đợi và liên kết mã bằng chứng. Nếu một ca không chạy được, ghi đúng lý do thay vì lấy kết quả của A hoặc của mẫu.
 
-| Bản chạy   | Ca / mục đích          | Mong đợi  | Nguồn kết quả                                           |
-| ---------- | ---------------------- | --------- | ------------------------------------------------------- |
-| Teaching A | C-TC04 / lần phát hiện | Chấp nhận | Dòng Run A và mã ảnh cũ; mẫu tham chiếu ghi bị từ chối. |
-| Teaching B | C-TC04 / xác nhận      | Chấp nhận | Dòng Run B bạn điền sau khi thử.                        |
-| Teaching B | C-TC03 / hồi quy       | Chấp nhận | Dòng Run B bạn điền sau khi thử.                        |
-| Teaching B | C-TC05 / hồi quy       | Từ chối   | Dòng Run B bạn điền sau khi thử.                        |
+**Teaching A (lần phát hiện):**
 
-Từ báo lỗi đã có liên kết, bước tiếp theo phụ thuộc vào bản và dữ liệu. Sau khi đủ điều kiện, hai nhánh kiểm thử trả lời hai câu hỏi riêng; bảng trên giữ từng kết quả để nhóm biết đề nghị cuối cùng dựa vào đâu.
+- C-TC04, mong đợi chấp nhận. Đọc dòng Run A và mã ảnh cũ; mẫu tham chiếu ghi bị từ chối.
+
+**Teaching B (lần kiểm lại):**
+
+- C-TC04 (xác nhận), mong đợi chấp nhận.
+- C-TC03 (hồi quy), mong đợi chấp nhận.
+- C-TC05 (hồi quy), mong đợi từ chối.
+
+Kết quả của cả ba ca trên B lấy từ các dòng Run B bạn điền sau khi thử.
+
+Từ báo lỗi đã có liên kết, bước tiếp theo phụ thuộc vào bản và dữ liệu. Sau khi đủ điều kiện, hai nhánh kiểm thử trả lời hai câu hỏi riêng; các bản ghi trên giữ từng kết quả để nhóm biết đề nghị cuối cùng dựa vào đâu.
 
 - Nếu ca gốc đạt và phạm vi kiểm tra liên quan đủ cho việc xử lý báo lỗi, có thể đề nghị đóng; nói rõ những gì đã kiểm, ai có quyền quyết định và việc nào còn bỏ ngỏ.
 - Nếu ca gốc vẫn sai, đề nghị mở lại, kèm Run B và bằng chứng mới. Dòng A vẫn ghi hiện tượng ban đầu.

@@ -31,7 +31,7 @@
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7.1" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" class="arrow"/></marker></defs>
 <rect x="0" y="0" rx="12" width="640" height="584" class="paper"/>
 <path d="M239 43H270" class="flow" marker-end="url(#arrow)"/>
-<path d="M431 69V86H312V105" class="flow" marker-end="url(#arrow)"/>
+<path d="M431 84V93H312V105" class="flow" marker-end="url(#arrow)"/>
 <path d="M425 160H487" class="flow" marker-end="url(#arrow)"/>
 <path d="M553 129V103H388V142" class="flow loop" marker-end="url(#arrow)"/>
 <path d="M312 215V250" class="flow" marker-end="url(#arrow)"/>
@@ -48,9 +48,9 @@
 <path d="M517 491V507" class="flow" marker-end="url(#arrow)"/>
 <rect x="40" y="20" width="199" height="46" rx="22" class="box" stroke-width="1.35"/>
 <text x="139.5" y="49" text-anchor="middle" font-size="19" font-weight="700" class="text">Sai khác trên A</text>
-<rect x="270" y="16" width="322" height="53" rx="8" class="box" stroke-width="1.35"/>
-<text x="431" y="38" text-anchor="middle" font-size="19" font-weight="700" class="text">Báo lỗi có bằng chứng</text>
-<text x="431" y="59" text-anchor="middle" font-size="15" font-weight="550" class="secondary">C03 → C-TC04 → Run A / ảnh → C-BUG01</text>
+<rect x="270" y="12" width="322" height="72" rx="8" class="box" stroke-width="1.35"/>
+<text x="431" y="33" text-anchor="middle" font-size="19" font-weight="700" class="text">Báo lỗi có bằng chứng</text>
+<text x="431" y="53" text-anchor="middle" font-size="15" font-weight="550" class="secondary"><tspan x="431">C03 → C-TC04</tspan><tspan x="431" y="71"> → Run A / ảnh → C-BUG01</tspan></text>
 <polygon points="312,105 425,160 312,215 199,160" class="focus" stroke-width="1.5"/>
 <text x="312" y="157" text-anchor="middle" font-size="18" font-weight="700" class="text">Đúng Teaching B</text>
 <text x="312" y="178" text-anchor="middle" font-size="18" font-weight="700" class="text">và dữ liệu?</text>

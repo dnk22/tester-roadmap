@@ -25,7 +25,7 @@ Project C là biểu mẫu đăng ký khóa học giả lập. Câu chuyện C-S
 
 Điều kiện còn lại của biểu mẫu: email phải có phần trước `@` không rỗng và chỉ gồm chữ cái ASCII viết thường hoặc chữ số, với phần sau đúng là `example.test` (C01); email chưa có trong bộ dữ liệu khởi tạo (C02); người đăng ký đã đồng ý (C04). Chỉ khi cả C01–C04 đạt, biểu mẫu mới phải chấp nhận (C05). Đây là quy tắc của bài tập, không phải chuẩn email hay đăng ký chung.
 
-Giữ email `learner01@example.test` chưa có sẵn và giữ trạng thái đã đồng ý, chỉ thay tuổi. Ở tuổi **60**, mong đợi chấp nhận vì đúng giới hạn và các điều kiện khác đều đạt. Ở tuổi **61**, mong đợi từ chối vì vượt giới hạn. Đây là kết quả suy ra từ r2, chưa phải quan sát trên một bản chạy.
+Giữ email `learner01@example.test` chưa có sẵn và giữ trạng thái đã đồng ý, chỉ thay tuổi. Ở tuổi **60**, mong đợi chấp nhận vì đúng giới hạn và các điều kiện khác đều đạt. Ở tuổi **61**, mong đợi từ chối vì vượt giới hạn. Đó là mong đợi theo r2, chưa phải kết quả chạy.
 
 ## Để lại căn cứ cho người viết ca
 

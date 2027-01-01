@@ -55,10 +55,8 @@ Bạn đã có quy tắc tuổi của Project C. Trong bảng hiện có một c
 
 Ở bản quy tắc r2, email phải có phần trước dấu `@` không rỗng, chỉ gồm chữ cái ASCII viết thường hoặc chữ số, với phần sau là `example.test` (C01). Email không được trùng dữ liệu đã có (C02). Tuổi phải là số nguyên từ 18 đến 60, tính cả hai đầu (C03), và người dùng phải đồng ý (C04). Chỉ chấp nhận khi cả bốn điều kiện đều đạt (C05).
 
-| Ca đã viết | Dữ liệu và kết quả mong đợi                                           | Điều mà ca này giúp kiểm                                   |
-| ---------- | --------------------------------------------------------------------- | ---------------------------------------------------------- |
-| C-TC01     | Email mới đúng định dạng, 30 tuổi, đã đồng ý → chấp nhận.             | Nhiều điều kiện cùng đạt; một trường hợp hợp lệ.           |
-| C-TC06     | Chỉ đổi sang email sai định dạng, giữ tuổi 30 và đã đồng ý → từ chối. | Phân biệt tác động của C01 khi các điều kiện khác vẫn đạt. |
+- **C-TC01:** Email mới đúng định dạng, 30 tuổi, đã đồng ý → mong đợi chấp nhận. Ca này kiểm một trường hợp hợp lệ với nhiều điều kiện cùng đạt.
+- **C-TC06:** Chỉ đổi sang email sai định dạng, giữ tuổi 30 và đã đồng ý → mong đợi từ chối. Ca này phân biệt tác động của C01 khi các điều kiện khác vẫn đạt.
 
 Đây là hai **định nghĩa ca**, không phải kết quả chạy. Một ca có thể liên quan đến nhiều quy tắc, như ca C-TC01. Một quy tắc cũng thường cần nhiều ca: chấp nhận ở tuổi 30 không cho bạn biết biểu mẫu có từ chối tuổi 61 hay không.
 
@@ -83,12 +81,12 @@ Mở trang **Test Cases & Data** (Ca và dữ liệu kiểm thử) trong bản l
 
 Hãy mô tả việc cần làm như khi giao cho một người chưa mở biểu mẫu. Ghi tên chế độ hướng dẫn, bộ dữ liệu khởi tạo cần có, điều kiện sẵn sàng và cách đưa biểu mẫu về trạng thái ban đầu. **Fixture** ở đây là bộ dữ liệu và trạng thái đã chuẩn bị để mỗi lần thử bắt đầu từ một chỗ xác định.
 
-Với hai ca dưới đây, cần bộ dữ liệu hướng dẫn trong đó `learner01@example.test` chưa có sẵn. Trước **mỗi** ca, đặt lại biểu mẫu và xác nhận đúng bộ dữ liệu. Ghi mã bộ dữ liệu thật sự hiển thị khi có lượt chạy; không lấy mã của một lần khác điền trước. Sau đó nhập email này, tuổi trong bảng và chọn đồng ý, gửi biểu mẫu trong demo rồi đọc phản hồi.
+Với hai ca dưới đây, cần bộ dữ liệu hướng dẫn trong đó `learner01@example.test` chưa có sẵn. Trước **mỗi** ca, đặt lại biểu mẫu và xác nhận đúng bộ dữ liệu. Ghi mã bộ dữ liệu thật sự hiển thị khi có lượt chạy; không lấy mã của một lần khác điền trước. Sau đó nhập email này, tuổi của từng ca bên dưới và chọn đồng ý, gửi biểu mẫu trong demo rồi đọc phản hồi.
 
-| Mã ca  | Căn cứ      | Tuổi | Kết quả mong đợi                |
-| ------ | ----------- | ---: | ------------------------------- |
-| C-TC04 | C03 r2, C05 |   60 | Chấp nhận.                      |
-| C-TC05 | C03 r2, C05 |   61 | Từ chối do tuổi ngoài giới hạn. |
+Cả hai ca đều dựa trên C03 r2 và C05:
+
+- **C-TC04:** Tuổi 60, mong đợi chấp nhận.
+- **C-TC05:** Tuổi 61, mong đợi từ chối do tuổi ngoài giới hạn.
 
 Điểm khác nhau có chủ đích là tuổi. Nếu bạn vừa nhập tuổi 61 vừa bỏ chọn đồng ý, việc bị từ chối không giúp phân biệt biểu mẫu đã áp dụng quy tắc tuổi hay quy tắc đồng ý. Khi cần đổi nội dung một ca dùng lại, giữ mã nhận diện và ghi bản ca theo cách nhóm theo dõi. Người chạy sau đó phải biết họ đã dùng nội dung nào.
 
@@ -98,11 +96,9 @@ Với hai ca dưới đây, cần bộ dữ liệu hướng dẫn trong đó `le
 
 Ca C-TC07 cần địa chỉ `existing@example.test` **đã có sẵn** trong bộ dữ liệu khởi tạo. Mong đợi là từ chối vì trùng theo C02. Nếu bản tập bạn mở không có bộ dữ liệu đó, thử bằng một địa chỉ chưa có sẵn sẽ kiểm một tình huống khác.
 
-| Hồ sơ          | Điều giữ lại hoặc cập nhật                               |
-| -------------- | -------------------------------------------------------- |
-| Ca C-TC07      | Giữ mã ca và mong đợi khi email thực sự đã có sẵn.       |
-| Dữ liệu của ca | Ghi chưa sẵn sàng; cần đúng bộ dữ liệu có email mẫu này. |
-| Nhật ký chạy   | Chưa có kết quả thực tế ở bước chuẩn bị.                 |
+- **C-TC07 (ca):** Giữ mã ca và mong đợi khi email thực sự đã có sẵn.
+- **Dữ liệu của ca:** Ghi chưa sẵn sàng; cần đúng bộ dữ liệu có email mẫu này.
+- **Nhật ký chạy:** Chưa có kết quả thực tế ở bước chuẩn bị.
 
 Thêm một dòng dữ liệu cho C-TC07 vào bản của bạn. Giả sử bộ dữ liệu cần thiết chưa có: ghi điều cần lấy và cách sẽ kiểm tra lại trước khi đưa ca vào lượt chạy. Giữ nguyên thiết kế ca, vì vấn đề hiện tại nằm ở điều kiện chuẩn bị.
 
