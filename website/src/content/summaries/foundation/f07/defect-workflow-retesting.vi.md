@@ -21,7 +21,7 @@ Báo lỗi mô tả **Expected Result** (kết quả mong đợi theo căn cứ)
 
 ## Chờ đúng bản, rồi trả lời hai câu hỏi
 
-Lời “đã sửa” chưa thay cho kết quả thử lại. Trước khi chạy, xác minh bản chứa phần sửa đang được phục vụ, có đúng quy tắc/phiên bản ca, và có dữ liệu để lập lại tình huống độc lập. Chưa có điều kiện thì ghi lý do chờ, không lấy kết quả mong đợi điền vào cột quan sát.
+Lời “đã sửa” chưa thay cho kết quả thử lại. Trước khi chạy, xác minh bản đang chạy đã có phần sửa, phiên bản quy tắc và ca còn đúng, và dữ liệu cho phép thử lại từ đầu. Chưa có điều kiện thì ghi lý do chờ, không lấy kết quả mong đợi điền vào cột quan sát.
 
 | Kiểm thử trên Teaching B                                        | Dữ liệu và mong đợi                                                     |
 | --------------------------------------------------------------- | ----------------------------------------------------------------------- |

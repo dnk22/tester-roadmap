@@ -12,7 +12,7 @@ version: 1
 
 **Test Condition** (khía cạnh hoặc điều kiện cần kiểm) nêu điều cần phân biệt, như việc chấp nhận tại giới hạn tuổi. **Test Case** (mô tả cách kiểm thử một tình huống) biến điều ấy thành ca có điều kiện chuẩn bị, dữ liệu, bước và **Expected Result** (kết quả mong đợi theo căn cứ). **Test Data** (dữ liệu dùng để kiểm thử) là đầu vào và dữ liệu cần chuẩn bị để thực hiện được các bước.
 
-Một ca với đầu vào hợp lệ có thể chạm tới nhiều điều kiện, nhưng không thay được những ca chỉ thay một yếu tố để biết biểu mẫu xử lý ranh giới nào. Mã liên kết chỉ giúp lần lại căn cứ; muốn biết còn thiếu ca nào, đọc dữ liệu và hành vi mà ca đang kiểm.
+Một ca với đầu vào hợp lệ có thể kiểm nhiều điều kiện cùng lúc. Muốn biết biểu mẫu xử lý đúng tại một giới hạn hay không, hãy giữ các điều kiện khác và chỉ thay đầu vào đang kiểm. Mã liên kết chỉ giúp lần lại căn cứ; muốn biết còn thiếu ca nào, đọc dữ liệu và hành vi mà ca đang kiểm.
 
 ## Ví dụ đã làm: kiểm giới hạn trên của tuổi
 
@@ -29,7 +29,7 @@ Nếu đổi cả tuổi và ô đồng ý, phản hồi từ chối không còn
 
 ## Kiểm dữ liệu riêng với kiểm nội dung ca
 
-C-TC07 kiểm trùng theo C02. Ca cần bộ dữ liệu đã có `existing@example.test`; với bộ ấy, mong đợi từ chối do trùng. Nếu chưa có bộ thì ghi “chưa sẵn sàng” ở dòng dữ liệu và yêu cầu đúng bộ cần kiểm. Đừng đổi sang email mới rồi xem đó là cùng phép thử, cũng đừng ghi Fail thay cho kết quả chưa quan sát.
+C-TC07 kiểm trùng theo C02. Ca cần đúng **fixture** (bộ dữ liệu và trạng thái chuẩn bị sẵn), trong đó đã có `existing@example.test`; với bộ ấy, mong đợi từ chối do trùng. Nếu chưa có bộ thì ghi “chưa sẵn sàng” ở dòng dữ liệu và yêu cầu đúng bộ cần kiểm. Đừng đổi sang email mới rồi xem đó là cùng phép thử, cũng đừng ghi Fail thay cho kết quả chưa quan sát.
 
 Khi giao ca, giữ mã ca, bản ca, quy tắc và bản nguồn, điều kiện bắt đầu, dữ liệu, các bước và kết quả mong đợi. Ghi tình trạng chuẩn bị ở chỗ người chạy nhìn thấy được. Bảng tính có thể liên kết các dòng này bằng mã dù đã sắp xếp lại. Công cụ quản lý ca cũng tách ca có thể dùng lại khỏi bản ghi thuộc một lượt chạy; tạo ca không đồng nghĩa đã chạy.
 

@@ -53,11 +53,9 @@ Bạn nhận việc kiểm thử đăng ký khóa học ở Project C. Mục tri
 
 **User Story** (mô tả nhu cầu và lợi ích của người dùng) giúp bạn hiểu vì sao biểu mẫu tồn tại. **Acceptance Criteria** (những điều kiện cần đáp ứng để chấp nhận yêu cầu) giúp quyết định biểu mẫu phải làm gì trong tình huống cụ thể. Mục triển khai giúp nhóm theo dõi công việc đã giao. Cùng nhắc đến một biểu mẫu không có nghĩa ba hồ sơ thay thế được nhau.
 
-| Hồ sơ                   | Điều đang ghi                                      | Có thể dùng để làm gì?                                        |
-| ----------------------- | -------------------------------------------------- | ------------------------------------------------------------- |
-| C-ST01                  | Đăng ký khóa học bằng liên hệ giả, tuổi và đồng ý. | Xác định phạm vi chức năng.                                   |
-| Tiêu chí tuổi, r1       | Người đăng ký ở trong độ tuổi cho phép.            | Tìm nơi còn thiếu giới hạn và cách tính hai đầu.              |
-| Mục triển khai liên kết | Giao diện đã sẵn sàng.                             | Xem tình trạng công việc; chưa xác định bản nào đang phục vụ. |
+- **C-ST01 · Câu chuyện.** Ghi việc đăng ký khóa học bằng liên hệ giả, tuổi và xác nhận đồng ý. Dùng để biết phạm vi chức năng.
+- **Tiêu chí tuổi · r1.** Ghi “người đăng ký ở trong độ tuổi cho phép”. Chưa ghi giới hạn dưới, giới hạn trên và có tính đúng hai đầu không.
+- **Mục triển khai liên kết.** Ghi “Giao diện đã sẵn sàng”. Dùng để theo dõi công việc, chưa biết bản nào đang chạy.
 
 **Test Basis** (thông tin làm căn cứ để xác định cần kiểm thử những gì) ở ví dụ này gồm câu chuyện và tiêu chí đúng bản. Khi một tiêu chí còn mơ hồ, mục triển khai đã xong không bổ sung được phần nghĩa còn thiếu. Báo cáo lỗi là hồ sơ khác: nó mô tả điều đã quan sát và điểm lệch với mong đợi. Chưa có căn cứ về giới hạn thì chưa thể gọi cách biểu mẫu xử lý tuổi 60 là lỗi.
 
@@ -88,10 +86,8 @@ Câu hỏi nêu rõ quyết định cần xác nhận. Nếu bạn đã viết �
 
 Trong hồ sơ mẫu Project C, **người phụ trách yêu cầu** xác nhận bản **r2**: tuổi phải là số nguyên từ 18 đến 60, tính cả 18 và 60. Đây là xác nhận cho ví dụ này, không phải quy tắc tuổi chung của mọi khóa học.
 
-| Nhật ký mẫu               | Quy tắc hoặc câu hỏi                                                        | Trạng thái                         |
-| ------------------------- | --------------------------------------------------------------------------- | ---------------------------------- |
-| C-ST01 · tiêu chí tuổi r1 | Hai giới hạn là bao nhiêu? Có tính đúng tại giới hạn không?                 | Câu hỏi đã gửi; giữ lại bản trước. |
-| C-ST01 · C03 r2           | Người phụ trách yêu cầu xác nhận: tuổi nguyên từ 18 đến 60, gồm cả hai đầu. | Đã xác nhận cho ca kiểm thử.       |
+- **C-ST01 · tiêu chí tuổi r1 — Câu hỏi đã gửi.** Hai giới hạn là bao nhiêu? Có tính đúng tại giới hạn không? Giữ lại dòng này.
+- **C-ST01 · C03 r2 — Đã xác nhận.** Người phụ trách yêu cầu xác nhận: tuổi nguyên từ 18 đến 60, tính cả hai đầu. Dùng bản này để viết ca.
 
 Thêm câu trả lời, vai trò người xác nhận, mã `C03` và bản `r2` vào nhật ký của bạn. Dùng mã làm rõ để giữ liên kết với dòng r1 thay vì sửa dòng cũ thành “đã rõ từ đầu”. Người chuẩn bị ca sau đó có thể nhìn ra vì sao kết quả mong đợi dùng r2.
 
@@ -105,16 +101,15 @@ Thêm câu trả lời, vai trò người xác nhận, mã `C03` và bản `r2` 
 
 Đây là quy ước nhập dữ liệu của biểu mẫu tập, không phải cách kiểm tra mọi địa chỉ email thật. Ví dụ sau giữ nguyên `learner01@example.test` trong bộ dữ liệu mà địa chỉ ấy chưa có sẵn, giữ ô đồng ý đã chọn và chỉ thay tuổi. Nếu đổi cả email lẫn tuổi, bạn sẽ không còn tách được tác động riêng của tuổi.
 
-| Đầu vào tuổi | Kết quả mong đợi theo r2 | Lý do                                                  |
-| ------------ | ------------------------ | ------------------------------------------------------ |
-| 60           | Chấp nhận                | Tuổi ở đúng giới hạn trên, các điều kiện khác đều đạt. |
-| 61           | Từ chối                  | Vượt giới hạn trên, dù các điều kiện khác đều đạt.     |
+| 60 tuổi                                                        | 61 tuổi                                                        |
+| -------------------------------------------------------------- | -------------------------------------------------------------- |
+| **Chấp nhận.** Đúng giới hạn trên; các điều kiện khác đều đạt. | **Từ chối.** Vượt giới hạn trên dù các điều kiện khác đều đạt. |
 
 Bạn vừa suy ra **Expected Result** (kết quả mong đợi dựa trên quy tắc), chứ chưa quan sát biểu mẫu chạy. Bài tiếp theo dùng các giá trị này để viết ca có thể lặp lại.
 
 ## Thử lại cách làm với một lịch hẹn
 
-Trong ví dụ khác, `AP-ST12` nói người dùng có thể hủy trước giờ hẹn. Tiêu chí liên kết `AP-AC01` r1 không ghi hạn chót. Mục `AP-T18` nói “UI ready”, không có thông tin triển khai. PO hoặc BA là người được giao xác nhận yêu cầu ở ví dụ này.
+Trong ví dụ khác, `AP-ST12` nói người dùng có thể hủy trước giờ hẹn. Tiêu chí `AP-AC01 r1` chưa ghi hạn chót. Mục `AP-T18` ghi “UI ready” (giao diện đã sẵn sàng), chưa cho biết bản nào đang chạy. Người xác nhận yêu cầu trong ví dụ này là PO (người phụ trách sản phẩm) hoặc BA (người phân tích nghiệp vụ).
 
 Ghi nguồn và bản đang đọc, điều còn thiếu và người cần hỏi. Viết câu hỏi đủ rõ để người đó cho biết phải hủy trước ít nhất bao lâu và có chấp nhận đúng tại giới hạn không. Giữ trạng thái chờ trước khi mở câu trả lời.
 
@@ -130,7 +125,7 @@ Cuộc hẹn lúc **10:00 ngày 12 tháng 1**. Dùng cùng múi giờ cho mọi 
 <details>
 <summary>Đối chiếu nhật ký và hai kết quả mong đợi</summary>
 
-Dòng trước xác nhận cần có `AP-ST12`, `AP-AC01 r1`, câu hỏi về thời gian tối thiểu và việc có tính đúng điểm giới hạn hay không. PO hoặc BA là người cần hỏi. `AP-T18` cho biết tình trạng việc triển khai; nó không thiết lập hạn chót và cũng không chứng minh giao diện này đã được đưa lên bản bạn đang xem.
+Dòng trước xác nhận cần có `AP-ST12`, `AP-AC01 r1`, câu hỏi về thời gian tối thiểu và việc có tính đúng điểm giới hạn hay không. PO hoặc BA là người cần hỏi. `AP-T18` cho biết tình trạng việc triển khai; nó không cho biết hạn chót hay xác nhận bạn đang dùng đúng bản có giao diện này.
 
 Sau khi nhận câu trả lời, thêm người xác nhận, nội dung và `AP-AC01 r2`. Hủy lúc 10:00 ngày 11 tháng 1 là **đúng 24 giờ**, nên được phép. Lúc 10:01 chỉ còn **23 giờ 59 phút**, nên không được phép. Nếu bạn ghi hai dòng là kết quả đã quan sát, hãy chuyển chúng về cột mong đợi. Bài toán chỉ cung cấp quy tắc, không có lượt chạy.
 

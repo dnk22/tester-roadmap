@@ -57,47 +57,13 @@ Bạn đã có quy tắc tuổi của Project C. Trong bảng hiện có một c
 
 ### So sánh hai ca đang có
 
-Đặt dữ liệu và mong đợi cạnh nhau để xem mỗi ca thực sự giúp kiểm điều gì. Nếu phần bên phải chưa hiện đủ, cuộn ngang trong bảng.
+Đọc theo từng hàng: từ dữ liệu đến **Expected Result** (kết quả mong đợi theo quy tắc), rồi xem mỗi ca giúp kiểm điều gì.
 
-<div class="lc-table-scroll lc-table-scroll--matrix lc-table-scroll--matrix-compact" role="region" aria-label="So sánh C-TC01 và C-TC06, có thể cuộn ngang" tabIndex="0">
-
-<table aria-label="Dữ liệu, mong đợi và ý nghĩa của hai ca">
-  <thead>
-    <tr>
-      <th scope="col">Mã ca</th>
-      <th scope="col">Dữ liệu, mong đợi và ý nghĩa</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">
-        <code>C-TC01</code>
-      </th>
-      <td>
-        Email mới đúng định dạng, 30 tuổi, đã đồng ý.
-        <br />
-        <strong>Mong đợi:</strong> Chấp nhận.
-        <br />
-        <strong>Giúp kiểm:</strong> Một ca hợp lệ với nhiều điều kiện cùng đạt.
-      </td>
-    </tr>
-    <tr>
-      <th scope="row">
-        <code>C-TC06</code>
-      </th>
-      <td>
-        Chỉ đổi sang email sai định dạng, giữ tuổi 30 và đã đồng ý.
-        <br />
-        <strong>Mong đợi:</strong> Từ chối.
-        <br />
-        <strong>Giúp kiểm:</strong> Tác động của C01 khi các điều kiện khác vẫn
-        đạt.
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-</div>
+| C-TC01                                                     | C-TC06                                                                   |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Dữ liệu:** Email mới đúng định dạng, 30 tuổi, đã đồng ý. | **Dữ liệu:** Chỉ đổi sang email sai định dạng; giữ tuổi 30 và đã đồng ý. |
+| **Mong đợi:** Chấp nhận.                                   | **Mong đợi:** Từ chối.                                                   |
+| **Giúp kiểm:** Một ca hợp lệ với nhiều điều kiện cùng đạt. | **Giúp kiểm:** Tác động của C01 khi các điều kiện khác vẫn đạt.          |
 
 Đây là hai **định nghĩa ca**, không phải kết quả chạy. Một ca có thể liên quan đến nhiều quy tắc, như ca C-TC01. Một quy tắc cũng thường cần nhiều ca: chấp nhận ở tuổi 30 không cho bạn biết biểu mẫu có từ chối tuổi 61 hay không.
 
@@ -126,7 +92,7 @@ Hãy mô tả ca như khi giao cho một người chưa mở biểu mẫu. Ngư�
 
 ### Chuẩn bị dữ liệu và cách đặt lại
 
-**Fixture** là bộ dữ liệu và trạng thái đã chuẩn bị để mỗi lần thử bắt đầu từ một chỗ xác định. Ghi vào điều kiện chuẩn bị của hai ca:
+**Fixture** là bộ dữ liệu và trạng thái chuẩn bị sẵn để mỗi lần thử bắt đầu từ cùng điều kiện. Ghi vào điều kiện chuẩn bị của hai ca:
 
 1. Dùng chế độ hướng dẫn và bộ dữ liệu khởi tạo trong đó `learner01@example.test` chưa có sẵn.
 2. Trước mỗi lần chạy trên demo, đặt lại biểu mẫu rồi xác nhận đúng chế độ và bộ dữ liệu. Khi thực sự chạy, ghi mã bộ dữ liệu đang hiển thị; không chép sẵn mã của một lần khác.
@@ -144,7 +110,7 @@ Cả hai ca đều dựa trên C03 r2 và C05. Giữ email mẫu hợp lệ chư
 
 1. Ghi mã và bản ca, mã yêu cầu và bản quy tắc tương ứng. Cả hai phải dẫn được về C03 r2.
 2. Điền điều kiện chuẩn bị và dữ liệu từng ca. Có thể cất điều kiện dùng chung một lần nếu cả hai dòng đều trỏ được tới nó.
-3. Ghi các bước để người chạy làm được: nhập email mẫu, nhập tuổi của từng ca, chọn đồng ý, gửi biểu mẫu trong demo rồi đọc phản hồi. Điền mong đợi riêng cho từng ca, chưa điền quan sát hay trạng thái như thể đã chạy.
+3. Ghi các bước để người chạy làm được: nhập email mẫu, nhập tuổi của từng ca, chọn đồng ý, gửi biểu mẫu trong demo rồi đọc phản hồi. Điền mong đợi cho từng ca. Để trống **Actual Result** (kết quả quan sát được) và trạng thái cho đến khi có thông tin về lượt chạy.
 
 ### Kiểm tra bản vừa lưu
 
@@ -173,7 +139,12 @@ Bộ kiểm tải tài liệu đang dùng quy tắc r3: `UP-AC01` chỉ nhận P
 <details>
 <summary>Đối chiếu ca và tình trạng tệp</summary>
 
-Hai định nghĩa 2 MB chưa kiểm được việc từ chối khi **vượt kích thước**. Chúng không cho thấy chuyện gì sẽ xảy ra với một tệp có định dạng hợp lệ nhưng quá lớn. Nối hai ca mới đến `UP-AC02 r3`: PDF 5 MB mong đợi chấp nhận; PDF 6 MB mong đợi từ chối. Chọn cùng định dạng và cùng bước giúp nhìn riêng ảnh hưởng của kích thước. Dùng PNG 6 MB sẽ làm cả hai quy tắc cùng thay đổi.
+Hai định nghĩa 2 MB chưa kiểm được việc từ chối khi **vượt kích thước**. Chúng không cho thấy chuyện gì sẽ xảy ra với một tệp có định dạng hợp lệ nhưng quá lớn. Nối cả hai ca mới đến `UP-AC02 r3`. Đọc riêng mong đợi và tình trạng tệp:
+
+- **PDF 5 MB:** Mong đợi chấp nhận; tệp có sẵn.
+- **PDF 6 MB:** Mong đợi từ chối; tệp chưa có.
+
+Giữ cùng định dạng và cùng thao tác để kiểm riêng ảnh hưởng của kích thước. Nếu dùng PNG 6 MB, cả điều kiện định dạng lẫn kích thước đều không đạt.
 
 Ở dòng dữ liệu PDF 6 MB, ghi “chưa có”, đề nghị người phụ trách dữ liệu cung cấp đúng tệp rồi xác nhận lại định dạng và kích thước. Không đổi mã ca hay mong đợi; cũng không điền **Fail** hoặc tự tạo kết quả thực tế. Cặp 5 MB/6 MB phân biệt tại và trên giới hạn trong ví dụ, không phải hai giá trị liền nhau tính theo byte.
 

@@ -63,7 +63,7 @@ Bạn gửi cho đồng đội một ảnh với lời nhắn “đăng ký khô
 
   <p><a href={demoHref}>Mở biểu mẫu Project C (chế độ hướng dẫn)</a>.</p>
 ) : (
-  <p>Biểu mẫu không chạy trong bản xem thử này. Để thao tác thật, hãy dùng bản xem thử tĩnh được phục vụ qua HTTP(S). Bạn vẫn có thể đọc bằng chứng mẫu, nhưng không ghi đó là kết quả mình đã quan sát.</p>
+  <p>Bản này không có đường dẫn mở biểu mẫu. Hãy dùng bản có đường dẫn biểu mẫu và kiểm tra dữ liệu mẫu đã tải trước khi thử. Nếu chưa mở được, bạn có thể đọc bằng chứng mẫu; đó không phải kết quả tự quan sát.</p>
 )}
 
 <p>
@@ -87,7 +87,7 @@ Trong mẫu Project C, quy tắc C03 của C-ST01 cho phép tuổi 60, nhưng Te
 
 Tiêu đề nói được điều kiện khiến hai lần thử khác nhau. Các bước còn cần bản chạy và bộ dữ liệu vì một email đã có sẵn cũng có thể bị từ chối, nhưng vì một lý do khác.
 
-**Làm trên workbook của bạn.**
+**Ghi vào bảng tính của bạn.**
 
 1. Mở Test Run và Evidence Log của lần thử Teaching A. Tìm đúng dòng của C-TC04 và các bằng chứng liên quan.
 2. Nếu cần thử lại, đặt lại đúng bộ dữ liệu rồi chạy C-TC04 trên A. Dùng email mẫu hợp lệ chưa có sẵn, tuổi 60 và đã đồng ý.
@@ -100,7 +100,7 @@ Một tác động có thể ghi nếu tái hiện được là “người đ�
 
 Mở công việc C-ST01 đã được thiết lập trong không gian tập mà bạn có quyền sử dụng. Dùng **Create** để tạo mục **Bug** nếu loại này được hỗ trợ. Nhập báo cáo với dữ liệu mẫu đã lược bỏ thông tin không cần thiết, rồi dùng hành động liên kết với công việc liên quan.
 
-Mở lại mục vừa tạo để kiểm tra mã và liên kết thực tế. Chỉ chuyển trạng thái khi vai trò và quy trình của nhóm cho phép. Không có không gian hoặc quyền phù hợp thì giữ báo lỗi và liên kết trong workbook.
+Mở lại mục vừa tạo để kiểm tra mã và liên kết thực tế. Chỉ chuyển trạng thái khi vai trò và quy trình của nhóm cho phép. Nếu không có quyền dùng Jira, hãy giữ báo lỗi và liên kết trong bảng tính.
 
 ## Đã báo sửa, vậy kiểm thử trên bản nào?
 
@@ -186,14 +186,14 @@ Từ báo lỗi đã có liên kết, bước tiếp theo phụ thuộc vào b�
 
 Đây là tình huống khác, dùng dữ liệu giả lập để luyện viết và ra quyết định. Trong SR-R01, bản SR-A, ca SR-TC02 dùng bộ dữ liệu trong đó ghế S12 đã có người đặt. SR-AC03 r4 yêu cầu từ chối ghế đã đặt; SR-AC02 r4 cho phép đặt ghế còn trống. Bằng chứng SR-E02 ghi: mở S12, bấm **Reserve**, màn hình hiện “Reserved”.
 
-**Viết báo cáo nháp.** Ghi một tiêu đề, điều kiện, hai bước, mong đợi, quan sát và liên kết để người khác thử lại. Sau đó, giả sử nhà phát triển báo “Fixed” nhưng chưa nói bản nào đang được phục vụ. Viết điều bạn cần hỏi trước khi ghi một lần kiểm lại.
+**Viết báo cáo nháp.** Ghi một tiêu đề, điều kiện, hai bước, mong đợi, quan sát và liên kết để người khác thử lại. Sau đó, giả sử nhà phát triển báo “Fixed” (đã sửa) nhưng chưa cho biết bản nào đang chạy. Viết điều bạn cần hỏi trước khi ghi một lần kiểm lại.
 
 <details>
 <summary>Đối chiếu báo cáo và nhận dữ kiện để thử lại</summary>
 
-Một tiêu đề có thể là “SR-A vẫn cho đặt ghế S12 đã được đặt”. Dẫn tới SR-R01, SR-TC02 và SR-AC03 r4; nêu dữ liệu S12 đã có người đặt. Hai bước trong SR-E02 đủ để biết bạn đã thao tác ở đâu và thấy gì. Mong đợi từ chối, quan sát “Reserved”. Chưa có căn cứ quy nguyên nhân hay gán mức độ nghiêm trọng chính thức.
+Một tiêu đề có thể là “SR-A vẫn cho đặt ghế S12 đã được đặt”. Dẫn tới SR-R01, SR-TC02 và SR-AC03 r4; nêu dữ liệu S12 đã có người đặt. Hai bước trong SR-E02 đủ để biết bạn đã thao tác ở đâu và thấy gì. Mong đợi từ chối, quan sát “Reserved”. Chưa đủ thông tin để kết luận nguyên nhân hoặc xếp mức độ nghiêm trọng chính thức.
 
-Trước khi thử lại, cần xác định bản chứa phần sửa đang chạy và trạng thái dữ liệu. Dữ kiện tiếp theo: nhóm xác nhận **SR-B** đang được phục vụ, yêu cầu vẫn ở r4. Sau mỗi lần đặt lại, có hai tình huống dữ liệu độc lập: S12 đã được đặt và S13 còn trống.
+Trước khi thử lại, cần xác định bản chứa phần sửa đang chạy và trạng thái dữ liệu. Dữ kiện tiếp theo: nhóm xác nhận **SR-B** đang chạy, yêu cầu vẫn ở r4. Sau mỗi lần đặt lại, có hai tình huống dữ liệu độc lập: S12 đã được đặt và S13 còn trống.
 
 </details>
 

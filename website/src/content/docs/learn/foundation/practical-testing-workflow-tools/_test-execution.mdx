@@ -58,12 +58,10 @@ Một dòng ca kiểm thử cho biết bạn định làm gì. Sau khi chạy, n
 
 Một **Test Run** (lượt kiểm thử trong phạm vi xác định) dùng các ca đã viết, nhưng ghi thêm thông tin về lần thực hiện. Phạm vi có thể gồm cả ca đã lên kế hoạch mà chưa bắt đầu. Lấy mã bản trực tiếp từ nơi bạn đang thử; chữ “đã xong” ở một mục công việc không giúp nhận diện biểu mẫu đang mở. Cũng cần kiểm tra bộ dữ liệu, vì cùng một email có thể là email mới trong bộ này nhưng đã có sẵn trong bộ khác.
 
-| Cần ghi                           | Lấy ở đâu?                                         |
-| --------------------------------- | -------------------------------------------------- |
-| Mã lượt và thời điểm, kèm múi giờ | Tự đặt mã lượt dễ phân biệt và ghi lúc thực hiện.  |
-| Chế độ, bản và mã bộ dữ liệu      | Đọc từ demo đang mở và bộ dữ liệu đang dùng.       |
-| Mã, bản ca và căn cứ mong đợi     | Lấy từ trang Ca và dữ liệu đã chuẩn bị.            |
-| Quan sát, trạng thái và lý do     | Điền sau khi thực hiện, hoặc ghi lý do không chạy. |
+- **Mã lượt và thời điểm:** Đặt mã riêng cho lượt và ghi lúc thực hiện, kèm múi giờ.
+- **Chế độ, bản và mã bộ dữ liệu:** Đọc trên biểu mẫu đang mở và bộ dữ liệu đang dùng.
+- **Mã, bản ca và căn cứ mong đợi:** Lấy từ trang Ca và dữ liệu đã chuẩn bị.
+- **Quan sát, trạng thái và lý do:** Ghi điều đã thấy sau khi chạy, hoặc ghi lý do chưa chạy.
 
 Ví dụ, C-TC01 yêu cầu dùng `learner01@example.test` chưa có trong bộ dữ liệu, tuổi 30 và đã đồng ý. Trước khi gửi biểu mẫu, nhìn lại chế độ hướng dẫn, Build A, mã dữ liệu hiển thị và trạng thái sau khi đặt lại. Nếu không xác nhận được bộ dữ liệu đúng, đừng lấy chuyện biểu mẫu từ chối làm bằng chứng cho C-TC01. Bạn chưa biết mình đã tạo đúng tình huống mà ca yêu cầu hay chưa.
 
@@ -73,7 +71,7 @@ Ví dụ, C-TC01 yêu cầu dùng `learner01@example.test` chưa có trong bộ 
 
   <p><a href={demoHref}>Mở biểu mẫu Project C (chế độ hướng dẫn)</a>.</p>
 ) : (
-  <p>Biểu mẫu không chạy trong bản xem thử này. Để thao tác thật, hãy dùng bản xem thử tĩnh được phục vụ qua HTTP(S). Bạn vẫn có thể đọc bằng chứng mẫu, nhưng không ghi đó là kết quả mình đã quan sát.</p>
+  <p>Bản này không có đường dẫn mở biểu mẫu. Hãy dùng bản có đường dẫn biểu mẫu và kiểm tra dữ liệu mẫu đã tải trước khi thử. Nếu chưa mở được, bạn có thể đọc bằng chứng mẫu; đó không phải kết quả tự quan sát.</p>
 )}
 
 <p>
@@ -86,11 +84,11 @@ Nếu bạn đã có bản làm việc, hãy mở trang **Test Run** (Nhật ký
 
 Mở biểu mẫu Project C ở **chế độ hướng dẫn, Build A**. Mở Nhật ký chạy trong bản bảng tính của bạn và tạo mã lượt mới. Chép đúng bản, mã dữ liệu và thời điểm. Xác nhận `learner01@example.test` chưa thuộc bộ dữ liệu khởi tạo. Mỗi lần cần bắt đầu từ cùng trạng thái: đặt lại biểu mẫu, nhìn lại chế độ và bộ dữ liệu trước khi nhập.
 
-| Mã ca  | Thay đổi đầu vào | Kết quả mong đợi theo r2 |
-| ------ | ---------------- | ------------------------ |
-| C-TC01 | Tuổi 30          | Chấp nhận.               |
-| C-TC04 | Tuổi 60          | Chấp nhận.               |
-| C-TC05 | Tuổi 61          | Từ chối.                 |
+| Ca     | Tuổi → mong đợi theo r2 |
+| ------ | ----------------------- |
+| C-TC01 | 30 → Chấp nhận.         |
+| C-TC04 | 60 → Chấp nhận.         |
+| C-TC05 | 61 → Từ chối.           |
 
 Cả ba dùng cùng email mới nói trên và chọn đồng ý. Gửi từng ca trong demo, đọc phản hồi rồi ghi **Actual Result** (kết quả bạn quan sát được) và so với **Expected Result** (kết quả mong đợi đã xác định). Nếu màn hình có lời giải thích, ghi phần hữu ích cho người thử lại. Bạn quan sát kết quả của biểu mẫu giả lập, không thực hiện đăng ký thật.
 
@@ -126,16 +124,16 @@ Nếu bạn dùng TestRail trong không gian tập được phép, mở **bản 
 
 ## Thử ghi Nhật ký chạy cho chức năng xuất tệp
 
-Các quan sát sau **được cung cấp cho tình huống giả lập**, không yêu cầu bạn thực hiện xuất tệp. Lượt `EX-R01` dùng `EX-A`, ca bản r2 và bộ dữ liệu `EX-D1`.
+Đây là **hồ sơ giả lập được cung cấp**. Bạn không cần thực hiện xuất tệp.
 
-| Ca     | Mong đợi hoặc điều kiện   | Thông tin được cung cấp             |
-| ------ | ------------------------- | ----------------------------------- |
-| EX-T01 | CSV có 3 dòng             | Đã xuất và thấy 3 dòng.             |
-| EX-T02 | CSV có 3 dòng             | Đã xuất và thấy 2 dòng.             |
-| EX-T03 | Cần thêm bộ dữ liệu riêng | Chưa có bộ này nên không thực hiện. |
-| EX-T04 | Đã lên kế hoạch           | Chưa bắt đầu vì hết giờ.            |
+**Đầu lượt:** EX-R01 · bản EX-A · ca bản r2 · dữ liệu EX-D1.
 
-Ghi phần đầu lượt và bốn dòng kết quả: quan sát nếu có, trạng thái và lý do. Tiếp theo, tạo `EX-R02` cho `EX-B` ở lượt sau. Chưa có quan sát của lượt đó; ghi bạn còn cần xác minh gì trước khi dùng kết quả.
+- **EX-T01.** Mong đợi: CSV có 3 dòng. Quan sát: đã xuất và thấy 3 dòng.
+- **EX-T02.** Mong đợi: CSV có 3 dòng. Quan sát: đã xuất và thấy 2 dòng.
+- **EX-T03.** Cần bộ dữ liệu riêng. Chưa có bộ này nên không thực hiện.
+- **EX-T04.** Ca đã lên kế hoạch. Chưa bắt đầu vì hết giờ.
+
+Ghi đầu lượt và bốn dòng kết quả: quan sát nếu có, trạng thái và lý do. Sau đó tạo lượt riêng `EX-R02` cho bản `EX-B`. Để trống kết quả chưa quan sát và ghi điều cần xác minh trước khi chạy.
 
 <details>
 <summary>Đối chiếu bốn dòng và cách giữ lịch sử</summary>

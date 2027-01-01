@@ -46,7 +46,7 @@ import { projectCTeachingHref } from "../../../../../assets/learning/foundation/
 
 export const demoHref = projectCTeachingHref(projectCDemo, projectCFixture);
 
-Bạn thử đăng ký một khóa học trong Project C và thấy biểu mẫu từ chối. Trong thẻ Network của trình duyệt cũng có một dòng màu đỏ. Hai việc xảy ra gần nhau chưa chắc liên quan: dòng đó có thể thuộc một tài nguyên khác, còn biểu mẫu đang xử lý ngay trên máy. Bằng chứng có ích khi người nhận biết nó ghi lại thao tác nào và giúp trả lời câu hỏi nào.
+Bạn thử đăng ký một khóa học trong Project C và thấy biểu mẫu từ chối. Trong nhật ký tải tài nguyên của trình duyệt cũng có một dòng màu đỏ. Hai việc xảy ra gần nhau chưa chắc liên quan: dòng đó có thể thuộc một tài nguyên khác, còn biểu mẫu đang xử lý ngay trên máy. Bằng chứng có ích khi người nhận biết nó ghi lại thao tác nào và giúp trả lời câu hỏi nào.
 
 <LearningBlock kind="objectives" locale="vi" id="f07-04-objectives" label="Sau bài này, bạn làm được gì?">
 
@@ -58,23 +58,23 @@ Bạn thử đăng ký một khóa học trong Project C và thấy biểu mẫu
 
 ## Hai thao tác, hai loại bằng chứng
 
-**DevTools** (bộ công cụ dành cho nhà phát triển có sẵn trong trình duyệt) giúp bạn nhìn thấy một phần những gì xảy ra trên trang. Thẻ **Network** ghi các lần trình duyệt tải tài nguyên, còn **Console** cho bạn đọc thông báo trong ngữ cảnh trang đang kiểm tra. Ảnh chụp màn hình trả lời câu hỏi khác: người dùng nhìn thấy gì tại thời điểm đó?
+**DevTools** (bộ công cụ dành cho nhà phát triển có sẵn trong trình duyệt) giúp bạn nhìn thấy một phần những gì xảy ra trên trang. Thẻ **Network** (nhật ký trao đổi qua mạng) ghi những gì trình duyệt yêu cầu và nhận được. Thẻ **Console** cho bạn đọc thông báo của trang đang kiểm tra. Ảnh chụp trả lời câu hỏi khác: người dùng thấy gì trên màn hình?
 
-Trong Project C, thao tác tải trang và thao tác gửi biểu mẫu cần hai dòng bằng chứng riêng. Trang có thể tải một tệp JSON chứa dữ liệu mẫu; biểu mẫu dùng logic chạy trong trình duyệt để hiện kết quả giả lập. Việc tệp được tải không đồng nghĩa với việc biểu mẫu gửi yêu cầu đăng ký.
+Trong Project C, thao tác tải trang và thao tác gửi biểu mẫu cần hai dòng bằng chứng riêng. Trang có thể tải một tệp JSON chứa **fixture** (bộ dữ liệu chuẩn bị sẵn cho lần thử). Khi bạn bấm gửi, biểu mẫu tự tính kết quả giả lập ngay trong trình duyệt. Việc tệp được tải không đồng nghĩa với việc biểu mẫu gửi yêu cầu đăng ký.
 
-| Khi bạn làm gì?                                       | Xem ở đâu?                     | Mục đích                                   |
-| ----------------------------------------------------- | ------------------------------ | ------------------------------------------ |
-| Tải lại Project C qua trang được phục vụ bằng HTTP(S) | Network, dòng tải tệp JSON mẫu | Xem trình duyệt lấy dữ liệu nào.           |
-| Thực hiện một Test Case trên biểu mẫu                 | Màn hình kết quả, ảnh chụp     | Ghi thông báo mà biểu mẫu thực sự hiện ra. |
-| Có thông báo liên quan đến thao tác đang xem          | Console, đúng ngữ cảnh trang   | Bổ sung chi tiết nếu nó giúp đối chiếu.    |
+- **Tải lại trang → Network.** Tìm dòng tải tệp JSON để biết trình duyệt lấy bộ dữ liệu nào.
+- **Thử biểu mẫu → ảnh màn hình.** Ghi thông báo mà biểu mẫu hiện sau khi thực hiện ca.
+- **Có thông báo liên quan → Console.** Đọc trong đúng trang để bổ sung chi tiết khi cần.
 
 Chẳng hạn, trong Teaching A (Build A ở chế độ hướng dẫn), bạn có thể thử ca C-TC04 với `learner01@example.test`, 60 tuổi và đã đồng ý. Quy tắc C03 cho phép tuổi từ 18 đến 60, tính cả hai đầu. Nếu màn hình từ chối, ảnh giữ lại thông báo và các điều kiện liên quan giúp người khác thấy điểm cần kiểm tra. Hãy chép lời thông báo từ màn hình bạn vừa xem, thay vì chọn trước một câu “lỗi” để điền.
 
-Một **GET** là yêu cầu lấy tài nguyên. Nếu Network ghi nhận một GET thực sự tới tệp JSON mẫu, bạn có thể nói trình duyệt đã yêu cầu tệp đó và mô tả phản hồi quan sát được. Không dùng dòng GET để giải thích vì sao C-TC04 bị từ chối. Một dòng POST đăng ký, nếu xuất hiện trong ví dụ minh họa về HTTP, cũng không phải yêu cầu thật của biểu mẫu Project C.
+Trong Network, **Request** là yêu cầu trình duyệt gửi đi; **Response** là phản hồi nhận được. **GET** là cách yêu cầu lấy tài nguyên. Với tệp JSON, hãy đọc phản hồi để biết lần tải đã trả về gì.
+
+Dòng GET không giải thích vì sao C-TC04 bị từ chối. Một dòng POST đăng ký trong ví dụ HTTP cũng không phải yêu cầu thật của biểu mẫu Project C.
 
 ### Đọc hai bản ghi đã thu
 
-Đây là bản chép lại từ một lần kiểm tra Project C trên bản xem thử qua HTTP. Bạn có thể đọc cả hai bản ghi ngay cả khi thiết bị không có DevTools.
+Hai bản ghi dưới đây được chép từ một lần thử Project C qua đường dẫn web, không phải từ lần bạn đang làm. Nếu thiết bị không có DevTools, bạn vẫn có thể đọc cả hai.
 
 - **C-E-N01 · Mở trang.** Network ghi `GET` tới `/_astro/project-c-teaching-fixture.B4A_Tx-j.json`, trạng thái 200. Trường `id` trong JSON là `C-TEACHING-01`. Phần mã trong tên tệp có thể khác trên bản xem thử khác.
 - **C-E-A04 · Bấm Thử đăng ký.** Ảnh của C-TC04 trên Teaching A, bộ C-TEACHING-01, yêu cầu C-ST01 r2: `learner01@example.test`, 60 tuổi, đã đồng ý. Biểu mẫu hiện “Không chấp nhận: giá trị tuổi không hợp lệ.”
@@ -87,7 +87,7 @@ Dòng đầu cho biết tệp dữ liệu đã được tải. Dòng sau cho bi�
 
   <p><a href={demoHref}>Mở biểu mẫu Project C (chế độ hướng dẫn)</a>.</p>
 ) : (
-  <p>Biểu mẫu không chạy trong bản xem thử này. Để thao tác thật, hãy dùng bản xem thử tĩnh được phục vụ qua HTTP(S). Bạn vẫn có thể đọc bằng chứng mẫu, nhưng không ghi đó là kết quả mình đã quan sát.</p>
+  <p>Bản này không có đường dẫn mở biểu mẫu. Hãy dùng bản có đường dẫn biểu mẫu và kiểm tra dữ liệu mẫu đã tải trước khi thử. Nếu chưa mở được, bạn có thể đọc bằng chứng mẫu; đó không phải kết quả tự quan sát.</p>
 )}
 
 <p>
@@ -96,9 +96,7 @@ Dòng đầu cho biết tệp dữ liệu đã được tải. Dòng sau cho bi�
   </a>
 </p>
 
-Nếu bạn đã có bản làm việc, hãy dùng tệp đó.
-
-Mở bản workbook bạn đang làm. Trong **Nhật ký chạy** (trang ghi các Test Run ở bài trước), tìm mã lượt, tức Run ID, Teaching A, mã ca và phiên bản ca, mã bộ dữ liệu mẫu đang hiển thị và thời điểm kiểm thử. Nếu chưa có bản ghi của mình, bạn có thể đọc bản tham chiếu được đánh dấu là dữ liệu minh họa để hiểu các cột. Muốn ghi là kết quả của bạn, hãy tạo một lần chạy và tự quan sát.
+Dùng bản bảng tính bạn đang làm. Trong **Nhật ký chạy**, tìm dòng Teaching A và đọc mã lượt (Run ID), mã ca, phiên bản ca, mã bộ dữ liệu và thời điểm thử. Nếu chưa có bản ghi của mình, bạn có thể đọc bản tham chiếu được đánh dấu là dữ liệu minh họa để hiểu các cột. Muốn ghi là kết quả của bạn, hãy tạo một lần chạy và tự quan sát.
 
 ### Ghi hình ảnh của biểu mẫu
 
@@ -108,19 +106,17 @@ Mở bản workbook bạn đang làm. Trong **Nhật ký chạy** (trang ghi cá
 
 ### Đọc lần tải tệp JSON
 
-1. Trên máy tính, mở trang Project C được phục vụ qua HTTP(S), rồi mở DevTools của Chrome và chọn **Network**. Kiểm tra Network đang ghi trước khi tải lại trang. Tìm dòng tải tệp JSON có tên bắt đầu bằng `project-c-teaching-fixture`; nếu danh sách dài, lọc theo phần tên này.
-2. Mở dòng tương ứng. Trong **Headers**, đọc phương thức, đường dẫn và mã trạng thái; mở **Response** để xem dữ liệu trả về. Chỉ ghi mã bộ dữ liệu hoặc thông tin bản nếu chúng thật sự có trong nội dung. Kiểm tra trạng thái lấy từ bộ nhớ đệm. Nếu chỉ thấy bản từ cache và cần quan sát lần trao đổi mới, bật **Disable cache** khi DevTools đang mở rồi tải lại. Ghi kết quả lần tải lại như đã thấy, không điền sẵn một mã trạng thái.
+1. Trên máy tính, mở Project C bằng đường dẫn biểu mẫu trong Chrome, rồi mở DevTools và chọn **Network**. Kiểm tra Network đang ghi trước khi tải lại trang. Tìm dòng tải tệp JSON có tên bắt đầu bằng `project-c-teaching-fixture`; nếu danh sách dài, lọc theo phần tên này.
+2. Trong **Headers**, đọc phương thức, đường dẫn và mã trạng thái. Mở **Response** rồi ghi mã dữ liệu hoặc thông tin bản nếu nội dung trả về thực sự có chúng. Nếu thấy tệp đến từ bộ nhớ đệm và cần xem lần tải mới, bật **Disable cache** khi DevTools đang mở rồi tải lại. Ghi trạng thái thực tế, không điền sẵn.
 3. Mở **Console** trong cùng trang để xem có thông báo liên quan không. Nếu không thấy thông báo phù hợp ở bộ lọc đang dùng, có thể ghi “không thấy thông báo liên quan”. Điều đó không chứng minh trang không có vấn đề. Không cần nhập lệnh, gửi lại yêu cầu hay xuất cả nhật ký.
 4. Ghi một dòng Evidence Log khác cho thao tác tải trang: mã bằng chứng riêng, trang/bản chạy liên quan, thời điểm, đúng đường dẫn tài nguyên, phương thức, trạng thái, đoạn nội dung cần thiết và ghi chú về bộ nhớ đệm nếu có. Đặt tên thao tác là tải tệp dữ liệu mẫu, không gọi là gửi biểu mẫu. Nếu không quan sát được một lần trao đổi HTTP, ghi đúng giới hạn đó.
 
-Hai dòng có thể liên kết về cùng ngữ cảnh Project C, nhưng mỗi dòng giữ đúng nguồn:
+Khi bàn giao, giữ hai mã bằng chứng riêng dù cả hai cùng liên quan đến Project C:
 
-| Dòng bằng chứng           | Mang theo khi bàn giao                                                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------- |
-| Ảnh biểu mẫu              | Mã ảnh và ca, bản chạy, dữ liệu, thao tác, lời thông báo.                                   |
-| Network của lần tải trang | Mã dòng riêng, thao tác tải lại, phương thức/đường dẫn, trạng thái và phần phản hồi đã xem. |
+- **Ảnh biểu mẫu:** Mã ảnh, ca, bản chạy, mã dữ liệu, thao tác và thông báo.
+- **Lần tải trang qua Network:** Mã dòng riêng, thao tác tải lại, phương thức, đường dẫn, trạng thái và phần phản hồi đã xem.
 
-Nếu không có DevTools, hãy dùng C-E-N01 và C-E-A04 ở trên: tách chúng thành hai dòng Evidence Log, ghi nguồn “bản ghi được cung cấp”. Đọc mẫu hoặc mở HTML bằng `file://` không phải một lần quan sát HTTP. Khi có máy tính, dùng bản phục vụ qua HTTP(S) để thực hành Network.
+Nếu dùng điện thoại hoặc không có DevTools, chép C-E-N01 và C-E-A04 thành hai dòng Evidence Log, ghi nguồn “bản ghi được cung cấp”. Đọc mẫu hay mở tệp HTML trực tiếp (`file://`) không phải quan sát một lần trao đổi HTTP. Khi có máy tính, mở biểu mẫu từ đường dẫn web để thực hành với Network.
 
 Nếu đã có Postman trên máy tính, có thể [dùng thêm công cụ này để đọc phản hồi](https://learning.postman.com/docs/use/send-requests/create-requests/request-basics) của chính tệp mẫu mà bài tập cho phép. Chọn **GET**, dán URL đầy đủ của tệp đó từ dòng Network, để trống thông tin xác thực và nội dung gửi, rồi bấm **Send** một lần để xem trạng thái và nội dung nhận được. Chỉ thực hiện nếu ứng dụng trên máy bạn truy cập được đúng URL đã cho phép; nếu không, dùng bản ghi Network. Không thay bằng một máy chủ khác và không thử yêu cầu đăng ký.
 
@@ -130,7 +126,7 @@ Một ảnh chỉ cho thấy trang báo thất bại, còn danh sách Network c�
 
 ### Thử với tình huống xuất tệp
 
-Đây là **bộ dữ liệu giả lập được cung cấp**; bạn chỉ đọc và ghi nhận, không gửi các yêu cầu ví dụ.
+Đây là **tình huống xuất tệp giả lập**, không phải bản ghi của Project C. Chỉ đọc và ghi nhận, không gửi các yêu cầu trong ví dụ.
 
 <InteractiveBlock definition={exEvidencePair} locale="vi" />
 
@@ -164,7 +160,7 @@ Trở lại ví dụ EX: hãy viết một câu về điều đã thấy, rồi 
 
 </details>
 
-Giữ hai dòng Project C trong workbook. Bài sau sẽ dùng mã ảnh của lần thử biểu mẫu để nối báo lỗi với đúng Run; bản ghi tải tệp vẫn là bằng chứng riêng.
+Giữ hai dòng Project C trong bảng tính. Bài sau sẽ dùng mã ảnh của lần thử biểu mẫu để nối báo lỗi với đúng lượt chạy; bản ghi tải tệp vẫn là bằng chứng riêng.
 
 <LearningBlock kind="takeaways" locale="vi" id="f07-04-takeaways" label="Điều nên nhớ">
 
