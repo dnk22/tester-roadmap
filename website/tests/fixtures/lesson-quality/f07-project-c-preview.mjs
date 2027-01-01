@@ -78,7 +78,7 @@ function evidenceLink(page, name) {
   return page.getByRole("link", { name, exact: true });
 }
 
-async function teaching(page, context, url, output) {
+async function ownerBinding(page, url) {
   await open(page, url + evidenceRoute);
   const link = evidenceLink(page, "Mở biểu mẫu Project C (chế độ hướng dẫn)");
   assert.equal(await link.count(), 1);
@@ -92,7 +92,161 @@ async function teaching(page, context, url, output) {
     fixture,
     /^\/_astro\/project-c-teaching-fixture\.[\w-]+\.json$/u,
   );
+  return { href, demo: demo.pathname, fixture };
+}
+
+// The real draft lesson shell initializes Guest storage even though the
+// standalone demo does not. Wait for its actual persisted Guest owner rather
+// than sampling while its asynchronous initial transaction is still pending.
+async function waitForGuestShell(page) {
+  await page.waitForLoadState("load");
+  await page.waitForFunction(async () => {
+    const entry = (await indexedDB.databases()).find(
+      ({ name }) => name === "testerlab-data",
+    );
+    if (!entry?.version) return false;
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open(entry.name, entry.version);
+      request.onupgradeneeded = () => {
+        request.transaction.abort();
+        reject(
+          new Error("Read-only shell check must not create/upgrade a database"),
+        );
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    try {
+      const store = db
+        .transaction("metadata", "readonly")
+        .objectStore("metadata");
+      const read = (key) =>
+        new Promise((resolve, reject) => {
+          const request = store.get(key);
+          request.onsuccess = () => resolve(request.result?.value);
+          request.onerror = () => reject(request.error);
+        });
+      const [owner, generation] = await Promise.all([
+        read("activeOwner"),
+        read("dataGeneration"),
+      ]);
+      return (
+        typeof owner === "string" &&
+        owner.startsWith("guest:") &&
+        typeof generation === "string" &&
+        generation.length > 0
+      );
+    } finally {
+      db.close();
+    }
+  });
+  assert.equal(await page.locator("[data-runtime-blocked]").isVisible(), false);
+}
+
+// These are fresh synthetic browser contexts, never account or hosted data.
+// Read existing storage only. Compare content fingerprints (not just lengths)
+// while keeping per-entry values and stored row contents out of the artifact.
+async function storageSnapshot(page) {
+  const state = await page.evaluate(async () => {
+    function entries(storage) {
+      return Object.keys(storage)
+        .sort()
+        .map((key) => [key, storage.getItem(key)]);
+    }
+    const requestValue = (request) =>
+      new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    const databases = [];
+    for (const { name, version } of (await indexedDB.databases()).sort((a, b) =>
+      a.name.localeCompare(b.name),
+    )) {
+      const request = indexedDB.open(name, version);
+      request.onupgradeneeded = () => request.transaction.abort();
+      const db = await requestValue(request);
+      try {
+        const names = [...db.objectStoreNames].sort();
+        const stores = [];
+        if (names.length) {
+          const tx = db.transaction(names, "readonly");
+          const completed = new Promise((resolve, reject) => {
+            tx.oncomplete = () => resolve();
+            tx.onabort = () => reject(tx.error);
+            tx.onerror = () => reject(tx.error);
+          });
+          const reads = names.map(async (storeName) => {
+            const store = tx.objectStore(storeName);
+            const [keys, values] = await Promise.all([
+              requestValue(store.getAllKeys()),
+              requestValue(store.getAll()),
+            ]);
+            return {
+              name: storeName,
+              keyPath: store.keyPath,
+              autoIncrement: store.autoIncrement,
+              indexes: [...store.indexNames],
+              keys,
+              values,
+            };
+          });
+          const contents = await Promise.all(reads);
+          await completed;
+          stores.push(...contents);
+        }
+        databases.push({ name, version: db.version, stores });
+      } finally {
+        db.close();
+      }
+    }
+    return {
+      local: entries(localStorage),
+      session: entries(sessionStorage),
+      databases,
+      caches: (await caches.keys()).sort(),
+      cookie: document.cookie,
+    };
+  });
+  const digestEntries = (items) =>
+    items.map(([key, value]) => ({
+      key,
+      valueSha256: sha256(JSON.stringify(value)),
+    }));
+  return {
+    local: digestEntries(state.local),
+    session: digestEntries(state.session),
+    databases: state.databases.map(({ name, version, stores }) => ({
+      name,
+      version,
+      stores: stores.map(({ keys, values, ...metadata }) => ({
+        ...metadata,
+        count: keys.length,
+        entriesSha256: sha256(JSON.stringify([keys, values])),
+      })),
+    })),
+    caches: state.caches,
+    cookiePresent: Boolean(state.cookie),
+    cookieSha256: sha256(state.cookie),
+  };
+}
+
+async function teaching(page, context, url, output, binding, observations) {
+  const actual = await ownerBinding(page, url);
+  assert.deepEqual(actual, binding);
+  Object.assign(observations, actual, {
+    cacheDisabled: false,
+    getLog: [],
+    outcomes: [],
+    captures: [],
+    storage: { checkpoints: [] },
+    traffic: [],
+    formRequests: null,
+  });
+  const link = evidenceLink(page, "Mở biểu mẫu Project C (chế độ hướng dẫn)");
+  const demo = new URL(actual.href, url);
+  const fixture = actual.fixture;
   const fixtureUrl = url + fixture;
+
   await context.addCookies([
     {
       name: "f07_fixture_canary",
@@ -103,14 +257,12 @@ async function teaching(page, context, url, output) {
     },
   ]);
   assert.equal((await context.cookies(fixtureUrl)).length, 1);
-
   const cdp = await context.newCDPSession(page);
   await cdp.send("Network.enable");
   await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+  observations.cacheDisabled = true;
   const fromCache = new Set();
   const fixtureResponses = [];
-  const traffic = [];
-  page.on("request", (request) => traffic.push(request));
   cdp.on("Network.requestServedFromCache", ({ requestId }) =>
     fromCache.add(requestId),
   );
@@ -119,7 +271,30 @@ async function teaching(page, context, url, output) {
       fixtureResponses.push({ requestId, response });
   });
 
-  const getLog = [];
+  await waitForGuestShell(page);
+  const snapshot = await storageSnapshot(page);
+  observations.storage.baseline = snapshot;
+  assert.equal(snapshot.cookiePresent, false);
+  assert.ok(snapshot.databases.some(({ name }) => name === "testerlab-data"));
+
+  const checkpoint = async (phase) => {
+    const current = await storageSnapshot(page);
+    const unchanged = JSON.stringify(current) === JSON.stringify(snapshot);
+    // Include the actual snapshot hash and any changed fingerprinted entries,
+    // so a stopped run still carries the exact observed completed stages.
+    observations.storage.checkpoints.push({
+      phase,
+      unchanged,
+      snapshotSha256: sha256(JSON.stringify(current)),
+      ...(unchanged ? {} : { observed: current }),
+    });
+    assert.deepEqual(current, snapshot, "Storage changed at " + phase);
+  };
+  const traffic = [];
+  // Start attributing traffic only after the owner shell and its baseline have
+  // settled. The same-origin cookie canary remains available to the browser,
+  // but the actual fixture fetch must omit it.
+  page.on("request", (request) => traffic.push(request));
   const controls = {
     email: page.getByLabel("Email mẫu", { exact: true }),
     age: page.getByLabel("Tuổi", { exact: true }),
@@ -131,7 +306,7 @@ async function teaching(page, context, url, output) {
   const submit = page.getByRole("button", { name: "Thử đăng ký", exact: true });
   const reset = page.getByRole("button", { name: "Đặt lại ca", exact: true });
   const result = page.locator("#result");
-  for (const navigate of [() => link.click(), () => page.reload()]) {
+  async function loadDemo(navigate, phase) {
     const [response] = await Promise.all([
       page.waitForResponse(fixtureUrl),
       navigate(),
@@ -165,28 +340,23 @@ async function teaching(page, context, url, output) {
       /^application\/json\b/iu,
     );
     assert.deepEqual(await response.json(), model);
-    getLog.push({
+    observations.getLog.push({
+      phase,
       method: request.method(),
       path: fixture,
       status: response.status(),
       id: model.id,
     });
+    assert.deepEqual(await build.locator("option").allTextContents(), [
+      "Teaching A",
+      "Teaching B",
+    ]);
+    assert.equal(await build.inputValue(), "A");
+    assert.equal(await controls.email.inputValue(), model.baseline.email);
+    assert.equal(await controls.age.inputValue(), String(model.baseline.age));
+    assert.equal(await controls.consent.isChecked(), model.baseline.consent);
+    assert.equal(await result.textContent(), "");
   }
-
-  assert.equal(fixtureResponses.length, 2);
-  for (const { requestId, response } of fixtureResponses) {
-    assert.equal(fromCache.has(requestId), false);
-    assert.ok(
-      !response.fromDiskCache &&
-        !response.fromPrefetchCache &&
-        !response.fromServiceWorker,
-    );
-  }
-  assert.deepEqual(await build.locator("option").allTextContents(), [
-    "Teaching A",
-    "Teaching B",
-  ]);
-  assert.equal(await build.inputValue(), "A");
 
   async function resetCase() {
     await reset.click();
@@ -198,89 +368,107 @@ async function teaching(page, context, url, output) {
       assert.equal(await field.getAttribute("aria-invalid"), null);
   }
 
-  const begin = traffic.length;
-  const outcomes = [];
-  const captures = [];
-  for (const variant of ["A", "B"]) {
-    await build.selectOption(variant);
-    assert.equal(
-      await page.locator("#build-label").textContent(),
-      "Teaching " + variant,
-    );
-    for (const [caseId, override, a, b = a] of cases) {
-      await resetCase();
-      const { email, age, consent } = { ...model.baseline, ...override };
-      await controls.email.fill(email);
-      await controls.age.fill(String(age));
-      await controls.consent.setChecked(consent);
-      await submit.click();
-      const observed = await result.textContent();
-      const expected = variant === "A" ? a : b;
-      assert.equal(observed, messages[expected], variant + "/" + caseId);
-      for (const [key, field] of Object.entries(controls))
-        assert.equal(
-          await field.getAttribute("aria-invalid"),
-          key === (expected === "duplicate" ? "email" : expected)
-            ? "true"
-            : null,
-        );
-      outcomes.push({ variant, caseId, observed });
-      if (caseId === "C-TC04")
-        captures.push(
-          await shot(
-            output,
-            "teaching-" + variant + "-age-60",
-            page.locator("main"),
-          ),
-        );
-    }
-    await resetCase();
-    for (let i = 0; i < 2; i++) {
-      await submit.click();
+  try {
+    await loadDemo(() => link.click(), "owner-link");
+    await checkpoint("demo-start");
+    // Initial reload proves the resource gets fetched again, then a terminal
+    // reload after the real form actions proves no registration/state persists.
+    await loadDemo(() => page.reload(), "before-cases-reload");
+    await checkpoint("before-cases-reload");
+    const begin = traffic.length;
+    for (const variant of ["A", "B"]) {
+      await build.selectOption(variant);
       assert.equal(
-        await result.textContent(),
-        messages.accepted,
-        "No registration accumulation",
+        await page.locator("#build-label").textContent(),
+        "Teaching " + variant,
+      );
+      for (const [caseId, override, a, b = a] of cases) {
+        const phase = variant + "/" + caseId;
+        await resetCase();
+        await checkpoint(phase + "/reset");
+        const { email, age, consent } = { ...model.baseline, ...override };
+        await controls.email.fill(email);
+        await controls.age.fill(String(age));
+        await controls.consent.setChecked(consent);
+        await submit.click();
+        const observed = await result.textContent();
+        const expected = variant === "A" ? a : b;
+        assert.equal(observed, messages[expected], phase);
+        for (const [key, field] of Object.entries(controls))
+          assert.equal(
+            await field.getAttribute("aria-invalid"),
+            key === (expected === "duplicate" ? "email" : expected)
+              ? "true"
+              : null,
+          );
+        observations.outcomes.push({ variant, caseId, observed });
+        await checkpoint(phase + "/submit");
+        if (caseId === "C-TC04")
+          observations.captures.push(
+            await shot(
+              output,
+              "teaching-" + variant + "-age-60",
+              page.locator("main"),
+            ),
+          );
+      }
+      await resetCase();
+      await checkpoint(variant + "/before-repeat");
+      for (let i = 0; i < 2; i++) {
+        await submit.click();
+        assert.equal(
+          await result.textContent(),
+          messages.accepted,
+          "No registration accumulation",
+        );
+        await checkpoint(variant + "/repeat-" + i);
+      }
+      await resetCase();
+      assert.equal(await build.inputValue(), variant);
+      await checkpoint(variant + "/after-repeat-reset");
+      await submit.click();
+      assert.equal(await result.textContent(), messages.accepted);
+      await checkpoint(variant + "/after-repeat-submit");
+    }
+    observations.formRequests = traffic.length - begin;
+    assert.equal(
+      observations.formRequests,
+      0,
+      "No request from the form and reset",
+    );
+    await loadDemo(() => page.reload(), "after-cases-reload");
+    await checkpoint("after-cases-reload");
+    assert.equal(fixtureResponses.length, 3);
+    for (const { requestId, response } of fixtureResponses) {
+      assert.equal(fromCache.has(requestId), false);
+      assert.ok(
+        !response.fromDiskCache &&
+          !response.fromPrefetchCache &&
+          !response.fromServiceWorker,
       );
     }
-    await resetCase();
-    assert.equal(await build.inputValue(), variant);
-    await submit.click();
-    assert.equal(await result.textContent(), messages.accepted);
+  } finally {
+    observations.traffic = await Promise.all(
+      traffic.map(async (request) => {
+        const headers = await request.allHeaders().catch(() => null);
+        return {
+          url: request.url(),
+          method: request.method(),
+          headersObserved: Boolean(headers),
+          authorizationPresent: Boolean(headers && "authorization" in headers),
+          cookiePresent: Boolean(headers && "cookie" in headers),
+        };
+      }),
+    );
   }
-  const storage = await page.evaluate(async () => ({
-    local: localStorage.length,
-    session: sessionStorage.length,
-    databases: (await indexedDB.databases()).length,
-    cache: (await caches.keys()).length,
-    cookie: document.cookie,
-  }));
-  assert.deepEqual(storage, {
-    local: 0,
-    session: 0,
-    databases: 0,
-    cache: 0,
-    cookie: "",
-  });
-  assert.equal(traffic.length, begin, "No request from the form and reset");
-  for (const request of traffic) {
-    assert.equal(new URL(request.url()).origin, url);
-    assert.equal(request.method(), "GET");
-    const headers = await request.allHeaders();
-    assert.equal(headers.authorization, undefined);
-    assert.equal(headers.cookie, undefined);
+  for (const request of observations.traffic) {
+    assert.equal(new URL(request.url).origin, url);
+    assert.equal(request.method, "GET");
+    assert.equal(request.headersObserved, true);
+    assert.equal(request.authorizationPresent, false);
+    assert.equal(request.cookiePresent, false);
   }
-  return {
-    href,
-    demo: demo.pathname,
-    fixture,
-    cacheDisabled: true,
-    getLog,
-    outcomes,
-    storage,
-    formRequests: 0,
-    captures,
-  };
+  return observations;
 }
 
 async function invalidBindings(page, context, url, valid) {
@@ -477,10 +665,32 @@ async function comparisonTable(page, url, output, width, scripted, prefix) {
 
 async function inspector(page, url, output) {
   await open(page, url + evidenceRoute);
-  const active = page.locator(
+  const card = page.locator(
+    '.learning-interactive[aria-labelledby="learning-interaction-f07-04-ex-evidence-pair"]',
+  );
+  assert.equal(await card.count(), 1);
+  // The production component is an Astro client:visible island: make its
+  // static card visible, then honor the real activation/interactive choice.
+  await card.scrollIntoViewIfNeeded();
+  const active = card.locator(
     '[data-decision-active][data-decision-step="ex-t05-evidence"]',
   );
+  const activation = card.locator("button[data-decision-activate]");
+  await active.or(activation).waitFor();
+  if (await activation.isVisible()) {
+    await activation.focus();
+    await activation.press("Enter");
+    await active
+      .locator(
+        ":is([data-decision-prompt], .interactive-caption [tabindex]):focus",
+      )
+      .waitFor();
+  }
   await active.waitFor();
+  assert.equal(
+    await card.locator("[data-decision-fallback][hidden][inert]").count(),
+    1,
+  );
   assert.equal(await active.count(), 1);
   const confirm = active.getByRole("button", {
     name: "Xem nhận xét cho đoạn đã chọn",
@@ -562,6 +772,110 @@ async function inspector(page, url, output) {
     });
   }
   return states;
+}
+
+async function defectReport320(page, url, output, prefix) {
+  await open(page, url + prefix + overview + "defect-workflow-retesting/");
+  const body = page.locator(".lesson-body");
+  const report = body.locator("ul").filter({
+    has: page.getByText("Mong đợi và quan sát", { exact: true }),
+  });
+  assert.equal(await report.count(), 1);
+  const rows = report.locator(":scope > li");
+  assert.equal(await rows.count(), 6);
+  assert.deepEqual(await rows.locator(":scope > strong").allTextContents(), [
+    "Tiêu đề",
+    "Căn cứ",
+    "Điều kiện",
+    "Các bước",
+    "Mong đợi và quan sát",
+    "Bằng chứng",
+  ]);
+  await report.scrollIntoViewIfNeeded();
+  const geometry = await report.evaluate((list) => {
+    const body = list.closest(".lesson-body").getBoundingClientRect();
+    const block = list.getBoundingClientRect();
+    const getWordRects = (node) =>
+      [...node.textContent.matchAll(/\S+/gu)].map((match) => {
+        const range = new Range();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        return {
+          word: match[0],
+          rects: [...range.getClientRects()].map(
+            ({ left, right, top, bottom, width, height }) => ({
+              left,
+              right,
+              top,
+              bottom,
+              width,
+              height,
+            }),
+          ),
+        };
+      });
+    const labels = [...list.querySelectorAll(":scope > li > strong")].map(
+      (label) => {
+        const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        const words = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode())
+          words.push(...getWordRects(node));
+        return {
+          text: label.textContent,
+          fontPx: parseFloat(getComputedStyle(label).fontSize),
+          words,
+        };
+      },
+    );
+    return {
+      viewport: innerWidth,
+      documentOverflow: document.documentElement.scrollWidth - innerWidth,
+      body: { left: body.left, right: body.right },
+      block: {
+        left: block.left,
+        right: block.right,
+        top: block.top,
+        bottom: block.bottom,
+        width: block.width,
+        height: block.height,
+        overflow: list.scrollWidth - list.clientWidth,
+      },
+      labels,
+    };
+  });
+  assert.equal(geometry.viewport, 320);
+  assert.ok(geometry.documentOverflow <= 1);
+  assert.ok(geometry.block.width > 0 && geometry.block.height > 0);
+  assert.ok(geometry.block.overflow <= 1);
+  assert.ok(
+    geometry.block.left >= geometry.body.left - 1 &&
+      geometry.block.right <= geometry.body.right + 1,
+  );
+  for (const label of geometry.labels) {
+    assert.ok(label.fontPx > 0 && label.words.length > 0, label.text);
+    for (const { word, rects } of label.words) {
+      assert.equal(rects.length, 1, "Label word broken across lines: " + word);
+      const rect = rects[0];
+      assert.ok(
+        rect.width > 0 &&
+          rect.height > 0 &&
+          rect.left >= geometry.block.left - 1 &&
+          rect.right <= geometry.block.right + 1 &&
+          rect.top >= geometry.block.top - 1 &&
+          rect.bottom <= geometry.block.bottom + 1,
+        "Clipped label word: " + word,
+      );
+    }
+  }
+  return {
+    locale: prefix ? "en-fallback" : "vi",
+    geometry,
+    screenshot: await shot(
+      output,
+      "defect-report-320-" + (prefix ? "en" : "vi"),
+      report,
+    ),
+  };
 }
 
 async function noLab(page, url, root) {
@@ -705,7 +1019,7 @@ export async function captureF07ProjectCPreview({
   };
   const servers = [];
   let browser;
-  const run = async (name, action) => {
+  const run = async (name, action, partial) => {
     try {
       const observations = await action();
       evidence.checks[name] = { result: "PASS", observations };
@@ -714,6 +1028,7 @@ export async function captureF07ProjectCPreview({
       evidence.checks[name] = {
         result: "FAIL",
         error: String(error?.message ?? error),
+        ...(partial ? { observations: partial } : {}),
       };
       return null;
     }
@@ -728,10 +1043,19 @@ export async function captureF07ProjectCPreview({
   try {
     browser = await chromium.launch();
     evidence.chromium = browser.version();
-    const demo = await run("teaching", () =>
-      pageFor(browser, mobile, (page, ctx) => teaching(page, ctx, url, output)),
+    const demo = await run("ownerBinding", () =>
+      pageFor(browser, mobile, (page) => ownerBinding(page, url)),
     );
     if (demo) {
+      const partial = {};
+      await run(
+        "teaching",
+        () =>
+          pageFor(browser, mobile, (page, ctx) =>
+            teaching(page, ctx, url, output, demo, partial),
+          ),
+        partial,
+      );
       await run("invalidBindings", () =>
         pageFor(browser, {}, (page, ctx) =>
           invalidBindings(page, ctx, url, demo),
@@ -761,6 +1085,7 @@ export async function captureF07ProjectCPreview({
         }),
       );
     } else {
+      skip("teaching");
       skip("invalidBindings");
       skip("teachingNoJs");
     }
@@ -798,6 +1123,21 @@ export async function captureF07ProjectCPreview({
     await run("inspector", () =>
       pageFor(browser, mobile, (page) => inspector(page, url, output)),
     );
+    await run("defectReport320", async () => {
+      const observations = [];
+      for (const prefix of ["", "/en"]) {
+        observations.push(
+          await pageFor(
+            browser,
+            {
+              viewport: { width: 320, height: 844 },
+            },
+            (page) => defectReport320(page, url, output, prefix),
+          ),
+        );
+      }
+      return observations;
+    });
     await run("noLab", () =>
       pageFor(browser, {}, (page) => noLab(page, url, devDist)),
     );
