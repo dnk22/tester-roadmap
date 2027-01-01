@@ -16,6 +16,8 @@
 
 ## Resume / next action
 
+- **2027-01-01 17:11 ICT — integrated F07 independent educational/technical PASS; exact CP native receipt refresh.** Current #156 head416f9767a28a176235482fa10792ddf7f71943ba, actual merge a264052ab392ca75a6614de81ff6966f187ac28d, product08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20. Source fixture R1 producer proof above; independent regression found former unauthorized fixture sentinel F07 newly authorized, one test line corrected to genuinely unknown module, all other assertions preserved; 456/456 full native actual (producer + independent), bank883, exact DB4/4 PASS. [Website53123047091](https://github.com/dnk22/tester-roadmap/actions/runs/53123047091) 5/7 FAIL stale 6 product bindings plus .06 pre-guide source/render; [official artifact18394578085](https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085) 26641451B SHA2fa88e9551a5466912b08a03e394d4a8fdcea8eccf19c57130b5fd436a15c232, 172 CRC unique/174 refs/170 distinct files, private readback libfile_28e9c668482081918960ec094b5eac63; Quiz 4/4 actual journeys/12 PNGs, 18/18 Project C Teaching+Lab+release isolation, 6 PDFs/12 A4 pixel/text parity. AR07 exact independent PASS libfile_858fce091c20819182695d4ee4ceea1d 7007B SHA8aa3920e20f9ae29b57fc44b764683146161098e801ddf9ef9fd31e6a46360e5, AR06 integrated educational PASS libfile_6696177c86d08191a3068e2fb378b94a v1 14459B SHA71ff71673548bf7f3a996c2ea986585c8ed923bec06b8291dbd4af919aa8a058; exact .06 after-work guide rechecked across 3 browser contexts, zero initial requests, keyboard Enter one 200, source/locale body parity since aeb66d6; prior reviewers and actual observations retained. Latest six native artifact matches and wrong-product reject 6/6, binder input libfile_9dc1936af95881918553e3093e8d33f6 SHA05b6890a37948345bd0f87f979a6c21e48c57353cec2143f25581494b51ff81f; update machine candidate/source/Summary/render/product/artifact/PDF hashes only, old review/producers/density preserved. Historic old bindings pinned in [record4487e66](https://github.com/dnk22/tester-roadmap/blob/4487e66e007f9d7d0242ffd5bc9947adf75d38a5/execution/tasks/active/F07-DEVELOPMENT.md). Actual model/effort UNKNOWN; all requested Sol Ultra. Exact refreshed CI, final AR08 product+ER independent audit and PO merge still pending. No publication/Hosted/PROD.
+
 - **2027-01-01 16:58 ICT — PP07 R1 independently PASS, exact aeb66d6 product.** Actual same R1 learner resumed preserved A and plan; RUN-B-R1-03 new real B browser, 7/7 frozen cases only, per-event upload/readback ACK before next, all eight originals durable. START and E01–E07 Library IDs in order: libfile_d9a7f7c72dcc81918f8ff7c25a6e2df8, libfile_d6b76afb61648191b59d9c137e5de41d, libfile_563c3a996abc81918e304e7b3d0f8103, libfile_9d7aee605e248191873426c1d79f7619, libfile_11ec3fac62748191ac5621269235d6ff, libfile_e02d4c82c9588191864b531ec9bdf454, libfile_0c6b51cb23e48191be9008fa912c6ab8, libfile_87ac002b540c8191878b50027ca5bf40. Actual hash/order audited in private receipt, 18 actual Run rows and 30 integrity-verified PNGs, stage manifests and Library creation order confirmed before guide reveal. A 10/11 PASS with exact C-BUG-01 duplicate false accept; B confirmation + six scoped regressions all actual PASS; prior R0/lost B R1-01 NOT_VERIFIED and R1-02 NOT_RUN excluded, no reconstruction. Final learner workbook libfile_1d79d5a8069c8191a1359ba1e036c8da 23974B SHA92c9f4cb27ec4e7e0e3dc247563cc10bae66fa1af87f5e27b4c99faac7bdcb9c, response libfile_975214942a588191977b2c83f060d7da 6078B SHAb133cb5831acb8469b5e047dd444d713391be04cf282bf9ba2072634bb2bf753, both frozen and readback before independent guide reveal. Fresh AR06 f07_pp07_independent_ar06_r1 adjudication receipt libfile_7d73ecf98e3c81919bcd0756b5381233 8205B SHA1ed432f1a83892c2cfaa245135ba98aa31ca76cc51b481e65b292e8f7f91d0b9, exact private readback. Operator-mediated, not self-capture/DevTools/strict isolation, minor nonmaterial rubric L1a role and incomplete L3b/L4a direct credit disclosed; optional criterion fulfillment not grade. No PP08/Hosted/persistence/publication claim. Requested Sol Ultra, actual identity/effort UNKNOWN. Preserve all former attempts. AR05 fixture R1 local source 9204b781f332548ac0ac8630fa0e775b4b9deb1a/tree10996da1... product8b2f504e..., 14 focused PASS, 246 pages/33369 links, 18/18 Project C groups, Quiz 4/4 contexts/12 screenshots R0 (Quiz unchanged R1); patch libfile_2dd00cd6330481919781f601e3aea398 33473B SHA716e9196b0ab8398a8bd5ccf2c320c5eb642769bf454a33ab0d50daed0179e19. Producer proof, not independent gate. Next integrate exact fixture in #156, obtain exact official artifact, independent review and machine binding, all CI/MP/ER. No new merge/publication authority.
 
 - **2027-01-01 16:44 ICT — PO approved bounded Quiz/Lab fixture and capture in existing Draft #156** (owner reply “Duyệt fixture Quiz và Lab F07”, to explicit scoped request 14:44 ICT). Resume exact aeb66d6 on content/f07; preserve all CP/QP/PP checked scope and historic proof at [parked record](https://github.com/dnk22/tester-roadmap/blob/e3994072a4c543c9b7ba32110704ce8af4e8bba1/execution/tasks/active/F07-DEVELOPMENT.md). AR05 may update F07-only Quiz preview target and Project C Lab fixture/capture to support selected Lab while preserving unselected/Draft isolation, Teaching, engine, workflow and mandatory gates. Independent AR07 exact capture/regression; affected CP bindings and final review/audit required. PP07 B remains separate NOT_VERIFIED pending durable actual learner evidence, no restart of A/plan or CP/QP; no publication/merge authority. Actual no worker before resume; requested Sol Ultra, actual model/effort UNKNOWN unless telemetry. Cloud attached; persistence not yet verified.
@@ -5527,11 +5529,11 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-project-workspace-requirements:vi",
   "mode": "lesson",
-  "candidate": "fb2d8ff1a5076c49c81d8436a18840589c91b066",
+  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
   "source": "7e8b3ca8957c4f759b8ed8208b70acc98f40def42fd3441f0a51c8e95501889c",
   "summary": "3ea967b039e66fc013c3e2a3ea4c0ea016ad268cbaf654ddb60500c42ff8e1de",
-  "product": "be3f4350e89dbf9d141853ffbf372e3d9a7f9f4773d106f9c9f4c3f4d2a7e9f7",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53109463031/artifacts/18390275608",
+  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
   "rendered": {
     "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/": "b92afa3b5402a11f92a0e583c473be32144589413b9f4c1fba1bfee666f22738",
     "/en/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/": "b92afa3b5402a11f92a0e583c473be32144589413b9f4c1fba1bfee666f22738"
@@ -5581,7 +5583,7 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "60cec677b9be496f96c7f6dc90380a46fcd5b80ea43715c700099c3b03bdd346",
+    "sha256": "a3fccd090d0391bfb035e4810a8c4e8ccb6531f533bad22e4b17b7b3e71a5317",
     "observation": "Retained independent CP08 R0 reviewed Summary/PDF: latest CI artifact both A4 pages visually pixel-identical at 72dpi and selectable text byte-identical to original independently reviewed artifact; refreshed PDF byte digest (creation timestamp changed). Technical review: Current actual 2 A4 pages match previous independently reviewed PDF page pixels, text and URI lists exactly and serving resource unchanged, despite new generated metadata and PDF bundle hash. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
   }
 }
@@ -5591,11 +5593,11 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-test-case-test-data-management:vi",
   "mode": "lesson",
-  "candidate": "fb2d8ff1a5076c49c81d8436a18840589c91b066",
+  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
   "source": "fc6c37a59d12e646a85f2c338c1d4cf3dcf616ce5668b5f80b762fa53b5fe261",
   "summary": "262fe050bc4fe8c4948b8cfe6da628690d53264c66b19e18038f66eeb57d981c",
-  "product": "be3f4350e89dbf9d141853ffbf372e3d9a7f9f4773d106f9c9f4c3f4d2a7e9f7",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53109463031/artifacts/18390275608",
+  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
   "rendered": {
     "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/": "afdf24de3d994432c84f8e6afdc9eb10b7f9bd30f39f1725e684ebd286373d96",
     "/en/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/": "afdf24de3d994432c84f8e6afdc9eb10b7f9bd30f39f1725e684ebd286373d96"
@@ -5645,7 +5647,7 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "1ed21fddb256de9225a8ee34effb52a4d284478ac56cd39d4082df3fd1009d99",
+    "sha256": "3e7862f8fbb4b1ee248a9475e97b2e3d7875dd9b8d9d9f498ceb0129a7fbc38f",
     "observation": "Retained independent CP08 R0 reviewed Summary/PDF: latest CI artifact both A4 pages visually pixel-identical at 72dpi and selectable text byte-identical to original independently reviewed artifact; refreshed PDF byte digest (creation timestamp changed). Technical review: Current actual 2 A4 pages match previous independently reviewed PDF page pixels, text and URI lists exactly and serving resource unchanged, despite new generated metadata and PDF bundle hash. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
   }
 }
@@ -5655,11 +5657,11 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-test-execution:vi",
   "mode": "lesson",
-  "candidate": "fb2d8ff1a5076c49c81d8436a18840589c91b066",
+  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
   "source": "6214f7a5e2b437c1e9ae71f35c150e95dd7b961ecc8138756ad941dd4f2c6434",
   "summary": "fd054064191fc6ce830c69934adae4d996e6d74d5812e00da284c4952e9d8ae2",
-  "product": "be3f4350e89dbf9d141853ffbf372e3d9a7f9f4773d106f9c9f4c3f4d2a7e9f7",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53109463031/artifacts/18390275608",
+  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
   "rendered": {
     "/learn/foundation/practical-testing-workflow-tools/test-execution/": "1f1ea6a5d6978a173ab3f3aba6b065b76443458d589728b3c5fe80d68d6dec0d",
     "/en/learn/foundation/practical-testing-workflow-tools/test-execution/": "1f1ea6a5d6978a173ab3f3aba6b065b76443458d589728b3c5fe80d68d6dec0d"
@@ -5709,7 +5711,7 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "1b99c4d2698caa46fbd02f4be91d766d6050b47b1a9dfaea773b2fd975f59b27",
+    "sha256": "1a4a8edeb88bc9b18d034377f4902503254e4c344b1bcd25902eb8c160b6ec97",
     "observation": "Retained independent CP08 R0 reviewed Summary/PDF: latest CI artifact both A4 pages visually pixel-identical at 72dpi and selectable text byte-identical to original independently reviewed artifact; refreshed PDF byte digest (creation timestamp changed). Technical review: Current actual 2 A4 pages match previous independently reviewed PDF page pixels, text and URI lists exactly and serving resource unchanged, despite new generated metadata and PDF bundle hash. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
   }
 }
@@ -5719,11 +5721,11 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-technical-evidence-collection:vi",
   "mode": "lesson",
-  "candidate": "fb2d8ff1a5076c49c81d8436a18840589c91b066",
+  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
   "source": "da48488db53eef7031fe3d86a4b4862e941f1fbe0ee28caadb725478f6f956f0",
   "summary": "7950bcc2092a1f200e896f371678368473700a952afb0789969a3f57cce3e753",
-  "product": "be3f4350e89dbf9d141853ffbf372e3d9a7f9f4773d106f9c9f4c3f4d2a7e9f7",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53109463031/artifacts/18390275608",
+  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
   "rendered": {
     "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/": "4f7d62a2dd141583ec2a0f1223882a09a67a32532c73ecca622c3987df6e8e1b",
     "/en/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/": "4f7d62a2dd141583ec2a0f1223882a09a67a32532c73ecca622c3987df6e8e1b"
@@ -5774,7 +5776,7 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "72cffcf12c6dadf3078a94a1444cd0513268ded7596d54c85d5f5705f50ba8c5",
+    "sha256": "613623b10c9a86402083e7b9c2f531c3a67beca3951c69e950605e771ccb4f09",
     "observation": "Both official A4 pages individually rasterized and read, selectable text and two unique working link annotations. Page 1 keeps complete labeled GET/UI example; correct adjacent page continuation in Chrome cache procedure; page 2 retains distinct Evidence Log rows, redaction and bounded conclusion, no clipped identifiers. Technical review: Both official A4 pages inspected. GET path wraps at hyphen without missing characters. Supplied records together on p1, operational list continues p2; no-DevTools method and two clickable source references. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
   }
 }
@@ -5784,11 +5786,11 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-defect-workflow-retesting:vi",
   "mode": "lesson",
-  "candidate": "fb2d8ff1a5076c49c81d8436a18840589c91b066",
+  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
   "source": "7bc2e182b01f285610c70b5f2ee062504644dd69958e087002f94123e5481982",
   "summary": "f79d952bc45689a3c6132d184efeb0db5f380105c1f72d5251f889d2a73fefd7",
-  "product": "be3f4350e89dbf9d141853ffbf372e3d9a7f9f4773d106f9c9f4c3f4d2a7e9f7",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53109463031/artifacts/18390275608",
+  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
   "rendered": {
     "/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/": "95209baa9bc8aa3ff3e5efe1e83e1c7ffbf2180c65ffeb87ecf1ea428d3475f8",
     "/en/learn/foundation/practical-testing-workflow-tools/defect-workflow-retesting/": "95209baa9bc8aa3ff3e5efe1e83e1c7ffbf2180c65ffeb87ecf1ea428d3475f8"
@@ -5840,7 +5842,7 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "1d4d21333f12bd5bba3891fbe4180fb50ae2c5ba9c7d0c4bce5784d29746c24f",
+    "sha256": "589ee6c2d663b1a27dbb4722484ed8d1fedb28f1cc032d596ea8f4861c5069be",
     "observation": "Both official A4 pages rasterized/read; complete C-E-B04 appears on page 1, quote continues naturally onto page 2 without split across pages or clipping. .05 expected values and A/B provenance, table, complete scoped disposition, CTFL and Jira links selectable/clickable. Technical review: Both official A4 pages inspected. Confirmation table remains on p1 with C-R-B04/C-E-B04 intact; quote continuation at top p2, complete disposition and clickable references. Repeated C-E-A04 wraps inside p1 with first instance whole; no split page or clipping. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
   }
 }
@@ -5850,14 +5852,14 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
 {
   "unit": "foundation-f07-testing-handoff-reporting:vi",
   "mode": "lesson",
-  "candidate": "fb2d8ff1a5076c49c81d8436a18840589c91b066",
-  "source": "8d9d953c7db6d6fc9a7ca8edcf916d04bddf7b095603d8ef7941ae883a2a408d",
+  "candidate": "416f9767a28a176235482fa10792ddf7f71943ba",
+  "source": "6f25ccd1e241c8082312184fc331b5f83e600bfa18248d8df68430b8065c592c",
   "summary": "4fd8d32f7fe47fa96c1e426d5c896f28156824e9eb111a0f115d995aff07932a",
-  "product": "be3f4350e89dbf9d141853ffbf372e3d9a7f9f4773d106f9c9f4c3f4d2a7e9f7",
-  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53109463031/artifacts/18390275608",
+  "product": "08826d77e7130c4f732b9531accbebced0159542ff6e605c43fc8c5748b52b20",
+  "artifact": "https://github.com/dnk22/tester-roadmap/actions/runs/53123047091/artifacts/18394578085",
   "rendered": {
-    "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/": "a0d4d1a27a38a2e0e036b0b702cad598013c883d61422b351091bca0e852b972",
-    "/en/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/": "a0d4d1a27a38a2e0e036b0b702cad598013c883d61422b351091bca0e852b972"
+    "/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/": "acf2e52fe12a92ead8b0b136cb85f86b60d0bc7fa0c8281aa80d5ad8d540d745",
+    "/en/learn/foundation/practical-testing-workflow-tools/testing-handoff-reporting/": "acf2e52fe12a92ead8b0b136cb85f86b60d0bc7fa0c8281aa80d5ad8d540d745"
   },
   "producers": [
     "f07_cp03_ar02",
@@ -5905,7 +5907,7 @@ ewogICJjaGVja3MiOiBbXSwKICAiZXJyb3JzIjogWwogICAgewogICAgICAia2V5IjogInZpLTMyMC1q
   "pdf": {
     "result": "PASS",
     "pages": 2,
-    "sha256": "b71f02b4469a4122a24709d3c3a3b1bc6f907fbc36fb02b8611ce4ebc3f0948f",
+    "sha256": "53e52297cfcb76aac015aee95478988cdeabe336f188290b4aaafbcf97e0f1c7",
     "observation": "Both official A4 pages rasterized/read; selection, clickable CTFL and Sheets refs, named denominators and separate A/B IDs preserved. Sentence continues naturally page 2; C-TC04 wraps at its existing hyphen within p1. No clipped text/data or broad release conclusion. Technical review: Both official A4 pages inspected. Teaching A/B separate and all primary IDs intact on p1, readable continuation, actionable ownership and clickable references on p2; no clipping or references-only tail. R1 QP-only independent AR07 capture comparison: all 12 pages extracted text, 72dpi pixels and URI lists identical to reviewed CP and QP03 R0; new container SHA rebound without pretending a new independent educational score."
   }
 }
