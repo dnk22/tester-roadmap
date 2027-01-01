@@ -176,7 +176,7 @@
       "id": "f07-03-q05",
       "lessonId": "foundation-f07-test-execution",
       "type": "SINGLE_CHOICE",
-      "content": "Ca kiểm đường dẫn điều hướng BD-TC03 mong đợi nhãn “Tài liệu” sau khi mở mục Tài liệu từ một dữ liệu đã chuẩn bị. Trên đúng bản, bạn đã mở mục đó và quan sát nhãn “Bản tin” (ảnh BD-E03). Nên ghi gì?",
+      "content": "Ca kiểm đường dẫn điều hướng BD-TC03 mong đợi nhãn “Tài liệu” sau khi mở mục Tài liệu từ một dữ liệu đã chuẩn bị. Trên đúng bản và đúng bộ dữ liệu đã chuẩn bị, bạn đã mở mục đó và quan sát nhãn “Bản tin” (ảnh BD-E03). Nên ghi gì?",
       "options": [
         {
           "id": "a",

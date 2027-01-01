@@ -176,27 +176,27 @@
       "id": "f07-02-q05",
       "lessonId": "foundation-f07-test-case-test-data-management",
       "type": "SINGLE_CHOICE",
-      "content": "Mã bảng tên nhận tối đa 12 ký tự, tính cả đúng 12. Hai mã hợp lệ về định dạng đã được đếm sẵn: MAUTRUNG01AB (12) và MAUTRUNG01ABC (13). Cả hai ca phải bắt đầu khi nút Lưu đang bật và biểu mẫu đã đặt lại. Nên giao cặp ca nào cho người chạy?",
+      "content": "Mã bảng tên nhận tối đa 12 ký tự, tính cả đúng 12. Hai mã hợp lệ về định dạng đã được đếm sẵn: MAUTRUNG01AB (12) và MAUTRUNG01ABC (13). Mỗi ca cần bắt đầu khi biểu mẫu đã đặt lại và nút Lưu đang bật; quy tắc chưa chỉ định giao diện chặn lúc nhập hay lúc lưu. Nên giao cặp ca nào cho người chạy?",
       "options": [
         {
           "id": "a",
-          "content": "Đặt lại trước mỗi ca; thử hai mã khi Lưu bật; mong đợi cả hai được lưu."
+          "content": "Đặt lại mỗi ca; khi Lưu bật, thử nhập và lưu nếu có thể; mong đợi chấp nhận nguyên cả hai mã."
         },
         {
           "id": "b",
-          "content": "Đặt lại trước mỗi ca; mã 12 khi Lưu bật, mã 13 khi Lưu tắt; mong đợi chỉ mã 12 lưu được."
+          "content": "Đặt lại mỗi ca; thử mã 12 khi Lưu bật, mã 13 khi Lưu tắt; mong đợi chỉ chấp nhận nguyên mã 12."
         },
         {
           "id": "c",
-          "content": "Đặt lại trước mỗi ca; khi Lưu bật, nhập mã rồi bấm Lưu; 12 được nhận, 13 bị từ chối."
+          "content": "Đặt lại mỗi ca; khi Lưu bật, thử nhập và lưu nếu có thể; mong đợi chỉ chấp nhận nguyên mã 12."
         },
         {
           "id": "d",
-          "content": "Khi Lưu bật, lưu mã 12 rồi thay ngay bằng mã 13; mong đợi kết quả khác nhau."
+          "content": "Đặt lại một lần; thử nhập và lưu mã 12 rồi mã 13 nếu có thể; mong đợi chỉ chấp nhận nguyên mã 12."
         }
       ],
       "correctAnswers": ["c"],
-      "explanation": "Cặp có thể chạy lại cần nêu cùng điểm bắt đầu, cùng thao tác và chỉ đổi độ dài. Mức 12 được phép còn 13 vượt giới hạn. Nếu tắt nút hoặc bỏ bước đặt lại ở một ca, kết quả có thể phản ánh khác biệt ở thiết lập thay vì độ dài.",
+      "explanation": "Giữ cùng điều kiện ban đầu, chỉ đổi độ dài. Mã 12 ký tự được chấp nhận, còn mã 13 không được chấp nhận nguyên vẹn. Chưa biết ứng dụng sẽ giới hạn ngay khi nhập hay từ chối lúc lưu, nên không mặc định có thể bấm Lưu với mã 13. Nếu tắt nút từ đầu hoặc bỏ bước đặt lại, ta không còn so sánh hai ca từ cùng trạng thái.",
       "difficulty": "intermediate",
       "references": [
         {
@@ -223,23 +223,23 @@
       "options": [
         {
           "id": "a",
-          "content": "Dùng cùng đoạn và thời điểm, nhưng đổi tài khoản khi chuyển sang chưa công bố."
+          "content": "Đặt lại mỗi ca, đổi cả tài khoản và trạng thái; mong đợi phát khi đã công bố, báo không khả dụng khi chưa công bố."
         },
         {
           "id": "b",
-          "content": "Dùng một đoạn công bố có âm thanh và một đoạn chưa công bố bị thiếu tệp."
+          "content": "Đặt lại mỗi ca, dùng đoạn thiếu tệp khi chưa công bố; mong đợi phát khi đã công bố, báo không khả dụng khi chưa công bố."
         },
         {
           "id": "c",
-          "content": "Dùng kết quả xem trước lần trước làm thực tế cho ca chưa công bố, rồi đổi ngày."
+          "content": "Đặt lại mỗi ca, giữ đoạn, tài khoản và thời điểm; mong đợi phát ở cả hai trạng thái theo lần xem trước cũ."
         },
         {
           "id": "d",
-          "content": "Giữ đoạn, tài khoản và thời điểm; đặt lại mỗi ca; công bố thì phát, chưa công bố thì không khả dụng."
+          "content": "Đặt lại mỗi ca, giữ đoạn, tài khoản và thời điểm; mong đợi phát khi đã công bố, báo không khả dụng khi chưa công bố."
         }
       ],
       "correctAnswers": ["d"],
-      "explanation": "Chỉ thay trạng thái công bố, giữ cùng tệp, tài khoản và mốc thời gian. Quy tắc cho hai mong đợi tương ứng. Nếu đổi tài khoản hoặc dùng một đoạn thiếu tệp, nguyên nhân của khác biệt không còn rõ; định nghĩa cũng chưa phải kết quả chạy.",
+      "explanation": "Chỉ thay trạng thái công bố, giữ cùng tệp, tài khoản và mốc thời gian. Quy tắc cho hai mong đợi tương ứng. Nếu đổi tài khoản hoặc dùng một đoạn thiếu tệp, khác biệt không còn được kiểm riêng. Kết quả từ lần xem trước khác cũng không thay cho mong đợi của hai ca.",
       "difficulty": "intermediate",
       "references": [
         {
