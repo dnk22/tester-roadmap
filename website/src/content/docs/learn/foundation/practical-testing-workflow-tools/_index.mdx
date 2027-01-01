@@ -123,13 +123,11 @@ Chép các trường theo đúng thứ tự vào sáu trang tính hoặc bảng 
 
 Nguồn **C-LAB-REQ-R2**: người phụ trách yêu cầu Project C xác nhận cho C-ST01 **r2**. Tuổi phải là số nguyên từ 18 đến 60, tính cả 18 và 60. Lưu xác nhận thành dòng mới, ghi người xác nhận theo vai trò, dẫn về dòng r1 và nối tiêu chí C03. C01–C05 dưới đây là quy tắc của biểu mẫu tập, không phải quy tắc đăng ký chung.
 
-| Mã  | Quy tắc đã xác nhận cho C-ST01 r2                                                                                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------ |
-| C01 | Phần email trước @ có ít nhất một ký tự; chỉ gồm chữ cái ASCII viết thường hoặc chữ số. Phần sau @ phải là example.test. |
-| C02 | Từ chối email trùng một địa chỉ đã có trong bộ dữ liệu khởi tạo đang dùng.                                               |
-| C03 | Tuổi là số nguyên từ 18 đến 60, tính cả hai đầu.                                                                         |
-| C04 | Chỉ nhận đăng ký khi ô đồng ý được chọn.                                                                                 |
-| C05 | Chỉ chấp nhận khi C01–C04 đều đạt. Nếu không, biểu mẫu phải hiển thị phản hồi phù hợp với điều kiện không đạt.           |
+- **C01:** Phần email trước @ có ít nhất một ký tự; chỉ gồm chữ cái ASCII viết thường hoặc chữ số. Phần sau @ phải là example.test.
+- **C02:** Từ chối email trùng một địa chỉ đã có trong bộ dữ liệu khởi tạo đang dùng.
+- **C03:** Tuổi là số nguyên từ 18 đến 60, tính cả hai đầu.
+- **C04:** Chỉ nhận đăng ký khi ô đồng ý được chọn.
+- **C05:** Chỉ chấp nhận khi C01–C04 đều đạt. Nếu không, biểu mẫu phải hiển thị phản hồi phù hợp với điều kiện không đạt.
 
 **Bộ dữ liệu cho cả Lab A và Lab B:** C-LAB-01. Dữ liệu khởi tạo có một email: **labseat14@example.test**. Mỗi lần đặt lại, biểu mẫu chuẩn bị **labentry27@example.test**, tuổi **30**, đã chọn đồng ý. Dữ liệu chuẩn bị không phải kết quả đã chạy; bạn có thể thay đổi đầu vào bằng dữ liệu giả. Nhập tuổi bằng chữ số. Chỉ dùng dữ liệu giả, không gõ thông tin cá nhân hay địa chỉ email thật. Khi kiểm định dạng sai, bạn có thể tạo một chuỗi giả không đúng C01; biểu mẫu tập không gửi email.
 
