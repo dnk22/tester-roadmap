@@ -18,6 +18,7 @@
     .mode, .hint { color: var(--muted); }
     dl, fieldset { margin: .75rem 0; border: 1px solid var(--edge); border-radius: .5rem; padding: .75rem; background: var(--card); min-inline-size: 0; }
     dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
+    .seed { grid-column: 1 / -1; }
     dd { margin: 0; overflow-wrap: anywhere; }
     fieldset label:not(.choice) { display: block; margin-top: .75rem; }
     .choice { display: flex; align-items: start; gap: .5rem; margin: 1rem 0; }
@@ -45,9 +46,9 @@
       <div><dt>Bản chạy</dt><dd id="build-label">Teaching A</dd></div>
       <div><dt>Mã dữ liệu</dt><dd id="fixture-label">Chưa tải</dd></div>
       <div><dt>Yêu cầu</dt><dd id="requirement-label">Chưa tải</dd></div>
-      <div><dt>Email đã có trong dữ liệu mẫu</dt><dd id="existing-label">Chưa tải</dd></div>
+      <div class="seed"><dt>Email đã có trong dữ liệu mẫu</dt><dd id="existing-label">Chưa tải</dd></div>
     </dl>
-    <p id="status" role="status" aria-live="polite">Đang chờ dữ liệu mẫu.</p>
+    <p id="status" role="status" aria-live="polite" hidden>Đang chờ dữ liệu mẫu.</p>
     <noscript><p>Demo cần JavaScript để tải bộ dữ liệu và chạy biểu mẫu. Bạn vẫn có thể đọc mô tả và dùng bảng tương đương trong bài học; việc đọc không được tính là một lượt chạy.</p></noscript>
     <form id="demo" novalidate autocomplete="off">
       <fieldset id="controls" disabled>
@@ -87,6 +88,7 @@
       const syntheticEmail = /^[a-z0-9]+@example\.test$/;
       const wholeAge = /^[0-9]+$/;
       let fixture;
+      status.hidden = false;
 
       function readFixtureUrl() {
         const params = new URLSearchParams(window.location.search);
