@@ -1,6 +1,8 @@
-# F07 — Practical Testing Workflow & Tools — Module Blueprint v1.0
+# F07 — Practical Testing Workflow & Tools — Module Blueprint v1.0-r1
 
 **APPROVED DESIGN — 2027-01-01 ICT.** PO reviewed v0.2 (`de1f3632a2cdff387ede9743b7ba107283f68935`), confirmed Project C and explicitly instructed “Ok. Giao mít đi nhé.” v1.0 changes approval status only; the reviewed curriculum and delivery constraints remain unchanged. Task admission and actual execution state belong to the [task index](../../execution/task-index.md). This blueprint alone does not authorize a claim, merge or publication.
+
+**v1.0-r1 — PO-requested CP-01 input clarification, 2027-01-01 ICT.** Supplements §5 only with observable child outcomes, mapped concrete transfer checks/expected evidence, prerequisites, representation intent and exclusions. All original v1.0 module outcomes, six lessons, Project C, Lab, tools and delivery boundaries remain unchanged. This amendment is not an independent CP-01 PASS or authority to bypass the gate.
 
 ## 1. Position, approach and tools
 
@@ -83,51 +85,92 @@ Independent fixture per case/reset; baseline `learner01@example.test`, age 30, c
 
 On a served demo, supply a sanitized local/same-origin static JSON fixture and make a genuine read-only GET to load it; display actual resource URL/path, method, status and response in Network. CP verifies actual HTTP/network behavior, cache/reload conditions and accessible reproducible instructions. Offline/local file mode can demonstrate the form but cannot claim a real HTTP request. A registration POST example, 201/422/409 or Console sample may illustrate a stated toy contract separately, expressly **simulated**, never claimed as actual registration traffic or proof of backend fault. Correlate the actual capture with its true operation and label its limits. No third-party endpoint, secret, token, actual registration API or unauthorized network call. Keep case/build/fixture IDs available to correlate UI observations independently of the fixture GET.
 
-## 5. Six lesson briefs
+## 5. Six lesson briefs (approved-input clarification v1.0-r1)
 
-Each lesson: concise prerequisite recap, demonstrated operation, learner performs a meaningful task on Project C, produces the named workbook artifact, compares against actionable feedback, and attempts a different transfer check. Explain in a sentence or two where appropriate; immediately distinguish correct, not yet correct or justified alternative, without revealing keys early. Use existing components/native tables/figures; verify actual contracts and readable print/mobile equivalents. No forced visual quota or custom engine.
+Shared intended learner: beginning manual tester with Newbie and F01–F06 knowledge (§1). Local prerequisites and exclusions below narrow the task, not new access gates. F07-O1–O6 in §3 remain the module outcomes; the 18 child outcomes below operationalize them, not additional curriculum objectives. Each lesson demonstrates, has the learner do the specified Project C operation and produce/use its workbook artifact, then presents a distinct answer-hidden transfer check with feedback. All transfer scenarios/values are synthetic, separate from Project C teaching and Lab fixtures; expected evidence here is author/reviewer guidance, not first-attempt learner copy or a prefilled template. CP can refine wording and equivalent inputs without weakening the mapped evidence, or return a material change for approval. 
 
-### F07.01 — Project Workspace & Requirements
+Required learning actions and semantic relationships are identified below; flexible forms use existing native tables, local figures, supported interactive components or static equivalents. The scoped CP-01 R0 source capability map identifies native tables/Figure, ScenarioChoice/ArtifactInspector and native answer-hidden disclosure as candidate reuse; these are not selected implementations or verified renders. External demo actions/downloads alone do not satisfy CP-QG04; each substantive lesson retains meaningful embedded prediction/interpretation with feedback under existing contracts. No shared component, per-lesson custom CSS, engine or quota. Compare learner work before revealing concise expected evidence with clear correct/not yet correct or justified alternative feedback.
 
-- Do: locate story, revision and linked AC; record clarification before execution; distinguish story/task/bug. Demonstrate Jira/Confluence workflow or neutral equivalent, then update Requirement & Clarification Log.
-- Visualize: relationship between story, clarification, approved AC and work item; original workspace/doc view with accessible link relationships.
-- Misconception: story title proves scope, ambiguity is automatically a defect, sibling task proves deployment.
-- Transfer: appointment booking with unclear cutoff and missing revision; write precise question and identify source/owner before claiming execution.
+### F07.01 — Project Workspace & Requirements (F07-O1)
 
-### F07.02 — Test Case & Test Data Management
+- Prior knowledge: N07/N08 collaboration and lifecycle; F03 review; F05 scope. Start with C-ST01 and the worked stakeholder clarification, not an assumed rule.
+- Required hands-on: locate story, revision, linked AC; capture clarification and distinguish story/task/bug in Requirement & Clarification Log. Optional Jira/Confluence demonstrator or neutral register.
+- Knowledge/visual intent: story → clarification → approved AC/revision → work item. Show concrete IDs/owner and how a changed revision affects evidence; flexible original workspace/doc view and linked table or Figure, with a learner selecting the authoritative record and explaining a missing decision before reveal.
+- Misconceptions: story title proves scope; ambiguity is automatically a defect; a sibling task proves deployment. Out of scope: full requirements engineering, administering a project board, vendor certification.
+- Transfer scenario (appointment booking, separate from Project C): story AP-ST12 says “allow cancellation before the appointment”; linked AC AP-AC01 at rev r1 gives no cutoff; a developer task AP-T18 says “UI ready” but has no deployment record. Product Owner/BA is the designated requirements authority. After the learner records a question, reveal the stakeholder reply: “AP-AC01 r2, approved: cancel at least 24 hours before appointment; exactly 24 hours is allowed.” Appointment time 10:00 on 12 Jan, same stated timezone; no other rules supplied.
 
-- Do: create case rows in spreadsheet, add expected outcome from clarified AC, link requirements, identify missing condition and data/fixture readiness. Demonstrate TestRail suite/case/run distinction as optional equivalent; reuse F04 techniques rather than reteach definitions.
-- Visualize: many-to-many AC → cases → independent data/fixture, case definition vs per-run result. Readable example register.
-- Misconception: one requirement equals one case, links prove complete coverage, expected result can be copied from actual.
-- Transfer: document upload with two explicit rules but only one tested; write missing precondition, inputs, steps, expected and link.
+| Child outcome | Concrete check/question | Expected observable evidence |
+| --- | --- | --- |
+| O1.1 Locate and distinguish relevant source, revision and work item | Given AP-ST12, AP-AC01 r1 and AP-T18, which establishes the current rule and what is missing? | Log links AP-ST12/AP-AC01 r1, identifies missing cutoff and revision confirmation, labels AP-T18 as implementation task rather than acceptance/deployment evidence; identifies PO/BA as clarification owner. |
+| O1.2 Formulate an actionable question before execution | What precise question resolves the cutoff, including equality at the boundary? Write it before opening stakeholder response. | Clarification row asks minimum lead time and whether exactly the cutoff is allowed; status pending/unknown until reply, no invented threshold, bug or execution result. |
+| O1.3 Record confirmed requirement and determine testable expected behavior | After the r2 reply, derive expected cancellation eligibility at 10:00 and 10:01 on 11 Jan for the stated appointment. | Log retains r1 reference/question, records r2, authority, confirmed AC and reply; 24h exactly allowed, 23h59m not allowed; no claim that tests were run. |
 
-### F07.03 — Test Execution
+### F07.02 — Test Case & Test Data Management (F07-O2)
 
-- Do: open worked Build A, verify fixture/build/case version, execute selected cases and enter actual results/status/reason into Run sheet; record absent actual for blocked/unrun. Preserve version and run IDs.
-- Visualize: same case record linked to one actual run/build; distinguish observed mismatch, blocked before execution and not started. Show §4 reference table with accessible labels.
-- Misconception: failed setup is product Fail, planned case equals executed, new run overwrites old.
-- Transfer: separate export run with four actual/absent situations; record status and reason, name missing evidence. 
+- Prior knowledge: F04 case design/EP/BVA/traceability; confirmed C01–C05 and .01 log. Consume that revision rather than rederive business rules from actual output.
+- Required hands-on: create case rows in workbook with case/AC IDs, prerequisites, independent fixture/input, steps, expected before execution; identify missing condition and readiness. Optional TestRail suite/case/run demonstrator.
+- Knowledge/visual intent: many-to-many AC → case → data/fixture, case definition vs actual run; use a readable register and visible links, with a learner identifying a missing link and writing a case before feedback (native table/Figure/reuse where fit).
+- Misconceptions: one AC equals one case; links prove full coverage; copy expected from actual. Out of scope: exhaustive technique coverage, test management administration, production data or automation.
+- Transfer scenario (document upload, synthetic): UP-AC01 r3 accepts PDF only; UP-AC02 r3 limits file size to at most 5 MB, inclusive (provided file sizes already in MB). Existing UP-TC01 uses a valid PDF 2 MB and expects acceptance; UP-TC02 uses PNG 2 MB and expects rejection, both intended to check format. Required dummy fixtures: valid PDF 5 MB (available) and valid PDF 6 MB (initially missing from the declared exercise workspace until provisioned). No other rule or combined-error priority.
 
-### F07.04 — Technical Evidence Collection
+| Child outcome | Concrete check/question | Expected observable evidence |
+| --- | --- | --- |
+| O2.1 Derive and trace a missing case from confirmed AC | Which rule lacks a distinguishing check despite existing cases? | Identifies UP-AC02; states UP-TC01 alone cannot show rejection above limit; records targeted AC/revision and avoids claiming full coverage from links. |
+| O2.2 Write runnable positive/negative case definitions and data | Add two rows for 5 MB and 6 MB valid PDFs; keep format valid. | Distinct IDs linked to UP-AC02 r3, upload steps, correct PDF data and expected accept at 5 MB/reject at 6 MB; precondition ready/reset stated; result/status not prefilled as executed. |
+| O2.3 Assess fixture readiness separately from case design | The specified 6 MB file is not present. What changes in the preparation artifact? | Marks 6 MB fixture unavailable/not ready, names file to provision and recheck before run; retains expected outcome from AC and case identity, no actual result or product Fail. |
 
-- Do: reproduce a bounded symptom, capture screenshot, open Network/Console, reload served fixture, inspect actual GET method/path/status/response and write Evidence Log with correlation and limits; redact synthetic sensitive fields if present. Optional Postman read-only equivalent; not a full API tutorial.
-- Visualize: symptom → appropriate UI/technical evidence → bounded conclusion. Separate actual fixture GET from illustrative registration response.
-- Misconception: HTTP error proves root cause, screenshot alone establishes all context, simulated request equals capture.
-- Transfer: unfamiliar export symptom, correlated sanitized example and fake secret field; choose relevant evidence, redact, state observation and next investigation.
+### F07.03 — Test Execution (F07-O3)
 
-### F07.05 — Defect Workflow & Retesting
+- Prior knowledge: .02 cases/fixtures, F05 status/metrics, F06 tool limits. Check build, revision and fixture before operating.
+- Required hands-on: run selected taught cases on actual Project C teaching Build A; record observations and statuses/reasons in Run sheet. Preserve each run/build/case version and evidence links; never force reference totals onto real learner runs.
+- Knowledge/visual intent: case definition → run/context → observed result/evidence → status; visually distinguish four states using words not color alone, e.g. native run table and answer-hidden classification before feedback.
+- Misconceptions: failed setup is product Fail; planned equals executed; new run overwrites old. Out of scope: automated execution, real systems, deeper debugging or metrics theory.
+- Transfer scenario (export, supplied synthetic observations): EX-R01, build EX-A, case revision r2, required seeded dataset EX-D1. EX-T01 expects CSV with 3 rows and observes 3; EX-T02 expects CSV with 3 rows and observes 2; EX-T03 additionally needs a separate unavailable dataset before execution; EX-T04 is planned but not started due to time. EX-R02 on build EX-B is a separate later run; its actual outcome is not supplied.
 
-- Do: write linked Bug Report for observed C-TC04; distinguish reproduction, severity context and evidence from speculation. Switch to Build B, perform confirmation and relevant regression, preserve both runs; recommend close/reopen/uncertain. Optional guided Jira issue creation/linking/transition with workbook equivalent.
-- Visualize: defect → reported fix → independent retest choice → close/reopen/remaining uncertainty, with distinct before/after run IDs.
-- Misconception: developer “Fixed” is test PASS; all failures prove a bug; confirmation alone proves no regression.
-- Transfer: seat reservation defect reported fixed with unknown build; specify prerequisite, confirmation case, justified regression and disposition criteria.
+| Child outcome | Concrete check/question | Expected observable evidence |
+| --- | --- | --- |
+| O3.1 Establish run context/readiness before judging | Fill run header from EX-R01 and identify what prevents EX-T03 execution. | Run ID/build/case revision/dataset stated; unavailable EX-T03 prerequisite and reason recorded, no invented execution. |
+| O3.2 Record observed actuals and distinguish all four statuses | Complete four Run rows from supplied observations. | EX-T01 actual 3/Pass; EX-T02 actual 2/Fail; EX-T03 Blocked with setup reason and no actual; EX-T04 Not Run with time reason and no actual. Retain expected values and case links; mark these supplied observations, not own browser execution. |
+| O3.3 Preserve provenance across rerun/build | How should EX-R02 be represented before evidence arrives? | A separate EX-R02/EX-B record, no result assumed, preserve EX-R01 unchanged; name required observation/evidence and distinguish planned vs executed. |
 
-### F07.06 — Testing Handoff & Reporting
+### F07.04 — Technical Evidence Collection (F07-O4)
 
-- Do: aggregate actual workbook Run records by build; produce concise Summary using evidence/defect links, denominator, open/blocked/unrun and residual risk, next action and responsible role. Use sample data if previous artifacts absent, label it.
-- Visualize: traceable status counts/chart and readable data table, distinct Build A vs B; show which conclusions evidence supports.
-- Misconception: high pass rate means release-ready, combine builds into one denominator, tester alone owns release.
-- Transfer: unfamiliar 10 planned, 6 Pass, 1 Fail, 1 Blocked, 2 Not Run; construct handoff with 7/10 executed and 6/7 passed among executed, scope and next action.
+- Prior knowledge: N04 request/response, N09 build/runtime, F05 evidence and .03 Run. Required hands-on: reproduce bounded Project C symptom, screenshot and open DevTools Network/Console, reload served example and inspect actual same-origin read-only fixture GET (method/path/status/response); log evidence tied to case/run/build and distinguish illustrative registration POST; optional Postman read-only equivalent. Readable fallback is interpretation, not actual operation.
+- Knowledge/visual intent: UI symptom → matching evidence → bounded inference/next investigation; pair actual fixture GET and its actual meaning separately from a clearly simulated registration response; flexible annotated capture/table or appropriate ArtifactInspector, with evidence selection/redaction and feedback.
+- Misconceptions: error status proves root cause; screenshot establishes all context; simulated request equals capture. Out of scope: advanced API/security/debugging, credential inspection, real or external calls; no real secrets.
+- Transfer scenario (unfamiliar export; explicitly simulated supplied evidence, not a capture to recreate): EX-R03/build EX-C/case EX-T05, 12:01; user clicks Export, UI says “Export failed”, screenshot S-05 labels run/build/request ID ex-17. Sample network rows at 12:01: ex-17 GET /exports/sample.csv → 503, body {"code":"TEMP_UNAVAILABLE"} with fake sensitive header Authorization: DEMO_SECRET; ex-18 GET /icons/export.svg → 200 is unrelated. No backend log or root-cause evidence.
+
+| Child outcome | Concrete check/question | Expected observable evidence |
+| --- | --- | --- |
+| O4.1 Select and correlate evidence with observed symptom | Which screenshot/request belongs with EX-T05, and which row is irrelevant? | Evidence row links S-05/ex-17, EX-R03/EX-C/EX-T05/time and actual stated UI symptom; method/path/status/body retained; ex-18 unrelated; both clearly marked supplied simulation. |
+| O4.2 Sanitize while retaining diagnostic value | Prepare shareable excerpt from ex-17. | Removes or redacts the Authorization value (no raw fake secret in final artifact); retains correlation ID, method/path, 503 and error code; notes redaction. |
+| O4.3 Separate observation from causal inference | State what evidence demonstrates and what remains to verify. | Correlated example shows the export request returned 503 alongside UI failure; does not establish backend root cause; suggests authorized reproduction and checking correlated service logs/scope, no invented success or external call. For actual Project C operation, evidence must identify genuine fixture GET rather than claiming real registration POST. |
+
+### F07.05 — Defect Workflow & Retesting (F07-O5)
+
+- Prior knowledge: F02 confirmation/regression; F05 defect reporting and prioritization; .03 run and .04 evidence. Required hands-on: write C-BUG01 linked to C-TC04; run Build B confirmation and neighboring regression (C-TC03/05), retain A/B records and justify disposition. Optional Jira issue link/transition.
+- Knowledge/visual intent: actual mismatch → linked report → reported fix/new build → independent confirmation + targeted regression → close/reopen/uncertain. Use an original flow/decision Figure and separate before/after run table; learner writes report or selects a next action before feedback.
+- Misconceptions: developer says Fixed equals PASS; every failed observation establishes a product bug; confirmation proves no regression. Out of scope: full defect management cadence, root-cause diagnosis, mandatory issue workflow/permissions, automated regression.
+- Transfer scenario (seat reservation): SR-AC02 r4 permits booking a free seat; SR-AC03 rejects already booked seat. In SR-R01/build SR-A, SR-TC02 on seeded occupied seat S12 unexpectedly displays “Reserved”; evidence SR-E02 records steps (open S12, click Reserve) and result. Developer says “Fixed” but initially no deployed build is identified. After readiness question, supply SR-B, same requirement revision, independent reset fixtures S12 occupied/S13 free. Two hypothetical independent result branches supplied only after learner plans rerun: (i) S12 rejected, S13 accepted; (ii) S12 still accepted. No wider regression results.
+
+| Child outcome | Concrete check/question | Expected observable evidence |
+| --- | --- | --- |
+| O5.1 Write a reproducible linked defect report | Produce a report from SR-R01/SR-E02. | Title describes occupied seat accepted; SR-AC03 r4, case/build/run/fixture and repeatable steps linked; expected rejected vs actual Reserved; evidence and limits, no asserted root cause or invented severity. |
+| O5.2 Plan and execute/interpret distinct confirmation and regression | What is needed before retest, then what two checks on SR-B and why? | Initially no claim of fix until correct build/data ready; confirmation S12 occupied must reject, regression S13 free must accept, justified adjacent behavior; new run IDs/build and expected outcomes separate from prior record. For transfer, record only supplied branch results, not actual browser run. |
+| O5.3 Recommend disposition from actual evidence | Interpret branches (i)/(ii), and what if no retest evidence is available? | (i) confirmation Pass and selected regression Pass, recommend close subject to team authority/remaining scope; (ii) confirmation Fail, recommend reopen; if absent evidence, pending/uncertain. Preserve SR-A observation; no broad release assertion. |
+
+### F07.06 — Testing Handoff & Reporting (F07-O6)
+
+- Prior knowledge: F05 planning/metrics/risk and .01–.05 linked artifacts. Required hands-on: summarize actual workbook by build, report scope, denominator, open/blocked/unrun, limits, recommendation and owner to next role; label sample predecessor when used.
+- Knowledge/visual intent: artifact → scoped counts/denominator → evidence-backed interpretation → handoff; show distinct build views and readable data table/chart, with a learner deriving a ratio and bounded decision before feedback. Do not repeat F05 metric theory.
+- Misconceptions: high pass rate equals release-ready; combine different builds; tester owns authorization. Out of scope: advanced dashboard/management metrics, release governance redesign and product certification.
+- Transfer scenario: document download module, DL-R01/build DL-A, revision r2, ten planned IDs: six Pass, DL-T07 Fail (download incorrect; open DL-BUG1/evidence DL-E07), DL-T08 Blocked by missing permission fixture, DL-T09/T10 Not Run due to time. Later DL-R02/build DL-B contains only one separately supplied confirmation Pass for DL-T07; no remaining regression, blocked or unrun rerun evidence. Team lead owns release decision, developer owns fix evidence, fixture owner supplies permission data, tester owns remaining tests/report.
+
+| Child outcome | Concrete check/question | Expected observable evidence |
+| --- | --- | --- |
+| O6.1 Calculate scoped totals and ratios without mixing builds | Calculate DL-A executed/planned and passed/executed; show DL-B separately. | DL-A 10 planned, 7 executed, 6 Pass, 1 Fail, 1 Blocked, 2 Not Run; 7/10=70% executed, 6/7≈85.7% pass among executed; labels denominator; DL-B one observed confirmation Pass only, no merged numerator or implied full coverage. |
+| O6.2 Interpret evidence and remaining uncertainty | What remains open/untested after the supplied confirmation? | Links original DL-BUG1/DL-E07 and later confirmation evidence, reports no regression proof; DL-T08 missing fixture and DL-T09/10 unrun remain explicit, release risk not resolved; no automatic closure or coverage claim. |
+| O6.3 Produce actionable handoff with ownership | Write concise scope/build-specific handoff and recommend next actions. | Names revision, runs/builds, counts, defect and risks/limitations; requests fixture owner provision data, tester run blocked/unrun and selected regression, developer/team verify defect disposition; team lead decides release, no unsupported release-ready verdict. |
 
 ## 6. Presentation and delivery constraints
 
