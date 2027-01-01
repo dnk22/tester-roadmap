@@ -8,20 +8,34 @@ import { proof } from "../../../scripts/content/lesson-quality/preview.mjs";
 
 const overview = "/learn/foundation/practical-testing-workflow-tools/";
 const handoff = overview + "testing-handoff-reporting/";
-const workbookName = "project-c-lab-workbook.xlsx";
-const labels = {
-  lab: "Mở biểu mẫu Project C Lab",
-  workbook: "Tải bảng tính Lab trống (.xlsx)",
-  guide: "Mở hướng dẫn tự đối chiếu",
+export const labRoute = overview + "project-lab/";
+export const selfCheckRoute = labRoute + "self-check/";
+export const labRoutes = [labRoute, selfCheckRoute];
+const selectors = {
+  entry: "a[data-f07-lab-link]",
+  lab: "a[data-f07-lab-form]",
+  workbook: "a[data-f07-lab-workbook]",
+  fixture: "a[data-f07-lab-fixture]",
+  step: "a[data-f07-lab-self-check]",
+  guide: "a[data-f07-lab-guide]",
 };
+const historical = {
+  form: "/_astro/project-c-lab.DfT7fuJj.html",
+  fixture: "/_astro/project-c-lab-fixture.CPullbMG.json",
+  capturedAt: "2027-01-01T08:11:37.432Z",
+};
+const guideMarkers =
+  /Tự đối chiếu sau Project Lab|Bảy nhóm tự đối chiếu|Ví dụ làm mẫu nối được đến từng dòng|bay-nhom-tu-doi-chieu|vi-du-noi-den-tung-dong/u;
+const workbookName = "project-c-lab-workbook.xlsx";
 const patterns = {
   lab: /^\/_astro\/project-c-lab\.[\w-]+\.html$/u,
   fixture: /^\/_astro\/project-c-lab-fixture\.[\w-]+\.json$/u,
   workbook: /^\/_astro\/project-c-lab-workbook\.[\w-]+\.xlsx$/u,
   guide: /^\/_astro\/project-c-lab-review\.[\w-]+\.html$/u,
 };
-const labOutput =
-  /(?:project-c-[^/]*lab|practical-testing-workflow-tools\/[^/]*lab)/iu;
+const adjunctOutput =
+  /^(?:en\/)?learn\/foundation\/practical-testing-workflow-tools\/project-lab(?:\/|\.)/u;
+const labOutput = /(?:^|\/)project-c-[^/]*lab/iu;
 const labLinks =
   'a[href]:not([href^="#"]):is([href*="project-c-lab"], [href*="mode=lab"], [href*="/project-lab/"])';
 const sourceDir = new URL(
@@ -74,6 +88,13 @@ export function selectsF07Lab(units) {
 }
 
 export function assertLabAssetInventory(files, binding) {
+  assert.deepEqual(
+    files.filter((file) => adjunctOutput.test(file)).sort(),
+    binding
+      ? labRoutes.map((route) => route.slice(1) + "index.html").sort()
+      : [],
+    "Only the exact two VI Lab adjuncts may be emitted",
+  );
   const actual = files.filter((file) => labOutput.test(file)).sort();
   if (!binding) {
     assert.deepEqual(actual, [], "Unselected output emitted Lab resources");
@@ -91,110 +112,343 @@ export function assertLabAssetInventory(files, binding) {
   assert.deepEqual(actual, expected.sort(), "Selected Lab resource inventory");
 }
 
-const link = (page, role) =>
-  page.getByRole("link", { name: labels[role], exact: true });
+const link = (page, role) => page.locator(selectors[role]);
 async function href(page, role) {
   const selected = link(page, role);
   assert.equal(await selected.count(), 1, role);
+  assert.ok((await selected.innerText()).trim().length > 0, role);
+  assert.ok(
+    [null, "_self"].includes(await selected.getAttribute("target")),
+    role,
+  );
   return selected.getAttribute("href");
+}
+
+export async function readLabLaunch(page, url) {
+  const launch = await href(page, "lab");
+  const resource = new URL(launch, url);
+  assert.equal(resource.origin, url);
+  assert.match(resource.pathname, patterns.lab);
+  const fixture = resource.searchParams.get("fixture");
+  assert.match(fixture, patterns.fixture);
+  assert.equal(
+    launch,
+    resource.pathname + "?" + new URLSearchParams({ fixture }),
+  );
+  return { launch, lab: resource.pathname, fixture };
+}
+
+async function hrefs(page, selector) {
+  return page
+    .locator(selector)
+    .evaluateAll((links) =>
+      links.map((item) => item.getAttribute("href")).sort(),
+    );
 }
 
 export async function labOwners(page, { url, open, routes, files, selected }) {
   let binding;
   if (selected) {
-    await open(page, url + overview);
-    const launch = await href(page, "lab");
-    const resource = new URL(launch, url);
-    assert.equal(resource.origin, url);
-    const fixture = resource.searchParams.get("fixture");
-    assert.match(fixture, patterns.fixture);
-    assert.equal(
-      launch,
-      resource.pathname + "?" + new URLSearchParams({ fixture }),
-    );
+    await open(page, url + labRoute);
+    assert.equal(await page.locator("[data-f07-lab-page]").count(), 1);
+    assert.equal(await href(page, "step"), selfCheckRoute);
+    const launch = await readLabLaunch(page, url);
     const workbook = await href(page, "workbook");
-    await open(page, url + handoff);
+    assert.equal(await href(page, "fixture"), launch.fixture);
+    const quizLinks = await hrefs(page, 'a[href$="/quiz/"]');
+    const quiz = overview + "quiz/";
+    const quizFile = quiz.slice(1) + "index.html";
+    assert.equal(
+      quizLinks.includes(quiz),
+      files.includes(quizFile),
+      "The Lab may link Quiz only when the current canonical Quiz route resolves",
+    );
+    if (files.includes(quizFile)) {
+      await open(page, url + quiz);
+      assert.equal(
+        await page
+          .locator('[data-canonical-chapter-quiz="foundation-f07"]')
+          .count(),
+        1,
+      );
+    }
+    await open(page, url + selfCheckRoute);
+    assert.equal(
+      await page.locator("[data-f07-lab-self-check-page]").count(),
+      1,
+    );
     const guide = await href(page, "guide");
-    binding = { launch, lab: resource.pathname, fixture, workbook, guide };
+    binding = { ...launch, workbook, guide };
   }
   assertLabAssetInventory(files, binding);
   let labLinkCount = 0;
-  for (const route of routes) {
+  for (const route of selected ? [...routes, ...labRoutes] : routes) {
     await open(page, url + route);
     const path = route.replace(/^\/en\//u, "/");
-    const expected = !binding
-      ? []
-      : path === overview
-        ? [binding.launch, binding.workbook].sort()
-        : path === handoff
-          ? [binding.guide]
-          : [];
-    const actual = await page
-      .locator(labLinks)
-      .evaluateAll((links) =>
-        links.map((item) => item.getAttribute("href")).sort(),
+    let expected = [];
+    if (binding) {
+      if (path === overview || path === handoff) {
+        assert.equal(await href(page, "entry"), labRoute, route);
+        if (route.startsWith("/en/"))
+          assert.match(await link(page, "entry").innerText(), /tiếng Việt/iu);
+        expected = [labRoute];
+      } else if (route === labRoute) {
+        expected = [
+          binding.launch,
+          binding.fixture,
+          binding.workbook,
+          selfCheckRoute,
+        ].sort();
+      } else if (route === selfCheckRoute) {
+        expected = [binding.guide, labRoute].sort();
+      }
+    }
+    assert.deepEqual(
+      await hrefs(page, labLinks),
+      expected,
+      "Unexpected Lab owners at " + route,
+    );
+    assert.deepEqual(
+      await hrefs(page, "#starlight__sidebar " + labLinks),
+      [],
+      route,
+    );
+    if (labRoutes.includes(route)) {
+      assert.deepEqual(
+        (await hrefs(page, "main a[href]")).filter(
+          (target) => target === overview || target === handoff,
+        ),
+        [overview, handoff].sort(),
+        "Lab must link back to the exact VI Overview and Lesson 6",
       );
-    assert.deepEqual(actual, expected, "Unexpected Lab owners at " + route);
-    labLinkCount += actual.length;
+      assert.equal(
+        await page
+          .locator(
+            "[data-canonical-lesson-view], [data-canonical-lesson-quiz], [data-canonical-chapter-quiz]",
+          )
+          .count(),
+        0,
+      );
+    }
+    labLinkCount += expected.length;
   }
-  assert.equal(labLinkCount, binding ? 6 : 0);
+  assert.equal(labLinkCount, binding ? 10 : 0);
   return {
     mode: binding ? "selected-lab" : "CP-only",
     routes,
+    adjuncts: selected ? labRoutes : [],
     binding,
     labLinks: labLinkCount,
   };
 }
 
-async function noGuideInInitialPage(page, binding) {
-  const html = await page.content();
-  assert.ok(!html.includes(binding.guide), "Guide URL exposed before work");
+// The neutral step may contain the exact guide href, never its body. Its JS
+// should not contain either. The earlier pages may contain neither.
+export function noGuideInInitialSource(
+  source,
+  guide,
+  { allowHref = false } = {},
+) {
+  const decoded = source
+    .replace(/\\u([0-9a-f]{4})|\\x([0-9a-f]{2})/giu, (_, utf16, ascii) =>
+      String.fromCharCode(parseInt(utf16 || ascii, 16)),
+    )
+    .replaceAll("\\/", "/");
+  const body = allowHref
+    ? decoded.replace('href="' + guide + '"', "")
+    : decoded;
+  assert.ok(!body.includes(guide), "Guide URL exposed before work");
   assert.doesNotMatch(
-    html,
-    /Tự đối chiếu sau Project Lab|Bảy nhóm tự đối chiếu|Ví dụ làm mẫu nối được đến từng dòng/u,
+    decoded,
+    guideMarkers,
+    "Guide content exposed before reveal",
   );
 }
 
-export async function labGuideJourney(page, { url, open, binding }) {
+export async function readHistoricalLabSample(page) {
+  const sample = page.locator("[data-f07-lab-network-sample]");
+  assert.equal(await sample.count(), 1);
+  assert.equal(await sample.evaluate((el) => el.tagName), "DETAILS");
+  if ((await sample.getAttribute("open")) === null)
+    await sample.locator("summary").click();
+  assert.equal(
+    await sample.locator("time").getAttribute("datetime"),
+    historical.capturedAt,
+  );
+  assert.equal(await sample.isVisible(), true);
+  const text = (await sample.innerText()).replace(/\s+/gu, " ").trim();
+  for (const expected of [historical.form, historical.fixture, model.id])
+    assert.ok(
+      text.includes(expected),
+      "Wrong historical Lab sample: " + expected,
+    );
+  assert.match(text, /Lab A/u);
+  assert.match(text, /(?:2027-01-01|01\/01\/2027)/u);
+  assert.match(text, /08:11:37[.,]432(?:Z| UTC)/u);
+  assert.match(text, /\bGET\b/u);
+  assert.match(text, /\b200\b/u);
+  assert.match(text, /(?:lịch sử|đã ghi|được cung cấp|mẫu ghi nhận)/iu);
+  assert.match(
+    text,
+    /không phải[^.]*?(?:lượt|lần|bản)[^.]*?(?:bạn|hiện tại|đang mở)/iu,
+  );
+  assert.match(text, /không phải[^.]*?gửi[^.]*?biểu mẫu/iu);
+  return { ...historical, method: "GET", status: 200, dataId: model.id, text };
+}
+
+async function checkPreloads(page, guide) {
+  assert.equal(
+    await page
+      .locator(
+        'link[rel~="preload"], link[rel~="prefetch"], link[rel~="prerender"], link[rel~="modulepreload"]',
+      )
+      .evaluateAll(
+        (links, path) =>
+          links.some((item) => new URL(item.href).pathname === path),
+        guide,
+      ),
+    false,
+  );
+}
+
+export async function labGuideJourney(
+  page,
+  { url, binding, shot, output, width, scripted = true },
+) {
   const traffic = [];
+  const scripts = [];
   page.on("request", (request) => {
     if (new URL(request.url()).pathname === binding.guide)
       traffic.push([request.method(), request.isNavigationRequest()]);
   });
-  await open(page, url + overview);
-  await page.waitForLoadState("load");
-  await noGuideInInitialPage(page, binding);
-  const [fixtureResponse] = await Promise.all([
-    page.waitForResponse(url + binding.fixture),
-    link(page, "lab").click(),
-  ]);
-  assert.equal(fixtureResponse.status(), 200);
-  await page.locator("#fixture-label").filter({ hasText: model.id }).waitFor();
-  await noGuideInInitialPage(page, binding);
-  await open(page, url + handoff);
-  await page.waitForLoadState("load");
+  page.on("response", (response) => {
+    if (response.request().resourceType() === "script") scripts.push(response);
+  });
+  const inspectedHtml = new Set();
+  const inspectedScripts = new Set();
+  let scriptsChecked = 0;
+  const proveHidden = async (response, { allowHref = false } = {}) => {
+    if (response) {
+      const key = JSON.stringify([response.url(), allowHref]);
+      if (response.status() === 304) {
+        assert.ok(inspectedHtml.has(key), "Only inspected HTML may be reused");
+      } else {
+        assert.equal(response.status(), 200);
+        noGuideInInitialSource(await response.text(), binding.guide, {
+          allowHref,
+        });
+        inspectedHtml.add(key);
+      }
+    }
+    // This is a request-absence observation, including the delay after
+    // interaction (rather than a waiting mechanism for positive UI behavior).
+    await page.waitForLoadState("networkidle");
+    noGuideInInitialSource(await page.content(), binding.guide, { allowHref });
+    const visible = await page.locator("body").textContent();
+    assert.doesNotMatch(visible.replace(/\s+/gu, " "), guideMarkers);
+    for (const script of scripts.splice(0)) {
+      if (script.status() === 304) {
+        // The browser revalidated an unchanged response. Only reuse an exact
+        // URL whose successful bytes were already inspected in this context.
+        assert.ok(
+          inspectedScripts.has(script.url()),
+          "No inspected JS bytes: " + script.url(),
+        );
+        continue;
+      }
+      assert.ok(script.ok(), "Initial JS was not inspected: " + script.url());
+      noGuideInInitialSource(await script.text(), binding.guide);
+      inspectedScripts.add(script.url());
+      scriptsChecked++;
+    }
+    await checkPreloads(page, binding.guide);
+    assert.deepEqual(traffic, [], "Guide loaded before deliberate reveal");
+  };
+  const navigate = (path) =>
+    page.goto(url + path, { waitUntil: "domcontentloaded" });
+  const follow = async (target, path, key = false) => {
+    const [response] = await Promise.all([
+      page.waitForResponse(
+        (res) =>
+          res.request().isNavigationRequest() && res.url() === url + path,
+      ),
+      key ? target.press("Enter") : target.click(),
+    ]);
+    await page.waitForURL(url + path, { waitUntil: "domcontentloaded" });
+    return response;
+  };
+  const exercise = async (target, allowHref = false) => {
+    await target.hover();
+    await target.focus();
+    await delay(400);
+    assert.equal(
+      await target.evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await proveHidden(null, { allowHref });
+  };
+
+  await proveHidden(await navigate(overview));
+  await exercise(link(page, "entry"));
+  await proveHidden(await follow(link(page, "entry"), labRoute));
+  await proveHidden(await page.goBack());
+  await proveHidden(await navigate(handoff));
+  await exercise(link(page, "entry"));
+  const captures = [];
+  if (scripted)
+    captures.push(
+      await shot(output, "lesson-6-lab-link-" + width, link(page, "entry")),
+    );
+  await proveHidden(await follow(link(page, "entry"), labRoute, true));
+  const sample = await readHistoricalLabSample(page);
+  if (scripted)
+    captures.push(
+      await shot(output, "lab-route-" + width, page.locator("main")),
+    );
+  await exercise(link(page, "lab"));
+  const fixtureObserved = scripted
+    ? page.waitForResponse(url + binding.fixture)
+    : null;
+  const form = await follow(link(page, "lab"), binding.launch);
+  if (scripted) {
+    const fixtureResponse = await fixtureObserved;
+    assert.equal(fixtureResponse.status(), 200);
+    assert.deepEqual(await fixtureResponse.json(), model);
+    await page
+      .locator("#fixture-label")
+      .filter({ hasText: model.id })
+      .waitFor();
+    for (const variant of ["A", "B"]) {
+      await page
+        .getByRole("radio", { name: "Lab " + variant, exact: true })
+        .check();
+      await proveHidden(variant === "A" ? form : null);
+    }
+  } else {
+    await proveHidden(form);
+    assert.equal(await controlsFor(page).submit.isDisabled(), true);
+  }
+  await proveHidden(await page.goBack());
+  assert.equal(page.url(), url + labRoute);
+  await proveHidden(await page.reload());
+  await exercise(link(page, "step"));
+  await proveHidden(await follow(link(page, "step"), selfCheckRoute, true), {
+    allowHref: true,
+  });
+  await proveHidden(await page.reload(), { allowHref: true });
+  await proveHidden(await page.goBack());
+  assert.equal(page.url(), url + labRoute);
+  await proveHidden(await page.goForward(), { allowHref: true });
+  assert.equal(page.url(), url + selfCheckRoute);
   const guideLink = link(page, "guide");
   assert.equal(await guideLink.getAttribute("href"), binding.guide);
-  const preload = page.locator(
-    'link[rel~="preload"], link[rel~="prefetch"], link[rel~="prerender"]',
-  );
-  assert.equal(
-    await preload.evaluateAll(
-      (links, guide) =>
-        links.some((item) => new URL(item.href).pathname === guide),
-      binding.guide,
-    ),
-    false,
-  );
-  assert.equal(
-    await page.getByText("Bảy nhóm tự đối chiếu", { exact: true }).count(),
-    0,
-  );
-  assert.deepEqual(traffic, [], "Guide loaded before deliberate reveal");
-  const [response] = await Promise.all([
-    page.waitForResponse(url + binding.guide),
-    guideLink.click(),
-  ]);
+  assert.equal(await guideLink.getAttribute("data-astro-prefetch"), "false");
+  await exercise(guideLink, true);
+  if (scripted)
+    captures.push(
+      await shot(output, "lab-self-check-step-" + width, page.locator("main")),
+    );
+  const response = await follow(guideLink, binding.guide, true);
   assert.equal(response.status(), 200);
   const bytes = await response.body();
   assert.deepEqual(
@@ -210,10 +464,77 @@ export async function labGuideJourney(page, { url, open, binding }) {
   );
   assert.equal(await page.locator("script, astro-island, form").count(), 0);
   assert.deepEqual(traffic, [["GET", true]]);
+  if (scripted)
+    captures.push(
+      await shot(output, "lab-guide-deliberate-" + width, page.locator("main")),
+    );
   return {
+    width,
+    scripted,
     initialRequests: 0,
+    initialScriptResponsesChecked: scriptsChecked,
     explicitGuideRequests: 1,
     sourceBytesVerified: bytes.length,
+    sample,
+    captures,
+  };
+}
+
+// Added trailing whitespace must be inert for CSS, CSP, inline form JS and JSON.
+// This runs against an actual isolated build; no route or emitted-name rewrite.
+export async function labRehashJourney(
+  page,
+  { url, open, baseline, historicalBaseline, expectedBytes },
+) {
+  await open(page, url + labRoute);
+  const launch = await readLabLaunch(page, url);
+  const workbook = await href(page, "workbook");
+  assert.equal(await href(page, "fixture"), launch.fixture);
+  const sample = await readHistoricalLabSample(page);
+  assert.deepEqual(sample, historicalBaseline);
+  assert.notEqual(launch.lab, baseline.lab);
+  assert.notEqual(launch.fixture, baseline.fixture);
+  assert.equal(workbook, baseline.workbook);
+  const form = await page.request.get(url + launch.lab);
+  assert.equal(form.status(), 200);
+  assert.deepEqual(await form.body(), expectedBytes.form);
+  await open(page, url + selfCheckRoute);
+  assert.equal(await href(page, "guide"), baseline.guide);
+  await open(page, url + labRoute);
+  const [response] = await Promise.all([
+    page.waitForResponse(url + launch.fixture),
+    link(page, "lab").click(),
+  ]);
+  await page.waitForURL(url + launch.launch, { waitUntil: "domcontentloaded" });
+  assert.equal(response.request().method(), "GET");
+  assert.equal(response.request().resourceType(), "fetch");
+  assert.equal(response.status(), 200);
+  assert.deepEqual(await response.body(), expectedBytes.fixture);
+  assert.deepEqual(await response.json(), model);
+  await page.locator("#fixture-label").filter({ hasText: model.id }).waitFor();
+  const controls = controlsFor(page);
+  const outcomes = [];
+  for (const [variant, expected] of [
+    ["A", "accepted"],
+    ["B", "duplicate"],
+  ]) {
+    await page
+      .getByRole("radio", { name: "Lab " + variant, exact: true })
+      .check();
+    await controls.email.fill(model.existingEmails[0]);
+    await controls.submit.click();
+    assert.equal(
+      await page.locator("#result").textContent(),
+      messages[expected],
+    );
+    outcomes.push({ variant, observed: expected });
+  }
+  return {
+    lab: launch.lab,
+    fixtureGet: { path: launch.fixture, status: 200, dataId: model.id },
+    unchangedGuide: baseline.guide,
+    unchangedHistoricalSample: sample,
+    duplicateOutcomes: outcomes,
   };
 }
 
@@ -393,6 +714,14 @@ export async function labInvalid(
   const query = (value) => "?" + new URLSearchParams({ fixture: value });
   const valid = query(binding.fixture);
   const requests = [];
+  const fixtureStatuses = [];
+  page.on("response", (response) => {
+    if (!response.request().isNavigationRequest())
+      fixtureStatuses.push([
+        new URL(response.url()).pathname,
+        response.status(),
+      ]);
+  });
   let pending;
   await context.route("**/*", async (route) => {
     const request = route.request();
@@ -426,6 +755,7 @@ export async function labInvalid(
   for (const [id, suffix, path] of invalid) {
     pending = id;
     requests.length = 0;
+    fixtureStatuses.length = 0;
     await open(page, url + binding.lab + suffix);
     await page
       .locator("#status")
@@ -439,6 +769,15 @@ export async function labInvalid(
     );
     assert.equal(await page.locator("#result").textContent(), "", id);
     assert.deepEqual(requests, path ? [["GET", url + path]] : [], id);
+    assert.deepEqual(
+      fixtureStatuses,
+      id === "missing-file"
+        ? [[missing, 404]]
+        : id === "wrong-mode-data"
+          ? [[binding.fixture, 200]]
+          : [],
+      id,
+    );
   }
   return invalid.map(([id, , path]) => ({
     id,
@@ -470,7 +809,7 @@ export async function downloadLabWorkbook(
   page,
   { url, open, binding, output },
 ) {
-  await open(page, url + overview);
+  await open(page, url + labRoute);
   const selected = link(page, "workbook");
   assert.equal(await selected.getAttribute("download"), workbookName);
   const [download] = await Promise.all([

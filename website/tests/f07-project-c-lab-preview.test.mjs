@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   assertLabAssetInventory,
+  labRoutes,
+  noGuideInInitialSource,
   selectsF07Lab,
 } from "./fixtures/lesson-quality/f07-project-c-lab-preview.mjs";
 
@@ -53,9 +55,18 @@ test("Lab inventory rejects unselected assets and selected missing, invalid or e
     workbook: "/_astro/project-c-lab-workbook.C.xlsx",
     guide: "/_astro/project-c-lab-review.D.html",
   };
-  const paths = Object.values(binding).map((path) => path.slice(1));
+  const routes = labRoutes.map((route) => route.slice(1) + "index.html");
+  const paths = [
+    ...routes,
+    ...Object.values(binding).map((path) => path.slice(1)),
+  ];
   assert.doesNotThrow(() => assertLabAssetInventory([teaching], null));
-  assert.throws(() => assertLabAssetInventory([teaching, paths[0]], null));
+  for (const path of paths)
+    assert.throws(() => assertLabAssetInventory([teaching, path], null));
+  assert.throws(() =>
+    assertLabAssetInventory([teaching, ...paths, "en/" + routes[0]], binding),
+  );
+  assert.throws(() => assertLabAssetInventory(paths.slice(1), binding));
   assert.doesNotThrow(() =>
     assertLabAssetInventory([teaching, ...paths], binding),
   );
@@ -77,4 +88,40 @@ test("Lab inventory rejects unselected assets and selected missing, invalid or e
       workbook: "https://example.invalid" + binding.workbook,
     }),
   );
+});
+
+test("Before reveal, exact guide href is forbidden except for the neutral page and bodies are always forbidden", () => {
+  const guide = "/_astro/project-c-lab-review.Abc-123.html";
+  assert.doesNotThrow(() =>
+    noGuideInInitialSource(
+      '<a href="/project-lab/self-check/">Tiếp tục</a>',
+      guide,
+    ),
+  );
+  assert.throws(() =>
+    noGuideInInitialSource('<a href="' + guide + '">Mở</a>', guide),
+  );
+  assert.throws(() =>
+    noGuideInInitialSource(
+      String.raw`\u002f_astro\x2fproject-c-lab-review.Abc-123.html`,
+      guide,
+    ),
+  );
+  assert.doesNotThrow(() =>
+    noGuideInInitialSource('<a href="' + guide + '">Mở</a>', guide, {
+      allowHref: true,
+    }),
+  );
+  for (const text of [
+    "Tự đối chiếu sau Project Lab",
+    "Bảy nhóm tự đối chiếu",
+    "Ví dụ làm mẫu nối được đến từng dòng",
+    "bay-nhom-tu-doi-chieu",
+    String.raw`V\u00ed d\u1ee5 l\u00e0m m\u1eabu n\u1ed1i \u0111\u01b0\u1ee3c \u0111\u1ebfn t\u1eebng d\u00f2ng`,
+  ]) {
+    assert.throws(() => noGuideInInitialSource(text, guide));
+    assert.throws(() =>
+      noGuideInInitialSource(text, guide, { allowHref: true }),
+    );
+  }
 });

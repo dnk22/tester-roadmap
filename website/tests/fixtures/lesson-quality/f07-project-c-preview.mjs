@@ -13,6 +13,10 @@ import {
   labMatrix,
   labNoJs,
   labOwners,
+  labRehashJourney,
+  labRoute,
+  labRoutes,
+  readHistoricalLabSample,
   selectsF07Lab,
 } from "./f07-project-c-lab-preview.mjs";
 
@@ -20,6 +24,19 @@ const overview = "/learn/foundation/practical-testing-workflow-tools/";
 const evidenceRoute = overview + "technical-evidence-collection/";
 const tableRoute = overview + "test-case-test-data-management/";
 const workbookName = "project-c-workbook.xlsx";
+const lessonSlugs = [
+  "project-workspace-requirements",
+  "test-case-test-data-management",
+  "test-execution",
+  "technical-evidence-collection",
+  "defect-workflow-retesting",
+  "testing-handoff-reporting",
+];
+const docRoutes = ["", "/en"].flatMap((locale) => [
+  locale + overview,
+  ...lessonSlugs.map((slug) => locale + overview + slug + "/"),
+]);
+const responsiveWidths = [320, 375, 390];
 const model = {
   id: "C-TEACHING-01",
   mode: "teaching",
@@ -766,109 +783,176 @@ async function workbook(page, url, output) {
   };
 }
 
+// A native comparison must present both cases together at the initial scroll
+// position. Text bounds are also checked: removing a scrollbar by clipping it
+// must not satisfy this contract.
+async function visibleTableGeometry(table) {
+  return table.evaluate((native) => {
+    const tableBox = native.getBoundingClientRect();
+    const container = native.parentElement.getBoundingClientRect();
+    const left = Math.max(0, container.left);
+    const right = Math.min(innerWidth, container.right);
+    const parts = [...native.querySelectorAll("th,td")].flatMap((cell) => {
+      const range = new Range();
+      range.selectNodeContents(cell);
+      return [...range.getClientRects()].filter(
+        ({ width, height }) => width > 0 && height > 0,
+      );
+    });
+    const horizontalContainers = [];
+    for (
+      let parent = native.parentElement;
+      parent && parent.closest("main");
+      parent = parent.parentElement
+    ) {
+      if (parent.scrollWidth - parent.clientWidth > 1)
+        horizontalContainers.push(parent.className || parent.tagName);
+    }
+    return {
+      tableInView: tableBox.left >= left - 1 && tableBox.right <= right + 1,
+      textInView:
+        parts.length > 0 &&
+        parts.every((rect) => rect.left >= left - 1 && rect.right <= right + 1),
+      horizontalContainers,
+      tableOverflow: native.scrollWidth - native.clientWidth,
+      documentOverflow: document.documentElement.scrollWidth - innerWidth,
+    };
+  });
+}
+
+async function assertTableFits(table, context) {
+  assert.equal(await table.isVisible(), true, context);
+  const metrics = await visibleTableGeometry(table);
+  assert.ok(metrics.tableInView && metrics.textInView, context);
+  assert.ok(metrics.tableOverflow <= 1, context + " table overflow");
+  assert.ok(metrics.documentOverflow <= 1, context + " document overflow");
+  assert.deepEqual(metrics.horizontalContainers, [], context);
+  return metrics;
+}
+
 async function comparisonTable(page, url, output, width, scripted, prefix) {
   await open(page, url + prefix + tableRoute);
-  const region = page.getByRole("region", {
-    name: "So sánh C-TC01 và C-TC06, có thể cuộn ngang",
-    exact: true,
-  });
-  const table = region.getByRole("table", {
-    name: "Dữ liệu, mong đợi và ý nghĩa của hai ca",
-    exact: true,
-  });
-  assert.equal(await region.getAttribute("tabindex"), "0");
+  const table = page
+    .locator(".lesson-body")
+    .getByRole("table")
+    .filter({
+      has: page.getByRole("columnheader", { name: "C-TC01", exact: true }),
+    });
   assert.equal(await table.count(), 1);
   assert.equal(await table.evaluate((element) => element.tagName), "TABLE");
   assert.deepEqual(await table.getByRole("columnheader").allTextContents(), [
-    "Mã ca",
-    "Dữ liệu, mong đợi và ý nghĩa",
+    "C-TC01",
+    "C-TC06",
   ]);
-  const rows = await table.getByRole("rowheader").allTextContents();
-  assert.deepEqual(
-    rows.map((text) => text.trim()),
-    ["C-TC01", "C-TC06"],
-  );
-  const cells = (await table.getByRole("cell").allTextContents()).map((text) =>
-    text.replace(/\s+/gu, " ").trim(),
-  );
-  assert.equal(cells.length, 2);
-  assert.match(cells[0], /30 tuổi.*Chấp nhận.*Một ca hợp lệ/u);
-  assert.match(cells[1], /email sai định dạng.*Từ chối.*C01/u);
-
-  const metrics = () =>
-    region.evaluate((element) => {
-      const box = element.getBoundingClientRect();
-      const native = element.querySelector("table");
-      const tableBox = native.getBoundingClientRect();
-      const parts = [...native.querySelectorAll("th,td")].flatMap((cell) => {
-        const range = new Range();
-        range.selectNodeContents(cell);
-        return [...range.getClientRects()].filter(
-          ({ width, height }) => width > 0 && height > 0,
-        );
-      });
-      return {
-        scroll: element.scrollLeft,
-        overflow: element.scrollWidth - element.clientWidth,
-        leftReachable:
-          tableBox.left >= box.left - 1 &&
-          parts.every((rect) => rect.left >= box.left - 1),
-        rightReachable:
-          tableBox.right <= box.right + 1 &&
-          parts.every((rect) => rect.right <= box.right + 1),
-        focused: document.activeElement === element,
-        focusVisible: element.matches(":focus-visible"),
-        documentOverflow: document.documentElement.scrollWidth - innerWidth,
-      };
-    });
-  await region.focus();
-  await page.keyboard.press("Shift+Tab");
-  assert.equal(
-    (await metrics()).focused,
-    false,
-    "Keyboard must leave the region",
-  );
-  await page.keyboard.press("Tab");
-  const start = await metrics();
-  assert.ok(start.focused && start.focusVisible && start.leftReachable);
-  assert.equal(start.scroll, 0);
-  assert.ok(start.documentOverflow <= 1, "Horizontal scrolling must be local");
-
-  // Native keyboard action; never set scrollLeft or bring the rightmost cell
-  // into view programmatically. Timer polling also works with scripts disabled.
-  for (let i = 0; i < Math.ceil(start.overflow / 25) + 1; i++)
-    await page.keyboard.press("ArrowRight");
-  let end = await metrics();
-  for (let i = 0; i < 24 && end.scroll < end.overflow - 1; i++) {
-    await delay(50);
-    end = await metrics();
+  const rows = [];
+  for (const row of await table.locator("tbody tr").all())
+    rows.push(
+      (await row.getByRole("cell").allTextContents()).map((text) =>
+        text.replace(/\s+/gu, " ").trim(),
+      ),
+    );
+  assert.equal(rows.length, 3);
+  for (const [index, label] of [
+    "Dữ liệu:",
+    "Mong đợi:",
+    "Giúp kiểm:",
+  ].entries()) {
+    assert.equal(rows[index].length, 2, label);
+    assert.ok(
+      rows[index].every((cell) => cell.startsWith(label)),
+      label,
+    );
   }
-  assert.ok(
-    end.focused && end.rightReachable && end.scroll >= end.overflow - 1,
+  assert.match(rows[0][0], /[Ee]mail mới đúng định dạng.*30.*đã đồng ý/u);
+  assert.match(rows[0][1], /email sai định dạng.*30.*đã đồng ý/u);
+  assert.match(rows[1][0], /[Cc]hấp nhận/u);
+  assert.match(rows[1][1], /[Tt]ừ chối/u);
+  assert.match(rows[2][0], /ca hợp lệ|các điều kiện cùng đạt/iu);
+  assert.match(rows[2][1], /C01/u);
+  const metrics = await assertTableFits(
+    table,
+    prefix + tableRoute + "@" + width,
   );
-  if (start.overflow > 1) assert.ok(end.scroll > 0);
-  const filename = [
-    "table",
-    prefix ? "en" : "vi",
-    width,
-    scripted ? "js" : "no-js",
-  ].join("-");
-  const capture = await shot(output, filename, region);
-  await page.keyboard.press("Tab");
-  assert.equal(
-    (await metrics()).focused,
-    false,
-    "Keyboard must not be trapped",
+  const capture = await shot(
+    output,
+    ["table", prefix ? "en" : "vi", width, scripted ? "js" : "no-js"].join("-"),
+    table,
   );
   return {
     width,
     locale: prefix ? "en-fallback" : "vi",
     scripted,
-    start,
-    end,
-    cells,
+    metrics,
+    rows,
     capture,
   };
+}
+
+async function overviewDiagram(page, url, output, width) {
+  await open(page, url + overview);
+  const section = page.locator("#chuoi-ho-so");
+  const figure = section
+    .locator("figure")
+    .filter({ has: page.locator("picture") });
+  assert.equal(await figure.count(), 1);
+  const image = figure.getByRole("img");
+  await image.scrollIntoViewIfNeeded();
+  await image.evaluate((node) => node.decode());
+  const geometry = await image.evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    return {
+      loaded: node.naturalWidth > 0,
+      source: new URL(node.currentSrc).pathname,
+      fits: rect.left >= 0 && rect.right <= innerWidth + 1,
+      overflow: document.documentElement.scrollWidth - innerWidth,
+    };
+  });
+  assert.ok(geometry.loaded && geometry.fits && geometry.overflow <= 1);
+  assert.ok((await image.getAttribute("alt")).trim().length > 15);
+  assert.ok(
+    (await figure.locator("figcaption").innerText()).trim().length > 15,
+  );
+  const trace = await section.locator("ol > li").allTextContents();
+  assert.equal(trace.length, 7);
+  for (const [index, label] of [
+    "Yêu cầu",
+    "Ca và dữ liệu",
+    "Nhật ký chạy",
+    "Bằng chứng",
+    "Báo lỗi và kiểm lại",
+    "Bàn giao",
+    "Lab độc lập",
+  ].entries())
+    assert.ok(trace[index].includes(label), label);
+  assert.match(trace[4], /C-BUG01.*C-R-B04.*Fail của A/u);
+  const capture = await shot(output, "overview-trace-diagram-" + width, figure);
+  return { width, geometry, capture };
+}
+
+async function rfMobileLayout(page, url, width, includeLab) {
+  const result = [];
+  for (const route of [...docRoutes, ...(includeLab ? labRoutes : [])]) {
+    await open(page, url + route);
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(
+      (await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth,
+      )) <= 1,
+      route + " document overflow @" + width,
+    );
+    const body = page.locator(
+      ".lesson-body, .learning-overview, [data-f07-lab-page], [data-f07-lab-self-check-page]",
+    );
+    assert.equal(await body.count(), 1, route);
+    const tables = await body.getByRole("table").all();
+    for (const [index, table] of tables.entries())
+      await assertTableFits(
+        table,
+        route + " @" + width + " table " + (index + 1),
+      );
+    result.push({ route, width, tables: tables.length });
+  }
+  return result;
 }
 
 async function inspector(page, url, output) {
@@ -1094,9 +1178,116 @@ async function projectCLabScope(page, url, root, selected) {
         file,
       ),
     )
-    .map((file) => "/" + file.replace(/index\.html$/u, ""));
-  assert.equal(routes.length, 14);
-  return labOwners(page, { url, open, routes, files: entries, selected });
+    .map((file) => "/" + file.replace(/index\.html$/u, ""))
+    .filter(
+      (route) =>
+        ![labRoute, overview + "quiz/", "/en" + overview + "quiz/"].includes(
+          route,
+        ),
+    );
+  assert.deepEqual(routes.sort(), [...docRoutes].sort());
+  const result = await labOwners(page, {
+    url,
+    open,
+    routes,
+    files: entries,
+    selected,
+  });
+  for (const path of labRoutes.map((entry) => "/en" + entry)) {
+    const response = await page.request.get(url + path, { maxRedirects: 0 });
+    assert.equal(response.status(), 404, "VI-only adjunct: " + path);
+  }
+  return result;
+}
+
+async function labRehashProof({
+  browser,
+  fixture,
+  servers,
+  binding,
+  historicalBaseline,
+}) {
+  const root = await fixture.checkout("f07-lab-rehash");
+  const project = join(root, "src/assets/learning/foundation/f07/project-c");
+  const source = {
+    form: join(project, "project-c-lab.html"),
+    fixture: join(project, "project-c-lab-fixture.json"),
+  };
+  const original = {
+    form: await readFile(source.form),
+    fixture: await readFile(source.fixture),
+  };
+  assert.match(original.form.toString("utf8"), /<\/html>\s*$/u);
+  const expected = {
+    form: Buffer.concat([original.form, Buffer.from("\n \n")]),
+    fixture: Buffer.concat([original.fixture, Buffer.from(" \n")]),
+  };
+  assert.deepEqual(JSON.parse(expected.fixture), JSON.parse(original.fixture));
+  await writeFile(source.form, expected.form);
+  await writeFile(source.fixture, expected.fixture);
+  fixture.build(root);
+  const preview = await fixture.openPreview(root);
+  servers.push(preview.server);
+  return {
+    testOnlyModifiedInputs: Object.values(source).map((file) =>
+      relative(root, file),
+    ),
+    original: { lab: binding.lab, fixture: binding.fixture },
+    rehashed: await pageFor(browser, {}, (page) =>
+      labRehashJourney(page, {
+        url: preview.url,
+        open,
+        baseline: binding,
+        historicalBaseline,
+        expectedBytes: expected,
+      }),
+    ),
+  };
+}
+
+async function indexAndSidebarProof(browser, url) {
+  return pageFor(browser, {}, async (page) => {
+    const details = [];
+    for (const locale of ["", "/en"]) {
+      const landing = locale + "/learn/";
+      const foundation = landing + "foundation/";
+      for (const path of [landing, foundation]) {
+        await open(page, url + path);
+        const links = await page
+          .locator("main a[href]")
+          .evaluateAll((nodes) =>
+            nodes.map((node) => new URL(node.href).pathname),
+          );
+        const sidebar = await page
+          .locator("#starlight__sidebar a[href]")
+          .evaluateAll((nodes) =>
+            nodes.map((node) => new URL(node.href).pathname),
+          );
+        assert.ok(
+          links.some((route) =>
+            path === landing
+              ? route === foundation
+              : route.startsWith(foundation) && route !== foundation,
+          ),
+          path,
+        );
+        assert.ok(
+          sidebar.some((route) => route.startsWith(foundation)),
+          path,
+        );
+        assert.ok(
+          [...links, ...sidebar].every((route) => !route.includes(overview)),
+          path,
+        );
+        details.push({
+          path,
+          indexLinks: links.length,
+          sidebarLinks: sidebar.length,
+        });
+      }
+    }
+    return details;
+  });
 }
 
 async function searchProof(browser, url) {
@@ -1111,6 +1302,7 @@ async function searchProof(browser, url) {
         '"C-TEACHING-01"',
         '"C-LAB-01"',
         '"Tự đối chiếu sau Project Lab"',
+        '"Project C Lab: Từ yêu cầu đến bàn giao"',
       ];
       const results = [];
       for (const query of queries) {
@@ -1149,7 +1341,7 @@ async function releaseProof(
   root,
   devRoot,
   knownPaths,
-  labRoutes,
+  f07Routes,
 ) {
   const actual = (await files(join(devRoot, "_astro")))
     .filter((file) => /^(?:f07-\d\d-|project-c-)/iu.test(basename(file)))
@@ -1180,7 +1372,14 @@ async function releaseProof(
       ...[overview, tableRoute, evidenceRoute].map((route) => prefix + route),
     );
   const requests = await Promise.all(
-    [...new Set([...paths, ...labRoutes])].map(async (path) => {
+    [
+      ...new Set([
+        ...paths,
+        ...f07Routes,
+        ...labRoutes,
+        ...labRoutes.map((route) => "/en" + route),
+      ]),
+    ].map(async (path) => {
       const res = await fetch(url + path, {
         redirect: "manual",
         signal: AbortSignal.timeout(8_000),
@@ -1194,6 +1393,7 @@ async function releaseProof(
     filesChecked: release.length,
     requests,
     search: await searchProof(browser, url),
+    navigation: await indexAndSidebarProof(browser, url),
   };
 }
 
@@ -1310,7 +1510,7 @@ export async function captureF07ProjectCPreview({
     await run("table", async () => {
       const observations = [];
       for (const prefix of ["", "/en"]) {
-        for (const width of [320, 390]) {
+        for (const width of responsiveWidths) {
           for (const javaScriptEnabled of [true, false]) {
             const options = {
               viewport: { width, height: 844 },
@@ -1351,6 +1551,17 @@ export async function captureF07ProjectCPreview({
       }
       return observations;
     });
+    await run("overviewDiagram", async () => {
+      const observations = [];
+      for (const width of [...responsiveWidths, 1440]) {
+        observations.push(
+          await pageFor(browser, { viewport: { width, height: 844 } }, (page) =>
+            overviewDiagram(page, url, output, width),
+          ),
+        );
+      }
+      return observations;
+    });
     const selected = selectsF07Lab(units);
     const labScope = await run(selected ? "labOwnerBinding" : "noLab", () =>
       pageFor(browser, {}, (page) =>
@@ -1358,6 +1569,19 @@ export async function captureF07ProjectCPreview({
       ),
     );
     const binding = labScope?.binding;
+    await run("mobileWorkflow", async () => {
+      const results = [];
+      for (const width of responsiveWidths) {
+        results.push(
+          ...(await pageFor(
+            browser,
+            { viewport: { width, height: 844 } },
+            (page) => rfMobileLayout(page, url, width, selected),
+          )),
+        );
+      }
+      return results;
+    });
     if (selected) {
       if (binding && demo && sheet) {
         const args = { url, open, binding };
@@ -1420,9 +1644,51 @@ export async function captureF07ProjectCPreview({
             downloadLabWorkbook(page, { ...args, output }),
           ),
         );
-        await run("labGuideReveal", () =>
-          pageFor(browser, mobile, (page) => labGuideJourney(page, args)),
-        );
+        const exactGuide = await run("labGuideReveal", async () => {
+          const results = [];
+          for (const width of [...responsiveWidths, 1440]) {
+            results.push(
+              await pageFor(
+                browser,
+                {
+                  viewport: { width, height: 844 },
+                  colorScheme: width === 1440 ? "dark" : "light",
+                  serviceWorkers: "block",
+                },
+                (page) =>
+                  labGuideJourney(page, { ...args, output, shot, width }),
+              ),
+            );
+          }
+          results.push(
+            await pageFor(
+              browser,
+              { ...mobile, javaScriptEnabled: false, serviceWorkers: "block" },
+              (page) =>
+                labGuideJourney(page, { ...args, width: 390, scripted: false }),
+            ),
+          );
+          return results;
+        });
+        const history =
+          exactGuide?.[0].sample ||
+          (await run("labHistoricalSample", () =>
+            pageFor(browser, {}, async (page) => {
+              await open(page, url + labRoute);
+              return readHistoricalLabSample(page);
+            }),
+          ));
+        if (history)
+          await run("labEmittedNameVariants", () =>
+            labRehashProof({
+              browser,
+              fixture,
+              servers,
+              binding,
+              historicalBaseline: history,
+            }),
+          );
+        else skip("labEmittedNameVariants");
       } else {
         for (const name of [
           "labAandB",
@@ -1430,6 +1696,7 @@ export async function captureF07ProjectCPreview({
           "labNoJs",
           "labBlankWorkbook",
           "labGuideReveal",
+          "labEmittedNameVariants",
         ])
           skip(name);
       }
@@ -1445,7 +1712,7 @@ export async function captureF07ProjectCPreview({
           binding.workbook,
           binding.guide,
         );
-      const labRoutes = labScope?.routes ?? [];
+      const f07Routes = [...docRoutes, ...labRoutes];
       await run("defaultRelease", async () => {
         const root = await fixture.checkout("f07-default-release");
         await cp(normalDist, join(root, "dist"), { recursive: true });
@@ -1457,7 +1724,7 @@ export async function captureF07ProjectCPreview({
           normalDist,
           devDist,
           known,
-          labRoutes,
+          f07Routes,
         );
       });
       await run("localMainProductionRelease", async () => {
@@ -1479,7 +1746,7 @@ export async function captureF07ProjectCPreview({
             join(root, "dist"),
             devDist,
             known,
-            labRoutes,
+            f07Routes,
           );
         } finally {
           Object.assign(fixture.env, previous);
