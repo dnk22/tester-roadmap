@@ -10,54 +10,15 @@ status: "draft"
 locale: "vi"
 ---
 
-import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import ProjectLabEntry from "../../../../../assets/learning/foundation/f07/ProjectLabEntry.astro";
+import traceCompact from "../../../../../assets/learning/foundation/f07/overview/f07-trace-chain-compact.svg?url&no-inline";
+import traceWide from "../../../../../assets/learning/foundation/f07/overview/f07-trace-chain-wide.svg?url&no-inline";
 import projectCWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-workbook.xlsx?url&no-inline";
-import projectCLab from "../../../../../assets/learning/foundation/f07/project-c/project-c-lab.html?url&no-inline";
-import projectCLabFixture from "../../../../../assets/learning/foundation/f07/project-c/project-c-lab-fixture.json?url&no-inline";
-import projectCLabWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-lab-workbook.xlsx?url&no-inline";
-import {
-  projectCLabHref,
-  projectCLabWorkbookHref,
-} from "../../../../../assets/learning/foundation/f07/projectCLabLinks.ts";
 
-export const labHref = projectCLabHref(projectCLab, projectCLabFixture);
-export const labWorkbookHref = projectCLabWorkbookHref(projectCLabWorkbook);
-// The supplied observation applies only to the two emitted assets measured together.
-export const labInitializationSampleMatches =
-  projectCLab === "/_astro/project-c-lab.DfT7fuJj.html" &&
-  projectCLabFixture === "/_astro/project-c-lab-fixture.CPullbMG.json";
+Trong sáu bài, bạn sẽ kiểm thử một biểu mẫu đăng ký khóa học giả lập của **Project C**. Qua mỗi bài, bạn giữ lại một hồ sơ để người khác biết mình đã thử gì, trên bản nào và cần làm gì tiếp theo.
 
-Nhóm vừa giao bạn kiểm thử biểu mẫu đăng ký một khóa học. Bạn có một yêu cầu ngắn và một bản để thử. Cuối buổi, người nhận bàn giao muốn biết bản nào đã được kiểm, bạn đã thấy gì, và việc nào còn phải làm. Chỉ gửi ảnh màn hình hoặc nói “đa số ca đã ổn” thì họ chưa thể tiếp tục từ chỗ bạn dừng.
-
-Trong Project C, bạn sẽ làm việc với một biểu mẫu giả lập và giữ các ghi chép trong cùng một bảng tính. Bạn có thể làm lại một ca từ dữ liệu ban đầu, đọc phản hồi trên màn hình và so sánh hai bản của biểu mẫu. Đây là nơi thực hành kiểm thử, không phải dịch vụ đăng ký khóa học thật.
-
-<LearningBlock kind="objectives" locale="vi" id="f07-module-objectives" label="Sau chương này, bạn làm được gì?">
-
-- Tìm đúng yêu cầu, hỏi rõ chỗ chưa xác định và giữ câu trả lời đã được xác nhận.
-- Viết ca kiểm thử có dữ liệu, cách làm và kết quả mong đợi; kiểm tra dữ liệu đã sẵn sàng chưa.
-- Chạy ca trên bản đã nhận diện và ghi điều quan sát được, kể cả những việc chưa làm được.
-- Thu ảnh hoặc đọc yêu cầu tải dữ liệu trong trình duyệt, rồi ghi mỗi bằng chứng cho biết gì.
-- Viết báo cáo lỗi có thể thử lại và phân biệt kiểm tra bản sửa với kiểm tra tác động lân cận.
-- Bàn giao kết quả theo từng bản, nêu giới hạn và chỉ rõ ai có thể làm gì tiếp theo.
-
-</LearningBlock>
-
-## Mỗi bài để lại một thứ cho bài sau
-
-Các hồ sơ nối với nhau bằng mã, không phải bằng vị trí của dòng. Lọc hay sắp xếp bảng tính xong, bạn vẫn có thể lần từ một kết quả về đúng ca và quy tắc đã dùng.
-
-| Bạn cần quyết định gì?          | Hồ sơ giữ lại                      | Việc tiếp theo dùng hồ sơ ấy                   |
-| ------------------------------- | ---------------------------------- | ---------------------------------------------- |
-| Nhóm muốn biểu mẫu làm gì?      | Nhật ký yêu cầu và làm rõ          | Viết kết quả mong đợi                          |
-| Dùng ca và dữ liệu nào để kiểm? | Ca và dữ liệu                      | Chuẩn bị đúng đầu vào khi chạy                 |
-| Đã làm gì trên bản nào?         | Nhật ký chạy                       | Cất ảnh và dữ liệu quan sát cùng đúng ca       |
-| Có gì để người khác kiểm lại?   | Nhật ký bằng chứng                 | Liên kết trong báo cáo lỗi                     |
-| Bản sửa xác nhận được đến đâu?  | Báo cáo lỗi và lượt kiểm lại riêng | Tách phần đã có bằng chứng khỏi phần còn thiếu |
-| Nhóm nên làm gì tiếp?           | Tóm tắt và bàn giao                | Người nhận biết việc mình cần làm              |
-
-Đây không phải sáu bước chỉ đi một chiều. Khi chuẩn bị dữ liệu, bạn có thể phát hiện quy tắc còn thiếu và quay lại hỏi. Khi chạy, bạn có thể thấy mình đã mở nhầm bản và phải chuẩn bị lại, thay vì sửa kết quả cho khớp với bản định kiểm.
-
-## Chuẩn bị chỗ để làm thử
+## Chuẩn bị để làm cùng bài
 
 <p>
   <a href={projectCWorkbook} download="project-c-workbook.xlsx">
@@ -65,134 +26,42 @@ Các hồ sơ nối với nhau bằng mã, không phải bằng vị trí của 
   </a>
 </p>
 
-1. Lấy bảng tính Project C, mở bằng Excel, LibreOffice Calc hoặc trình chỉnh sửa bảng tính tương thích. Chọn **Lưu thành** để giữ một bản làm việc riêng, rồi mở lại bản vừa lưu. Kiểm tra xem các mã trong bảng vẫn còn nguyên.
-2. Giữ bản mẫu riêng với bản bạn điền. Nếu vào giữa chương, dùng hồ sơ tiền nhiệm có nhãn **mẫu** để hiểu đầu vào. Khi bàn giao, phân biệt phần bạn dùng lại với phần thực sự đã làm.
-3. Dùng trình duyệt để chạy biểu mẫu Project C. Đến bài thu bằng chứng, dùng công cụ chụp màn hình của thiết bị và **DevTools** (bộ công cụ của trình duyệt để xem trang và hoạt động tải dữ liệu) trên máy tính.
+- Mở bằng Excel, LibreOffice Calc hoặc công cụ tương thích. Lưu bản làm việc riêng và mở lại để kiểm tra các mã. Nếu vào giữa chương, phân biệt dòng **mẫu** với những gì bạn thực sự làm.
+- Dùng trình duyệt để thử biểu mẫu. Bài 4 dùng **DevTools** (bộ công cụ của trình duyệt) trên máy tính. Nếu không có, bạn có thể đọc bằng chứng được cung cấp, nhưng không tính đó là bằng chứng mình tự thu.
+- Jira, Confluence, TestRail và Postman có hướng dẫn riêng cho người có môi trường tập. Bảng tính và trình duyệt là đủ để làm phần chính; không cần tạo tài khoản hay tải bài làm lên.
 
-Các bảng trong bài có thể đọc và chép lại nếu bạn chưa mở được bảng tính. Tương tự, nếu thiết bị không có DevTools phù hợp, bạn có thể tập đọc bằng chứng mẫu. Đọc mẫu giúp bạn luyện cách suy luận, nhưng không thay cho việc đã sửa một bảng tính hoặc tự quan sát một yêu cầu tải dữ liệu.
+<section id="chuoi-ho-so" aria-labelledby="chuoi-ho-so-heading">
 
-Hướng dẫn Jira, Confluence, TestRail và Postman dành cho người đã có môi trường tập phù hợp. Công việc chính làm được với bảng tính, trình duyệt và dữ liệu giả. Bạn không cần tạo tài khoản, gửi tệp của mình lên mạng hay chứng minh đã dùng các công cụ này để học tiếp.
+<h2 id="chuoi-ho-so-heading">Một kết quả lần được về đúng yêu cầu</h2>
 
-Sau bài cuối, bước tiếp theo của chương là Project Lab. Khi làm Lab, bắt đầu với bản mẫu trống và bộ dữ liệu riêng. Giữ kết quả của mình trước khi xem phần tự đối chiếu.
+<Figure caption="Nối bằng mã, không theo số dòng. Khi kiểm lại trên B, thêm bằng chứng mới thay vì sửa Fail của A.">
+  <picture>
+    <source
+      media="screen and (min-width: 748px) and (max-width: 1023px), screen and (min-width: 1360px)"
+      srcSet={traceWide}
+      width={720}
+      height={272}
+    />
+    <img
+      src={traceCompact}
+      width={328}
+      height={652}
+      alt="Chuỗi bảy bước từ yêu cầu đến bàn giao và Project Lab. Các mã và quan hệ có trong phần chữ ngay sau hình."
+      decoding="async"
+    />
+  </picture>
+</Figure>
 
-## Project C Lab: Bàn giao một lượt kiểm thử đăng ký khóa học
+1. **Yêu cầu:** Nhật ký làm rõ lưu bản C-ST01 r2 và quy tắc C03.
+2. **Ca và dữ liệu:** C-TC04 v1 dùng quy tắc đó để đặt kết quả mong đợi.
+3. **Nhật ký chạy (Test Run):** C-R-A04 ghi ca đã thử trên Teaching A.
+4. **Bằng chứng:** C-E-A04 là ảnh nối với đúng lần thử đó.
+5. **Báo lỗi và kiểm lại:** C-BUG01 dẫn về ảnh A. Ghi lượt B dưới mã C-R-B04, giữ Fail của A.
+6. **Bàn giao:** Dùng các lượt và bằng chứng để nói riêng từng bản: đã thử gì, còn gì chưa biết, ai làm tiếp.
+7. **Lab độc lập:** Sau Bài 6, dùng bảng trống và bộ dữ liệu khác để làm chuỗi của bạn. Kết quả Teaching không phải kết quả Lab.
 
-### Lưu bản riêng và ghi câu hỏi
+</section>
 
-Bạn kiểm thử biểu mẫu dùng để đăng ký một khóa học trong Project C. Nhóm muốn nhận được một bảng tính đủ rõ để người khác thử lại, đọc kết quả và biết phần nào còn bỏ ngỏ. Đây là biểu mẫu tập dùng dữ liệu giả, không đăng ký khóa học thật.
-
-- **C-ST01 · r1:** Người học nhập email mẫu, tuổi và xác nhận đồng ý. Tiêu chí về tuổi ghi “người đăng ký ở trong độ tuổi cho phép”. Hồ sơ chưa nêu hai đầu khoảng tuổi và cách xử lý đúng tại giới hạn.
-- **C-LAB-W01 · Mục triển khai:** “Giao diện biểu mẫu đã sẵn sàng để kiểm tra.” Mục này liên kết C-ST01, nhưng không phải tiêu chí chấp nhận và không cho biết bản nào đang mở.
-
-Lab không bắt buộc. Bạn giữ bảng tính và ảnh trên máy mình; không cần tài khoản hay tải tệp lên.
-
-{labWorkbookHref ? (
-
-  <p>
-    <a href={labWorkbookHref} download="project-c-lab-workbook.xlsx">
-      Tải bảng tính Lab trống (.xlsx)
-    </a>
-  </p>
-) : (
-  <p>Bản xem hiện tại không có tệp bảng tính Lab để tải. Bạn có thể dùng các trường trống bên dưới để tạo bản riêng.</p>
-)}
-
-Lưu một bản bảng tính riêng cho mình. Trước khi đọc mục “Xác nhận từ người phụ trách yêu cầu”, hãy mở **Clarification Log** (Nhật ký yêu cầu và làm rõ). Tạo một dòng cho C-ST01 r1: ghi thông tin còn thiếu, người cần hỏi và một câu hỏi về mốc tuổi dưới, mốc tuổi trên và việc chấp nhận giá trị đúng tại từng mốc. Đánh dấu “Chờ xác nhận”; đừng điền câu trả lời hoặc kết quả mong đợi khi chưa có căn cứ. Có thể chép các trường tương ứng vào bảng tự tạo nếu không mở được tệp.
-
-<details>
-<summary>Đọc các trường trống của bảng tính Lab</summary>
-
-Chép các trường theo đúng thứ tự vào sáu trang tính hoặc bảng riêng. Tự đặt mã dòng; không dùng vị trí dòng làm mã. Nối ca với lượt chạy bằng mã ca và bản ca; nối bằng chứng bằng mã bằng chứng. Khi đổi bản chạy, tạo mã lượt mới. Tệp Teaching có dòng mẫu, không thay cho tệp Lab trống.
-
-**Clarification Log** (Nhật ký yêu cầu và làm rõ): Mã làm rõ; Yêu cầu; Bản yêu cầu; Nối tới dòng; Nguồn và vai trò; Điều cần hỏi; Trả lời đã xác nhận; Tiêu chí liên quan; Tình trạng.
-
-**Test Cases & Data** (Ca và dữ liệu): Mã ca; Bản ca; Yêu cầu / bản; Tiêu chí; Mã làm rõ; Chuẩn bị / mã dữ liệu / đặt lại; Đầu vào; Bước thử; Mong đợi; Dữ liệu sẵn sàng? / việc còn thiếu.
-
-**Test Run** (Nhật ký chạy): Mã lượt; Mã ca; Bản ca; Chế độ / bản chạy; Yêu cầu / bản; Mã dữ liệu; Chuẩn bị / đặt lại; Giờ và múi giờ; Mục đích; Mong đợi; Thực tế; Trạng thái; Lý do / ghi chú; Mã bằng chứng.
-
-**Evidence Log** (Nhật ký bằng chứng): Mã bằng chứng; Mã lượt; Mã ca / bản hoặc khởi tạo; Chế độ / bản; Mã dữ liệu; Giờ và múi giờ; Loại và mã tệp; Quan sát / nguồn; Giới hạn; Đã lược gì?.
-
-**Bug Report** (Báo cáo lỗi): Mã lỗi; Tiêu đề / phạm vi; Yêu cầu / bản; Ca / lượt phát hiện; Bản và dữ liệu; Bước tái hiện; Mong đợi; Thực tế; Mã bằng chứng cũ; Lượt / bản kiểm lại; Ca và mục đích kiểm lại; Mã bằng chứng mới; Đề nghị xử lý.
-
-**Test Summary** (Tóm tắt và bàn giao): Mã bàn giao; Phạm vi / yêu cầu; Bản / mã lượt; Mã ca trong phạm vi; Dự định; Đã chạy; Pass; Fail; Blocked; Not Run; Đã chạy / dự định; Pass / đã chạy; Lỗi và lần xác nhận; Phần chưa kiểm / rủi ro; Việc tiếp / người phụ trách; Người quyết định.
-
-</details>
-
-<details>
-<summary>Xác nhận từ người phụ trách yêu cầu</summary>
-
-Nguồn **C-LAB-REQ-R2**: người phụ trách yêu cầu Project C xác nhận cho C-ST01 **r2**. Tuổi phải là số nguyên từ 18 đến 60, tính cả 18 và 60. Lưu xác nhận thành dòng mới, ghi người xác nhận theo vai trò, dẫn về dòng r1 và nối tiêu chí C03. C01–C05 dưới đây là quy tắc của biểu mẫu tập, không phải quy tắc đăng ký chung.
-
-- **C01:** Phần email trước @ có ít nhất một ký tự; chỉ gồm chữ cái ASCII viết thường hoặc chữ số. Phần sau @ phải là example.test.
-- **C02:** Từ chối email trùng một địa chỉ đã có trong bộ dữ liệu khởi tạo đang dùng.
-- **C03:** Tuổi là số nguyên từ 18 đến 60, tính cả hai đầu.
-- **C04:** Chỉ nhận đăng ký khi ô đồng ý được chọn.
-- **C05:** Chỉ chấp nhận khi C01–C04 đều đạt. Nếu không, biểu mẫu phải hiển thị phản hồi phù hợp với điều kiện không đạt.
-
-**Bộ dữ liệu cho cả Lab A và Lab B:** C-LAB-01. Dữ liệu khởi tạo có một email: **labseat14@example.test**. Mỗi lần đặt lại, biểu mẫu chuẩn bị **labentry27@example.test**, tuổi **30**, đã chọn đồng ý. Dữ liệu chuẩn bị không phải kết quả đã chạy; bạn có thể thay đổi đầu vào bằng dữ liệu giả. Nhập tuổi bằng chữ số. Chỉ dùng dữ liệu giả, không gõ thông tin cá nhân hay địa chỉ email thật. Khi kiểm định dạng sai, bạn có thể tạo một chuỗi giả không đúng C01; biểu mẫu tập không gửi email.
-
-Trong **Test Cases & Data** (Ca và dữ liệu), chọn một phạm vi nhỏ nhưng đủ giúp người khác hiểu bạn đã kiểm gì. Đọc toàn bộ C01–C05 và nghĩ đến dữ liệu hợp lệ, khác biệt về định dạng, dữ liệu đã có và chưa có, các giá trị quanh giới hạn tuổi, cùng trường hợp chưa đồng ý. Khi đối chiếu một điều kiện, giữ các điều kiện còn lại hợp lệ. Chỉ ra một khác biệt mà danh sách đầu tiên chưa kiểm được, rồi bổ sung cách kiểm hoặc ghi rõ phần để lại. Với mỗi ca, ghi mã và bản ca, mã tiêu chí, điều kiện chuẩn bị, đầu vào, bước thao tác và **Expected Result** (kết quả mong đợi theo quy tắc). Tách trạng thái sẵn sàng của dữ liệu khỏi mong đợi. Không bắt buộc một số lượng ca hay một bộ giá trị duy nhất.
-
-</details>
-
-### Mở Lab A và ghi kết quả
-
-{labHref ? (
-
-  <p><a href={labHref}>Mở biểu mẫu Project C Lab</a>.</p>
-) : (
-  <p>Biểu mẫu cần bản xem thử đã phục vụ đúng tệp qua HTTP(S); chưa có lượt chạy. Bạn vẫn có thể lập kế hoạch với quy tắc và bảng trống.</p>
-)}
-
-Mở biểu mẫu qua bản được phục vụ bằng HTTP(S) và bật JavaScript. Trước ca đầu tiên, nhìn nhãn **Lab**, **Lab A**, **C-LAB-01** và **C-ST01 r2**; nếu chưa thấy bộ dữ liệu tải thành công thì chưa có điều kiện chạy ca. Điền mã lượt, bản chạy, bộ dữ liệu, phiên bản ca và giờ kèm múi giờ vào **Test Run** (Nhật ký chạy). Với mỗi ca đã chọn, đặt lại, xác nhận đúng bản và mã dữ liệu, nhập đầu vào đã chuẩn bị, bấm thử đăng ký rồi ghi điều bạn nhìn thấy. Mỗi lần thử bắt đầu từ cùng bộ dữ liệu: kết quả trước đó không thêm địa chỉ vào danh sách khởi tạo.
-
-Dùng **Actual Result** (kết quả bạn quan sát được) để so với mong đợi. Pass và Fail đều cần kết quả đã quan sát trong đúng điều kiện. Nếu ca không thể bắt đầu vì thiếu điều kiện cần, ghi Blocked và lý do; nếu đã dự định nhưng chưa bắt đầu, ghi Not Run và lý do. Hai trạng thái đó để trống kết quả thực tế. Không cần tạo đủ cả bốn trạng thái nếu lần chạy không gặp chúng.
-
-- Trong **Evidence Log** (Nhật ký bằng chứng), lưu ảnh bạn tự chụp cùng mã lượt, bản, dữ liệu, ca và thời điểm. Giữ phần màn hình giúp người khác nhận diện bối cảnh và kết quả; cắt bỏ thông tin không thuộc bài hoặc che phần không cần chia sẻ, rồi ghi đã lược gì.
-- Trên máy tính, mở Network trong DevTools trước khi tải lại Lab, rồi ghi GET của tệp JSON khởi tạo: phương thức, đường dẫn thật, trạng thái thật, mã dữ liệu trong phản hồi và lúc tải. Nếu cần, tải lại khi đã tắt cache trong DevTools. Đây là bằng chứng tải dữ liệu lúc khởi tạo, không phải request gửi biểu mẫu; ghi riêng với ảnh. Console chỉ giúp ghi nhận tình trạng thiết lập nếu có điều liên quan. Không ghi lại header, cookie hoặc dữ liệu riêng. Nêu mỗi nguồn cho biết gì, còn thiếu điều gì và bước kiểm tiếp theo trong phạm vi được giao.
-- Nếu thiết bị không có DevTools, đọc bản trích tải dữ liệu an toàn được cung cấp và ghi rõ đó là **bằng chứng được cung cấp, không phải lượt bạn thu**. Nếu biểu mẫu chạy được, vẫn có thể tự chụp kết quả giao diện. Nếu trang không được phục vụ qua HTTP(S), dữ liệu không tải hoặc JavaScript bị tắt, hãy dùng quy tắc và bảng tương đương để lập kế hoạch; đừng ghi một lần chạy chưa diễn ra. Không biến ảnh có sẵn thành ảnh mình đã chụp.
-
-Nếu thấy một kết quả lệch, kiểm tra lại điều kiện và ghi một **Bug Report** (báo cáo lỗi) đủ để người khác thử lại: tiêu đề, mã và bản yêu cầu, ca/lượt/bản/bộ dữ liệu, bước tái hiện, mong đợi, quan sát và mã bằng chứng. Nêu điều chưa biết thay vì đoán nguyên nhân. Nếu chưa quan sát được sai lệch trong phạm vi của mình, ghi điều đó cùng giới hạn; không tạo báo cáo lỗi giả.
-
-<details>
-<summary>Không xem được Network?</summary>
-
-{labInitializationSampleMatches ? (
-
-  <>
-    <p>
-      <strong>Bằng chứng được cung cấp, không phải lượt bạn thu.</strong> Bản
-      trích lấy lúc mở Lab A trên bản xem thử tĩnh, ngày 01/01/2027 lúc
-      08:11:37 UTC.
-    </p>
-    <ul>
-      <li>Phương thức: <code>GET</code>.</li>
-      <li>Đường dẫn: <code>{projectCLabFixture}</code>.</li>
-      <li>Trạng thái: <code>200</code>.</li>
-      <li>Mã dữ liệu trong phản hồi: <code>C-LAB-01</code>.</li>
-    </ul>
-    <p>Đây là lần tải tệp khởi tạo, không phải thao tác gửi biểu mẫu.</p>
-  </>
-) : (
-  <p>Bản xem này chưa có bản trích đã xác minh cho đúng tệp. Nếu biểu mẫu chạy được, bạn vẫn có thể chụp phản hồi của chính lần thử; ghi rõ nếu chưa có bằng chứng Network.</p>
-)}
-
-</details>
-
-Lưu kết quả A trước khi kiểm lại. Nếu chưa chạy được, giữ lý do và phần còn thiếu.
-
-<details>
-<summary>Ghi chú bàn giao bản B</summary>
-
-Nguồn **C-LAB-H02**, ghi chú gửi tester: “Bản Lab B đã sẵn sàng để kiểm lại trong demo. Yêu cầu vẫn là C-ST01 r2, dữ liệu vẫn là C-LAB-01. Hãy kiểm tra nhãn trên bản đang mở trước khi thao tác.”
-
-Giữ nguyên dòng bạn ghi ở Lab A. Mở Lab B và tạo mã lượt riêng. Nếu đã có sai lệch, thực hiện lại chính ca đã thấy sai: đây là **Confirmation Testing** (kiểm thử để xác nhận lỗi đã được sửa). Chọn thêm những ca có lý do đáng kiểm sau thay đổi và ghi lý do; đây là **Regression Testing** (kiểm thử để phát hiện tác động ngoài ý muốn). Giữ kết quả, bằng chứng và phạm vi của B tách khỏi A. Nếu chưa có ca sai để xác nhận thì đừng gọi một ca chưa biết lỗi là “xác nhận đã sửa”; ghi đúng loại kiểm thử bạn đã làm.
-
-Trong **Test Summary** (Tổng hợp kiểm thử), ghi riêng phạm vi từng bản: mã lượt, ca dự định, số đã chạy, Pass, Fail, Blocked và Not Run. Đặt đúng tên tỷ lệ “đã chạy / dự định” và “Pass / đã chạy”. Với từng tỷ lệ, nếu mẫu số bằng 0 thì ghi “không xác định” thay vì 0%. Nối báo cáo lỗi với bằng chứng trước và sau, nêu phần chưa kiểm, giới hạn và việc tiếp theo cho từng người. Kết quả của một số ca chưa thay mặt người phụ trách quyết định phát hành. Mở lại bản bảng tính đã lưu và thử lần từ tóm tắt về đúng bằng chứng, ca và yêu cầu. Khi đã giữ được bản làm đầu tiên, quay lại Bài 6 và xuống mục Tự đối chiếu Project Lab. Việc tự đối chiếu không đánh dấu hoàn thành bài.
-
-</details>
-
-## Đọc thêm
-
-- [ISTQB CTFL v4.0.1: Hoạt động, sản phẩm công việc và truy vết kiểm thử](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)
-- [LibreOffice Calc: Mở và lưu bảng tính với định dạng Excel](https://help.libreoffice.org/latest/ug/text/shared/guide/ms_user.html?DbPAR=BASIC&System=UNIX)
+<p>
+  <ProjectLabEntry />
+</p>

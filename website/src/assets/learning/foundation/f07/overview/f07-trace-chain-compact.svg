@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="652" viewBox="0 0 328 652">
+  <title>Chuỗi hồ sơ Teaching của Project C và bước Project Lab riêng</title>
+  <desc>Từ yêu cầu C-ST01 r2/C03 đến C-TC04 v1, Run C-R-A04 và ảnh C-E-A04; nối C-BUG01 với Run B riêng C-R-B04, giữ Fail cũ. Bàn giao theo từng bản rồi chuyển sang Lab với hồ sơ riêng.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#41746c"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="326" height="650" rx="18" fill="#f6faf9" stroke="#b4cbc5"/>
+  <text x="14" y="30" fill="#315f57" font-family="system-ui,sans-serif" font-size="17" font-weight="700">Ví dụ Teaching · Project C</text>
+  <g fill="#fff" stroke="#8aaca3">
+    <rect x="14" y="44" width="300" height="64" rx="9"/>
+    <rect x="14" y="128" width="300" height="64" rx="9"/>
+    <rect x="14" y="212" width="300" height="64" rx="9"/>
+    <rect x="14" y="296" width="300" height="64" rx="9"/>
+    <rect x="14" y="380" width="300" height="88" rx="9"/>
+    <rect x="14" y="488" width="300" height="64" rx="9"/>
+  </g>
+  <rect x="14" y="572" width="300" height="64" rx="9" fill="#e4f3ef" stroke="#41746c" stroke-dasharray="5 3"/>
+  <g fill="none" stroke="#41746c" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M28 110v14"/><path d="M28 194v14"/><path d="M28 278v14"/>
+    <path d="M28 362v14"/><path d="M28 470v14"/><path d="M28 554v14"/>
+  </g>
+  <g fill="#163e36" font-family="system-ui,sans-serif" font-size="19" font-weight="700">
+    <text x="28" y="69">1 · Yêu cầu</text>
+    <text x="28" y="153">2 · Ca và dữ liệu</text>
+    <text x="28" y="237">3 · Nhật ký chạy</text>
+    <text x="28" y="321">4 · Bằng chứng</text>
+    <text x="28" y="405">5 · Lỗi / kiểm lại</text>
+    <text x="28" y="513">6 · Bàn giao</text>
+    <text x="28" y="597">7 · Project Lab</text>
+  </g>
+  <g fill="#2d514a" font-family="system-ui,sans-serif" font-size="17">
+    <text x="28" y="94">C-ST01 r2/C03</text>
+    <text x="28" y="178">C-TC04 v1</text>
+    <text x="28" y="262">C-R-A04 · bản A</text>
+    <text x="28" y="346">C-E-A04 · ảnh A</text>
+    <text x="28" y="430">C-BUG01 · giữ Fail trên A</text>
+    <text x="28" y="454">C-R-B04 · lượt B riêng</text>
+    <text x="28" y="538">Kết quả và giới hạn theo từng bản</text>
+    <text x="28" y="622">Bắt đầu lại với hồ sơ của bạn</text>
+  </g>
+</svg>

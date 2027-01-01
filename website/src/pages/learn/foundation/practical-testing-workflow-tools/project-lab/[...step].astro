@@ -1,0 +1,54 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import LocalizedPage from "../../../../../components/pages/LocalizedPage.astro";
+import { loadCanonicalSite } from "../../../../../features/content/loadCanonicalSite.ts";
+import {
+  projectLabPath,
+  projectLabSelfCheckPath,
+  resolveProjectLab,
+} from "../../../../../assets/learning/foundation/f07/projectLabRoutes.ts";
+
+export const getStaticPaths = (async () => {
+  const lab = await resolveProjectLab(await loadCanonicalSite());
+  if (!lab) return [];
+  return [
+    {
+      params: { step: undefined },
+      props: {
+        Stage: lab.Lab,
+        navigation: lab.navigation,
+        path: projectLabPath,
+        title: "Project C Lab: Từ yêu cầu đến bàn giao",
+      },
+    },
+    {
+      params: { step: "self-check" },
+      props: {
+        Stage: lab.SelfCheck,
+        navigation: lab.navigation,
+        path: projectLabSelfCheckPath,
+        title: "Tự đối chiếu Project C Lab",
+      },
+    },
+  ];
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { Stage, navigation, title, path } = Astro.props;
+if (Astro.url.pathname !== path)
+  throw new Error("Astro emitted unexpected Project Lab path");
+---
+
+<LocalizedPage
+  actualLocale="vi"
+  hasEnglish={false}
+  contentDraft={true}
+  hasSidebar={false}
+  frontmatter={{
+    title,
+    pagefind: false,
+    tableOfContents: false,
+  }}
+>
+  <Stage {navigation} />
+</LocalizedPage>

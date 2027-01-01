@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="272" viewBox="0 0 720 272">
+  <title>Chuỗi hồ sơ Teaching của Project C và bước Project Lab riêng</title>
+  <desc>Từ yêu cầu C-ST01 r2/C03 đến C-TC04 v1, Run C-R-A04 và ảnh C-E-A04; nối C-BUG01 với Run B riêng C-R-B04, giữ Fail cũ. Bàn giao theo từng bản rồi chuyển sang Lab với hồ sơ riêng.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#41746c"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="270" rx="18" fill="#f6faf9" stroke="#b4cbc5"/>
+  <text x="14" y="34" fill="#315f57" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Ví dụ Teaching · Project C</text>
+  <g fill="#fff" stroke="#8aaca3">
+    <rect x="14" y="48" width="158" height="78" rx="9"/>
+    <rect x="192" y="48" width="158" height="78" rx="9"/>
+    <rect x="370" y="48" width="158" height="78" rx="9"/>
+    <rect x="548" y="48" width="158" height="78" rx="9"/>
+    <rect x="548" y="170" width="158" height="88" rx="9"/>
+    <rect x="370" y="170" width="158" height="88" rx="9"/>
+  </g>
+  <rect x="192" y="170" width="158" height="88" rx="9" fill="#e4f3ef" stroke="#41746c" stroke-dasharray="5 3"/>
+  <g fill="none" stroke="#41746c" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M174 87h15"/>
+    <path d="M352 87h15"/>
+    <path d="M530 87h15"/>
+    <path d="M627 128v38"/>
+    <path d="M546 213h-15"/>
+    <path d="M368 213h-15"/>
+  </g>
+  <g fill="#163e36" font-family="system-ui,sans-serif" font-size="17" font-weight="700">
+    <text x="24" y="76">1 · Yêu cầu</text>
+    <text x="202" y="76">2 · Ca và dữ liệu</text>
+    <text x="380" y="76">3 · Nhật ký chạy</text>
+    <text x="558" y="76">4 · Bằng chứng</text>
+    <text x="558" y="197">5 · Lỗi / kiểm lại</text>
+    <text x="380" y="197">6 · Bàn giao</text>
+    <text x="202" y="197">7 · Project Lab</text>
+  </g>
+  <g fill="#2d514a" font-family="system-ui,sans-serif" font-size="15">
+    <text x="24" y="102">C-ST01 r2/C03</text>
+    <text x="202" y="102">C-TC04 v1</text>
+    <text x="380" y="102">C-R-A04 · bản A</text>
+    <text x="558" y="102">C-E-A04 · ảnh A</text>
+    <text x="558" y="222">C-BUG01 · giữ Fail</text>
+    <text x="558" y="243">C-R-B04 · lượt B</text>
+    <text x="380" y="222">Kết quả và giới hạn</text>
+    <text x="380" y="243">theo từng bản</text>
+    <text x="202" y="222">Bắt đầu lại với</text>
+    <text x="202" y="243">hồ sơ của bạn</text>
+  </g>
+</svg>

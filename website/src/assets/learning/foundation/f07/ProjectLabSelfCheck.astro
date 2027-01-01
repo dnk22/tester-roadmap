@@ -1,0 +1,43 @@
+---
+import projectCLabReview from "./project-c/project-c-lab-review.html?url&no-inline";
+import { projectCLabReviewHref } from "./projectCLabLinks.ts";
+import {
+  projectLabPath,
+  type ProjectLabNavigation,
+} from "./projectLabRoutes.ts";
+
+interface Props {
+  navigation: ProjectLabNavigation;
+}
+const { navigation } = Astro.props;
+const guide = projectCLabReviewHref(projectCLabReview);
+---
+
+<section lang="vi" data-f07-lab-self-check-page>
+  <p>
+    Chỉ đối chiếu sau khi đã lưu và mở lại bản làm đầu tiên của bạn. Giữ bản đó
+    để so với những gì bạn bổ sung sau lần tự xem lại.
+  </p>
+  {guide ? (
+    <p>
+      <a href={guide} data-f07-lab-guide data-astro-prefetch="false">
+        Mở hướng dẫn tự đối chiếu
+      </a>
+    </p>
+  ) : (
+    <p>Chưa mở được hướng dẫn. Bản làm đầu tiên vẫn lưu trên máy bạn.</p>
+  )}
+  <nav aria-label="Quay lại bài thực hành">
+    <ul>
+      <li>
+        <a href={projectLabPath}>Quay lại Project Lab</a>
+      </li>
+      <li>
+        <a href={navigation.lesson}>Bài 6 và tóm tắt bài học</a>
+      </li>
+      <li>
+        <a href={navigation.overview}>Tổng quan chương</a>
+      </li>
+    </ul>
+  </nav>
+</section>
