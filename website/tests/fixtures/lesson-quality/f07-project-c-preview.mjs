@@ -256,6 +256,9 @@ async function teaching(page, context, url, output, binding, observations) {
       sameSite: "Strict",
     },
   ]);
+  const canaryJar = await context.cookies();
+  assert.equal(canaryJar.length, 1);
+  assert.equal(canaryJar[0].name, "f07_fixture_canary");
   assert.equal((await context.cookies(fixtureUrl)).length, 1);
   const cdp = await context.newCDPSession(page);
   await cdp.send("Network.enable");
@@ -272,11 +275,71 @@ async function teaching(page, context, url, output, binding, observations) {
   });
 
   await waitForGuestShell(page);
-  const snapshot = await storageSnapshot(page);
-  observations.storage.baseline = snapshot;
-  assert.equal(snapshot.cookiePresent, false);
-  assert.ok(snapshot.databases.some(({ name }) => name === "testerlab-data"));
+  await link.scrollIntoViewIfNeeded();
+  const ownerSnapshot = await storageSnapshot(page);
+  observations.storage.ownerBefore = ownerSnapshot;
+  assert.equal(ownerSnapshot.cookiePresent, false);
+  assert.deepEqual(ownerSnapshot.caches, []);
+  assert.ok(
+    ownerSnapshot.databases.some(({ name }) => name === "testerlab-data"),
+  );
 
+  // @astrojs/starlight@0.43.2 (lockfile-matching npm package),
+  // dist/components-internals/SidebarPersistState.js: on visibilitychange
+  // hidden it serializes the current sidebar hash, matching prior open array,
+  // and scroll position. Derive the *exact* expected value from this owner DOM
+  // before its real navigation. Do not clear or ignore any storage key.
+  const sidebarState = await page.evaluate(() => {
+    const scroller = document.getElementById("starlight__sidebar");
+    const target = scroller?.querySelector("sl-sidebar-state-persist");
+    const hash = target?.dataset.hash || "";
+    let open = [];
+    try {
+      const prior = JSON.parse(
+        sessionStorage.getItem("sl-sidebar-state") || "{}",
+      );
+      if (Array.isArray(prior.open) && prior.hash === hash) open = prior.open;
+    } catch {}
+    return {
+      hash,
+      open,
+      scroll: scroller?.scrollTop || 0,
+      hasScroller: Boolean(scroller),
+    };
+  });
+  assert.equal(sidebarState.hasScroller, true);
+  const expectedSidebar = {
+    key: "sl-sidebar-state",
+    valueSha256: sha256(
+      JSON.stringify(
+        JSON.stringify({
+          hash: sidebarState.hash,
+          open: sidebarState.open,
+          scroll: sidebarState.scroll,
+        }),
+      ),
+    ),
+  };
+  const expectedEntries = ownerSnapshot.session
+    .filter(({ key }) => key !== expectedSidebar.key)
+    .concat(expectedSidebar);
+  const expectedSession = expectedEntries
+    .map(({ key }) => key)
+    .sort()
+    .map((key) => expectedEntries.find((entry) => entry.key === key));
+  const expectedNavigation = { ...ownerSnapshot, session: expectedSession };
+  observations.storage.ownerNavigation = {
+    source:
+      "@astrojs/starlight@0.43.2/dist/components-internals/SidebarPersistState.js",
+    lockIntegrity:
+      "sha512-ZKNLpDdlExdVD3EugTUtJx4bUPcIBIZwgpm9sR4bDgHOn9u42x5GVgMQPlyPpXdechjadb0URJLQE6oPm0F3vw==",
+    event: "visibilitychange:hidden",
+    expectedEntry: expectedSidebar,
+    expectedSnapshotSha256: sha256(JSON.stringify(expectedNavigation)),
+    observed: null,
+    matched: false,
+  };
+  let snapshot;
   const checkpoint = async (phase) => {
     const current = await storageSnapshot(page);
     const unchanged = JSON.stringify(current) === JSON.stringify(snapshot);
@@ -370,6 +433,20 @@ async function teaching(page, context, url, output, binding, observations) {
 
   try {
     await loadDemo(() => link.click(), "owner-link");
+    const demoStart = await storageSnapshot(page);
+    observations.storage.ownerNavigation.observed = demoStart;
+    // Only this exact shell lifecycle write is allowed. Compare the entire
+    // origin snapshot, including the precise predicted sidebar value.
+    assert.deepEqual(
+      demoStart,
+      expectedNavigation,
+      "Unexpected storage change while leaving the lesson shell",
+    );
+    observations.storage.ownerNavigation.matched = true;
+    snapshot = demoStart;
+    observations.storage.baseline = demoStart;
+    // Keep the sidebar entry in the real demo baseline. Its value, and every
+    // other fingerprint, must stay exactly unchanged during all operations.
     await checkpoint("demo-start");
     // Initial reload proves the resource gets fetched again, then a terminal
     // reload after the real form actions proves no registration/state persists.
@@ -438,6 +515,8 @@ async function teaching(page, context, url, output, binding, observations) {
     );
     await loadDemo(() => page.reload(), "after-cases-reload");
     await checkpoint("after-cases-reload");
+    assert.deepEqual(await context.cookies(), canaryJar);
+    observations.cookieCanaryUnchanged = true;
     assert.equal(fixtureResponses.length, 3);
     for (const { requestId, response } of fixtureResponses) {
       assert.equal(fromCache.has(requestId), false);
@@ -447,6 +526,125 @@ async function teaching(page, context, url, output, binding, observations) {
           !response.fromServiceWorker,
       );
     }
+  } finally {
+    observations.traffic = await Promise.all(
+      traffic.map(async (request) => {
+        const headers = await request.allHeaders().catch(() => null);
+        return {
+          url: request.url(),
+          method: request.method(),
+          headersObserved: Boolean(headers),
+          authorizationPresent: Boolean(headers && "authorization" in headers),
+          cookiePresent: Boolean(headers && "cookie" in headers),
+        };
+      }),
+    );
+  }
+  for (const request of observations.traffic) {
+    assert.equal(new URL(request.url).origin, url);
+    assert.equal(request.method, "GET");
+    assert.equal(request.headersObserved, true);
+    assert.equal(request.authorizationPresent, false);
+    assert.equal(request.cookiePresent, false);
+  }
+  return observations;
+}
+
+// Independent clean-context proof; the direct URL was verified from the real
+// owner link. This supplements, never replaces, the complete Teaching journey.
+async function cleanStandalone(page, context, url, binding, observations) {
+  const demo = new URL(binding.href, url);
+  const fixtureUrl = url + binding.fixture;
+  const empty = {
+    local: [],
+    session: [],
+    databases: [],
+    caches: [],
+    cookiePresent: false,
+    cookieSha256: sha256(""),
+  };
+  observations.storage = [];
+  observations.getLog = [];
+  observations.traffic = [];
+  observations.formRequests = null;
+  assert.deepEqual(await context.cookies(), []);
+  const checkpoint = async (phase) => {
+    const current = await storageSnapshot(page);
+    observations.storage.push({ phase, observed: current });
+    assert.deepEqual(
+      current,
+      empty,
+      phase + " must leave a fresh origin empty",
+    );
+    assert.deepEqual(await context.cookies(), [], phase + " cookie jar");
+  };
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("Network.enable");
+  await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+  const traffic = [];
+  page.on("request", (request) => traffic.push(request));
+  const age = page.getByLabel("Tuổi", { exact: true });
+  const email = page.getByLabel("Email mẫu", { exact: true });
+  const consent = page.getByRole("checkbox", {
+    name: /Đồng ý với điều kiện đăng ký giả lập/u,
+  });
+  const build = page.getByLabel("Chọn bản chạy", { exact: true });
+  const submit = page.getByRole("button", { name: "Thử đăng ký", exact: true });
+  const reset = page.getByRole("button", { name: "Đặt lại ca", exact: true });
+  const result = page.locator("#result");
+  async function load(navigate, phase) {
+    const [response] = await Promise.all([
+      page.waitForResponse(fixtureUrl),
+      navigate(),
+    ]);
+    assert.equal(page.url(), demo.href);
+    await page
+      .getByText("Đã tải dữ liệu mẫu. Đặt lại ca trước mỗi lượt thử.", {
+        exact: true,
+      })
+      .waitFor();
+    assert.equal(response.status(), 200);
+    assert.equal(response.request().method(), "GET");
+    assert.equal(response.request().resourceType(), "fetch");
+    assert.deepEqual(await response.json(), model);
+    assert.equal(await response.headerValue("set-cookie"), null);
+    assert.equal(await page.locator("#fixture-label").textContent(), model.id);
+    assert.equal(await build.inputValue(), "A");
+    assert.equal(await email.inputValue(), model.baseline.email);
+    assert.equal(await age.inputValue(), String(model.baseline.age));
+    assert.equal(await consent.isChecked(), true);
+    assert.equal(await result.textContent(), "");
+    observations.getLog.push({
+      phase,
+      method: "GET",
+      path: binding.fixture,
+      status: response.status(),
+    });
+    await checkpoint(phase);
+  }
+  try {
+    await load(() => open(page, demo.href), "direct-start");
+    const before = traffic.length;
+    await age.fill("60");
+    await submit.click();
+    assert.equal(await result.textContent(), messages.age);
+    await checkpoint("A-rejected");
+    await build.selectOption("B");
+    await reset.click();
+    await age.fill("60");
+    for (let i = 0; i < 2; i++) {
+      await submit.click();
+      assert.equal(await result.textContent(), messages.accepted);
+      await checkpoint("B-accepted-" + i);
+    }
+    await reset.click();
+    assert.equal(await result.textContent(), "");
+    assert.equal(await age.inputValue(), String(model.baseline.age));
+    assert.equal(await build.inputValue(), "B");
+    await checkpoint("reset");
+    observations.formRequests = traffic.length - before;
+    assert.equal(observations.formRequests, 0);
+    await load(() => page.reload(), "terminal-reload");
   } finally {
     observations.traffic = await Promise.all(
       traffic.map(async (request) => {
@@ -1056,6 +1254,15 @@ export async function captureF07ProjectCPreview({
           ),
         partial,
       );
+      const clean = {};
+      await run(
+        "cleanStandalone",
+        () =>
+          pageFor(browser, mobile, (page, ctx) =>
+            cleanStandalone(page, ctx, url, demo, clean),
+          ),
+        clean,
+      );
       await run("invalidBindings", () =>
         pageFor(browser, {}, (page, ctx) =>
           invalidBindings(page, ctx, url, demo),
@@ -1086,6 +1293,7 @@ export async function captureF07ProjectCPreview({
       );
     } else {
       skip("teaching");
+      skip("cleanStandalone");
       skip("invalidBindings");
       skip("teachingNoJs");
     }
