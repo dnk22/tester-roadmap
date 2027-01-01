@@ -5,6 +5,16 @@ import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
 import { proof } from "../../../scripts/content/lesson-quality/preview.mjs";
 import { sha256 } from "../../../scripts/content/lesson-quality/scope.mjs";
+import {
+  assertLabAssetInventory,
+  downloadLabWorkbook,
+  labGuideJourney,
+  labInvalid,
+  labMatrix,
+  labNoJs,
+  labOwners,
+  selectsF07Lab,
+} from "./f07-project-c-lab-preview.mjs";
 
 const overview = "/learn/foundation/practical-testing-workflow-tools/";
 const evidenceRoute = overview + "technical-evidence-collection/";
@@ -1076,7 +1086,7 @@ async function defectReport320(page, url, output, prefix) {
   };
 }
 
-async function noLab(page, url, root) {
+async function projectCLabScope(page, url, root, selected) {
   const entries = (await files(root)).map((file) => relative(root, file));
   const routes = entries
     .filter((file) =>
@@ -1086,27 +1096,7 @@ async function noLab(page, url, root) {
     )
     .map((file) => "/" + file.replace(/index\.html$/u, ""));
   assert.equal(routes.length, 14);
-  assert.ok(
-    entries.every(
-      (file) =>
-        !/(?:project-c-[^/]*lab|practical-testing-workflow-tools\/[^/]*lab)/iu.test(
-          file,
-        ),
-    ),
-  );
-  for (const route of routes) {
-    await open(page, url + route);
-    assert.equal(
-      await page
-        .locator(
-          'main a[href*="project-c-lab"], main a[href*="mode=lab"], main a[href*="/project-lab/"]',
-        )
-        .count(),
-      0,
-      route,
-    );
-  }
-  return { routes, labLinks: 0 };
+  return labOwners(page, { url, open, routes, files: entries, selected });
 }
 
 async function searchProof(browser, url) {
@@ -1119,6 +1109,8 @@ async function searchProof(browser, url) {
         '"Project C"',
         '"Thu thập bằng chứng kỹ thuật"',
         '"C-TEACHING-01"',
+        '"C-LAB-01"',
+        '"Tự đối chiếu sau Project Lab"',
       ];
       const results = [];
       for (const query of queries) {
@@ -1141,17 +1133,24 @@ async function searchProof(browser, url) {
       assert.ok(
         urls.every(
           (route) =>
-            !/practical-testing-workflow-tools|project-c-demo|project-c-teaching/iu.test(
+            !/practical-testing-workflow-tools|project-c-demo|project-c-teaching|project-c-lab/iu.test(
               route,
             ),
         ),
       );
-    assert.deepEqual(search[3].urls, []);
+    for (const { urls } of search.slice(3)) assert.deepEqual(urls, []);
     return search.map(({ query, urls }) => ({ query, count: urls.length }));
   });
 }
 
-async function releaseProof(browser, url, root, devRoot, knownPaths) {
+async function releaseProof(
+  browser,
+  url,
+  root,
+  devRoot,
+  knownPaths,
+  labRoutes,
+) {
   const actual = (await files(join(devRoot, "_astro")))
     .filter((file) => /^(?:f07-\d\d-|project-c-)/iu.test(basename(file)))
     .sort();
@@ -1162,6 +1161,10 @@ async function releaseProof(browser, url, root, devRoot, knownPaths) {
   const lengths = new Set(assets.map((bytes) => bytes.length));
   const release = await files(root);
   assert.ok(release.length > 100);
+  assertLabAssetInventory(
+    release.map((file) => relative(root, file)),
+    null,
+  );
   for (const file of release) {
     const name = relative(root, file);
     assert.doesNotMatch(
@@ -1177,7 +1180,7 @@ async function releaseProof(browser, url, root, devRoot, knownPaths) {
       ...[overview, tableRoute, evidenceRoute].map((route) => prefix + route),
     );
   const requests = await Promise.all(
-    paths.map(async (path) => {
+    [...new Set([...paths, ...labRoutes])].map(async (path) => {
       const res = await fetch(url + path, {
         redirect: "manual",
         signal: AbortSignal.timeout(8_000),
@@ -1239,7 +1242,9 @@ export async function captureF07ProjectCPreview({
   };
   const mobile = { viewport: { width: 390, height: 844 } };
   try {
-    browser = await chromium.launch();
+    browser = await chromium.launch({
+      executablePath: process.env.SMOKE_CHROMIUM || undefined,
+    });
     evidence.chromium = browser.version();
     const demo = await run("ownerBinding", () =>
       pageFor(browser, mobile, (page) => ownerBinding(page, url)),
@@ -1346,19 +1351,114 @@ export async function captureF07ProjectCPreview({
       }
       return observations;
     });
-    await run("noLab", () =>
-      pageFor(browser, {}, (page) => noLab(page, url, devDist)),
+    const selected = selectsF07Lab(units);
+    const labScope = await run(selected ? "labOwnerBinding" : "noLab", () =>
+      pageFor(browser, {}, (page) =>
+        projectCLabScope(page, url, devDist, selected),
+      ),
     );
+    const binding = labScope?.binding;
+    if (selected) {
+      if (binding && demo && sheet) {
+        const args = { url, open, binding };
+        await run("labAandB", async () => {
+          assert.equal(
+            new Set([
+              binding.lab,
+              binding.fixture,
+              binding.workbook,
+              binding.guide,
+              demo.demo,
+              demo.fixture,
+              sheet.path,
+            ]).size,
+            7,
+          );
+          const runs = [];
+          for (const [variant, viewport] of [
+            ["A", mobile.viewport],
+            ["B", { width: 1440, height: 900 }],
+          ])
+            runs.push(
+              await pageFor(
+                browser,
+                { viewport, serviceWorkers: "block" },
+                (page, context) =>
+                  labMatrix(page, context, {
+                    ...args,
+                    output,
+                    variant,
+                    storageSnapshot,
+                    shot,
+                  }),
+              ),
+            );
+          const [a, b] = runs;
+          assert.deepEqual(
+            a.outcomes
+              .filter(
+                ({ observed }, index) =>
+                  observed !== b.outcomes[index].observed,
+              )
+              .map(({ id }) => id),
+            ["C-LAB-V03"],
+          );
+          return runs;
+        });
+        await run("labInvalidBindings", () =>
+          pageFor(browser, { serviceWorkers: "block" }, (page, context) =>
+            labInvalid(page, context, { ...args, teaching: demo }),
+          ),
+        );
+        await run("labNoJs", () =>
+          pageFor(browser, { javaScriptEnabled: false }, (page) =>
+            labNoJs(page, args),
+          ),
+        );
+        await run("labBlankWorkbook", () =>
+          pageFor(browser, { acceptDownloads: true }, (page) =>
+            downloadLabWorkbook(page, { ...args, output }),
+          ),
+        );
+        await run("labGuideReveal", () =>
+          pageFor(browser, mobile, (page) => labGuideJourney(page, args)),
+        );
+      } else {
+        for (const name of [
+          "labAandB",
+          "labInvalidBindings",
+          "labNoJs",
+          "labBlankWorkbook",
+          "labGuideReveal",
+        ])
+          skip(name);
+      }
+    }
     await run("draftSearch", () => searchProof(browser, url));
 
     if (demo && sheet) {
       const known = [demo.demo, demo.fixture, sheet.path];
+      if (binding)
+        known.push(
+          binding.lab,
+          binding.fixture,
+          binding.workbook,
+          binding.guide,
+        );
+      const labRoutes = labScope?.routes ?? [];
       await run("defaultRelease", async () => {
         const root = await fixture.checkout("f07-default-release");
         await cp(normalDist, join(root, "dist"), { recursive: true });
         const preview = await fixture.openPreview(root);
         servers.push(preview.server);
-        return releaseProof(browser, preview.url, normalDist, devDist, known);
+        return releaseProof(
+          browser,
+          preview.url,
+          normalDist,
+          devDist,
+          known,
+          labRoutes,
+        );
       });
       await run("localMainProductionRelease", async () => {
         const root = await fixture.checkout("f07-main-production");
@@ -1379,6 +1479,7 @@ export async function captureF07ProjectCPreview({
             join(root, "dist"),
             devDist,
             known,
+            labRoutes,
           );
         } finally {
           Object.assign(fixture.env, previous);
