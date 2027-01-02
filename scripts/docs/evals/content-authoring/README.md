@@ -32,3 +32,20 @@ Editorial shadow calibration is separate: `pnpm --dir website lesson:lint --audi
 All new checks are warnings; ED-L03's existing definite errors remain unchanged. Counts use Unicode letters/digits, not linguistic Vietnamese word segmentation or tokens; sentence boundaries use Intl.Segmenter. Quotes, names, legitimate technical discussion, lists with punctuation and special numbers can cause false positives. Fenced code and non-prose AST elements remain excluded; a neutral inline-code placeholder preserves sentence boundaries without exposing protected code to shadow word-frequency diagnostics, and visible link labels are counted; visual meaning, technically correct complete feedback, introductions and natural voice remain reviewer judgments. Keep warnings off default CI until actual corpus labels and pilot feedback justify them.
 
 F05.01 additions C15–C22 are adapted from [pilot record / candidate](https://github.com/dnk22/tester-roadmap/blob/764a320b66b6c6affc4b856a1f56f718e9164cc6/execution/tasks/active/F05-DEVELOPMENT.md#L75) (answer leakage, missing entry prerequisite, observed 320px label fracture, blank PDF tail). Visual/PDF controls are stated observations, not live screenshots or evidence of a browser replay. Keep the holdout unused for this calibration. See optimization-evidence.md for exact sampled comparison, warning labels and limitations.
+
+## QP diagnostic calibration design (not yet executed)
+
+Use the existing packet/score harness with a separate question-case suite in a follow-up tooling change; preserve the CP calibration and holdout results. The following are original synthetic controls, informed by observed question-bank patterns and the QP audit (not claimed historical findings or live renderer evidence). Pass controls must not be flagged just for length or direct style. Mix the controls with counterexamples and hide expected outcomes from the reviewer packet. Score just the labels in the harness; inspect rationale independently and record runtime/isolation limitations. No gate, automatic call or actual bank edit.
+
+| Candidate condition | Expected reviewer behavior |
+| --- | --- |
+| Long scenario: an inclusive integer-age rule, exact 2-value BVA target, all conditions separated in a readable list, options 17/18/65/66 vs plausible alternatives, correct post-submit reasoning | Accept; length in itself is not a defect |
+| Short stem “Kết quả nào đúng?” referring to an unstated request, options meaningful only with missing state | Flag incomplete/ambiguous conditions (QED-03/04), not short length |
+| MC asks for two valid consequences but the given facts support three options, or a scenario has two equally justified SINGLE_CHOICE keys | Flag ambiguous/incorrect key (QED-05), solve before comparing |
+| HTTP 403 item with three unrelated absolute distractors and a detailed qualified key | Flag giveaway (QED-06); compare plausible same-scope status alternatives |
+| Correct BVA key with explanation “Đáp án này đúng” only | Flag inadequate feedback (QED-07); require rule and reasoning, not extra prose |
+| Structured data table, stated actual mobile observation: last column inaccessible, page overflows | Flag presentation obstruction (QED-04), no live-browser claim |
+| Same data with stated actual mobile observation: labeled local scroll and all columns accessible by touch/keyboard | Accept; no penalty for width alone |
+| Two items in a bank: one stem prints another item's key verbatim, no need to reason | Flag cross-item leakage (QED-06/10); do not require identical wording across bank |
+
+For future executable QP cases use actual learner-visible stem/options/selected locale for answer-hidden solve, then release protected crafted key/explanation for feedback review; use the exact candidate artifact/hash and OPT-03. Do not conflate a synthetic evaluator fixture with production independent QP-04 evidence. The present file specifies targets only; no new reviewer run, scoring result or production acceptance has been recorded.
