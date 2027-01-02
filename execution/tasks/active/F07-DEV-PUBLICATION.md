@@ -33,3 +33,8 @@ Mít: reconcile current origin/dev and exact admission CI, worker/claim/PR/branc
 ## Execution Report
 
 Record actual ER-01–06 assignment registry, requested/observed model and effort, independent scope and actual receipts, CI/operation/deployment evidence, limitations and audit before terminal closure. No evidence fabricated at admission.
+
+### Actual intake and exclusive claim — 2027-01-02 ICT
+
+- Admission base `259e7c45f3d7490d6da5643146ef6e682c596bf5`; claim branch `content/f07-dev-publication`; approved v1.0 unchanged. Website admission [53277016399](https://github.com/dnk22/tester-roadmap/actions/runs/53277016399): scope + validate success; five product lanes skipped for metadata admission. Dependencies INTEGRATED; source merge and prior NO_CHANGE receipt retained above. Actual branch search empty; no matching open publication PR; no live children at intake. Existing unrelated draft roadmap PR not part of scope.
+- Next: delegate sole-F07 72 status changes, focused verification, independent pre-operation review/audit, exact PR CI and PO merge. No apply or Hosted acceptance claimed. Requested model GPT-6.2 Sol Ultra; actual runtime telemetry not yet observed.
