@@ -85,7 +85,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LEARNING-DESIGN-STANDARDS",
         "VERIFICATION-LOOP"
       ],
-      "guidance": "Independent QP-01 review: derive expected knowledge and scope coverage from pinned approved objectives and taught CP before examining the Knowledge & Assessment Brief.",
+      "guidance": "Independent QP-01 review: derive expected knowledge and scope coverage from pinned objectives and taught CP, then review the brief and domain assessment profile; combine with QP-02 only for verified Standard risk under OPT-01.",
       "assignment": "AR-06 / QP-01 independent knowledge and coverage review"
     },
     {
@@ -102,7 +102,7 @@ Use the [workflow](workflow.md) within approved scope. Resolve stage/role via Do
         "LEARNING-DESIGN-STANDARDS",
         "VERIFICATION-LOOP"
       ],
-      "guidance": "Independent QP-02 review: baseline from approved objectives and taught CP; verify the Assessment Blueprint coverage, cognitive demand and overlap before authoring.",
+      "guidance": "Independent QP-02 review: baseline from approved objectives and taught CP; verify profile, coverage, presentation intent, cognitive demand and overlap before authoring; retain separate gate for high risk.",
       "assignment": "AR-06 / QP-02 independent blueprint review"
     },
     {
