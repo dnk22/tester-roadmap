@@ -1,0 +1,432 @@
+[
+  {
+    "question": {
+      "id": "f07-01-q01",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "SINGLE_CHOICE",
+      "content": "Với chức năng sao chép bộ sưu tập, User Story nêu mục tiêu tạo nhanh một bộ mới. Người phụ trách yêu cầu đã duyệt CU-AC03 r2: sao chép tên và nhãn, không sao chép ghi chú nội bộ. Mục triển khai liên kết mới chuyển sang “Sẵn sàng”. Nên dùng hồ sơ nào để ghi các trường mong đợi ở bản sao?",
+      "options": [
+        {
+          "id": "a",
+          "content": "User Story, vì nhu cầu tạo nhanh cho biết bản sao nên giữ những gì."
+        },
+        {
+          "id": "b",
+          "content": "Mục triển khai, vì trạng thái mới nhất thay cho quy tắc đã duyệt."
+        },
+        {
+          "id": "c",
+          "content": "CU-AC03 r2, vì bản đã duyệt nêu cụ thể trường nào được sao chép."
+        },
+        {
+          "id": "d",
+          "content": "Bản chụp kết quả mẫu, vì ảnh hiển thị trọn các trường của bản sao."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "CU-AC03 r2 là Acceptance Criteria (điều kiện để chấp nhận yêu cầu) đã được duyệt và quy định từng trường: có tên và nhãn, không có ghi chú nội bộ. Câu chuyện cho biết mục tiêu; trạng thái công việc hay ảnh mẫu không quyết định kết quả mong đợi.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-01-q02",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn chuẩn bị kiểm bộ lọc chú giải bản đồ cho đợt thí điểm ở TEST. Bản r3 đã được người phụ trách duyệt cho đợt này; r4 là bản nháp đề xuất đổi cách lọc. Một ảnh chụp mới hơn từ buổi trình diễn lại cho thấy cách lọc theo r4. Nhật ký yêu cầu nên ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng r3 làm căn cứ cho đợt TEST; ảnh không xác nhận bản đang phục vụ."
+        },
+        {
+          "id": "b",
+          "content": "Dùng r4 làm căn cứ cho đợt TEST; ảnh cho thấy đề xuất đã hoạt động."
+        },
+        {
+          "id": "c",
+          "content": "Dùng ảnh làm căn cứ; hành vi thấy ở buổi trình diễn áp dụng cho TEST."
+        },
+        {
+          "id": "d",
+          "content": "Dùng r3 làm căn cứ và ghi nhận TEST đã triển khai đúng bản này."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Phạm vi được duyệt là r3 trên đợt TEST thí điểm. Ảnh ở buổi khác không đổi phạm vi đó, và việc chọn được căn cứ vẫn không xác nhận TEST đang phục vụ bản nào.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-01-q03",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "SINGLE_CHOICE",
+      "content": "Tiêu chí đã duyệt của phiếu in tại bến chỉ nói phải có tên bến, không nêu cách viết tắt. Phiếu in bạn quan sát dùng “B. Bắc”. Một ghi chú hỗ trợ bảo phải viết “Bến Bắc”, nhưng người viết không được giao xác nhận quy tắc. Nên ghi gì trước khi phân loại đây là lỗi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi Fail vì phiếu in khác câu chữ trong ghi chú mới nhất."
+        },
+        {
+          "id": "b",
+          "content": "Ghi Pass cho cách viết tắt vì trên phiếu vẫn có tên bến."
+        },
+        {
+          "id": "c",
+          "content": "Ghi “B. Bắc” làm mong đợi vì đó là bản in hiện được dùng."
+        },
+        {
+          "id": "d",
+          "content": "Ghi phần chữ đã thấy và hỏi người phụ trách về quy tắc viết tắt."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "“B. Bắc” là điều bạn đã thấy. Tiêu chí hiện tại không đủ để chấm cách viết tắt, còn ghi chú hỗ trợ không phải xác nhận của người có thẩm quyền. Tách quan sát khỏi kỳ vọng rồi hỏi đúng người giúp tránh kết luận Pass hoặc Fail cho quy tắc chưa có.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-01-q04",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "SINGLE_CHOICE",
+      "content": "Tiêu chí CC-AC02 r1 chưa nói trường Chú thích ảnh có cho dùng dấu gạch dưới (_) và gạch nối (-) không. Trong trao đổi, hai người đưa ra hai đề xuất trái nhau; người phụ trách yêu cầu chưa trả lời. Cặp câu hỏi và ghi nhận nào giúp chốt quy tắc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "“Chú thích thử này lưu được không?” Ghi hành vi khi thử làm quy tắc r1."
+        },
+        {
+          "id": "b",
+          "content": "“CC-AC02 r1 cho dùng dấu nào trong Chú thích ảnh?” Ghi chờ người phụ trách."
+        },
+        {
+          "id": "c",
+          "content": "“Dùng cùng bộ ký tự với Tên ảnh được không?” Ghi bộ ký tự đó vào mong đợi."
+        },
+        {
+          "id": "d",
+          "content": "“Có cần sửa lỗi không lưu Chú thích không?” Mở báo lỗi cho cả hai dấu."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Hỏi rõ cả hai dấu đang tranh luận, đúng trường và bản tiêu chí, để người phụ trách có thể chốt từng trường hợp. Khi chưa nhận câu trả lời, giữ câu hỏi ở trạng thái chờ; một lần lưu được hay không không tự tạo ra quy tắc.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-01-q05",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "SINGLE_CHOICE",
+      "content": "Tiêu chí mới nói có thể chuyển một thể loại sách sang nhóm khác. Nhóm chưa thống nhất điều gì xảy ra với những sách đã xếp trong thể loại đó. Bạn sẽ hỏi và ghi nhận thế nào trước khi viết ca cho các sách này?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Hỏi mục chuyển nằm ở đâu rồi ghi tất cả sách sẽ đi theo thể loại."
+        },
+        {
+          "id": "b",
+          "content": "Hỏi bản thử đang hiển thị ở đâu rồi dùng hành vi ở đó làm mong đợi."
+        },
+        {
+          "id": "c",
+          "content": "Hỏi sách đã xếp sẽ đi theo hay ở lại; ghi chờ xác nhận của người phụ trách."
+        },
+        {
+          "id": "d",
+          "content": "Hỏi có thể chuyển nhiều thể loại cùng lúc không; giữ sách ở nhóm cũ."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Điều còn thiếu là cách xử lý các sách đã nằm trong thể loại khi chuyển. Vị trí nút, bản thử và khả năng chuyển nhiều thể loại không trả lời câu hỏi này. Để ngỏ mong đợi cho tới khi có xác nhận.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-01-q06",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc in bản tin r1 chỉ nói “tiêu đề không vượt giới hạn”. Một thiết kế mẫu dùng 80 nhưng không nói đếm ký tự hay từ, và chưa có xác nhận. Câu hỏi nào giúp bạn chọn đúng dữ liệu sát giới hạn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Với r1, đếm theo đơn vị nào, giới hạn là bao nhiêu và có nhận đúng mức đó không?"
+        },
+        {
+          "id": "b",
+          "content": "Với r1, tiêu đề mẫu có đúng 80 ký tự và thông báo khi in là gì?"
+        },
+        {
+          "id": "c",
+          "content": "Với r1, nếu in lỗi ở một tiêu đề dài thì có cần giảm kích thước chữ không?"
+        },
+        {
+          "id": "d",
+          "content": "Với r1, có thể dùng 80 ký tự làm mức thử khi chưa biết giới hạn không?"
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Muốn xác định mong đợi ở ngay ranh giới, cần đơn vị đếm, mức tối đa và cách xử lý khi bằng đúng mức đó. Số 80 trên thiết kế chỉ là dữ liệu tham khảo; không dùng nó làm quy tắc trước khi có câu trả lời.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-01-q07",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Nhật ký đổi thiết bị có dòng ER-CL07 hỏi về phê duyệt ở r1 và đang chờ. Người phụ trách vừa duyệt ER-AC02 r2: chỉ trong chương trình thí điểm, yêu cầu đổi cần có xác nhận của giám sát. Chưa chạy biểu mẫu. Chọn tất cả thao tác phù hợp.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sửa nội dung ER-CL07 r1 thành quy tắc r2 để tránh giữ hai dòng về một việc."
+        },
+        {
+          "id": "b",
+          "content": "Giữ câu hỏi r1; bổ sung câu trả lời, người duyệt và liên kết tới ER-AC02 r2."
+        },
+        {
+          "id": "c",
+          "content": "Áp dụng mong đợi có xác nhận của giám sát cho cả nhóm thí điểm và nhóm ngoài."
+        },
+        {
+          "id": "d",
+          "content": "Dùng r2 viết mong đợi cho nhóm thí điểm, chưa điền kết quả thực tế."
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Câu trả lời nên nối với dòng r1 để còn biết điều gì đã được hỏi và ai chốt. Qua đó, người chọn ca dùng đúng r2 cho phạm vi thí điểm. Không áp dụng rộng hơn câu trả lời và không ghi kết quả thực tế khi mới đọc yêu cầu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-01-q08",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản r1 từng đề xuất tối đa 2 khung giờ cho một thông báo. Người phụ trách đã duyệt r2: chấp nhận tối đa 3 khung giờ, tính cả đúng 3. Các điều kiện khác đều đạt và chưa ai chạy hai ca 3 và 4 khung giờ. Nên điền gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Mong đợi r1: từ chối ở cả 3 và 4, chờ ghi kết quả khi chạy."
+        },
+        {
+          "id": "b",
+          "content": "Mong đợi r2: chấp nhận ở cả 3 và 4, vì 3 là mức thông thường."
+        },
+        {
+          "id": "c",
+          "content": "Thực tế r2: 3 được chấp nhận, 4 bị từ chối; đánh dấu đã thực hiện."
+        },
+        {
+          "id": "d",
+          "content": "Mong đợi r2: 3 được chấp nhận, 4 bị từ chối; để trống thực tế."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "“Tối đa 3, tính cả đúng 3” phân biệt 3 và 4: 3 không vượt giới hạn, 4 vượt. Đó là mong đợi suy ra từ r2, không phải hai phản hồi bạn đã quan sát.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-01-q09",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "SINGLE_CHOICE",
+      "content": "Phiếu PC-CL04 lưu câu hỏi từ r1 vì chưa rõ ảnh có cần chú thích. Người phụ trách duyệt r2: lưu nháp cho phép để trống, còn xuất bản thì phải nhập chú thích; các điều kiện khác đã đạt. Một màn hình xem trước nháp vẫn hiển thị ảnh không chú thích. Chọn cách cập nhật nhật ký và mong đợi.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ câu hỏi r1, dùng ảnh xem trước để kỳ vọng cả hai thao tác thành công."
+        },
+        {
+          "id": "b",
+          "content": "Nối r2 với PC-CL04; để trống thì lưu nháp được, xuất bản không được."
+        },
+        {
+          "id": "c",
+          "content": "Thay PC-CL04 bằng r2; để trống thì cả lưu nháp lẫn xuất bản đều bị chặn."
+        },
+        {
+          "id": "d",
+          "content": "Giữ PC-CL04; ảnh xem trước cho thấy lưu nháp đã qua ca nên chỉ viết ca xuất bản."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Lưu nháp và xuất bản là hai điều kiện có mong đợi khác nhau theo cùng r2. Gắn xác nhận với câu hỏi trước đó giúp lần lại căn cứ. Ảnh xem trước không chứng minh thao tác lưu đã chạy, càng không cho biết kết quả khi xuất bản.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-01-q10",
+      "lessonId": "foundation-f07-project-workspace-requirements",
+      "type": "SINGLE_CHOICE",
+      "content": "Tiêu chí DN-AC05 r1 cho phép phiếu giao thiếu chữ ký điện tử. Người phụ trách duyệt r2: chỉ lô giao thường sau đợt chuyển D phải có chữ ký; lô giao số lượng lớn tiếp tục dùng r1. Nhóm chuẩn bị một lô mỗi loại, cả hai đều sau D và đều thiếu chữ ký. Nên ghi mong đợi nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Từ chối cả hai lô theo r2, vì cùng diễn ra sau thời điểm D."
+        },
+        {
+          "id": "b",
+          "content": "Cho phép cả hai lô theo r1, vì r2 không bao phủ mọi loại lô."
+        },
+        {
+          "id": "c",
+          "content": "Lô thường bị từ chối theo r2; lô số lượng lớn được phép theo r1."
+        },
+        {
+          "id": "d",
+          "content": "Lô thường được phép theo r1; lô số lượng lớn bị từ chối theo r2."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Bản r2 có hai điều kiện áp dụng: sau D và là lô giao thường. Lô thường thỏa cả hai nên thiếu chữ ký thì không được phép. Lô số lượng lớn vẫn theo bản r1 như đã ghi rõ. Hai dòng nên dẫn đúng bản tiêu chí tương ứng.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Tiếp nhận công việc và yêu cầu kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/project-workspace-requirements/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

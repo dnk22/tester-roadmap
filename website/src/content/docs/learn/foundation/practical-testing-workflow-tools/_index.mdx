@@ -1,0 +1,67 @@
+---
+kind: "module"
+id: "foundation-f07"
+domainId: "foundation"
+slug: "practical-testing-workflow-tools"
+title: "Quy trình và công cụ kiểm thử thực tế"
+description: "Từ câu hỏi về yêu cầu đến lần kiểm thử có bằng chứng và bản bàn giao mà người khác dùng được."
+order: 7
+status: "draft"
+locale: "vi"
+---
+
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import ProjectLabEntry from "../../../../../assets/learning/foundation/f07/ProjectLabEntry.astro";
+import traceCompact from "../../../../../assets/learning/foundation/f07/overview/f07-trace-chain-compact.svg?url&no-inline";
+import traceWide from "../../../../../assets/learning/foundation/f07/overview/f07-trace-chain-wide.svg?url&no-inline";
+import projectCWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-workbook.xlsx?url&no-inline";
+
+Trong sáu bài, bạn sẽ kiểm thử một biểu mẫu đăng ký khóa học giả lập của **Project C**. Qua mỗi bài, bạn giữ lại một hồ sơ để người khác biết mình đã thử gì, trên bản nào và cần làm gì tiếp theo.
+
+## Chuẩn bị để làm cùng bài
+
+<p>
+  <a href={projectCWorkbook} download="project-c-workbook.xlsx">
+    Tải bảng tính Project C (.xlsx)
+  </a>
+</p>
+
+- Mở bằng Excel, LibreOffice Calc hoặc công cụ tương thích. Lưu bản làm việc riêng và mở lại để kiểm tra các mã. Nếu vào giữa chương, phân biệt dòng **mẫu** với những gì bạn thực sự làm.
+- Dùng trình duyệt để thử biểu mẫu. Bài 4 dùng **DevTools** (bộ công cụ của trình duyệt) trên máy tính. Nếu không có, bạn có thể đọc bằng chứng được cung cấp, nhưng không tính đó là bằng chứng mình tự thu.
+- Jira, Confluence, TestRail và Postman có hướng dẫn riêng cho người có môi trường tập. Bảng tính và trình duyệt là đủ để làm phần chính; không cần tạo tài khoản hay tải bài làm lên.
+
+<section id="chuoi-ho-so" aria-labelledby="chuoi-ho-so-heading">
+
+<h2 id="chuoi-ho-so-heading">Một kết quả lần được về đúng yêu cầu</h2>
+
+<Figure caption="Nối bằng mã, không theo số dòng. Nếu phát hiện sai lệch trên A, giữ kết quả cũ và thêm lượt kiểm lại trên B.">
+  <picture>
+    <source
+      media="screen and (min-width: 748px) and (max-width: 1023px), screen and (min-width: 1360px)"
+      srcSet={traceWide}
+      width={720}
+      height={272}
+    />
+    <img
+      src={traceCompact}
+      width={328}
+      height={652}
+      alt="Chuỗi bảy bước từ yêu cầu đến bàn giao và Project Lab. Từng bước và hồ sơ chuyển tiếp có trong phần chữ ngay sau hình."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+1. **Yêu cầu:** Nhật ký làm rõ giữ mã yêu cầu, phiên bản và tiêu chí đã xác nhận.
+2. **Ca và dữ liệu:** Dùng tiêu chí đó để viết kết quả mong đợi và chọn dữ liệu cho từng ca.
+3. **Nhật ký chạy (Test Run):** Ghi mã ca, bản chạy và điều đã quan sát.
+4. **Bằng chứng:** Gắn mã ảnh hoặc tệp với đúng lần thử đó.
+5. **Báo lỗi và kiểm lại:** Nếu thấy sai lệch, nối báo lỗi về lượt và bằng chứng cũ. Thêm lượt riêng khi kiểm lại để giữ kết quả trước đó.
+6. **Bàn giao:** Dùng các lượt và bằng chứng để nói riêng từng bản: đã thử gì, còn gì chưa biết, ai làm tiếp.
+7. **Lab độc lập:** Sau Bài 6, bạn có thể dùng bảng trống và bộ dữ liệu khác để thử làm chuỗi của mình. Kết quả Teaching không phải kết quả Lab.
+
+</section>
+
+<p>
+  <ProjectLabEntry />
+</p>

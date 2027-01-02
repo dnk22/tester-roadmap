@@ -173,7 +173,7 @@ test("F05 exact Draft Quiz preview scopes 84 rows, 9 lessons and 10 assessment d
 
 test("F05 Quiz rejects unknown/published profiles, mixed sources, changed bank bytes, and incomplete assessments", () => {
   const cases = [
-    [() => ({ moduleId: "foundation-f07" }), /not authorized/u],
+    [() => ({ moduleId: "fixture-unknown-module" }), /not authorized/u],
     [() => ({ sourceMode: "published-refinement" }), /Draft-only/u],
     [
       ({ put, lessonIds }) => {

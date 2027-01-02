@@ -82,6 +82,7 @@ test("only authorized Draft profiles are selected; Published remains F02-only", 
   const f03 = { moduleId: "foundation-f03", sourceMode: "draft" };
   const f05 = { moduleId: "foundation-f05", sourceMode: "draft" };
   const f06 = { moduleId: "foundation-f06", sourceMode: "draft" };
+  const f07 = { moduleId: "foundation-f07", sourceMode: "draft" };
   const published = { moduleId, sourceMode: "published-refinement" };
   assert.deepEqual(quizPreviewTargets([]), []);
   assert.deepEqual(quizPreviewTargets([unit(moduleId)]), [f02]);
@@ -94,7 +95,7 @@ test("only authorized Draft profiles are selected; Published remains F02-only", 
       unit("foundation-f03", "published"),
       unit("foundation-f05", "published"),
       unit("foundation-f06", "published"),
-      unit("foundation-f07"),
+      unit("foundation-f07", "published"),
       unit("other-module"),
     ]),
     [],
@@ -106,6 +107,7 @@ test("only authorized Draft profiles are selected; Published remains F02-only", 
   assert.deepEqual(
     quizPreviewTargets(
       [
+        unit("foundation-f07"),
         unit("foundation-f06"),
         unit("foundation-f05"),
         unit("foundation-f06"),
@@ -114,7 +116,7 @@ test("only authorized Draft profiles are selected; Published remains F02-only", 
       ],
       true,
     ),
-    [published, f03, f05, f06],
+    [published, f03, f05, f06, f07],
   );
   const projected = fixtureReleaseSource(source, lessonId);
   assert.equal(

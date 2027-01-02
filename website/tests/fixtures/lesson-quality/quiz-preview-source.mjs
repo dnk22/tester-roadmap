@@ -53,6 +53,27 @@ const PREVIEW_PROFILES = new Map([
       },
     },
   ],
+  [
+    "foundation-f07",
+    {
+      slug: "practical-testing-workflow-tools",
+      draftInventory: {
+        lessons: 6,
+        lessonIds: [
+          "foundation-f07-defect-workflow-retesting",
+          "foundation-f07-project-workspace-requirements",
+          "foundation-f07-technical-evidence-collection",
+          "foundation-f07-test-case-test-data-management",
+          "foundation-f07-test-execution",
+          "foundation-f07-testing-handoff-reporting",
+        ],
+        questions: 65,
+        count: 10,
+        version: 1,
+        lessonQuizCount: 5,
+      },
+    },
+  ],
 ]);
 const revision = "1";
 export const previewRandom = () => 0;

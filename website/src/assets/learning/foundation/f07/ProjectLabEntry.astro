@@ -1,0 +1,21 @@
+---
+import { loadCanonicalSite } from "../../../../features/content/loadCanonicalSite.ts";
+import { localeFromPath } from "../../../../i18n/routing.ts";
+import { projectLabPath, resolveProjectLab } from "./projectLabRoutes.ts";
+
+const lab = await resolveProjectLab(await loadCanonicalSite());
+const englishShell = localeFromPath(Astro.url.pathname) === "en";
+---
+
+{lab ? (
+  <a
+    href={projectLabPath}
+    lang="vi"
+    data-f07-lab-link
+    data-astro-prefetch="false"
+  >
+    {englishShell ? "Project Lab (tiếng Việt)" : "Mở Project Lab"}
+  </a>
+) : (
+  <span>Project Lab chưa mở ở bản này.</span>
+)}

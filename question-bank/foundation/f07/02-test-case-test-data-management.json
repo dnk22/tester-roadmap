@@ -1,0 +1,475 @@
+[
+  {
+    "question": {
+      "id": "f07-02-q01",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc đăng thông báo nhận ảnh tối đa 400 KB. Ở ô Giao diện, người dùng nhập tên; chỉ Sáng và Tối hợp lệ. Hai ca hiện có dùng ảnh 200 KB: tên Sáng được nhận, tên không hợp lệ bị từ chối. Ca bổ sung nào kiểm riêng điều còn thiếu của kích thước?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng ảnh 200 KB ở giao diện Tối và mong đợi được nhận."
+        },
+        {
+          "id": "b",
+          "content": "Dùng ảnh 401 KB với tên giao diện sai và mong đợi bị từ chối."
+        },
+        {
+          "id": "c",
+          "content": "Dùng ảnh 401 KB ở giao diện Sáng và mong đợi bị từ chối."
+        },
+        {
+          "id": "d",
+          "content": "Dùng lại ảnh 200 KB ở giao diện Sáng, gắn thêm mã quy tắc kích thước."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Cả hai ca hiện có đều dùng kích thước hợp lệ. Muốn xem có từ chối vì vượt ngưỡng không, đưa đúng yếu tố ấy lên 401 KB và giữ giao diện hợp lệ. Đổi cả giao diện sẽ không tách được lý do từ chối; thêm liên kết không tạo thêm phép kiểm.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q02",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Quy tắc của sổ công thức: trong danh sách, nhân viên thấy cả thẻ nội bộ lẫn thẻ công khai; khách chỉ thấy thẻ công khai. Hai ca đã nối tới quy tắc đều dùng tài khoản nhân viên, lần lượt tìm thẻ nội bộ TN và thẻ công khai TC. Muốn kiểm riêng giới hạn xem thẻ TN, nên thêm ca nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Nhân viên tìm một thẻ nội bộ khác, mong đợi vẫn thấy thẻ."
+        },
+        {
+          "id": "b",
+          "content": "Khách tìm đúng thẻ TN, giữ dữ liệu mẫu cũ, mong đợi không thấy."
+        },
+        {
+          "id": "c",
+          "content": "Khách tìm thẻ TC, giữ dữ liệu mẫu cũ, mong đợi thấy thẻ."
+        },
+        {
+          "id": "d",
+          "content": "Khách tìm một thẻ nội bộ chưa có trong dữ liệu, mong đợi không thấy."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ca khách tìm đúng TN là đối chứng với ca nhân viên tìm TN: cùng đối tượng, đổi vai trò. Khách tìm TC là một ca có ích nhưng không kiểm giới hạn của thẻ nội bộ. Dùng thẻ chưa có sẵn cũng không cho biết thẻ bị ẩn vì quyền hay vì thiếu dữ liệu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q03",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên trang công cụ lớp học, khi tính năng được bật, chỉ giáo viên mới thấy nút Duyệt; lúc tắt, cả hai vai trò đều không thấy. Hai ca hiện tại dùng giáo viên với tính năng bật và học viên với tính năng tắt. Nhóm cần kiểm riêng ảnh hưởng của vai trò khi tính năng bật. Nên thiết kế cặp nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giáo viên bật và giáo viên tắt, trên cùng một lớp mẫu."
+        },
+        {
+          "id": "b",
+          "content": "Giáo viên tắt và học viên tắt, trên cùng một lớp mẫu."
+        },
+        {
+          "id": "c",
+          "content": "Giáo viên bật ở lớp A và học viên tắt ở lớp B."
+        },
+        {
+          "id": "d",
+          "content": "Giáo viên bật và học viên bật, trên cùng một lớp mẫu."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Giữ tính năng bật và lớp mẫu như nhau, chỉ đổi vai trò. Hai kết quả mong đợi là giáo viên thấy nút và học viên không thấy. Hai ca bật/tắt của cùng một vai trò kiểm yếu tố khác; khi cả hai tắt thì quy tắc về vai trò chưa được thử trong điều kiện cần.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q04",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Tìm hồ sơ lưu trữ phải bỏ qua khoảng trắng dư ở đầu và cuối cụm từ. Ca hiện có liên kết tới tiêu chí này nhưng chỉ nhập “hồ sơ xanh”, không có khoảng trắng dư. Cặp đầu vào nào giúp kiểm tiêu chí với cùng dữ liệu và bộ lọc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "So “hồ sơ xanh” với cùng cụm có khoảng trắng dư ở hai đầu."
+        },
+        {
+          "id": "b",
+          "content": "So “hồ sơ xanh” với “hồ sơ đỏ”, cả hai đều không có khoảng trắng dư."
+        },
+        {
+          "id": "c",
+          "content": "So “hồ sơ xanh” với cùng cụm có hai khoảng trắng giữa “hồ” và “sơ”."
+        },
+        {
+          "id": "d",
+          "content": "Lặp lại “hồ sơ xanh” hai lần; giữ liên kết tiêu chí trong cả hai dòng."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Thay ngay phần tiêu chí đang nói tới và giữ nguyên nội dung cần tìm. Phần dư ở giữa các từ là điều kiện khác; hai lần nhập cùng chuỗi không thử phần dư ở đầu hoặc cuối dù đều có liên kết.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q05",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Mã bảng tên nhận tối đa 12 ký tự, tính cả đúng 12. Hai mã hợp lệ về định dạng đã được đếm sẵn: MAUTRUNG01AB (12) và MAUTRUNG01ABC (13). Mỗi ca cần bắt đầu khi biểu mẫu đã đặt lại và nút Lưu đang bật; quy tắc chưa chỉ định giao diện chặn lúc nhập hay lúc lưu. Nên giao cặp ca nào cho người chạy?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đặt lại mỗi ca; khi Lưu bật, thử nhập và lưu nếu có thể; mong đợi chấp nhận nguyên cả hai mã."
+        },
+        {
+          "id": "b",
+          "content": "Đặt lại mỗi ca; thử mã 12 khi Lưu bật, mã 13 khi Lưu tắt; mong đợi chỉ chấp nhận nguyên mã 12."
+        },
+        {
+          "id": "c",
+          "content": "Đặt lại mỗi ca; khi Lưu bật, thử nhập và lưu nếu có thể; mong đợi chỉ chấp nhận nguyên mã 12."
+        },
+        {
+          "id": "d",
+          "content": "Đặt lại một lần; thử nhập và lưu mã 12 rồi mã 13 nếu có thể; mong đợi chỉ chấp nhận nguyên mã 12."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Giữ cùng điều kiện ban đầu, chỉ đổi độ dài. Mã 12 ký tự được chấp nhận, còn mã 13 không được chấp nhận nguyên vẹn. Chưa biết ứng dụng sẽ giới hạn ngay khi nhập hay từ chối lúc lưu, nên không mặc định có thể bấm Lưu với mã 13. Nếu tắt nút từ đầu hoặc bỏ bước đặt lại, ta không còn so sánh hai ca từ cùng trạng thái.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q06",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Bản xem trước âm thanh chỉ phát đoạn đã công bố; nếu đoạn chưa công bố thì hiện “Không khả dụng”. Dữ liệu tập có thể đặt cùng một đoạn ở từng trạng thái. Cặp định nghĩa ca nào phù hợp nếu cần kiểm riêng trạng thái công bố?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đặt lại mỗi ca, đổi cả tài khoản và trạng thái; mong đợi phát khi đã công bố, báo không khả dụng khi chưa công bố."
+        },
+        {
+          "id": "b",
+          "content": "Đặt lại mỗi ca, dùng đoạn thiếu tệp khi chưa công bố; mong đợi phát khi đã công bố, báo không khả dụng khi chưa công bố."
+        },
+        {
+          "id": "c",
+          "content": "Đặt lại mỗi ca, giữ đoạn, tài khoản và thời điểm; mong đợi phát ở cả hai trạng thái theo lần xem trước cũ."
+        },
+        {
+          "id": "d",
+          "content": "Đặt lại mỗi ca, giữ đoạn, tài khoản và thời điểm; mong đợi phát khi đã công bố, báo không khả dụng khi chưa công bố."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Chỉ thay trạng thái công bố, giữ cùng tệp, tài khoản và mốc thời gian. Quy tắc cho hai mong đợi tương ứng. Nếu đổi tài khoản hoặc dùng một đoạn thiếu tệp, khác biệt không còn được kiểm riêng. Kết quả từ lần xem trước khác cũng không thay cho mong đợi của hai ca.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q07",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca TW-TC07 v1 dùng cùng bảng có số lượng 12 và 7, rồi bấm nút sắp xếp. Quy tắc đã duyệt mới yêu cầu tăng dần thay vì giảm dần. Nhóm vẫn dùng mã TW-TC07 cho tình huống này; chưa chạy quy tắc mới. Nên cập nhật thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ v1, đổi mong đợi thành 7 rồi 12 để hồ sơ cũ theo quy tắc mới."
+        },
+        {
+          "id": "b",
+          "content": "Tạo TW-TC07 v2, nối tới quy tắc đã duyệt và mong đợi 7 rồi 12."
+        },
+        {
+          "id": "c",
+          "content": "Tạo TW-TC07 v2, điền 7 rồi 12 ở cột thực tế và giữ mong đợi cũ."
+        },
+        {
+          "id": "d",
+          "content": "Đổi bản của các ca sắp xếp liên quan, giữ nguyên mong đợi 12 rồi 7."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Mã ca vẫn nhận diện cùng tình huống. Nội dung mong đợi đổi từ 12 rồi 7 sang 7 rồi 12 nên ghi một bản mới, liên kết đúng căn cứ và không ghi đè v1. Giá trị đó chỉ nằm ở cột mong đợi khi chưa có lần chạy.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q08",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trang cấu hình máy chiếu có tùy chọn Hiện bản xem trước: bật thì bấm Xem sẽ thấy bản xem trước, tắt thì báo “Chức năng đang tắt”. Có thể chuẩn bị cùng một mẫu hợp lệ cho hai ca. Chọn tất cả nội dung nên đưa vào cặp định nghĩa ca.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đặt lại từng ca, dùng cùng mẫu và thao tác Xem; chỉ đổi tùy chọn này."
+        },
+        {
+          "id": "b",
+          "content": "Đổi cả mẫu lẫn tùy chọn để hai ca dễ phân biệt khi xem lại."
+        },
+        {
+          "id": "c",
+          "content": "Ghi Pass cho ca bật vì lần trình diễn trước đã hiện bản xem trước."
+        },
+        {
+          "id": "d",
+          "content": "Ghi mong đợi riêng: bật thì hiện bản xem trước, tắt thì hiện thông báo."
+        }
+      ],
+      "correctAnswers": ["a", "d"],
+      "explanation": "Điều kiện ban đầu và thao tác dùng chung giúp tách ảnh hưởng của tùy chọn. Kết quả mong đợi của từng ca vẫn phải viết ra theo quy tắc. Đổi mẫu tạo thêm yếu tố; kết quả ở một buổi khác không thuộc cặp định nghĩa này.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q09",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca PB-TC08 kiểm việc chặn in lại mặt hàng đã in. Mong đợi theo quy tắc là từ chối khi chọn In lại cho một mặt hàng đã in. Khi chuẩn bị, bộ dữ liệu chỉ có mặt hàng chưa in. Bạn nên sửa phần nào trong hồ sơ?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi dữ liệu chưa có mặt hàng đã in; yêu cầu đúng dữ liệu và kiểm lại."
+        },
+        {
+          "id": "b",
+          "content": "Dùng mặt hàng chưa in trong PB-TC08 rồi giữ mong đợi từ chối."
+        },
+        {
+          "id": "c",
+          "content": "Đổi mong đợi thành cho phép in để phù hợp với dữ liệu hiện có."
+        },
+        {
+          "id": "d",
+          "content": "Điền kết quả in thất bại vì không tìm thấy mặt hàng đã in."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Ca yêu cầu một mặt hàng đã in mới kiểm được quy tắc in lại. Việc thiếu dữ liệu làm ca chưa sẵn sàng, không thay đổi mong đợi khi đúng điều kiện. Không có lần in nào để ghi vào kết quả thực tế.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q10",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca hiển thị biểu ngữ yêu cầu bộ dữ liệu BN-F2 và tùy chọn Biểu ngữ thử được bật trước khi mở trang. Tệp BN-F2 đã có, nhưng chưa xác nhận tùy chọn đang ở trạng thái nào. Trước khi chạy, nên ghi gì?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Sẵn sàng vì đúng tệp đã có; nếu không thấy biểu ngữ thì ghi Fail."
+        },
+        {
+          "id": "b",
+          "content": "Chưa sẵn sàng vì BN-F2 thiếu; yêu cầu gửi lại tệp trước khi làm tiếp."
+        },
+        {
+          "id": "c",
+          "content": "Có BN-F2, còn chờ kiểm tra tùy chọn; xác nhận đang bật trước khi chạy."
+        },
+        {
+          "id": "d",
+          "content": "Đổi mong đợi thành không thấy biểu ngữ cho tới khi biết trạng thái tùy chọn."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Tệp và thiết lập là hai điều kiện riêng. Không cần xin lại tệp đã có, nhưng vẫn phải đọc trạng thái tùy chọn trước khi mở trang theo ca. Chưa xác nhận trạng thái không làm đổi yêu cầu hoặc tạo ra kết quả.",
+      "difficulty": "beginner",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-02-q11",
+      "lessonId": "foundation-f07-test-case-test-data-management",
+      "type": "SINGLE_CHOICE",
+      "content": "Ca RD-TC14 cần bộ dữ liệu ngày 18 tháng 1 có phòng R14 để mở bảng hiển thị. Bộ thay thế có đúng ngày, nhưng khi đọc lại bạn chỉ tìm thấy R12 và R16. Không có thao tác chạy ca. Bạn nên xử lý thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dùng R12 cùng ngày và ghi ca R14 đã đủ dữ liệu để chạy."
+        },
+        {
+          "id": "b",
+          "content": "Giữ ca và mong đợi, báo thiếu dòng R14 rồi kiểm lại sau khi bổ sung."
+        },
+        {
+          "id": "c",
+          "content": "Giữ ca R14, đổi mong đợi thành không thấy phòng vì bộ mới không có."
+        },
+        {
+          "id": "d",
+          "content": "Ghi sản phẩm không tải được R14, rồi đề nghị cung cấp một phòng khác."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ngày đúng chưa đủ để bảo đảm có bản ghi mà ca cần. R14 là đối tượng kiểm thử, không thể thay bằng R12 mà vẫn gọi đó là cùng điều kiện. Ghi thiếu đúng dòng và kiểm lại bộ sau khi được cập nhật; chưa đủ căn cứ để đổi mong đợi hay báo kết quả.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Chuẩn bị và quản lý bộ kiểm thử",
+          "url": "/learn/foundation/practical-testing-workflow-tools/test-case-test-data-management/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

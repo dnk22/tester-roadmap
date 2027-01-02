@@ -1,0 +1,173 @@
+---
+kind: "lesson"
+id: "foundation-f07-technical-evidence-collection"
+slug: "technical-evidence-collection"
+title: "Thu thập bằng chứng kỹ thuật"
+description: "Thu ảnh và đọc lần tải dữ liệu, nối bản ghi với đúng thao tác rồi giới hạn kết luận."
+order: 4
+moduleId: "foundation-f07"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "Chrome DevTools: Network"
+    url: "https://developer.chrome.com/docs/devtools/network/reference/"
+    provider: "Chrome Developers"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+  - title: "Chrome DevTools: đọc và lọc thông báo Console"
+    url: "https://developer.chrome.com/docs/devtools/console/reference"
+    provider: "Chrome Developers"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+  - title: "RFC 9110: ý nghĩa của mã 503"
+    url: "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4"
+    provider: "IETF"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import projectCWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-workbook.xlsx?url&no-inline";
+import InteractiveBlock from "../../../../../features/learning/interactive/InteractiveBlock.astro";
+import { exEvidencePair } from "../../../../../assets/learning/foundation/f07/technical-evidence-collection/exEvidencePair.ts";
+import projectCDemo from "../../../../../assets/learning/foundation/f07/project-c/project-c-demo.html?url&no-inline";
+import projectCFixture from "../../../../../assets/learning/foundation/f07/project-c/project-c-teaching-fixture.json?url&no-inline";
+import { projectCTeachingHref } from "../../../../../assets/learning/foundation/f07/projectCTeachingLink.ts";
+
+export const demoHref = projectCTeachingHref(projectCDemo, projectCFixture);
+
+Bạn thử đăng ký một khóa học trong Project C và thấy biểu mẫu từ chối. Trong nhật ký tải tài nguyên của trình duyệt cũng có một dòng màu đỏ. Hai việc xảy ra gần nhau chưa chắc liên quan: dòng đó có thể thuộc một tài nguyên khác, còn biểu mẫu đang xử lý ngay trên máy. Bằng chứng có ích khi người nhận biết nó ghi lại thao tác nào và giúp trả lời câu hỏi nào.
+
+<LearningBlock kind="objectives" locale="vi" id="f07-04-objectives" label="Sau bài này, bạn làm được gì?">
+
+- Ghép ảnh và dữ liệu kỹ thuật với đúng ca kiểm thử, bản chạy và thao tác.
+- Lược bỏ dữ liệu nhạy cảm mà vẫn giữ đủ thông tin để đối chiếu.
+- Nêu điều bằng chứng cho thấy, điều chưa biết và bước kiểm tra tiếp theo.
+
+</LearningBlock>
+
+## Hai thao tác, hai loại bằng chứng
+
+**DevTools** (bộ công cụ dành cho nhà phát triển có sẵn trong trình duyệt) giúp bạn nhìn thấy một phần những gì xảy ra trên trang. Thẻ **Network** (nhật ký trao đổi qua mạng) ghi những gì trình duyệt yêu cầu và nhận được. Thẻ **Console** cho bạn đọc thông báo của trang đang kiểm tra. Ảnh chụp trả lời câu hỏi khác: người dùng thấy gì trên màn hình?
+
+Trong Project C, thao tác tải trang và thao tác gửi biểu mẫu cần hai dòng bằng chứng riêng. Trang có thể tải một tệp JSON chứa **fixture** (bộ dữ liệu chuẩn bị sẵn cho lần thử). Khi bạn bấm gửi, biểu mẫu tự tính kết quả giả lập ngay trong trình duyệt. Việc tệp được tải không đồng nghĩa với việc biểu mẫu gửi yêu cầu đăng ký.
+
+Trong Network, **Request** là yêu cầu trình duyệt gửi đi; **Response** là phản hồi nhận được. **GET** là cách yêu cầu lấy tài nguyên. Với tệp JSON, hãy đọc phản hồi để biết lần tải đã trả về gì.
+
+- **Tải lại trang → Network.** Tìm dòng tải tệp JSON để biết trình duyệt lấy bộ dữ liệu nào.
+- **Thử biểu mẫu → ảnh màn hình.** Ghi thông báo mà biểu mẫu hiện sau khi thực hiện ca.
+- **Có thông báo liên quan → Console.** Đọc trong đúng trang để bổ sung chi tiết khi cần.
+
+### Áp dụng hai loại bằng chứng cho ca C-TC04
+
+Chẳng hạn, trong Teaching A (Build A ở chế độ hướng dẫn), bạn có thể thử ca C-TC04 với `learner01@example.test`, 60 tuổi và đã đồng ý. Quy tắc C03 cho phép tuổi từ 18 đến 60, tính cả hai đầu. Nếu màn hình từ chối, ảnh giữ lại thông báo và các điều kiện liên quan giúp người khác thấy điểm cần kiểm tra. Hãy chép lời thông báo từ màn hình bạn vừa xem, thay vì chọn trước một câu “lỗi” để điền.
+
+Dòng GET không giải thích vì sao C-TC04 bị từ chối. Một dòng POST đăng ký trong ví dụ HTTP cũng không phải yêu cầu thật của biểu mẫu Project C.
+
+### Đọc hai bản ghi đã thu
+
+Hai bản ghi dưới đây được chép từ một lần thử Project C qua đường dẫn web, không phải từ lần bạn đang làm. Nếu thiết bị không có DevTools, bạn vẫn có thể đọc cả hai.
+
+- **C-E-N01 · Mở trang.** Network ghi `GET` tới `/_astro/project-c-teaching-fixture.B4A_Tx-j.json`, trạng thái 200. Trường `id` trong JSON là `C-TEACHING-01`. Phần mã trong tên tệp có thể khác trên bản xem thử khác.
+- **C-E-A04 · Bấm Thử đăng ký.** Ảnh của C-TC04 trên Teaching A, bộ C-TEACHING-01, yêu cầu C-ST01 r2: `learner01@example.test`, 60 tuổi, đã đồng ý. Biểu mẫu hiện “Không chấp nhận: giá trị tuổi không hợp lệ.”
+
+Dòng đầu cho biết tệp dữ liệu đã được tải. Dòng sau cho biết biểu mẫu phản hồi gì khi thử ca. Hai dòng không phải hai bước của một yêu cầu đăng ký: biểu mẫu xử lý ngay trong trình duyệt.
+
+## Lấy hai bản ghi cho Project C
+
+{demoHref ? (
+
+  <p><a href={demoHref}>Mở biểu mẫu Project C (chế độ hướng dẫn)</a>.</p>
+) : (
+  <p>Bản này không có đường dẫn mở biểu mẫu. Hãy dùng bản có đường dẫn biểu mẫu và kiểm tra dữ liệu mẫu đã tải trước khi thử. Nếu chưa mở được, bạn có thể đọc bằng chứng mẫu; đó không phải kết quả tự quan sát.</p>
+)}
+
+<p>
+  <a href={projectCWorkbook} download="project-c-workbook.xlsx">
+    Tải bảng tính Project C (.xlsx)
+  </a>
+</p>
+
+Dùng bản bảng tính bạn đang làm. Trong **Nhật ký chạy**, tìm dòng Teaching A và đọc mã lượt (Run ID), mã ca, phiên bản ca, mã bộ dữ liệu và thời điểm thử. Nếu chưa có bản ghi của mình, bạn có thể đọc bản tham chiếu được đánh dấu là dữ liệu minh họa để hiểu các cột. Muốn ghi là kết quả của bạn, hãy tạo một lần chạy và tự quan sát.
+
+### Ghi hình ảnh của biểu mẫu
+
+1. Kiểm tra đúng Teaching A và bộ dữ liệu cần dùng, rồi dùng điều khiển đặt lại dữ liệu trước khi thử. Với C-TC04, giữ email mẫu chưa có trong bộ dữ liệu và đánh dấu đồng ý; tuổi 60 là điều kiện bạn muốn kiểm tra.
+2. Thực hiện ca, ghi lời thông báo đã thấy vào **Actual Result** (kết quả quan sát được khi kiểm thử). Dùng công cụ chụp vùng màn hình của thiết bị để giữ thông báo và thông tin cần thiết. Trên Windows có thể dùng `Win + Shift + S`; trên macOS có thể dùng `Shift + Command + 4`. Chỉ lưu ảnh trong thư mục bài tập của bạn.
+3. Thêm một dòng vào **Evidence Log** (sổ bằng chứng): mã ảnh tự đặt, Run ID, ca, bản chạy, mã dữ liệu, thời điểm và thao tác. Nếu ảnh không chứa đủ ngữ cảnh, dùng các cột liên kết để người nhận vẫn tìm được bản ghi đầy đủ. Không cần chụp cả màn hình nếu vùng nhỏ hơn đã đủ.
+
+### Đọc lần tải tệp JSON
+
+1. Trên máy tính, mở Project C bằng đường dẫn biểu mẫu trong Chrome, rồi mở DevTools và chọn **Network**. Kiểm tra Network đang ghi trước khi tải lại trang. Tìm dòng tải tệp JSON có tên bắt đầu bằng `project-c-teaching-fixture`; nếu danh sách dài, lọc theo phần tên này.
+2. Trong **Headers**, đọc phương thức, đường dẫn và mã trạng thái. Mở **Response** rồi ghi mã dữ liệu hoặc thông tin bản nếu nội dung trả về thực sự có chúng. Nếu thấy tệp đến từ bộ nhớ đệm và cần xem lần tải mới, bật **Disable cache** khi DevTools đang mở rồi tải lại. Ghi trạng thái thực tế, không điền sẵn.
+3. Mở **Console** trong cùng trang để xem có thông báo liên quan không. Nếu không thấy thông báo phù hợp ở bộ lọc đang dùng, có thể ghi “không thấy thông báo liên quan”. Điều đó không chứng minh trang không có vấn đề. Không cần nhập lệnh, gửi lại yêu cầu hay xuất cả nhật ký.
+4. Ghi một dòng Evidence Log khác cho thao tác tải trang: mã bằng chứng riêng, trang/bản chạy liên quan, thời điểm, đúng đường dẫn tài nguyên, phương thức, trạng thái, đoạn nội dung cần thiết và ghi chú về bộ nhớ đệm nếu có. Đặt tên thao tác là tải tệp dữ liệu mẫu, không gọi là gửi biểu mẫu. Nếu không quan sát được một lần trao đổi HTTP, ghi đúng giới hạn đó.
+
+Khi bàn giao, giữ hai mã bằng chứng riêng dù cả hai cùng liên quan đến Project C:
+
+- **Ảnh biểu mẫu:** Mã ảnh, ca, bản chạy, mã dữ liệu, thao tác và thông báo.
+- **Lần tải trang qua Network:** Mã dòng riêng, thao tác tải lại, phương thức, đường dẫn, trạng thái và phần phản hồi đã xem.
+
+Nếu dùng điện thoại hoặc không có DevTools, chép C-E-N01 và C-E-A04 thành hai dòng Evidence Log, ghi nguồn “bản ghi được cung cấp”. Đọc mẫu hay mở tệp HTML trực tiếp (`file://`) không phải quan sát một lần trao đổi HTTP. Khi có máy tính, mở biểu mẫu từ đường dẫn web để thực hành với Network.
+
+Nếu đã có Postman trên máy tính, có thể [dùng thêm công cụ này để đọc phản hồi](https://learning.postman.com/docs/use/send-requests/create-requests/request-basics) của chính tệp mẫu mà bài tập cho phép. Chọn **GET**, dán URL đầy đủ của tệp đó từ dòng Network, để trống thông tin xác thực và nội dung gửi, rồi bấm **Send** một lần để xem trạng thái và nội dung nhận được. Chỉ thực hiện nếu ứng dụng trên máy bạn truy cập được đúng URL đã cho phép; nếu không, dùng bản ghi Network. Không thay bằng một máy chủ khác và không thử yêu cầu đăng ký.
+
+## Ghép ảnh với đúng dòng Network
+
+Một ảnh chỉ cho thấy trang báo thất bại, còn danh sách Network có thể chứa cả ảnh biểu tượng, tệp giao diện và dữ liệu cho thao tác người dùng. Thời gian giúp khoanh vùng, nhưng mã yêu cầu hoặc dấu hiệu cùng thao tác mới giúp bạn loại các dòng gần đó.
+
+### Thử với tình huống xuất tệp
+
+Đây là **tình huống xuất tệp giả lập**, không phải bản ghi của Project C. Chỉ đọc và ghi nhận, không gửi các yêu cầu trong ví dụ.
+
+<InteractiveBlock definition={exEvidencePair} locale="vi" />
+
+Sau khi chọn hai bản ghi, viết dòng bằng chứng: mã ảnh và mã yêu cầu, bản chạy, mốc giờ, thông báo trên màn hình, phương thức, đường dẫn và phản hồi. Nếu không dùng được các nút chọn, hãy chép hai mã từ những bản ghi đang hiển thị rồi mở phần phản hồi để đối chiếu.
+
+### Giữ đủ dữ liệu để người khác kiểm tra
+
+Khi chuẩn bị gửi một đoạn trích, giữ dấu hiệu giúp người nhận khớp đúng việc: mã bằng chứng, mã yêu cầu, thời điểm, đường dẫn phù hợp và phần phản hồi cần đọc. Loại giá trị xác thực hoặc thông tin không phục vụ cho việc kiểm tra. Đừng chép tất cả header hoặc trả về nguyên vẹn một nội dung dài chỉ vì công cụ cho phép sao chép. Với ảnh, hãy xem lại cả các góc ảnh và thanh trình duyệt trước khi dùng.
+
+Từ dòng `ex-17`, tự viết một đoạn có thể chia sẻ cho người nhận. Sau đó đọc lại: người nhận còn ánh xạ được dòng Network về ảnh không, và bạn có vô tình giữ giá trị xác thực hay không?
+
+<details>
+<summary>So đoạn trích với một bản đã lược bỏ thông tin</summary>
+
+EX-R03 / EX-C / EX-T05, 12:01, ảnh S-05 hiện “Export failed”. Yêu cầu `ex-17`: `GET /exports/sample.csv`, phản hồi 503, mã `TEMP_UNAVAILABLE`. Đã loại giá trị Authorization. Nguồn: dữ liệu giả lập được cung cấp.
+
+Chỉ ghi “503” thì người nhận khó tìm lại yêu cầu. Giữ toàn bộ header lại đưa thêm dữ liệu không cần thiết. Một bản trích tốt giữ chỗ nối giữa ảnh và dòng yêu cầu mà không mang theo giá trị xác thực.
+
+</details>
+
+## Một câu kết luận đủ dùng
+
+Mỗi kết luận có phạm vi bằng chứng riêng. Với Project C, nếu bạn thấy tệp dữ liệu mẫu trả về nội dung đúng, câu đó nói về lần tải tệp. Muốn biết biểu mẫu hiện gì cho một đầu vào, hãy nhìn lần thử biểu mẫu. Muốn nói nguyên nhân của một lỗi dịch vụ, thường cần bằng chứng khác ngoài dòng phản hồi trên trình duyệt.
+
+Trở lại ví dụ EX: hãy viết một câu về điều đã thấy, rồi thêm một đề nghị kiểm tra tiếp. Không có log dịch vụ trong dữ liệu đề bài.
+
+<details>
+<summary>Kiểm tra xem kết luận có đi xa hơn bằng chứng không</summary>
+
+“Trong mẫu EX-R03, màn hình báo xuất thất bại và yêu cầu xuất `ex-17` trả 503 với mã `TEMP_UNAVAILABLE`.” Đây là kết luận phù hợp với hai bản ghi. Nó chưa cho biết vì sao dịch vụ trả 503. Nếu được giao thử lại, hãy tái hiện trong môi trường được phép và nhờ người phụ trách tra bản ghi phía dịch vụ theo mã yêu cầu và thời điểm. Không dùng kết quả tải biểu tượng hay tự gán nguyên nhân.
+
+</details>
+
+Giữ hai dòng Project C trong bảng tính. Bài sau sẽ dùng mã ảnh của lần thử biểu mẫu để nối báo lỗi với đúng lượt chạy; bản ghi tải tệp vẫn là bằng chứng riêng.
+
+<LearningBlock kind="takeaways" locale="vi" id="f07-04-takeaways" label="Điều nên nhớ">
+
+- Ảnh cho thấy người dùng nhìn thấy gì; Network cho thấy lần tải tài nguyên đã quan sát được. Ghép từng nguồn với đúng thao tác.
+- Mã liên kết và bối cảnh đáng giữ hơn một ảnh lớn hay toàn bộ nội dung yêu cầu. Loại giá trị nhạy cảm trước khi chia sẻ.
+- Một phản hồi cho biết điều đã xảy ra với yêu cầu đó, chưa tự giải thích nguyên nhân. Ghi bước kiểm tiếp theo từ điều còn thiếu.
+
+</LearningBlock>

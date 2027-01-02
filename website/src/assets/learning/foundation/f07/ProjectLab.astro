@@ -1,0 +1,333 @@
+---
+import "../../../../features/learning/content/lessonContent.css";
+import projectCLab from "./project-c/project-c-lab.html?url&no-inline";
+import projectCLabFixture from "./project-c/project-c-lab-fixture.json?url&no-inline";
+import projectCLabWorkbook from "./project-c/project-c-lab-workbook.xlsx?url&no-inline";
+import {
+  projectCLabHref,
+  projectCLabWorkbookHref,
+} from "./projectCLabLinks.ts";
+import {
+  projectLabSelfCheckPath,
+  type ProjectLabNavigation,
+} from "./projectLabRoutes.ts";
+
+interface Props {
+  navigation: ProjectLabNavigation;
+}
+const { navigation } = Astro.props;
+const form = projectCLabHref(projectCLab, projectCLabFixture);
+const workbook = projectCLabWorkbookHref(projectCLabWorkbook);
+---
+
+<article class="lesson-layout learning-content" lang="vi" data-f07-lab-page>
+  <p>
+    Kiểm thử một biểu mẫu đăng ký khóa học giả lập rồi bàn giao sao cho người
+    khác thử lại được. Đây là bước thực hành tự chọn sau Bài 6, không bắt buộc
+    và không phải bài học thứ bảy. Không cần tài khoản hay nộp tệp.
+  </p>
+
+  <h2 id="lab-yeu-cau">1. Giữ một bản riêng và hỏi rõ yêu cầu</h2>
+  {workbook ? (
+    <p>
+      <a
+        href={workbook}
+        download="project-c-lab-workbook.xlsx"
+        data-f07-lab-workbook
+      >
+        Tải bảng tính Lab trống (.xlsx)
+      </a>
+    </p>
+  ) : (
+    <p>
+      Chưa có tệp để tải. Chép sáu nhóm trường ở cuối trang để tạo bảng của bạn.
+    </p>
+  )}
+  <p>
+    Lưu một bản làm việc riêng. Dùng bảng Lab trống, không chép các dòng
+    Teaching sang.
+  </p>
+  <ul>
+    <li>
+      <strong>C-ST01 r1:</strong> Người đăng ký nhập email mẫu, tuổi và chọn
+      đồng ý. Tiêu chí chỉ nói “ở trong độ tuổi cho phép”.
+    </li>
+    <li>
+      <strong>C-LAB-W01:</strong> Nhóm báo giao diện đã sẵn sàng để thử. Ghi chú
+      này không cho biết giới hạn tuổi hay bản đang mở.
+    </li>
+  </ul>
+  <p>
+    Trong <strong>Clarification Log</strong> (Nhật ký yêu cầu và làm rõ), tạo
+    một dòng r1. Ghi điều chưa biết, người cần hỏi và câu hỏi về hai mốc tuổi
+    cũng như việc chấp nhận đúng tại từng mốc. Đánh dấu “Chờ xác nhận”, rồi mới
+    mở xác nhận bên dưới.
+  </p>
+  <details>
+    <summary>Xác nhận từ người phụ trách yêu cầu</summary>
+    <p>
+      <strong>C-LAB-REQ-R2:</strong> Người phụ trách xác nhận C-ST01 r2. Tuổi là
+      số nguyên từ 18 đến 60, tính cả hai đầu. Tạo dòng mới dẫn về dòng r1, ghi
+      nguồn theo vai trò và nối tiêu chí C03.
+    </p>
+    <ul>
+      <li>
+        <strong>C01:</strong> Phần trước <code>@</code> có ít nhất một ký tự,
+        chỉ gồm chữ cái ASCII viết thường hoặc chữ số. Phần sau <code>@</code>{" "}
+        là <code>example.test</code>.
+      </li>
+      <li>
+        <strong>C02:</strong> Từ chối email đã có trong bộ dữ liệu đang dùng.
+      </li>
+      <li>
+        <strong>C03:</strong> Tuổi là số nguyên từ 18 đến 60, tính cả hai đầu.
+      </li>
+      <li>
+        <strong>C04:</strong> Chỉ nhận khi ô đồng ý được chọn.
+      </li>
+      <li>
+        <strong>C05:</strong> Chấp nhận khi C01–C04 đều đạt. Nếu không, hiển thị
+        phản hồi phù hợp với điều kiện không đạt.
+      </li>
+    </ul>
+  </details>
+
+  <h2 id="lab-ke-hoach">2. Chọn ca và tự viết kết quả mong đợi</h2>
+  <p>
+    Cả A và B đều dùng bộ dữ liệu khởi tạo <strong>C-LAB-01</strong>, có sẵn{" "}
+    <code>labseat14@example.test</code>. Khi đặt lại, biểu mẫu điền{" "}
+    <code>labentry27@example.test</code>, tuổi <strong>30</strong> và chọn đồng
+    ý. Chỉ dùng dữ liệu giả, không nhập thông tin cá nhân.
+  </p>
+  <p>
+    Trong <strong>Test Cases &amp; Data</strong> (Ca và dữ liệu), chọn một phạm
+    vi đủ để kiểm định dạng email, email có sẵn và email mới, giới hạn tuổi và ô
+    đồng ý. Khi nhắm vào một điều kiện, giữ các điều kiện khác hợp lệ. Tìm một
+    chỗ phạm vi ban đầu chưa bao phủ; thêm ca hoặc ghi rõ vì sao để lại.
+  </p>
+  <p>
+    Mỗi ca cần mã và bản ca, quy tắc, dữ liệu và cách đặt lại, đầu vào, thao
+    tác, cùng <strong>Expected Result</strong> (kết quả mong đợi theo quy tắc).
+    Ghi riêng dữ liệu đã sẵn sàng chưa; mặc định của biểu mẫu không phải kết quả
+    chạy.
+  </p>
+
+  <h2 id="lab-a">3. Chạy Lab A và giữ điều đã thấy</h2>
+  {form ? (
+    <p>
+      <a href={form} data-f07-lab-form data-astro-prefetch="false">
+        Mở biểu mẫu Project C Lab
+      </a>
+    </p>
+  ) : (
+    <p>
+      Chưa mở được biểu mẫu. Hãy lập kế hoạch với quy tắc đã xác nhận và để
+      trống kết quả quan sát.
+    </p>
+  )}
+  <p>
+    Mở biểu mẫu bằng trình duyệt. Trước khi thử, kiểm tra nhãn{" "}
+    <strong>Lab A</strong>, mã <strong>C-LAB-01</strong> và yêu cầu{" "}
+    <strong>C-ST01 r2</strong>. Nếu dữ liệu chưa tải hoặc không thao tác được,
+    chưa bắt đầu chạy ca.
+  </p>
+  <ol>
+    <li>
+      Mở <strong>Test Run</strong> (Nhật ký chạy). Ghi mã lượt, bản chạy, dữ
+      liệu, mã và bản ca, thời điểm có múi giờ.
+    </li>
+    <li>
+      Đặt lại trước mỗi ca, kiểm tra đúng bản và dữ liệu, nhập đầu vào, bấm thử
+      đăng ký. Lần thử trước không thêm email vào danh sách khởi tạo.
+    </li>
+    <li>
+      Ghi <strong>Actual Result</strong> (điều bạn quan sát) và so với mong đợi
+      để ghi Pass hoặc Fail. Nếu thiếu điều kiện thì ghi Blocked; nếu đã dự định
+      nhưng chưa chạy thì ghi Not Run. Với cả hai, ghi lý do và để trống kết quả
+      quan sát.
+    </li>
+    <li>
+      Trong <strong>Evidence Log</strong> (Nhật ký bằng chứng), nối ảnh bạn tự
+      chụp với lượt, bản, ca, dữ liệu và thời điểm. Che hoặc cắt thông tin ngoài
+      bài; ghi rõ đã lược phần nào.
+    </li>
+  </ol>
+  <p>
+    Nếu thấy sai lệch, kiểm tra lại điều kiện. Trong <strong>Bug Report</strong>{" "}
+    (Báo cáo lỗi), ghi tiêu đề, yêu cầu, ca/lượt/bản/dữ liệu, bước tái hiện,
+    mong đợi, quan sát và mã bằng chứng. Chỉ nêu nguyên nhân nếu có bằng chứng.
+    Nếu chưa thấy sai lệch, ghi giới hạn thay vì tạo báo lỗi giả.
+  </p>
+
+  <h3 id="lab-network">Tách bằng chứng tải dữ liệu khỏi ảnh giao diện</h3>
+  <p>
+    Trên máy tính, mở <strong>Network</strong> trong DevTools (bộ công cụ của
+    trình duyệt), rồi tải lại trang biểu mẫu. Tìm <strong>Request</strong> (yêu
+    cầu) có phương thức <strong>GET</strong> dùng để tải tệp JSON khởi tạo. Ghi
+    đường dẫn và trạng thái thực tế, mã dữ liệu trong <strong>Response</strong>{" "}
+    (phản hồi), và lúc tải. Không chép cookie, header hoặc dữ liệu riêng.
+  </p>
+  {form && (
+    <p>
+      <a
+        href={projectCLabFixture}
+        data-f07-lab-fixture
+        data-astro-prefetch="false"
+      >
+        Xem tệp JSON của bản đang mở
+      </a>
+      . Mở tệp riêng không thay cho quan sát GET khi tải biểu mẫu.
+    </p>
+  )}
+  <p>
+    GET cho biết tệp khởi tạo nào đã tải. Ảnh ghi điều biểu mẫu hiển thị sau
+    thao tác. Bấm thử đăng ký chỉ xử lý trong trang tập, không gửi đăng ký hay
+    lưu bản ghi.
+  </p>
+  <details data-f07-lab-network-sample>
+    <summary>Không xem được Network? Đọc bằng chứng được cung cấp</summary>
+    <p>
+      <strong>
+        Ví dụ lịch sử, không phải lần thử của bạn hay bản đang mở.
+      </strong>{" "}
+      Khi mở Lab A ngày 01/01/2027 lúc{" "}
+      <time datetime="2027-01-01T08:11:37.432Z">08:11:37.432 UTC</time>, người
+      thử đã ghi:
+    </p>
+    <ul>
+      <li>
+        Trang đã mở: <code>/_astro/project-c-lab.DfT7fuJj.html</code>.
+      </li>
+      <li>
+        GET <code>/_astro/project-c-lab-fixture.CPullbMG.json</code> trả về{" "}
+        <code>200</code>, mã dữ liệu <code>C-LAB-01</code>.
+      </li>
+    </ul>
+    <p>
+      Đây là bằng chứng tải tệp ban đầu, không phải thao tác gửi biểu mẫu. Khi
+      dùng ví dụ, ghi là bằng chứng được cung cấp. Nếu biểu mẫu chạy được, bạn
+      vẫn có thể chụp ảnh kết quả giao diện của mình. Nếu không chạy được, chỉ
+      ghi phần đã chuẩn bị và lý do còn thiếu bằng chứng.
+    </p>
+  </details>
+  <p>
+    Với mỗi dòng bằng chứng, ghi điều nó cho biết, điều bạn chưa thể kết luận và
+    một việc có thể kiểm tiếp trong phạm vi được giao. Ghi các ý này vào cột
+    Quan sát / nguồn và Giới hạn trong Evidence Log.
+  </p>
+
+  <h2 id="lab-b">4. Lưu A, rồi nhận bàn giao bản B</h2>
+  <p>
+    Lưu hồ sơ A trước khi mở ghi chú. Nếu chưa chạy được, giữ lý do và phần còn
+    thiếu; đừng điền kết quả thay.
+  </p>
+  <details>
+    <summary>Ghi chú bàn giao bản B</summary>
+    <p>
+      <strong>C-LAB-H02:</strong> Nhóm giao Lab B để kiểm lại, vẫn dùng C-ST01
+      r2 và C-LAB-01. Chuyển sang B trên biểu mẫu, kiểm tra nhãn và dữ liệu rồi
+      tạo mã lượt mới.
+    </p>
+    <ul>
+      <li>
+        <strong>Confirmation Testing</strong> (kiểm thử xác nhận): Nếu A có sai
+        lệch, chạy lại đúng ca đó để xem lỗi ban đầu còn không. Giữ nguyên dòng
+        Fail và bằng chứng của A. Nếu A chưa ghi nhận lỗi, không gọi một ca khác
+        là xác nhận bản sửa.
+      </li>
+      <li>
+        <strong>Regression Testing</strong> (kiểm thử hồi quy): Chọn một số ca
+        liên quan và giải thích vì sao cần thử sau thay đổi. Ghi kết quả và bằng
+        chứng của B trong Run B, tách ca hồi quy khỏi ca xác nhận.
+      </li>
+    </ul>
+  </details>
+
+  <h2 id="lab-ban-giao">5. Bàn giao và mở lại bản đầu</h2>
+  <p>
+    Trong <strong>Test Summary</strong> (Tóm tắt và bàn giao), ghi bản, mã lượt,
+    phạm vi và số ca dự định, đã chạy, Pass, Fail, Blocked, Not Run. Tính riêng
+    “đã chạy / dự định” và “Pass / đã chạy” cho từng bản. Nếu mẫu số bằng 0, ghi
+    “không xác định”.
+  </p>
+  <p>
+    Nối lỗi với bằng chứng cũ và lần xác nhận mới nếu có. Nêu phần chưa kiểm,
+    rủi ro và việc mỗi người cần làm. Người có thẩm quyền quyết định phát hành;
+    bản bàn giao không thay quyết định đó.
+  </p>
+  <p>
+    Lưu bản đầu, mở lại và thử lần theo các mã: từ tóm tắt về Run, bằng chứng,
+    báo lỗi nếu có, ca và yêu cầu. Giữ cả bản đầu kể cả khi bạn bổ sung sau này.
+  </p>
+  <p>
+    <a
+      href={projectLabSelfCheckPath}
+      data-f07-lab-self-check
+      data-astro-prefetch="false"
+    >
+      Tiếp tục sau khi đã lưu bản đầu
+    </a>
+  </p>
+
+  <h2 id="lab-truong-trong">Nếu không mở được bảng tính</h2>
+  <p>
+    Chép các trường dưới đây vào sáu trang hoặc sáu bảng riêng. Các mã dòng do
+    bạn đặt; dùng cùng mã để nối hồ sơ, không dùng số thứ tự dòng.
+  </p>
+  <h3>Clarification Log · Nhật ký yêu cầu và làm rõ</h3>
+  <p>
+    Mã làm rõ; Yêu cầu; Bản yêu cầu; Nối tới dòng; Nguồn và vai trò; Điều cần
+    hỏi; Trả lời đã xác nhận; Tiêu chí liên quan; Tình trạng.
+  </p>
+  <h3>Test Cases &amp; Data · Ca và dữ liệu</h3>
+  <p>
+    Mã ca; Bản ca; Yêu cầu / bản; Tiêu chí; Mã làm rõ; Chuẩn bị / mã dữ liệu /
+    đặt lại; Đầu vào; Bước thử; Mong đợi; Dữ liệu sẵn sàng? / việc còn thiếu.
+  </p>
+  <h3>Test Run · Nhật ký chạy</h3>
+  <p>
+    Mã lượt; Mã ca; Bản ca; Chế độ / bản chạy; Yêu cầu / bản; Mã dữ liệu; Chuẩn
+    bị / đặt lại; Giờ và múi giờ; Mục đích; Mong đợi; Thực tế; Trạng thái; Lý do
+    / ghi chú; Mã bằng chứng.
+  </p>
+  <h3>Evidence Log · Nhật ký bằng chứng</h3>
+  <p>
+    Mã bằng chứng; Mã lượt; Mã ca / bản hoặc khởi tạo; Chế độ / bản; Mã dữ liệu;
+    Giờ và múi giờ; Loại và mã tệp; Quan sát / nguồn; Giới hạn; Đã lược gì?
+  </p>
+  <h3>Bug Report · Báo cáo lỗi</h3>
+  <p>
+    Mã lỗi; Tiêu đề / phạm vi; Yêu cầu / bản; Ca / lượt phát hiện; Bản và dữ
+    liệu; Bước tái hiện; Mong đợi; Thực tế; Mã bằng chứng cũ; Lượt / bản kiểm
+    lại; Ca và mục đích kiểm lại; Mã bằng chứng mới; Đề nghị xử lý.
+  </p>
+  <h3>Test Summary · Tóm tắt và bàn giao</h3>
+  <p>
+    Mã bàn giao; Phạm vi / yêu cầu; Bản / mã lượt; Mã ca trong phạm vi; Dự định;
+    Đã chạy; Pass; Fail; Blocked; Not Run; Đã chạy / dự định; Pass / đã chạy;
+    Lỗi và lần xác nhận; Phần chưa kiểm / rủi ro; Việc tiếp / người phụ trách;
+    Người quyết định.
+  </p>
+
+  <p>
+    Nếu cần in hướng dẫn, sau khi đã làm tới từng bước, mở phần xác nhận yêu
+    cầu, ghi chú bàn giao bản B hoặc ví dụ Network cần dùng rồi in trang này.
+  </p>
+
+  <nav aria-label="Đi tiếp hoặc quay lại">
+    <ul>
+      <li>
+        <a href={navigation.lesson}>Bài 6 và tóm tắt bài học</a>
+      </li>
+      <li>
+        <a href={navigation.overview}>Tổng quan chương</a>
+      </li>
+      {navigation.quiz && (
+        <li>
+          <a href={navigation.quiz}>Ôn tập cuối chương (Quiz)</a>
+        </li>
+      )}
+    </ul>
+    {!navigation.quiz && <p>Chưa có Quiz cuối chương ở bản này.</p>}
+  </nav>
+</article>

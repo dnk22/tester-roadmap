@@ -1,0 +1,475 @@
+[
+  {
+    "question": {
+      "id": "f07-04-q01",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong Run DT-31 trên bản T2, thao tác MỞ-17 tải tệp mẫu bằng `GET /samples/tile.json`, mã DT-N17, phản hồi 200 có `tileSet=mini`.\n\nSau đó, thao tác XẾP-18 hiện “Chưa thể sắp xếp” trong ảnh DT-U18. Nhật ký được cung cấp chỉ có dòng GET của MỞ-17; nút sắp xếp xử lý ngay trên trang. Ghi hai bản ghi thế nào để người nhận lần lại đúng sự việc?",
+      "options": [
+        {
+          "id": "a",
+          "content": "DT-N17 ghi lần tải mẫu 200; DT-U18 ghi cảnh báo, dẫn DT-N17 làm phản hồi của lần sắp xếp."
+        },
+        {
+          "id": "b",
+          "content": "DT-N17 ghi GET trong Run DT-31; DT-U18 ghi cảnh báo cùng Run, bỏ mã thao tác của cả hai dòng."
+        },
+        {
+          "id": "c",
+          "content": "DT-N17: MỞ-17 tải mẫu, 200; DT-U18: XẾP-18 hiện cảnh báo trên trang, ghi riêng."
+        },
+        {
+          "id": "d",
+          "content": "DT-N17 và DT-U18 cùng ghi dưới XẾP-18; tách rõ nguồn Network và ảnh nhưng dùng chung mã thao tác."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Run DT-31 là ngữ cảnh chung, còn MỞ-17 và XẾP-18 là hai thao tác khác nhau. DT-N17 chứng minh việc tải bộ mẫu; DT-U18 chứng minh cảnh báo khi sắp xếp. Không dùng dòng GET của thao tác mở trang để điền phản hồi cho thao tác chỉ xử lý trên trình duyệt.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q02",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "SINGLE_CHOICE",
+      "content": "Ảnh AV-S13 trong Run AV-R13 cho thấy bạn bấm Làm mới với bộ lọc Kho Đông, mã thao tác AV-OP7, rồi màn hình hiện “Chưa có số liệu”.\n\nHai dòng được ghi cùng giây, cùng `GET /availability`: AV-N61 thuộc AV-R13 / AV-OP7, bộ lọc Kho Đông, trả 503; AV-N62 thuộc AV-R14 / AV-OP8, Kho Tây, trả 200. Dòng Evidence Log nào ghép đúng ảnh và phản hồi?",
+      "options": [
+        {
+          "id": "a",
+          "content": "AV-R13 / AV-OP7 / Kho Đông: ảnh AV-S13 hiện “Chưa có số liệu”; dòng AV-N61 trả 503."
+        },
+        {
+          "id": "b",
+          "content": "AV-R13 / AV-OP7 / Kho Đông: ảnh AV-S13 hiện “Chưa có số liệu”; dòng AV-N62 trả 200."
+        },
+        {
+          "id": "c",
+          "content": "AV-R14 / AV-OP8 / Kho Tây: ảnh AV-S13 hiện “Chưa có số liệu”; dòng AV-N62 trả 200."
+        },
+        {
+          "id": "d",
+          "content": "AV-R13 / AV-OP7 / Kho Đông: ảnh AV-S13 hiện “Chưa có số liệu”; giữ AV-N61 và AV-N62 như hai phản hồi của thao tác."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Run, mã thao tác và bộ lọc của AV-N61 đều khớp ảnh AV-S13. AV-N62 thuộc lần làm mới khác dù đường dẫn và giây ghi nhận giống nhau. Ảnh lưu triệu chứng, còn dòng Network lưu phản hồi; ghép đúng hai nguồn không làm chúng thành một bản ghi duy nhất.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q03",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn đối chiếu ca CP-T09 v2 xem trước độ tương phản trên bản C2. Ảnh CP-S22 ghi Run CP-R22, thao tác PRE-09 và thông báo “Không đọc được mẫu”. Ảnh CP-S21 cùng lời báo nhưng lấy từ CP-R21 trên bản C1, ca v1.\n\nNhật ký C2 có CP-N81 (`GET /preview/palette`, CP-R22/PRE-09, 503) và CP-N82 (`GET /icons/contrast.svg`, CP-R22/OPEN-00, 200). Cặp nào nên gắn vào kết quả của ca v2?",
+      "options": [
+        {
+          "id": "a",
+          "content": "CP-S21 và CP-N81: ảnh cùng lời báo; lấy phản hồi thử lại trên C2 để bổ sung."
+        },
+        {
+          "id": "b",
+          "content": "CP-S22 và CP-N82: cùng Run trên C2, ảnh báo lỗi còn biểu tượng trả 200."
+        },
+        {
+          "id": "c",
+          "content": "CP-S21 và CP-N82: dùng ảnh lần đầu, thêm tài nguyên đã tải trên bản đang chạy."
+        },
+        {
+          "id": "d",
+          "content": "CP-S22 và CP-N81: ảnh và phản hồi thuộc đúng Run, bản C2 và thao tác PRE-09."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "CP-S22 ghi đúng triệu chứng của ca v2 trong CP-R22; CP-N81 khớp cả Run lẫn thao tác PRE-09. CP-N82 tuy cùng Run nhưng thuộc thao tác mở trang. CP-S21 là bằng chứng lịch sử của bản C1, hữu ích khi so sánh, không thay được ảnh C2.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q04",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "SINGLE_CHOICE",
+      "content": "Bạn đang đọc bài trên điện thoại và không có DevTools. Bản ghi do nhóm cung cấp ghi MOB-R05, bản M3, bộ mẫu RE-S17, thao tác mở trang: `GET /sample/map.json` trả 200, `mapId=M04`. Bạn chưa mở trang thử nghiệm. Dòng nào phù hợp với sổ bằng chứng của bạn?",
+      "options": [
+        {
+          "id": "a",
+          "content": "MOB-R05, M3, RE-S17: lần mở trang trên điện thoại của tôi nhận 200, bản đồ M04."
+        },
+        {
+          "id": "b",
+          "content": "MOB-R05/M3/RE-S17: theo bản được cung cấp, lần mở trang tải M04 với mã 200; tôi chưa tự thu."
+        },
+        {
+          "id": "c",
+          "content": "MOB-R05, M3, RE-S17: chưa có bằng chứng kỹ thuật để tham chiếu vì tôi chưa dùng Network."
+        },
+        {
+          "id": "d",
+          "content": "MOB-R05, M3, RE-S17: tôi đã thử trên M3 và dùng bản được cung cấp thay cho dòng Network tự thu."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Bạn có thể giải thích một bằng chứng có nguồn rõ ràng mà không tự thu lại. Giữ mã Run, bản và bộ dữ liệu để biết đoạn trích thuộc lần nào, rồi ghi rõ nguồn là dữ liệu được cung cấp. Không điền kết quả của nhóm vào cột kết quả do mình trực tiếp quan sát.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q05",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "SINGLE_CHOICE",
+      "content": "Đồng đội được phép đọc báo lỗi trong không gian nội bộ. Để kiểm huy hiệu sai, họ cần ghép ảnh BC-S16 (“2 mục”) với dòng BC-N16 (`count=3`), theo Run BC-R08 và thao tác ĐẾM-4.\n\nẢnh gốc còn có ô email tài khoản và một bảng riêng không liên quan. Bản đính kèm nào đáp ứng việc bàn giao?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Đính cả ảnh gốc và đoạn trích BC-N16 để người nhận tự giữ lại vùng cần xem; ghi BC-R08/ĐẾM-4 trong báo lỗi."
+        },
+        {
+          "id": "b",
+          "content": "Đính hai vùng đã cắt chỉ còn “2 mục” và `count=3`; bỏ mã ảnh và mã dòng để bản trích ngắn hơn."
+        },
+        {
+          "id": "c",
+          "content": "Đính ảnh BC-S16 đã che email và bảng ngoài phạm vi; tóm tắt phản hồi là “số khác”, không liên kết BC-N16."
+        },
+        {
+          "id": "d",
+          "content": "Đính ảnh BC-S16 đã che email và bảng ngoài phạm vi, kèm BC-N16 với `count=3`; giữ BC-R08/ĐẾM-4 và ghi phần đã lược bỏ."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Cặp BC-S16/BC-N16 cho người nhận đối chiếu hai số đo thuộc cùng thao tác. Che email và bảng không liên quan giúp tránh chia sẻ vượt mục đích. Nếu mất mã liên kết hoặc mất giá trị quan sát, hai đoạn trích không còn đủ để kiểm tra sai lệch cụ thể.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q06",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Bạn chuẩn bị bàn giao ảnh FP-S44 và dòng FP-N44 của Run FP-R18, thao tác TẢI-6. Người nhận được phép xem các mã đối chiếu, lời báo trong ảnh và `GET /fixture/labels.json`, 200, `setId=L3`.\n\nBản ghi gốc có một giá trị xác thực giả lập chưa được đưa trong đề. Chọn tất cả thao tác phù hợp để làm bản trích theo phạm vi đó.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Thay dòng FP-N44 bằng mã 200 và bỏ đường dẫn vì ảnh FP-S44 đã cho thấy nội dung trang."
+        },
+        {
+          "id": "b",
+          "content": "Giữ cặp FP-S44/FP-N44, FP-R18/TẢI-6, phương thức, đường dẫn, mã 200 và trường `setId` cần đối chiếu."
+        },
+        {
+          "id": "c",
+          "content": "Giữ một phần giá trị xác thực để người nhận có thể phân biệt dòng này với các lần tải tệp khác."
+        },
+        {
+          "id": "d",
+          "content": "Ghi chú việc lược bỏ giá trị xác thực trong bản trích; không chép giá trị đó vào ảnh hoặc nội dung báo lỗi."
+        }
+      ],
+      "correctAnswers": ["b", "d"],
+      "explanation": "Giữ mã và trường được phép giúp người nhận tìm đúng cặp ảnh–yêu cầu. Nhật ký có thể ghi việc đã lược bỏ thông tin xác thực mà không ghi bất kỳ phần giá trị nào. Mã 200 trơ trọi không cho biết tệp nào được tải và dữ liệu mẫu nào có trong phản hồi.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q07",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "SINGLE_CHOICE",
+      "content": "Người nhận nội bộ được phép xem bộ lọc thử nghiệm `rack=west` vì nó phân biệt với lần đọc kệ đông, nhưng không cần mã phiên mẫu `sessionTag`. Bản gốc của SE-N12 trong SE-R06 là `GET /stock?rack=west&sessionTag=[đã lược]`, trạng thái 200, `units=7`; thao tác là ĐỌC-8. Bạn nên ghi bản trích nào?",
+      "options": [
+        {
+          "id": "a",
+          "content": "SE-N12 / SE-R06 / ĐỌC-8: GET /stock, 200, `units=7`; bỏ toàn bộ tham số vì chúng thuộc URL."
+        },
+        {
+          "id": "b",
+          "content": "SE-N12 / SE-R06 / ĐỌC-8: giữ mọi tham số gốc và `units=7`; mã phiên mẫu giúp nhận ra lần đọc."
+        },
+        {
+          "id": "c",
+          "content": "SE-N12 / SE-R06 / ĐỌC-8: GET /stock?rack=west, 200, `units=7`; ghi đã loại `sessionTag` khỏi đoạn trích."
+        },
+        {
+          "id": "d",
+          "content": "SE-N12 / SE-R06 / ĐỌC-8: GET /stock với `sessionTag`, 200, `units=7`; ghi tên kệ ở nhận xét riêng."
+        }
+      ],
+      "correctAnswers": ["c"],
+      "explanation": "Tham số `rack=west` nằm trong phạm vi được phép và giúp phân biệt hai thao tác có cùng đường dẫn. Giữ nó cùng mã Run/yêu cầu và giá trị cần đối chiếu; loại `sessionTag` vì nó không phục vụ việc kiểm này. Không đánh đồng việc lược bỏ với xóa tất cả dữ liệu ngữ cảnh.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q08",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "MULTIPLE_CHOICE",
+      "content": "Trong sổ nội bộ, ảnh gốc RD-E16 thuộc Run RD-R2 và thao tác XEM-5. Bản trích RD-D16 đã che ô tên, vẫn thấy lời báo và dòng chú thích RD-R2/XEM-5. Một bản cắt khác hiện cùng lời báo nhưng mất dòng chú thích.\n\nNhóm yêu cầu người nhận lần được bản trích về đúng ảnh gốc trong kho được phép, không chuyển ảnh gốc ra ngoài kho. Chọn tất cả việc nên làm.",
+      "options": [
+        {
+          "id": "a",
+          "content": "Giữ liên kết từ RD-D16 về mã RD-E16 trong sổ được phép, không gửi kèm tệp gốc."
+        },
+        {
+          "id": "b",
+          "content": "Đổi mã của bản cắt mất chú thích thành RD-E16 để dùng thay bản gốc trong sổ."
+        },
+        {
+          "id": "c",
+          "content": "Ghi rõ RD-D16 đã che ô tên và giữ chú thích RD-R2/XEM-5 trong bằng chứng bàn giao."
+        },
+        {
+          "id": "d",
+          "content": "Dùng bản mất chú thích và ghép về RD-E16 chỉ từ việc hai ảnh hiện cùng lời báo."
+        }
+      ],
+      "correctAnswers": ["a", "c"],
+      "explanation": "Hai ảnh trông giống nhau không đủ để kết luận cùng nguồn. Liên kết RD-D16 → RD-E16 và chú thích Run/thao tác giữ được khả năng lần ngược; ghi phần đã che giúp người nhận hiểu bản trích. Tệp gốc vẫn ở kho được phép, chứ không bị thay bằng ảnh đã xử lý.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q09",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "SINGLE_CHOICE",
+      "content": "Ở bản P5, Run PC-R41, thao tác ĐẾM-3 trả `total=8` trong PC-N16; ảnh PC-S16 cùng thao tác hiển thị “Tổng: 6”. Bạn không có quyền đọc log hoặc dữ liệu lưu trữ. Người phụ trách có thể kiểm tra bản ghi của đúng yêu cầu khi nhận PC-N16. Ghi nhận và bước tiếp theo nào phù hợp?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Kho dữ liệu đã lưu 8; giao người phụ trách giao diện sửa việc hiển thị thành 6, kèm PC-S16."
+        },
+        {
+          "id": "b",
+          "content": "PC-N16 trả 8, PC-S16 hiện 6; chuyển cặp bằng chứng để người có quyền đối chiếu PC-N16."
+        },
+        {
+          "id": "c",
+          "content": "Giao diện đã đếm đúng 6; chuyển cho người phụ trách dịch vụ sửa trường `total` đang trả dư, kèm PC-N16."
+        },
+        {
+          "id": "d",
+          "content": "Ghi số 6 trên ảnh; hoãn gửi PC-N16 cho đến khi xác định phần nào của hệ thống gây chênh lệch."
+        }
+      ],
+      "correctAnswers": ["b"],
+      "explanation": "Ảnh và phản hồi xác nhận hai giá trị khác nhau trong đúng ngữ cảnh. Chúng chưa xác nhận giá trị trong kho, bên nào đúng hoặc nguyên nhân. Gửi liên kết đủ để người có quyền điều tra mà không biến giả thuyết thành kết luận.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q10",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "SINGLE_CHOICE",
+      "content": "Trong Run WV-R06 trên bản W2, đọc trang mẫu đã được phép: thao tác XEM-9 hiện “Tạm thời không mở được”, dòng WV-N09 `GET /viewer/cards` trả 503.\n\nCùng lượt thử, thao tác DANH-SÁCH-2 có dòng WV-N02 trả 200 và màn hình hiện danh sách. Không có log dịch vụ. Bản bàn giao nào vừa giữ phạm vi kết luận vừa cho người phụ trách điểm bắt đầu?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi WV-N09 và lời báo của XEM-9 trong WV-R06/W2; giữ DANH-SÁCH-2 riêng, nhờ người phụ trách đối chiếu log WV-N09."
+        },
+        {
+          "id": "b",
+          "content": "Nêu cả hai thao tác bị gián đoạn vì dùng chung trang xem; dùng WV-N09 làm bằng chứng chính của sự cố chung."
+        },
+        {
+          "id": "c",
+          "content": "Nêu chức năng vẫn hoạt động vì DANH-SÁCH-2 trả 200; xếp WV-N09 vào chi tiết phụ không cần tra."
+        },
+        {
+          "id": "d",
+          "content": "Nêu thao tác XEM-9 bị chặn do máy chủ quá tải; đề nghị tăng tài nguyên trước khi đối chiếu thêm."
+        }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "503 trong WV-N09 và lời báo liên quan là bằng chứng của lần xem đó, không tự chứng minh nguyên nhân hay phạm vi toàn dịch vụ. Kết quả 200 là của thao tác khác, không phủ định sai lệch đã thấy. Run, bản và mã yêu cầu cho phép người có thẩm quyền tiếp tục đối chiếu.",
+      "difficulty": "advanced",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  },
+  {
+    "question": {
+      "id": "f07-04-q11",
+      "lessonId": "foundation-f07-technical-evidence-collection",
+      "type": "SINGLE_CHOICE",
+      "content": "Trên bản xem trước LP2, thao tác xem mẫu hiện “Không thể dựng bản xem trước”. Trong lần thử này bạn không thu được dòng Network tương ứng. Bên cạnh có bảng hướng dẫn mô phỏng “GET /preview → 503”, ghi rõ chỉ là ví dụ. Hồ sơ thử nghiệm cho phép chạy lại bản LP2 và thu Network khi cần. Dòng nào nên đưa vào báo cáo?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Ghi ảnh và lời báo trên LP2, điền 503 từ bảng vào kết quả HTTP tạm rồi đối chiếu nếu chạy lại."
+        },
+        {
+          "id": "b",
+          "content": "LP2: không ghi ảnh vì không có dòng Network để xác nhận lỗi đã xảy ra trên trang."
+        },
+        {
+          "id": "c",
+          "content": "LP2: nút xem mẫu không tạo yêu cầu HTTP; bằng chứng là lần này không thu được dòng Network."
+        },
+        {
+          "id": "d",
+          "content": "Ghi ảnh và lời báo trên LP2; chưa quan sát được phản hồi HTTP, cần chạy lại để thu trong phạm vi cho phép."
+        }
+      ],
+      "correctAnswers": ["d"],
+      "explanation": "Bảng hướng dẫn mô phỏng không phải dữ liệu của lần thử. Ảnh vẫn ghi được điều người dùng thấy. Chưa thu được Network không chứng minh rằng không có yêu cầu; lần thử lại được phép giúp bổ sung dữ liệu đang thiếu.",
+      "difficulty": "intermediate",
+      "references": [
+        {
+          "title": "Thu thập bằng chứng kỹ thuật",
+          "url": "/learn/foundation/practical-testing-workflow-tools/technical-evidence-collection/",
+          "type": "internal",
+          "provider": "TesterLab",
+          "language": "vi",
+          "access": "free",
+          "importance": "recommended"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "translations": null
+    }
+  }
+]

@@ -1,0 +1,231 @@
+---
+kind: "lesson"
+id: "foundation-f07-defect-workflow-retesting"
+slug: "defect-workflow-retesting"
+title: "Báo cáo lỗi và kiểm tra bản sửa"
+description: "Viết lỗi có thể thử lại, chọn ca xác nhận và hồi quy rồi đề nghị xử lý dựa trên bằng chứng."
+order: 5
+moduleId: "foundation-f07"
+version: 1
+status: "draft"
+locale: "vi"
+references:
+  - title: "ISTQB CTFL v4.0.1: Kiểm thử xác nhận, hồi quy và quản lý lỗi"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+    provider: "ISTQB"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+  - title: "Jira Cloud: Tạo mục công việc trên bảng"
+    url: "https://support.atlassian.com/jira-software-cloud/docs/create-edit-and-delete-work-items-on-the-board/"
+    provider: "Atlassian"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+  - title: "Jira Cloud: Liên kết các mục công việc"
+    url: "https://support.atlassian.com/jira-software-cloud/docs/link-issues/"
+    provider: "Atlassian"
+    type: "documentation"
+    language: "en"
+    access: "free"
+    importance: "recommended"
+    verifiedAt: "2027-01-01"
+---
+
+import LearningBlock from "../../../../../features/learning/content/LearningBlock.astro";
+import projectCWorkbook from "../../../../../assets/learning/foundation/f07/project-c/project-c-workbook.xlsx?url&no-inline";
+import Figure from "../../../../../features/learning/content/Figure.astro";
+import retestDecisionCompact from "../../../../../assets/learning/foundation/f07/defect-workflow-retesting/f07-05-retest-decision-compact.svg?url&no-inline";
+import retestDecisionWide from "../../../../../assets/learning/foundation/f07/defect-workflow-retesting/f07-05-retest-decision-wide.svg?url&no-inline";
+import projectCDemo from "../../../../../assets/learning/foundation/f07/project-c/project-c-demo.html?url&no-inline";
+import projectCFixture from "../../../../../assets/learning/foundation/f07/project-c/project-c-teaching-fixture.json?url&no-inline";
+import { projectCTeachingHref } from "../../../../../assets/learning/foundation/f07/projectCTeachingLink.ts";
+
+export const demoHref = projectCTeachingHref(projectCDemo, projectCFixture);
+
+Bạn gửi cho đồng đội một ảnh với lời nhắn “đăng ký không được”. Họ thử một email mẫu và đăng ký thành công. Cả hai có thể đang mô tả đúng hai lần thử khác nhau: bạn thử người 60 tuổi, còn họ nhập 30. Điểm khác biệt chưa nằm trong lời báo, nên người nhận chưa biết cách tái hiện hiện tượng.
+
+<LearningBlock kind="objectives" locale="vi" id="f07-05-objectives" label="Sau bài này, bạn làm được gì?">
+
+- Viết báo lỗi có thể thử lại, nối từ quy tắc và ca kiểm thử tới bằng chứng.
+- Kiểm tra điều kiện của bản sửa, rồi chọn ca xác nhận và ca hồi quy theo hai mục đích khác nhau.
+- Dựa vào kết quả mới để đề nghị đóng, mở lại hoặc tiếp tục chờ mà không sửa lại lịch sử.
+
+</LearningBlock>
+
+## Viết báo lỗi từ một khác biệt cụ thể
+
+{demoHref ? (
+
+  <p><a href={demoHref}>Mở biểu mẫu Project C (chế độ hướng dẫn)</a>.</p>
+) : (
+  <p>Bản này không có đường dẫn mở biểu mẫu. Hãy dùng bản có đường dẫn biểu mẫu và kiểm tra dữ liệu mẫu đã tải trước khi thử. Nếu chưa mở được, bạn có thể đọc bằng chứng mẫu; đó không phải kết quả tự quan sát.</p>
+)}
+
+<p>
+  <a href={projectCWorkbook} download="project-c-workbook.xlsx">
+    Tải bảng tính Project C (.xlsx)
+  </a>
+</p>
+
+Nếu bạn đã có bản làm việc, hãy dùng tệp đó.
+
+**Defect Report** (báo lỗi) giúp người nhận kiểm tra điều đã xảy ra và theo dõi việc xử lý. Điểm bắt đầu là hai vế: **Expected Result** (kết quả mong đợi theo quy tắc) và **Actual Result** (kết quả quan sát được khi kiểm thử). Một kết quả khác mong đợi là điều cần xem xét; nó chưa tự chỉ ra chỗ sai trong mã. Nếu hai bên dùng khác bản, khác dữ liệu hoặc khác phiên bản yêu cầu, họ có thể đang so nhầm hai tình huống.
+
+Trong mẫu Project C, quy tắc C03 của C-ST01 cho phép tuổi 60, nhưng Teaching A từ chối đầu vào hợp lệ của C-TC04. Từ hai vế đó có thể viết báo cáo như sau:
+
+- **Tiêu đề**: Teaching A từ chối người 60 tuổi dù các điều kiện còn lại hợp lệ.
+- **Căn cứ**: C-ST01, quy tắc C03 trong bản làm rõ; ca C-TC04 và phiên bản ca.
+- **Điều kiện**: Teaching A; đặt lại bộ dữ liệu độc lập; `learner01@example.test` chưa có trong bộ dữ liệu, đã đồng ý.
+- **Các bước**: Nhập email, nhập tuổi 60, đánh dấu đồng ý rồi gửi biểu mẫu.
+- **Mong đợi và quan sát**: Mong đợi chấp nhận; bản tham chiếu ghi bị từ chối.
+- **Bằng chứng**: Ảnh C-E-A04 được chép ở Bài 4, không phải ảnh do bạn thu. Dùng mã ảnh của mình khi ghi lần thử riêng.
+
+Tiêu đề nói được điều kiện khiến hai lần thử khác nhau. Các bước còn cần bản chạy và bộ dữ liệu vì một email đã có sẵn cũng có thể bị từ chối, nhưng vì một lý do khác.
+
+**Ghi vào bảng tính của bạn.**
+
+1. Mở Test Run và Evidence Log của lần thử Teaching A. Tìm đúng dòng của C-TC04 và các bằng chứng liên quan.
+2. Nếu cần thử lại, đặt lại đúng bộ dữ liệu rồi chạy C-TC04 trên A. Dùng email mẫu hợp lệ chưa có sẵn, tuổi 60 và đã đồng ý.
+3. Ghi điều đã quan sát, mã bản chạy, mã dữ liệu, Run ID, mã ca và phiên bản ca. Nối với mã ảnh thực sự thu được.
+4. Khi có sai khác với mong đợi, viết dòng **C-BUG01** trong trang **Bug Report**. Nếu chưa tái hiện được, giữ kết quả đã thấy và điều kiện còn cần đối chiếu, không thay bằng kết quả của mẫu.
+
+Một tác động có thể ghi nếu tái hiện được là “người đủ điều kiện ở tuổi 60 chưa đi tiếp được trong mô phỏng”. Không cần tự gán độ nghiêm trọng chính thức hay suy ra nguyên nhân từ một tuổi bị từ chối.
+
+### Nếu có không gian Jira huấn luyện
+
+Mở công việc C-ST01 đã được thiết lập trong không gian tập mà bạn có quyền sử dụng. Dùng **Create** để tạo mục **Bug** nếu loại này được hỗ trợ. Nhập báo cáo với dữ liệu mẫu đã lược bỏ thông tin không cần thiết, rồi dùng hành động liên kết với công việc liên quan.
+
+Mở lại mục vừa tạo để kiểm tra mã và liên kết thực tế. Chỉ chuyển trạng thái khi vai trò và quy trình của nhóm cho phép. Nếu không có quyền dùng Jira, hãy giữ báo lỗi và liên kết trong bảng tính.
+
+## Đã báo sửa, vậy kiểm thử trên bản nào?
+
+Một người báo “đã sửa” cho bạn biết họ đã xử lý vấn đề theo quy trình của nhóm. Để kiểm thử, bạn còn phải biết **bản nào đang chạy** và bộ dữ liệu có cho phép tái hiện ca cũ hay không. Dùng nhầm Teaching A thay cho Teaching B sẽ khiến bạn kiểm tra lại lỗi đã biết, không phải kiểm tra bản sửa.
+
+Trang Project C bạn mở chưa cho biết bản đang chạy. Hãy viết hai việc cần xác minh và điều bạn sẽ ghi vào Run trong lúc chờ.
+
+<details>
+<summary>Đối chiếu điều kiện trước khi thử lại</summary>
+
+Kiểm tra Teaching B trên trang đang dùng và đúng bộ dữ liệu có thể đặt lại, cùng phiên bản yêu cầu/ca cần đối chiếu. Khi chưa biết bản nào đang chạy, ghi lý do chưa thể xác nhận, để trống kết quả quan sát của phép thử chưa thực hiện. Trạng thái “đã sửa” của mục công việc không phải kết quả kiểm thử.
+
+</details>
+
+Khi đã xác định đúng bản, bạn có hai câu hỏi khác nhau:
+
+- **Confirmation Testing** (kiểm thử xác nhận): Kiểm tra lỗi đã được sửa hay chưa, tức trường hợp ban đầu còn sai không. Trên Teaching B, thử C-TC04 ở tuổi 60, mong đợi chấp nhận.
+- **Regression Testing** (kiểm thử hồi quy): Tìm tác động ngoài ý muốn của thay đổi lên các hành vi liên quan. Trên Teaching B, thử C-TC03 ở tuổi 18, mong đợi chấp nhận, và C-TC05 ở tuổi 61, mong đợi từ chối.
+
+Giữ các điều kiện còn lại hợp lệ ở cả ba ca. Chọn tuổi 18 vì đây là đầu còn lại của khoảng được phép và tuổi 61 vì nằm ngay ngoài đầu mút được sửa. Nếu chỉ thử tuổi 60, bạn có bằng chứng về ca ban đầu, chứ chưa biết bản sửa có mở rộng khoảng cho phép quá mức hay không.
+
+<Figure caption="Khi đã có đúng bản và dữ liệu, hãy đọc riêng kết quả xác nhận và kết quả hồi quy trước khi đề nghị hướng xử lý lỗi.">
+  <picture>
+    <source
+      media="screen and (min-width: 748px) and (max-width: 1023px), screen and (min-width: 1360px)"
+      srcSet={retestDecisionWide}
+      width={640}
+      height={584}
+    />
+    <img
+      src={retestDecisionCompact}
+      width={328}
+      height={816}
+      alt="Sơ đồ kiểm tra lại một lỗi trên Project C. Chưa có đúng Teaching B và dữ liệu thì chờ rồi kiểm lại. Khi sẵn sàng, xác nhận với ca gốc C-TC04 và kiểm tra hồi quy có mục tiêu với C-TC03/05. Đọc bằng chứng của Run B để đề nghị mở lại, đề nghị đóng trong phạm vi đã kiểm, hoặc chờ thêm."
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+### Giữ bản ghi A và B riêng
+
+Trong Project C, chọn Teaching B. Xác minh bản đang hiển thị và bộ dữ liệu mẫu, đặt lại trước từng ca, rồi thực hiện ba ca cần thiết. Trong **Test Run**, tạo Run mới cho B; giữ Run A như đã ghi. Chép điều màn hình thực sự hiện ra, đối chiếu từng ca với mong đợi và liên kết mã bằng chứng. Nếu một ca không chạy được, ghi đúng lý do thay vì lấy kết quả của A hoặc của mẫu.
+
+**Teaching A (lần phát hiện):**
+
+- C-TC04, mong đợi chấp nhận. Đọc dòng Run A và mã ảnh cũ; mẫu tham chiếu ghi bị từ chối.
+
+**Teaching B (lần kiểm lại):**
+
+- C-TC04 (xác nhận), mong đợi chấp nhận.
+- C-TC03 (hồi quy), mong đợi chấp nhận.
+- C-TC05 (hồi quy), mong đợi từ chối.
+
+Kết quả của cả ba ca trên B lấy từ các dòng Run B bạn điền sau khi thử.
+
+### Mẫu đối chiếu sau lần thử
+
+Từ báo lỗi của bạn, tìm Run A, ảnh của lần phát hiện và Run B. Kiểm tra ba mã có dẫn tới đúng ca và bản không rồi mới mở mẫu.
+
+<details>
+<summary>Lần theo C-BUG01 trong mẫu Teaching A và B</summary>
+
+Đây là các dòng mẫu ngay trong bài, không có sẵn trong workbook. Mã lượt và mã bằng chứng được đặt cho ví dụ; lời trên màn hình được chép từ bản xem thử.
+
+**Căn cứ chung:** C-CL-S02 ghi C03 của C-ST01 r2 cho phép tuổi từ 18 đến 60. C-TC04 v1 trong mẫu: đặt lại bộ C-TEACHING-01, dùng `learner01@example.test`, nhập 60, đánh dấu đồng ý rồi bấm **Thử đăng ký**. Mong đợi biểu mẫu chấp nhận.
+
+- **C-R-A04 · Teaching A:** C-TC04 v1 Fail. Ảnh **C-E-A04** ghi “Không chấp nhận: giá trị tuổi không hợp lệ.”
+- **C-BUG01:** Teaching A từ chối người 60 tuổi đủ điều kiện. Dòng phát hiện là C-R-A04, ảnh C-E-A04; kiểm lại ở C-R-B04, ảnh C-E-B04.
+- **C-R-B04 · Teaching B:** C-TC04 v1 Pass. Sau khi đặt lại cùng bộ dữ liệu, ảnh **C-E-B04** ghi “Chấp nhận đăng ký mẫu. Kết quả này chỉ hiển thị ở lượt thử hiện tại.”
+- **Hồi quy trong C-R-B04:** C-TC03 ở tuổi 18 được chấp nhận, C-TC05 ở tuổi 61 bị từ chối. Cả hai khớp mong đợi.
+
+Nhóm có thể xem xét đóng C-BUG01 trong phạm vi xác nhận và hai ca hồi quy đã chọn. Giữ nguyên Run A; chưa có kết luận về các ca khác.
+
+</details>
+
+Từ báo lỗi đã có liên kết, bước tiếp theo phụ thuộc vào bản và dữ liệu. Sau khi đủ điều kiện, hai nhánh kiểm thử trả lời hai câu hỏi riêng; các bản ghi trên giữ từng kết quả để nhóm biết đề nghị cuối cùng dựa vào đâu.
+
+- Nếu ca gốc đạt và phạm vi kiểm tra liên quan đủ cho việc xử lý báo lỗi, có thể đề nghị đóng; nói rõ những gì đã kiểm, ai có quyền quyết định và việc nào còn bỏ ngỏ.
+- Nếu ca gốc vẫn sai, đề nghị mở lại, kèm Run B và bằng chứng mới. Dòng A vẫn ghi hiện tượng ban đầu.
+- Nếu chưa có bản đúng hoặc bằng chứng hợp lệ, để chờ. Nếu ca gốc đạt nhưng một ca hồi quy thất bại, ghi riêng sai khác mới và đề nghị nhóm xem xét, thay vì kết luận “mọi thứ đã ổn”.
+
+## Thử áp dụng: đặt chỗ
+
+Đây là tình huống khác, dùng dữ liệu giả lập để luyện viết và ra quyết định. Trong SR-R01, bản SR-A, ca SR-TC02 dùng bộ dữ liệu trong đó ghế S12 đã có người đặt. SR-AC03 r4 yêu cầu từ chối ghế đã đặt; SR-AC02 r4 cho phép đặt ghế còn trống. Bằng chứng SR-E02 ghi: mở S12, bấm **Reserve**, màn hình hiện “Reserved”.
+
+**Viết báo cáo nháp.** Ghi một tiêu đề, điều kiện, hai bước, mong đợi, quan sát và liên kết để người khác thử lại. Sau đó, giả sử nhà phát triển báo “Fixed” (đã sửa) nhưng chưa cho biết bản nào đang chạy. Viết điều bạn cần hỏi trước khi ghi một lần kiểm lại.
+
+<details>
+<summary>Đối chiếu báo cáo và nhận dữ kiện để thử lại</summary>
+
+Một tiêu đề có thể là “SR-A vẫn cho đặt ghế S12 đã được đặt”. Dẫn tới SR-R01, SR-TC02 và SR-AC03 r4; nêu dữ liệu S12 đã có người đặt. Hai bước trong SR-E02 đủ để biết bạn đã thao tác ở đâu và thấy gì. Mong đợi từ chối, quan sát “Reserved”. Chưa đủ thông tin để kết luận nguyên nhân hoặc xếp mức độ nghiêm trọng chính thức.
+
+Trước khi thử lại, cần xác định bản chứa phần sửa đang chạy và trạng thái dữ liệu. Dữ kiện tiếp theo: nhóm xác nhận **SR-B** đang chạy, yêu cầu vẫn ở r4. Sau mỗi lần đặt lại, có hai tình huống dữ liệu độc lập: S12 đã được đặt và S13 còn trống.
+
+</details>
+
+**Lập kế hoạch cho SR-B.** Trước khi xem kết quả mẫu, hãy ghi hai dòng Run mới: thử ghế nào, mong đợi gì, và mỗi dòng trả lời câu hỏi xác nhận hay hồi quy. Giữ lại SR-R01.
+
+<details>
+<summary>Kiểm tra kế hoạch rồi nhận hai nhánh kết quả giả lập</summary>
+
+Thử lại **S12 đã đặt** phải bị từ chối: đây là xác nhận vì tái hiện đúng điều kiện từng sai. Thử **S13 còn trống** phải được chấp nhận: đây là hồi quy đã chọn vì thay đổi có thể làm mất khả năng đặt ghế đúng. Hai kết quả mong đợi lấy từ r4, chưa phải kết quả đã quan sát.
+
+Sau đây là hai khả năng độc lập; không gộp chúng vào cùng một Run:
+
+1. S12 bị từ chối và S13 được chấp nhận.
+2. S12 vẫn hiện “Reserved”. Không có dữ kiện kết quả cho S13 ở nhánh này.
+
+</details>
+
+Với mỗi nhánh, viết đề nghị xử lý báo lỗi và nêu bằng chứng cần giữ. Nếu chưa có lần kiểm hợp lệ nào, đề nghị của bạn đổi thế nào?
+
+<details>
+<summary>Đối chiếu đề nghị xử lý</summary>
+
+Nhánh 1 cho thấy ca xác nhận và ca hồi quy được chọn đều đạt. Có thể đề nghị đóng báo lỗi theo quyền của nhóm, không suy ra toàn bộ sản phẩm sẵn sàng. Nhánh 2 cho thấy lỗi ban đầu vẫn xuất hiện; đề nghị mở lại với bản ghi SR-B và không tự điền kết quả S13. Nếu không có lần kiểm hợp lệ, báo lỗi còn chờ xác nhận. Trong cả ba trường hợp, bằng chứng SR-E02 trên SR-A vẫn được giữ nguyên.
+
+</details>
+
+Để chuẩn bị bàn giao Project C, giữ dòng C-BUG01 cùng Run A, Run B và các mã bằng chứng. Bài sau cần biết phép thử nào đã chạy ở mỗi bản, không chỉ cần một trạng thái cuối của báo lỗi.
+
+<LearningBlock kind="takeaways" locale="vi" id="f07-05-takeaways" label="Điều nên nhớ">
+
+- Báo lỗi tốt nối một khác biệt nhìn thấy với quy tắc, dữ liệu, bản chạy và các bước có thể thử lại.
+- Kiểm thử xác nhận quay về đúng điều kiện từng sai. Kiểm thử hồi quy chọn hành vi liên quan có thể bị ảnh hưởng.
+- Kết quả trên B cho phép đề nghị bước tiếp theo; nó không viết lại A hay thay cho quyết định phát hành.
+
+</LearningBlock>
