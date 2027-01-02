@@ -1,6 +1,6 @@
 # F07-REFINEMENT-R0 — PO-approved pre-merge refinement
 
-- Parent: [F07-DEVELOPMENT](../tasks/active/F07-DEVELOPMENT.md); owner Mít (orchestration only); existing branch `content/f07`, [PR #156](https://github.com/dnk22/tester-roadmap/pull/156). Not a new task/claim/PR.
+- Parent: [F07-DEVELOPMENT](https://github.com/dnk22/tester-roadmap/blob/76d9856ceec3c4dbfa47c7c737449628c90e8b20/execution/tasks/active/F07-DEVELOPMENT.md); owner Mít (orchestration only); existing branch `content/f07`, [PR #156](https://github.com/dnk22/tester-roadmap/pull/156). Not a new task/claim/PR.
 - PO approval 2027-01-01 ICT: after Claude's review of #156 and Architect's six-item refinement, “Ok. Vậy update task cho Mít xử lý đi”. Applies to reviewed [candidate d9135410](https://github.com/dnk22/tester-roadmap/commit/d913541078dd44c863d669ca298086166fd7c9b8); approved blueprint remains [v1.0-r1](https://github.com/dnk22/tester-roadmap/blob/0d1f197595231f0dbf603f27e4769cec8dc1c698/curriculum/foundation/f07-practical-testing-workflow-tools.md). Preserve original policy/approvals, all historical evidence and unaffected gates. PO merge withheld until this refinement closes.
 - Review provenance: Claude ran local Teaching A/B and Lab A/B, opened spreadsheets; reported correct intended defects/fixes, no DEV/Summary/Quiz/full workbook attempt in that review. Architect confirmed Overview and hash guard from exact source, not independent browser execution. Existing earlier independent evidence remains historical; no new PASS asserted.
 
