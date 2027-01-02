@@ -30,7 +30,7 @@ Groups are navigation aids, not seniority bands or required sequences. No fixed 
 |---|---|
 | Newbie | AGREED: nine modules in [Foundational Knowledge](foundational-knowledge.md), including Web/API, Identity/Access and delivery basics. |
 | Foundation | AGREED: seven modules (six CTFL-aligned + practical workflow/tools) in [Foundational Knowledge](foundational-knowledge.md). |
-| Test Analysis & Design | Requirement Analysis; Test Conditions; Scenario/Case Design; Black-box; White-box; Experience-based; Advanced Techniques; Test Data; Traceability & Coverage |
+| Test Analysis & Design | Requirement Analysis; Test Conditions; Scenario/Case Design; Black-box; White-box; Experience-based; Advanced Techniques; Test Data; Traceability & Coverage. [Domain 03 roadmap proposal v0.1 (draft, not approved)](core-testing-skills/test-analysis-and-design.md). |
 | Test Execution & Defect Management | Preparation; Execution; Investigation; Reporting; Defect Lifecycle; Confirmation/Regression; Test Summary; Jira/test-management tools |
 | Functional Testing | Business Logic; Workflow; Input Validation; Functional Auth/Access; State/Lifecycle; Integration; E2E; Data Consistency; Exceptions; Acceptance |
 | Web Testing | Web Fundamentals; HTML/CSS; JS for Testers; Browser; DevTools; Web Functional Testing; Compatibility/Responsive; Advanced Web Testing |
